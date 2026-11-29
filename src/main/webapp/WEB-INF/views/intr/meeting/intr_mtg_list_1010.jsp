@@ -103,24 +103,6 @@
 												</div>
 											</div>
 										
-											<!-- 등록자 -->
-											<div class="srch_area">
-												<label class="srch_label">등록자</label>
-												<input type="text" id="srchIdx" name="srchIdx" class="srch_cdt_text" value="${param.srchIdx}" onkeydown="enterListCall(this.form);">
-											</div>
-											
-											<!-- 부서 -->
-											<div class="srch_area">
-												<label class="srch_label">부서</label>
-												<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="${param.orgNm}" onkeydown="enterListCall(this.form);">
-											</div>
-
-											<!-- 직급 -->
-											<div class="srch_area">
-												<label class="srch_label">직급</label>
-												<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="${param.rankNm}" onkeydown="enterListCall(this.form);">
-											</div>
-											
 											<!-- 제목 -->
 											<div class="float_right">
 												<div class="srch_area">

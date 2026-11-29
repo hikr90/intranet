@@ -114,15 +114,6 @@
 					<if test="srchEdt != null and srchEdt != ''">
 					    AND B.REG_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
-				    <if test="orgNm != null and orgNm != ''">
-				    	AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="srchIdx != null and srchIdx != ''">
-		            	AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
 			</when>
 			<when test="pageUrl.contains('Mtg')">
 				SELECT
@@ -141,15 +132,6 @@
 		            <if test="srchDt != null and srchDt != ''">
 						AND M.MTG_SDT &gt;= TO_DATE(#{srchDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 						AND M.MTG_SDT &lt; TO_DATE(#{srchDt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
-					</if>
-		  			<if test="orgNm != null and orgNm != ''">
-		  				AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-		            	AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="srchIdx != null and srchIdx != ''">
-		            	AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 					</if>
 			</when>
 			<when test="pageUrl.contains('Emp')">
@@ -170,12 +152,6 @@
 				    <if test="srchEdt != null and srchEdt !=''">
 				    	AND E.HIRE_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 				    </if>
-					<if test="orgNm != null and orgNm != ''">
-		  				AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
 					<if test="useCd != null and useCd != ''">
 						<if test="useCd eq 'USE_0010'">
 							AND E.LEAV_DT IS NULL
@@ -211,15 +187,6 @@
 		           	<if test="srchEdt != null and srchEdt !=''">
 		           		AND A.REG_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 		           	</if>
-		 			<if test="orgNm != null and orgNm != ''">
-		 				AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-		           		AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="srchIdx != null and srchIdx != ''">
-		           		AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
 					<if test="srchStepCd != null and srchStepCd != ''">
 			        	AND A.APRVSTEP_CD = #{srchStepCd, jdbcType=VARCHAR}
 					</if>
@@ -246,15 +213,6 @@
 					<if test="srchEdt != null and srchEdt != ''">
 						AND P.PROJ_SDT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
-					<if test="orgNm != null and orgNm != ''">
-						AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="srchIdx != null and srchIdx != ''">
-						AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
 					<if test="srchStatCd != null and srchStatCd != ''">
 						AND P.STATUS_CD = #{srchStatCd, jdbcType=VARCHAR}
 					</if>
@@ -270,9 +228,6 @@
 				INNER JOIN RANK R
 					ON R.RANK_CD = E.RANK_CD
 				WHERE T.USE_YN = 'Y'
-					<if test="orgCd != null and orgCd != ''">
-						AND O.ORG_CD = #{orgCd, jdbcType=VARCHAR}
-					</if>
 					<if test="srchNm != null and srchNm != ''">
 						AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 					</if>

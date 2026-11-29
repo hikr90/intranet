@@ -243,7 +243,7 @@ pre { font-family: 'NanumSquare'; font-size: 1.5rem; }
 input[type="text"]::-webkit-input-placeholder, input[type="password"]::-webkit-input-placeholder { color: #fff; }
 input[type="text"]:-ms-input-placeholder, input[type="password"]:-ms-input-placeholder { color: #fff; }
 input[type="text"]::-ms-input-placeholder, input[type="password"]::-ms-input-placeholder { color: #fff; }
-input[type="text"], input[type="password"] { height: 43px; line-height: 43px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; font-size: 1.5rem; text-indent: 10px; font-family:'pass';}
+input[type="text"], input[type="password"] { height: 35px; line-height: 35px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; font-size: 1.5rem; text-indent: 10px; font-family:'pass';}
 
 .check_box { width: 17px; height: 17px; display: inline-block; vertical-align: middle; z-index: 1; position: relative; }
 .checkbox_input { position: absolute; top: 0; left: 1px; margin: 0; width: 21px; height: 21px; opacity: 0; }
@@ -264,7 +264,7 @@ input[type="radio"]:not(.radio_input) { appearance: none; flex-shrink: 0; cursor
 
 
 /* ========================================== Button ========================================== */
-.btn_action { height: 43px; line-height: 43px; border: 0; box-sizing: border-box; vertical-align: middle; width: 75px; color: #fff !important; font-size: 1.5rem; font-weight: 700; }
+.btn_action { height: 35px; line-height: 35px; border: 0; box-sizing: border-box; vertical-align: middle; width: 75px; color: #fff !important; font-size: 1.5rem; font-weight: 700; }
 .btn_blue, .btn_blue_thin { background-color: #214b97; }
 .btn_gray, .btn_gray_thin { background-color: #575757; }
 .btn_navy, .btn_navy_thin { background-color: #354257; }

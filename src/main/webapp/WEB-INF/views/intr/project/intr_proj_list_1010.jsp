@@ -118,12 +118,6 @@
 									
 									<div class="srch_wrap">
 											<div class="right_srch_area">
-												<!-- 수행일자 -->
-												<div class="srch_area">
-													<label class="srch_label">수행일자</label>
-													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="${param.srchDt}" readonly="readonly" />
-												</div>
-												
 												<!-- 진행상태 -->
 												<div class="srch_area">
 													<label class="srch_label">진행상태</label>
@@ -140,22 +134,10 @@
 													</div>
 												</div>
 												
-												<!-- 부서 -->
+												<!-- 수행일자 -->
 												<div class="srch_area">
-													<label class="srch_label">부서</label>
-													<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="${param.orgNm}" onkeydown="enterListCall(this.form);">
-												</div>
-
-												<!-- 직급 -->
-												<div class="srch_area">
-													<label class="srch_label">직급</label>
-													<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="${param.rankNm}" onkeydown="enterListCall(this.form);">
-												</div>
-												
-												<!-- 담당자 -->
-												<div class="srch_area">
-													<label class="srch_label">담당자</label>
-													<input type="text" id="srchIdx" name="srchIdx" class="srch_cdt_text" value="${param.srchIdx}" onkeydown="enterListCall(this.form);">
+													<label class="srch_label">수행일자</label>
+													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="${param.srchDt}" readonly="readonly" />
 												</div>
 												
 												<!-- 프로젝트명 -->

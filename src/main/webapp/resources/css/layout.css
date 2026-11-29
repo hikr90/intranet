@@ -130,7 +130,7 @@ body#main > form, body#sub > form { display: flex; flex-direction: column; flex:
 /* ========================================== Form ========================================== */
 .form_panel { position: relative; border-top: 1px solid #162f58; margin: 20px 0px; border-bottom: 1px solid #162f58; }
 .form_panel::after { content: ''; width: 100%; height: 1px; position: absolute; bottom: 0; left: 0; }
-.form_panel .form_input { width: 100%; margin-bottom: 5px; height: 43px; line-height: 23px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; }
+.form_panel .form_input { width: 100%; margin-bottom: 5px; height: 35px; line-height: 23px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; }
 .form_panel .form_input::-webkit-input-placeholder { color: #bababa; font-size: 1.5rem; }
 .form_panel .form_input:-ms-input-placeholder { color: #bababa; font-size: 1.5rem; }
 .form_panel .form_input::-ms-input-placeholder { color: #bababa; font-size: 1.5rem; }
@@ -151,6 +151,9 @@ body#main > form, body#sub > form { display: flex; flex-direction: column; flex:
 .form_attachments .form_textarea { height: 95%; }
 .form_pair > .form_input { width: 66%; }
 .form_row:last-of-type { border-bottom: 0; }
+.form_panel dl.form_row:not(:has(textarea, .form_content, .form_content_short, .role_remark_display)) { box-sizing: border-box; min-height: 51px; }
+.form_panel dl.form_row:not(:has(textarea, .form_content, .form_content_short, .role_remark_display)) > :is(.form_label, .form_value) { height: auto; padding-block: 7px; vertical-align: middle; }
+.form_panel dl.form_row:not(:has(textarea, .form_content, .form_content_short, .role_remark_display)) input.form_input { margin-bottom: 0; }
 .form_picker { --field_width: 150px; }
 .project_picker { --field_width: 1320px; }
 .form_amount { --field_width: 181px; }
@@ -241,7 +244,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 
 /* ========================================== File ========================================== */
 .upload_label { display: inline-block; color: #fff; font-size: inherit; line-height: normal; text-align: center; cursor: pointer; background-color: #214b97; }
-.form_upload .upload_label { vertical-align: middle; height: 43px; line-height: 43px; width: 75px; }
+.form_upload .upload_label { vertical-align: middle; height: 35px; line-height: 35px; width: 75px; }
 .upload_input { position: absolute; overflow: hidden; clip:rect(0,0,0,0); }
 .form_profile .upload_label { padding: 12px 10px; }
 
@@ -334,7 +337,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 
 
 /* ========================================== Choice Fields ========================================== */
-.choice_value { background: #ffffff; border: 1px solid #d7d7d7; overflow: hidden; font-size: 1.5rem; color: #727272; width: 180px; height: 43px; line-height: 43px; text-indent: 10px; }
+.choice_value { background: #ffffff; border: 1px solid #d7d7d7; overflow: hidden; font-size: 1.5rem; color: #727272; width: 180px; height: 35px; line-height: 35px; text-indent: 10px; }
 .pop_sbox { line-height: 44px; }
 .choice_options { list-style-type: none; overflow-x: hidden; overflow-y: auto; font-size: 1.5rem; color: #727272; border: 1px solid #d7d7d7; display: none; position: absolute; background: #ffffff; border-top: none; width: 180px; line-height: 43px; z-index: 2; max-height: 300px; }
 .pop_sul { padding-top: 1px; }
@@ -439,11 +442,11 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_remark_display { line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
 .role_detail_panel { display: flex; flex-direction: column; height: var(--role_panel_with_actions_height); box-sizing: border-box; border: 1px solid #d6d6d6; background: #fff; }
 .role_detail_panel > .role_list_heading { border-bottom: 1px solid #d6d6d6; }
-.role_detail_panel > .form_panel { display: grid; flex: 1; min-height: 0; grid-template-rows: repeat(3, minmax(64px, auto)) minmax(98px, 1fr); border: 0; overflow: auto; }
+.role_detail_panel > .form_panel { display: grid; flex: 1; min-height: 0; grid-template-rows: repeat(3, minmax(51px, auto)) minmax(98px, 1fr); border: 0; overflow: auto; }
 .role_detail_panel .form_row { display: grid; grid-template-columns: 130px minmax(0, 1fr); min-height: 0; }
 .role_detail_panel .form_label, .role_detail_panel .form_value { display: grid; width: auto; height: auto; }
 .role_detail_panel .form_value { align-content: center; }
-.role_detail_panel .form_row:last-child > .form_value { align-content: stretch; min-height: 0; }
+.role_detail_panel .form_row:last-child > .form_value { align-content: stretch; min-height: 0; padding-block: 10px; }
 .role_detail_panel .form_textarea { display: block; height: 100%; line-height: 1.5; }
 .role_detail_actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: var(--role_action_gap); }
 

@@ -12,8 +12,8 @@
 	<title>INTR EMP SYSTEM</title>
 	
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css" media="all">
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css?v=20261129" media="all">
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261129-29" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css?v=20261129-2" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261129-35" media="all">
     <link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/sementic.css" media="all">
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
 

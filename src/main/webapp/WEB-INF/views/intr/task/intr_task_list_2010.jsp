@@ -88,22 +88,6 @@
 													<input type="text" id="srchEdt" class="srch_cdt_date" id="srchEdt" name="srchEdt" value="${param.srchEdt}" readonly="readonly"/>
 												</div>
 												
-												<!-- 부서 -->
-												<div class="srch_area">
-													<label class="srch_label">부서</label>
-													<div class="select_wrap">
-														<div id="orgList" class="sList select_box choice_value">${empty param.orgNm ? '전체' : param.orgNm}</div>
-														<input type="hidden" name="orgCd" value="${param.orgCd}">
-														<input type="hidden" name="orgNm" value="${param.orgNm}">
-													
-														<ul class="sUl select_ul scroll_wrap choice_options">
-															<c:forEach var="list" items="${orgList}">
-																<li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">${list.orgNm}</li>
-															</c:forEach>
-														</ul>
-													</div>
-												</div>
-											
 												<!-- 작성자 -->
 												<div class="float_right">
 													<div class="srch_area">
