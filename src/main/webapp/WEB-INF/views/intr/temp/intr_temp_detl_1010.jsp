@@ -14,7 +14,7 @@
 <div class="mt0 form_panel">
     <dl class="form_row">
         <dt class="form_label">
-			<label for="post-title">&#10003; 양식명</label>
+			<label for="post-title">양식명 <span class="required_mark">*</span></label>
 		</dt>
         <dd class="form_value">
             <input class="form_input" type="text" id="tempNm" title="양식명" name="tempNm" value="${defaultInfo.tempNm}" isRequired="Y">
@@ -23,7 +23,7 @@
 	</dl>
     <dl class="form_row">
         <dt class="form_label">
-			<label for="post-title">&#10003; 양식 내용</label>
+			<label for="post-title">양식 내용 <span class="required_mark">*</span></label>
 		</dt>
         <dd class="form_value">
             <textarea class="form_textarea" id="editor" name="tempCont" title="양식 내용" isRequired="Y">${defaultInfo.tempCont}</textarea>

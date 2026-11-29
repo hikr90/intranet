@@ -98,7 +98,7 @@
                                     <h2 class="content_heading">공지사항 수정</h2>
                                     <div class="form_panel">
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post-title">&#10003; 제목</label></dt>
+                                            <dt class="form_label"><label for="post-title">제목 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="brdTitle" name="brdTitle" title="제목" value="${defaultInfo.brdTitle}" isRequired="Y">
 											</dd>
@@ -123,7 +123,7 @@
                                             <dd class="form_value">${defaultInfo.empNm}</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">&#10003; 내용</label></dt>
+                                            <dt class="form_label"><label for="post_text">내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
                                                 <textarea class="form_textarea" id="post_text" id="brdCont" name="brdCont" title="내용" isRequired="Y">${defaultInfo.brdCont}</textarea>
 											</dd>

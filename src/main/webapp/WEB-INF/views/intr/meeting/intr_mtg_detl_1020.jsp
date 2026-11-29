@@ -231,17 +231,17 @@
                                 <div class="post_view form_panel form_document">
                                     <dl class="form_row form_row_leading meeting_summary">
                                         <dt class="form_label">
-											<label for="post-title">&#10003; 회의명</label>
+											<label for="post-title">회의명 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value form_lead_value">
                                             <input class="form_input" type="text" id="mtgTitle" title="회의명" name="mtgTitle">
 										</dd>
-                                        <dt class="form_label">&#10003; 회의일자</dt>
+                                        <dt class="form_label">회의일자 <span class="required_mark">*</span></dt>
                                         <dd class="form_value">
                                             <input type="text" class="srch_cdt_date srchSdt form_input" id="mtgDt" name="mtgDt" title="회의일자" readonly="readonly" isRequired="Y" />
 										</dd>
                                         <dt class="form_label">
-											<label for="post-title">&#10003; 회의장소</label>
+											<label for="post-title">회의장소 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value form_pair">
                                         	<div class="select_wrap">
@@ -260,7 +260,7 @@
                                         </dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label">&#10003; 회의시간</dt>
+                                        <dt class="form_label">회의시간 <span class="required_mark">*</span></dt>
                                         <dd class="form_value">
 											<div class="meeting_times">
 												<c:forEach var="mtgTm" begin="540" end="1080" step="30">
@@ -288,7 +288,7 @@
 										</dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label"><label for="post_text">&#10003; 회의 개요</label></dt>
+                                        <dt class="form_label"><label for="post_text">회의 개요 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
                                             <textarea class="form_textarea" id="projCont" title="회의 개요" name="mtgCont" isRequired="Y"></textarea>
 										</dd>

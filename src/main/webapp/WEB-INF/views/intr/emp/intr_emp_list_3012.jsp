@@ -141,7 +141,7 @@
 <div class="post_wrap">
     <div class="post_view form_panel">
         <dl class="form_row">
-            <dt class="form_label">&#10003; 업무 제목</dt>
+            <dt class="form_label">업무 제목 <span class="required_mark">*</span></dt>
             <dd class="form_value">
                 <input class="form_input" type="text" id="dutyTitle" title="업무 제목" name="dutyTitle" value="${defaultInfo.dutyTitle}">
 			</dd>

@@ -69,7 +69,7 @@
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 기안명</label>
+												<label for="post-title">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="aprvTitle" title="기안명" name="aprvTitle" isRequired="Y">
@@ -77,7 +77,7 @@
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 프로젝트명</label>
+												<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value form_picker project_picker">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
@@ -86,13 +86,13 @@
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 휴가기간</dt>
+                                            <dt class="form_label">휴가기간 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input type="text" class="srch_cdt_date srchDt form_input" id="leavSdt" name="leavSdt" title="휴가기간 (시작)" value="" readonly="readonly" isRequired="Y" />
 													~
                                                 <input type="text" class="srch_cdt_date srchDt form_input" id="leavEdt" name="leavEdt" title="휴가기간 (종료)" value="" readonly="readonly" isRequired="Y" />
 											</dd>
-                                            <dt class="form_label">&#10003; 휴가 타입</dt>
+                                            <dt class="form_label">휴가 타입 <span class="required_mark">*</span></dt>
                                             <dd class="form_value form_pair">
 									        	<div class="select_wrap">
 													<div id="leavList" class="sList select_box choice_value">${leavList[1].codeNm}</div>
@@ -116,13 +116,13 @@
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 사유</dt>
+                                            <dt class="form_label">사유 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="leavRsn" title="사유" name="leavRsn" isRequired="Y">
 											</dd>
 								        </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">&#10003; 기안내용</label></dt>
+                                            <dt class="form_label"><label for="post_text">기안내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
                                                 <textarea class="form_textarea" id="editor" name="aprvCont" title="기안내용" isRequired="Y">${tempInfo.tempCont}</textarea>
 											</dd>

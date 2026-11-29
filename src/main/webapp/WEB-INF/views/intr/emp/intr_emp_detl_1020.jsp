@@ -179,7 +179,7 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 사원명</label></dt>
+                                            <dt class="form_label"><label>사원명 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="사원명" id="empNm" name="empNm" isRequired="Y">
 	                                        </dd>
@@ -199,7 +199,7 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 부서</label></dt>
+                                            <dt class="form_label"><label>부서 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 												<div class="select_wrap">
 													<div id="orgList" class="sList select_box choice_value">부서를 선택해주세요.</div>
@@ -214,7 +214,7 @@
 												</div>
 	                                        </dd>
 	                                        
-                                            <dt class="form_label"><label>&#10003; 직급</label></dt>
+                                            <dt class="form_label"><label>직급 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 	                                        	<div class="select_wrap">
 													<div id="rankList" class="sList select_box choice_value">직급을 선택해주세요.</div>
@@ -230,7 +230,7 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 연락처</label></dt>
+                                            <dt class="form_label"><label>연락처 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" maxlength="13" onkeydown="mobProc(this);" isRequired="Y" >
 	                                        </dd>
@@ -239,35 +239,35 @@
                                             <dd class="form_value"></dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 주소</label></dt>
+                                            <dt class="form_label"><label>주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="주소" readonly="readonly" id="addr" name="addr" isRequired="Y">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="주소 검색" onclick="addrProc();">
 	                                        </dd>
 	                                        
-                                            <dt class="form_label"><label>&#10003; 상세 주소</label></dt>
+                                            <dt class="form_label"><label>상세 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="상세주소" id="addrInfo" name="addrInfo" isRequired="Y">
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 아이디</label></dt>
+                                            <dt class="form_label"><label>아이디 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="아이디" name="empId" id="empId" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'')" isRequired="Y">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="중복 확인" onclick="chqEmpId(this.form)">
 	                                        </dd>
 	                                        
-                                            <dt class="form_label"><label>&#10003; 메일 주소</label></dt>
+                                            <dt class="form_label"><label>메일 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="메일 주소" id="email" name="email" isRequired="Y">
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 비밀번호</label></dt>
+                                            <dt class="form_label"><label>비밀번호 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 	                                            <input type="password" title="비밀번호" id="empPwd" name="empPwd" isRequired="Y">
 	                                        </dd>
-                                            <dt class="form_label"><label>&#10003; 비밀번호 확인</label></dt>
+                                            <dt class="form_label"><label>비밀번호 확인 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 	                                        	<input type="password" title="비밀번호 (확인)" id="chqPwd" name="chqPwd" isRequired="Y">
 	                                       	</dd>

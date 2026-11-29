@@ -95,7 +95,7 @@
                                 <div class="post_view form_panel">
                                     <dl class="form_row">
                                         <dt class="form_label">
-											<label for="post-title">&#10003; 제목</label>
+											<label for="post-title">제목 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value">
                                             <input class="form_input" type="text" id="brdTitle" title="제목" name="brdTitle" isRequired="Y">
@@ -121,7 +121,7 @@
                                         <dd class="form_value">${empVO.empNm} ${empVO.rankNm}</dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label"><label for="post_text">&#10003; 내용</label></dt>
+                                        <dt class="form_label"><label for="post_text">내용 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
                                             <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y"></textarea>
 										</dd>

@@ -138,7 +138,7 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 사원명</label></dt>
+                                            <dt class="form_label"><label>사원명 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="사원명" id="empNm" name="empNm" value="${defaultInfo.empNm}" isRequired="Y">
 	                                        </dd>
@@ -147,7 +147,7 @@
                                             <dd class="form_value"></dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 부서</label></dt>
+                                            <dt class="form_label"><label>부서 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 												<div class="select_wrap">
 													<div id="orgList" class="sList select_box choice_value">${defaultInfo.orgNm}</div>
@@ -162,7 +162,7 @@
 												</div>
 	                                        </dd>
 	                                        
-                                            <dt class="form_label"><label>&#10003; 직급</label></dt>
+                                            <dt class="form_label"><label>직급 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
 												<div class="select_wrap">
 													<div id="rankList" class="sList select_box choice_value">${defaultInfo.rankNm}</div>
@@ -178,7 +178,7 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 연락처</label></dt>
+                                            <dt class="form_label"><label>연락처 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" maxlength="13" value="${defaultInfo.mobNo}" onkeyup="mobProc(this);" isRequired="Y">
 	                                        </dd>
@@ -198,19 +198,19 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 주소</label></dt>
+                                            <dt class="form_label"><label>주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="주소" readonly="readonly" id="addr" name="addr" value="${defaultInfo.addr}" isRequired="Y">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="주소 검색" onclick="addrProc();">
 	                                        </dd>
 	                                        
-                                            <dt class="form_label"><label>&#10003; 상세 주소</label></dt>
+                                            <dt class="form_label"><label>상세 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="상세주소" id="addrInfo" name="addrInfo" value="${defaultInfo.addrInfo}" isRequired="Y">
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 메일 주소</label></dt>
+                                            <dt class="form_label"><label>메일 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="메일 주소" id="email" name="email" value="${defaultInfo.email}" isRequired="Y">
 	                                        </dd>
@@ -219,7 +219,7 @@
                                             <dd class="form_value"></dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>&#10003; 아이디</label></dt>
+                                            <dt class="form_label"><label>아이디 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="아이디" id="empId" name="empId" value="${defaultInfo.empId}" readonly="readonly" isRequired="Y">
 	                                        </dd>

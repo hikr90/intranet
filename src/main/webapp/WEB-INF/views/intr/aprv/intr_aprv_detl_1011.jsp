@@ -63,7 +63,7 @@
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 기안명</label>
+												<label for="post-title">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="aprvTitle" title="기안명" name="aprvTitle" isRequired="Y">
@@ -71,7 +71,7 @@
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 프로젝트명</label>
+												<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value form_picker project_picker">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
@@ -80,11 +80,11 @@
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 지급 일자</dt>
+                                            <dt class="form_label">지급 일자 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input type="text" class="srch_cdt_date srchSdt form_input" id="prepayDt" name="prepayDt" title="지급 일자" value="" readonly="readonly" isRequired="Y" />
 											</dd>
-                                            <dt class="form_label">&#10003; 지급 방법</dt>
+                                            <dt class="form_label">지급 방법 <span class="required_mark">*</span></dt>
                                             <dd class="form_value form_pair">
 									        	<div class="select_wrap">
 													<div id="prepayList" class="sList select_box choice_value">${prepayList[1].codeNm}</div>
@@ -100,20 +100,20 @@
 													</ul>
 												</div>
 									    	</dd>
-                                            <dt class="form_label">&#10003; 청구 금액</dt>
+                                            <dt class="form_label">청구 금액 <span class="required_mark">*</span></dt>
                                             <dd class="form_value form_amount">
                                                 <input type="text" id="prepayAmt" class="form_input field_input" name="prepayAmt" title="청구 금액" placeholder="₩0" oninput="amtProc(this);" isRequired="Y">
 												&nbsp; (<span id="amtNm">원</span>)
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 사유</dt>
+                                            <dt class="form_label">사유 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="prepayRsn" title="사유" name="prepayRsn" isRequired="Y">
 											</dd>
 								        </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">&#10003; 기안내용</label></dt>
+                                            <dt class="form_label"><label for="post_text">기안내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
                                                 <textarea class="form_textarea" id="editor" name="aprvCont" title="기안내용" isRequired="Y">${tempInfo.tempCont}</textarea>
 											</dd>

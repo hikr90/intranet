@@ -11,7 +11,7 @@
 		
         <div class="post_view form_panel">
             <dl class="form_row">
-                <dt class="form_label">&#10003; 업무 제목</dt>
+                <dt class="form_label">업무 제목 <span class="required_mark">*</span></dt>
                 <dd class="form_value">
                     <input type="text" class="taskTitle form_input" title="업무 제목" value="${list.taskTitle}" isRequired="Y">
 				</dd>
@@ -23,7 +23,7 @@
 				</dd>
 			</dl>
             <dl class="post_info form_row">
-                <dt class="form_label">&#10003; 업무 시간</dt>
+                <dt class="form_label">업무 시간 <span class="required_mark">*</span></dt>
                 <dd class="form_value">
                     <input type="text" class="w20per taskHh form_input" title="업무(시간)" value="${list.taskHh}" placeholder="HH" oninput="numProc(this);" isRequired="Y">
                     <input type="text" class="w20per taskMm form_input" title="업무(분)" value="${list.taskMm}" placeholder="MM" oninput="numProc(this);" isRequired="Y">
@@ -32,7 +32,7 @@
                 <dd class="form_value">${empVO.orgNm} ${empVO.empNm}</dd>
 			</dl>
 			<dl class="form_row">
-				<dt class="form_label">&#10003; 프로젝트</dt>
+				<dt class="form_label">프로젝트 <span class="required_mark">*</span></dt>
 				<dd class="form_value form_picker">
 					<input type="button" class="btn_blue btn_action" value="선택" onclick="taskProjCall(this);">
 					<input type="hidden" class="projId" value="${list.projId}">
@@ -40,7 +40,7 @@
 				</dd>
 			</dl>
             <dl class="form_row">
-                <dt class="form_label">&#10003; 업무 내용</dt>
+                <dt class="form_label">업무 내용 <span class="required_mark">*</span></dt>
                 <dd class="post_text form_value form_content form_content_short">
                     <textarea class="taskCont form_textarea" title="업무 내용" isRequired="Y">${list.taskCont}</textarea>
 				</dd>

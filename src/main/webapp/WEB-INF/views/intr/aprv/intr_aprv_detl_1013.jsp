@@ -68,7 +68,7 @@
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 기안명</label>
+												<label for="post-title">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="aprvTitle" title="기안명" name="aprvTitle" isRequired="Y">
@@ -76,7 +76,7 @@
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">&#10003; 프로젝트명</label>
+												<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value form_picker project_picker">
                                                 <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
@@ -85,7 +85,7 @@
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 정산내역 등록</dt>
+                                            <dt class="form_label">정산내역 등록 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input type="button" class="btn_gray vertical_top mb5 btn_action" value="선택" onclick="corpReg();">
 											</dd>
@@ -95,17 +95,17 @@
 											</dd>
 										</dl>
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 카드 회사명</dt>
+                                            <dt class="form_label">카드 회사명 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="cardNm" title="카드명" name="cardNm" placeholder="카드 제외하고 입력 (ex.신한)" isRequired="Y">
 											</dd>
-                                            <dt class="form_label">&#10003; 카드 번호</dt>
+                                            <dt class="form_label">카드 번호 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="cardNo" name="cardNo" title="카드 번호" maxlength="19" placeholder="- 제외하고 입력" oninput="cardProc(this)" isRequired="Y">
 											</dd>
 								        </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">&#10003; 기안내용</label></dt>
+                                            <dt class="form_label"><label for="post_text">기안내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
                                                 <textarea class="form_textarea" id="editor" name="aprvCont" title="기안내용" isRequired="Y">${tempInfo.tempCont}</textarea>
 											</dd>

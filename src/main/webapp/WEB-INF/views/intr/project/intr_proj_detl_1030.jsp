@@ -143,19 +143,19 @@
                                 <div class="post_view form_panel form_document">
                                     <dl class="form_row">
                                         <dt class="form_label">
-											<label for="post-title">&#10003; 프로젝트명</label>
+											<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value">
                                             <input class="form_input" type="text" id="projTitle" title="프로젝트명" name="projTitle" value="${defaultInfo.projTitle}" isRequired="Y">
 										</dd>
-                                        <dt class="form_label">&#10003; 담당자</dt>
+                                        <dt class="form_label">담당자 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_picker">
                                             <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="popCall();">
                                             <input type="text" id="empPnm" class="form_input field_input" title="담당자" value="${defaultInfo.ownerNm}" disabled="disabled" isRequired="Y">
 										</dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label">&#10003; 프로젝트 유형</dt>
+                                        <dt class="form_label">프로젝트 유형 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair">
                                             <div class="select_wrap">
                                                 <div id="prjtList" class="sList select_box choice_value">${empty defaultInfo.projtypeNm ? '' : defaultInfo.projtypeNm}</div>
@@ -170,7 +170,7 @@
                                                 </ul>
                                             </div>
                                         </dd>
-                                        <dt class="form_label">&#10003; 계약기간</dt>
+                                        <dt class="form_label">계약기간 <span class="required_mark">*</span></dt>
                                         <dd class="form_value">
                                             <input type="text" class="srch_cdt_date srchSdt form_input" id="projSdt" name="projSdt" title="계약기간 (시작)" value="${defaultInfo.projSdt}" readonly="readonly" isRequired="Y" />
 												~
@@ -178,7 +178,7 @@
 										</dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label">&#10003; 진행상태</dt>
+                                        <dt class="form_label">진행상태 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair">
                                         	<div class="select_wrap">
 												<div id="statList" class="sList select_box choice_value">${empty defaultInfo.statusNm ? '' : defaultInfo.statusNm}</div>
@@ -200,7 +200,7 @@
                                         </dd>
                                     </dl>
                                     <dl class="form_row">
-                                        <dt class="form_label"><label for="post_text">&#10003; 개요/설명</label></dt>
+                                        <dt class="form_label"><label for="post_text">개요/설명 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
                                             <textarea class="form_textarea" id="projCont" title="개요/설명" name="projCont" isRequired="Y">${defaultInfo.projCont}</textarea>
 										</dd>

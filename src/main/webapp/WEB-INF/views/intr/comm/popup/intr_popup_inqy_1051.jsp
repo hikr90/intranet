@@ -3,7 +3,7 @@
 <!-- 결재의견 입력 -->
 <div class="post_view mg0 form_panel opinion_form">
     <dl class="form_row">
-        <dt class="form_label">&#10003; 비밀번호</dt>
+        <dt class="form_label">비밀번호 <span class="required_mark">*</span></dt>
         <dd class="form_value">
 			<input type="password" id="aprvPwd" class="w100per" name="aprvPwd" title="비밀번호" isRequired="Y">
 		</dd>

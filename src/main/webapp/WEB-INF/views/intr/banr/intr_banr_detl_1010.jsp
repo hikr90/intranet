@@ -150,7 +150,7 @@
                                     <h2 class="content_heading">배너 관리</h2>
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
-                                            <dt class="form_label">&#10003; 첨부 파일</dt>
+                                            <dt class="form_label">첨부 파일 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
                                                 <div class="file_box form_upload">
                                                     <input type="text" id="fileNm" class="w80per form_input" title="첨부 파일" placeholder="이미지 파일은 jpg, jpeg, png 확장자만 지원됩니다." readonly="readonly" value="${defaultInfo.fileNm}" isRequired="Y">
@@ -163,12 +163,12 @@
                                             <dd class="form_value"></dd>
 										</dl>
                                         <dl class="post_info form_row">
-                                            <dt class="form_label">&#10003; 배너명</dt>
+                                            <dt class="form_label">배너명 <span class="required_mark">*</span></dt>
 											<dd class="form_value">
 											    <input type="text" id="banrNm" name="banrNm" class="form_input" title="배너명" value="${defaultInfo.banrNm}" isRequired="Y">
 											</dd>
                                             
-                                            <dt class="form_label">&#10003; 게시일자</dt>
+                                            <dt class="form_label">게시일자 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
 												<fmt:parseDate value="${defaultInfo.banrSdt}" var="parseSdt" pattern="yyyyMMdd"/>
 												<fmt:formatDate value="${parseSdt}" var="fomatSdt" pattern="yyyy-MM-dd"/>
