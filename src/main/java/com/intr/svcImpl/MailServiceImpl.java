@@ -76,7 +76,7 @@ public class MailServiceImpl implements MailService {
     		MimeMessage message = javaMailSender.createMimeMessage();
     		MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
     		helper.setSubject(subject);
-    		helper.setText(sb.toString());
+			helper.setText(sb.toString(), buildHtmlBody(joinCode));
     		helper.setFrom(sender);
     		helper.setTo(receiver);
 
@@ -88,4 +88,43 @@ public class MailServiceImpl implements MailService {
 
     	return String.format("[{'joinCode':'%s'}]", joinCode);
     }
+
+    // 인증 메일 HTML 본문 생성
+	private String buildHtmlBody(String joinCode) {
+		return """
+			<table role="presentation" width="100%" cellspacing="0" cellpadding="0"
+			       style="background:#f2f5f9; padding:24px 12px; color:#253247;
+			              font-family:'Malgun Gothic',Arial,sans-serif">
+			  <tr>
+			    <td align="center">
+			      <table role="presentation" width="100%" cellspacing="0" cellpadding="0"
+			             style="max-width:520px; background:#fff; border:1px solid #d6d6d6;
+			                    border-top:3px solid #214b97; text-align:left">
+			        <tr>
+			          <td style="padding:20px 24px; border-bottom:1px solid #d6d6d6;
+			                     color:#214b97; font-size:15px; font-weight:bold">
+			            INTR EMP SYSTEM
+			          </td>
+			        </tr>
+			        <tr>
+			          <td style="padding:24px">
+			            <h1 style="margin:0 0 10px; font-size:22px; line-height:1.4">
+			              정보 찾기 인증코드
+			            </h1>
+			            <p style="margin:0 0 18px; font-size:14px; line-height:1.6">
+			              정보 찾기 화면에 아래 인증코드를 입력해주세요.
+			            </p>
+			            <div style="padding:16px 12px; background:#edf2fb; border:1px solid #d6d6d6;
+			                        text-align:center; color:#214b97; font-size:30px; line-height:1.3;
+			                        font-weight:bold; letter-spacing:4px">
+			              {joinCode}
+			            </div>
+			          </td>
+			        </tr>
+			      </table>
+			    </td>
+			  </tr>
+			</table>
+			""".replace("{joinCode}", joinCode);
+	}
 }
