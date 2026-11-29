@@ -7,9 +7,9 @@
 			<li class="role_card_item">
 				<a class="a_btn role_card" id="${list.roleCd}" href="#" onclick="detCall(this.id); return false;">
 					<span class="role_card_summary">
-						<strong class="role_card_name"><c:out value="${list.roleNm}"/></strong>
+						<strong class="role_card_name">${list.roleNm}</strong>
 						<c:if test="${not empty list.roleDesc}">
-							<span class="role_card_description"><c:out value="${list.roleDesc}"/></span>
+							<span class="role_card_description">${list.roleDesc}</span>
 						</c:if>
 					</span>
 					<span class="role_card_status ${list.useYn eq 'Y' ? 'role_card_status_enabled' : ''}">${list.useYn eq 'Y' ? '사용' : '미사용'}</span>

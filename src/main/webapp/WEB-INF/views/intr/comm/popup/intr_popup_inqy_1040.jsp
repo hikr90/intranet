@@ -33,12 +33,11 @@
 			if(elt.parent('li').attr('tabCd') == 'custom'){
 				$('#custom').show();
 				$('#selected').hide();
+				$("#lineTree a").removeClass("list_bg");
+				$("#aprvlineTb").empty();
 			} else {
 				$('#custom').hide();
 				$('#selected').show();
-				
-				// 첫 결재선 선택
-				$("#lineTree").find("ul li:first-child").find('.a_btn').trigger('click');
 			}
 			
 		} catch (error) {
@@ -66,7 +65,7 @@
 			
 			// 선택 탭 검증
 			$("#" + tabCd + " .setListTr").each(function(idx){
-				var aprvtypeCd = $(this).find("input[name='aprvtypeCd']").val();
+					var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 				//
 				if(aprvtypeCd == 'TYPE_0020') aprvCnt++;
 				if(idx != 0 && (aprvtypeCd == '' || aprvtypeCd == null || aprvtypeCd == 'undefined')){
@@ -94,7 +93,7 @@
 				$("#" + tabCd + " .setListTr").each(function(idx){
 					// 결재선 등록
 	    			var aprvIdx = $(this).find("input[name='aprvIdx']").val();
-	    			var aprvtypeCd = $(this).find("input[name='aprvtypeCd']").val();
+					var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 	    			//
 		    		aprvlineList.push({
 		    	        'aprvIdx': aprvIdx, 
@@ -134,43 +133,34 @@
 </script>
 
 <div class="pop_area">
+	<header class="popup_header">
+		<h3 class="popup_heading">
+			<span class="approval_manage_title">결재선 관리</span>
+			<span class="approval_history_title">결재 이력</span>
+		</h3>
+	</header>
 	<input type="hidden" id="aprvlineList" name="aprvlineList" value="">
 	<input type="hidden" id="itemlineList" name="itemlineList" value="">
 	<input type="hidden" id="corplineList" name="corplineList" value="">
 
-	<article class="sub_article popup_body h85per">
-		<div class="content">
-			<div id="sub_content">					
-				<div class="form_area">
-					<div class="pop_wrap selection_popup">
-	                	<div class="post_wrap">
-                            <div class="popup_header">
-                                <h3 class="popup_heading">결재선 관리</h3>
-                            </div>
-	                        
-	                        <!-- 탭 목록 -->
-						    <c:if test="${empty defaultInfo}">
-							    <div class="tab_container">
-								    <div class="tab_wrapper">
-									    <ul class="tab_list">
-                                            <li class="tab_item ${list.tabCd eq param.tabCd or empty list.tabCd ? 'active' : ''}" tabCd="custom"><a class="tab_link" href="javascript:void(0);" onclick="tabCall(this);">직접 지정</a></li>
-                                            <li class="tab_item ${list.tabCd eq param.tabCd and not empty list.tabCd ? 'active' : ''}" tabCd="selected"><a class="tab_link" href="javascript:void(0);" onclick="tabCall(this);">결재선 선택</a></li>
-									    </ul>
-								    </div>
-							    </div>
-						    </c:if>
-	                        
-	                     	<!-- 결재선 목록 -->
-                        <div id="lineCon" class="post_con popup_content inline_flex pt20"></div>
-	                        
-                            <div class="btn_right mt40 form_actions">
-                                  <button type="button" class="btn_blue_thin procBtn btn_action action_compact" onclick="aprvProc()">등록</button>
-                                  <button type="button" class="btn_gray_thin viewBtn btn_action action_compact" onclick="popClose('line');">닫기</button>
-	                 		</div>
-	                 	</div><!-- End post_wrap -->
-	               	</div> 
-				</div><!-- End form_area -->
-			</div><!-- End sub_content -->
-		</div><!-- End content -->
-	</article>
+	<div class="popup_body selection_popup">
+		<!-- 탭 목록 -->
+		<c:if test="${empty defaultInfo}">
+			<div class="tab_container">
+				<div class="tab_wrapper">
+					<ul class="tab_list">
+						<li class="tab_item ${list.tabCd eq param.tabCd or empty list.tabCd ? 'active' : ''}" tabCd="custom"><a class="tab_link" href="javascript:void(0);" onclick="tabCall(this);">직접 지정</a></li>
+						<li class="tab_item ${list.tabCd eq param.tabCd and not empty list.tabCd ? 'active' : ''}" tabCd="selected"><a class="tab_link" href="javascript:void(0);" onclick="tabCall(this);">결재선 선택</a></li>
+					</ul>
+				</div>
+			</div>
+		</c:if>
+
+		<!-- 결재선 목록 -->
+		<div id="lineCon" class="post_con popup_content inline_flex pt20"></div>
+	</div>
+	<footer class="popup_footer">
+		<button type="button" class="btn_blue_thin procBtn btn_action action_compact" onclick="aprvProc()">등록</button>
+		<button type="button" class="btn_gray_thin viewBtn btn_action action_compact" onclick="popClose('line');">닫기</button>
+	</footer>
 </div>

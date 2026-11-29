@@ -77,32 +77,20 @@
 </script>
 
 <div class="pop_area">
-	<article class="sub_article popup_body popup_panel h85per">
-		<div class="content">
-			<div id="sub_content">					
-				<div class="form_area">
-					<div class="pop_wrap organization_popup">
-	                	<div class="post_wrap">
-                            <div class="popup_header">
-                                <h3 class="popup_heading">조직도</h3>
-                            </div>
-							
-							<div class="pt10">
-								<input type="text" id="srchPnm" class="srch_cdt_text w30per" value="" onkeydown="popListCall(event);">
-                                <input type="button" class="btn_blue btn_action" value="조회" onclick="popListCall();">
-							</div>
-	                        
-	                     	<!-- 조직도 상세 -->
-                        <div id="orgCon" class="post_con popup_content inline_flex"></div>
-	                        
-                            <div class="btn_right mt40 form_actions">
-                                  <button type="button" class="btn_gray_thin btn_action action_compact" onclick="popClose('org');">닫기</button>
-	                 		</div>
-	                 	</div><!-- End post_wrap -->
-	               	</div> 
-				</div><!-- End form_area -->
-			</div><!-- End sub_content -->
-		</div><!-- End content -->
-	</article>
+	<header class="popup_header">
+		<h3 class="popup_heading">조직도</h3>
+	</header>
+	<div class="popup_body organization_popup">
+		<div class="organization_search">
+			<input type="text" id="srchPnm" class="srch_cdt_text w30per" value="" onkeydown="popListCall(event);">
+			<input type="button" class="btn_blue btn_action" value="조회" onclick="popListCall();">
+		</div>
+
+		<!-- 조직도 상세 -->
+		<div id="orgCon" class="post_con organization_columns"></div>
+	</div>
+	<footer class="popup_footer">
+		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="popClose('org');">닫기</button>
+	</footer>
 </div>
 

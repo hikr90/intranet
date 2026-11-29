@@ -7,92 +7,43 @@
 <!-- 결재선 목록 -->
 <script>
 	// 결재자 클릭
-	function viewNote(note){
-		$("#rsltRsn").text(note);
-	}
-
-	// 팝업 닫기
-	function popConfirm(){
-		try {
-			//
-			popClose('opin');
-			
-		} catch (error) {
-	        console.error("[Error] 팝업 닫기 : ", error.message);
-		}
+	function viewNote(element){
+		var note = $(element).siblings(".approval_note_text").text();
+		//
+		$(element).closest(".approval_history_list").find(".approval_history_entry").attr("aria-pressed", "false");
+		$(element).attr("aria-pressed", "true");
+		$("#lineCon .approval_opinion_text").text(note || "등록된 의견이 없습니다.");
 	}
 </script>
 
 <div class="post_wrap approval_review">
-	<!-- 결재의견 -->
-    <div class="post_view form_panel">
-        <dl class="form_row">
-            <dt class="form_label">
-				<label for="post-title">결재 의견</label>
-			</dt>
-            <dd class="post_text form_value form_content">
-                <textarea id="rsltRsn" title="결재의견" id="rsltRsn" class="form_textarea form_textarea_minimal" name="rsltRsn" placeholder="결재자를 선택해주세요." readonly="readonly"></textarea>
-			</dd>
-		</dl>
-	</div>
-
 	<!-- 결재선 목록 -->
-	<div id="tree_info" class="tree_info scroll_wrap approval_history">
-		<div class="post_wrap">
-			<div>
-				<table class="post_table data_table">
-					<caption>결재선 목록</caption>
-					<colgroup>
-						<col class="w10per">
-						<col class="w20per">
-						<col class="auto">
-						<col class="w20per">
-						<col class="w20per">
-					</colgroup>
-					<thead>
-						<tr>
-                            <th class="table_header" scope="col">순번</th>
-                            <th class="table_header" scope="col">결재 유형</th>
-                            <th class="table_header" scope="col">결재자</th>
-                            <th class="table_header" scope="col">처리 유형</th>
-                            <th class="table_header" scope="col">처리 일자</th>
-						</tr>
-					</thead>
-					<tbody>
-						<!-- 결재선 목록 -->
-						<c:forEach var="list" items="${lineList}" varStatus="status">
-							<tr>
-                                <td class="table_cell">${list.num}</td>
-                                <td class="table_cell">${list.aprvtypeNm}</td>
-                                <td class="table_cell">
-										<c:choose>
-											<c:when test="${not empty list.rsltNote}">
-												<a class="c_214b97" href="javascript:#" onclick="viewNote('${list.rsltNote}');">
-													${list.orgNm} ${list.empNm} ${list.rankNm}
-												</a>
-											</c:when>
-											<c:otherwise>
-												${list.orgNm} ${list.empNm} ${list.rankNm}
-											</c:otherwise>
-										</c:choose>
-										</td>
-                                <td class="table_cell">${list.rslttypeNm}</td>
-                                <td class="table_cell">
-									<span class="date">${list.rsltDt}</span>
-								</td>
-							</tr>
-						</c:forEach>
-						
-						<c:if test="${empty lineList}">
-							<tr>
-                                <td class="table_cell" align="center" colspan="5">
-                              	      결재내역이 없습니다.
-                                </td>
-							</tr>
-						</c:if>
-					</tbody>
-				</table>
-			</div>
-		</div><!-- End post_wrap -->
-	</div>
+	<section class="approval_history">
+		<h3 class="role_list_heading">결재선 목록</h3>
+		<ol class="scroll_wrap approval_history_list">
+			<c:forEach var="list" items="${lineList}">
+				<li class="approval_history_item">
+					<button type="button" class="approval_history_entry" aria-pressed="false" onclick="viewNote(this);">
+						<span>${list.num}</span>
+						<span>
+							<span class="approval_history_name">${list.empNm} ${list.rankNm}</span>
+							<span class="approval_history_meta">${list.orgNm} · ${list.aprvtypeNm}</span>
+						</span>
+						<span class="approval_history_result">
+							${list.rslttypeNm}
+							<span class="approval_history_meta">${list.rsltDt}</span>
+						</span>
+					</button>
+					<span class="approval_note_text" hidden>${list.rsltNote}</span>
+				</li>
+			</c:forEach>
+			<c:if test="${empty lineList}">
+				<li class="approval_history_empty">결재내역이 없습니다.</li>
+			</c:if>
+		</ol>
+	</section>
+	<section class="approval_opinion">
+		<h3 class="role_list_heading">결재 의견</h3>
+		<div class="approval_opinion_text"><c:if test="${not empty lineList}">결재자를 선택해주세요.</c:if></div>
+	</section>
 </div>

@@ -174,7 +174,7 @@
 							<input type="hidden" name="roleMenuCd" value="${list.menuCd}">
 						</td>
                         <td class="table_cell role_menu_name">
-                            <c:out value="${list.menuNm}"/>
+                            ${list.menuNm}
 						</td>
 					</tr>
 				</c:forEach>

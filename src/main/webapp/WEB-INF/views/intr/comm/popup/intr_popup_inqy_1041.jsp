@@ -18,14 +18,6 @@
 		AprvLineUI.init();
 	});
 	
-	// 결재선 선택
-	$(document).on('click','.a_btn',function() {
-		$(".a_btn").each(function() {
-			$(this).removeClass('list_bg');
-		});
-		$(this).addClass('list_bg');
-	});	
-	
 	// 결재선 초기화
 	function initAprvLine(){
 		try {
@@ -43,7 +35,6 @@
 			obj['empNm'] 	= cIdx.attr('empNm');			// 이름
 			obj['orgNm'] 	= cIdx.attr('orgNm');			// 부서
 			obj['rankNm'] 	= cIdx.attr('rankNm');			// 직급
-			obj['aprvNm'] 	= '';										// 유형
 			
 			// 목록 생성
 			addLine(obj);
@@ -57,7 +48,6 @@
 	function addLine(obj){
 		try {
 			// 결재선 배열 생성
-			var str = "";
 			var arrLine = [
 		    <c:forEach var="list" items="${typeList}" varStatus="status">
 		    	<c:if test="${status.index > 1}">
@@ -68,31 +58,43 @@
 		      	</c:if>
 		    </c:forEach>
 		 	];
-			
-			str += "<tr class='setListTr' empIdx='" + obj["aprvIdx"] + "'>"
-            str += "		<td class='table_cell'>" + obj["orgNm"] + "</td>";
-            str += "		<td class='table_cell'>" + obj["empNm"] + " " + obj["rankNm"] + "</td>";
-            str += "		<td class='table_cell table_select_cell'>";
 			//
-			str += "  		<div class='select_wrap'>";
-            str += "    			<div class='pop_sbox table_select_value choice_value'>" + obj["aprvNm"] + "</div>";
-			str += "    			<input type='hidden' id='aprvtypeCd' name='aprvtypeCd' name='aprvtypeCd' value='" + obj["aprvtypeCd"] + "'>";
-			str += "    			<input type='hidden' id='aprvIdx' name='aprvIdx' name='aprvIdx' value='" + obj["aprvIdx"] + "'>";
-			str += "				";
-            str += "    			<ul class='sUl pop_sul scroll_wrap table_select_options choice_options' style='width:126.5px;'>";
-			
-			// 반복문 동작
-			arrLine.forEach(item => {
-			  str += "      			<li class='choice_item' setNm='"+item.name+"' setCd='"+item.code+"' setIdx='" + obj["aprvIdx"] + "'>" + item.name + "</li>";
+			var table = $("#custom .aprvTbl tbody");
+			var str = "";
+			//
+			str += "<tr class='setListTr'>";
+			str +=     "<td class='table_cell approval_order'>" + (table.children().length + 1) + "</td>";
+			str +=     "<td class='table_cell approval_person'><strong></strong><span></span></td>";
+			str +=     "<td class='table_cell'>";
+			str +=         "<div class='approval_type'>";
+			str +=             "<button type='button' class='pop_sbox choice_value'>선택</button>";
+			str +=             "<input type='hidden' name='aprvtypeCd' value=''>";
+			str +=             "<input type='hidden' name='aprvIdx'>";
+			str +=             "<ul class='pop_sul scroll_wrap choice_options'>";
+			arrLine.forEach(function() {
+				str +=             "<li class='choice_item'></li>";
 			});
-			//
-			str += "    			</ul>";
-			str += "  		</div>";
-			str += "		</td>";
-            str += "		<td class='table_cell'><div id='divArea' onclick=\"delCall(this);\"><a>삭제</a></div></td>";
+			str +=             "</ul>";
+			str +=         "</div>";
+			str +=     "</td>";
+			str +=     "<td class='table_cell'><button type='button' class='approval_remove'>삭제</button></td>";
 			str += "</tr>";
 			//
-			$(".aprvTbl").append(str);
+			var row = $(str);
+			row.attr("empIdx", obj.aprvIdx);
+			row.find(".approval_person strong").text(obj.empNm + " " + obj.rankNm);
+			row.find(".approval_person span").text(obj.orgNm);
+			row.find("input[name='aprvIdx']").val(obj.aprvIdx);
+			row.find(".choice_item").each(function(index) {
+				var item = arrLine[index];
+				$(this).attr({setNm: item.name, setCd: item.code, setIdx: obj.aprvIdx}).text(item.name);
+			});
+			//
+			row.find(".approval_remove").on("click", function() {
+				delCall(this);
+			});
+			//
+			table.append(row);
 			
 		} catch (error) {
 	        console.error("[Error] 결재선 생성 : ", error.message);
@@ -103,7 +105,11 @@
 	function delCall(t){
 		try {
 			//
+			var list = $(t).closest("tbody");
 			$(t).closest("tr").remove();
+			list.find(".approval_order").each(function(index) {
+				$(this).text(index + 1);
+			});
 			
 		} catch (error) {
 	        console.error("[Error] 화면 상 제거 : ", error.message);
@@ -113,6 +119,10 @@
 	// 결재선 상세
 	function detCall(aprvlineId){
 		try {
+			var link = $("#lineTree a").filter(function() { return this.id === aprvlineId; });
+			$("#lineTree a").removeClass("list_bg");
+			link.addClass("list_bg");
+			$("#aprvlineTb").empty();
 			//
 			$.ajax({
 	    		type : 'post',
@@ -122,7 +132,9 @@
 	            },
 	            dataType : 'html',
 	            success : function(data){
-	            	    $("#aprvlineTb").html(data);
+					if (link.hasClass("list_bg") && link.closest(document.documentElement).length) {
+						$("#aprvlineTb").html(data);
+					}
 	            },
 	            error : function(data){
 					alert("<spring:message code="PROC.ERROR"/>");
@@ -139,96 +151,69 @@
 	<!-- 부서 사용자 트리 -->
 	<div class="tree_wrap tree_workspace">
 		<div class="scroll_wrap tree_area tree_navigation" id="tree_area" style="width: 300px; height: 445px;">
-			<div class="tree">
-				<ul class="ul_1">
-												
+			<h4 class="role_list_heading">사용자 목록</h4>
+			<ul class="role_employee_tree popup_employee_tree">
 				<c:forEach var="list" items="${empList}" varStatus="status">
-					<c:set var="spanIcon"	value="icon_folder"/>
-					<c:set var="spanNm"	value="${list.orgNm}"/>
-	
-					<c:set var="nextLv"	value=""/>
-					<c:set var="prevLv"	value=""/>
-													
-					<c:if test="${list.isleaf eq 'Y'}">
-						<c:set var="spanIcon" 	value="icon_list"/> 
-						<c:set var="spanNm"	value="${list.empNm}"/>
-					</c:if>
-													
-					<c:if test="${empty list.lv }">
-						<c:set var="nextLv"	value="1"/>
-					</c:if>
-														
-					<!-- 태그 열기 -->
-					<c:choose>
-						<c:when test="${list.lv gt prevLv}">
-							<ul class="ul_${list.lv}">
-								<li class="tree_item li_${list.lv}">
-								<span class="tree_icon ${spanIcon}"></span>
-								<c:if test="${list.isleaf eq 'Y'}">
+					<li class="role_employee_item" data-level="${list.lv}" style="--employee-level: ${list.lv}">
+						<c:choose>
+							<c:when test="${list.isleaf eq 'Y'}">
+								<label class="role_employee_row">
+									<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
 									<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
-								</c:if>
-								<label for="radio${status.index}">${spanNm}</label>
-						</c:when>
-						<c:when test="${list.lv eq prevLv}">
-							<c:if test="${list.isleaf eq 'Y'}">
-								<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
-							</c:if>
-							<label for="radio${status.index}">${spanNm}</label>
-						</c:when>
-					</c:choose>
-			
-					<!-- 태그 닫기 -->										
-					<c:choose>
-						<c:when test="${list.lv gt nextLv}">
-							</li>
-																
-							<c:forEach begin="1" end="${list.lv - nextLv}" varStatus="status">
-								<c:if test="${list.lv ne '1'}">
-										</ul>
-									</li>
-								</c:if>
-							</c:forEach>
-																
-						</c:when>
-						<c:when test="${list.lv eq nextLv}">
-							</li>
-						</c:when>
-					</c:choose>
-															
-					<c:set var="prevLv" value="${list.lv}" />
+									${list.empNm}
+								</label>
+							</c:when>
+							<c:when test="${empList[status.index + 1].lv gt list.lv}">
+								<button type="button" class="role_employee_department" aria-expanded="true">
+									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+									${list.orgNm}
+								</button>
+							</c:when>
+							<c:otherwise>
+								<span class="role_employee_department">
+									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+									${list.orgNm}
+								</span>
+							</c:otherwise>
+						</c:choose>
+					</li>
 				</c:forEach>
-			</div>	
+			</ul>
 		</div>
 	</div>
 	
 	<!-- 이동 화살표 -->
-	<div id="treeArrow" class="tree_arrow" onclick="initAprvLine();"></div>
+	<button type="button" id="treeArrow" class="btn_blue_thin btn_action action_compact popup_transfer" onclick="initAprvLine();">추가 →</button>
 	
 	<!-- 결재선 목록 -->
     <div id="tree_info" class="tree_info approval_members">
+		<h4 class="role_list_heading">결재선</h4>
 		<div class="list_panel approval_selection_list">
 			<div class="scroll_wrap list_body">
-				<table class="post_table data_table aprvTbl">
+				<table class="post_table data_table aprvTbl approval_roster">
 					<caption>결재선 목록</caption>
 					<colgroup>
-						<col class="w30per">
-						<col class="w35per">
-						<col class="w20per">
-						<col class="w15per">
+						<col class="approval_order_col">
+						<col>
+						<col class="approval_type_col">
+						<col class="approval_remove_col">
 					</colgroup>
 					<thead>
 						<tr>
-                            <th class="table_header" scope="col">부서</th>
-                            <th class="table_header" scope="col">이름</th>
-                            <th class="table_header" scope="col">결재유형</th>
+                            <th class="table_header" scope="col">순서</th>
+                            <th class="table_header approval_person" scope="col">이름 · 부서</th>
+                            <th class="table_header" scope="col">결재 유형</th>
                             <th class="table_header" scope="col">삭제</th>
 						</tr>
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
 						<tr class="setListTr" empIdx="${empVO.empIdx}">
-                            <td class="table_cell">${empVO.orgNm}</td>
-                            <td class="table_cell">${empVO.empNm} ${empVO.rankNm}</td>
+                            <td class="table_cell approval_order">1</td>
+                            <td class="table_cell approval_person">
+								<strong>${empVO.empNm} ${empVO.rankNm}</strong>
+								<span>${empVO.orgNm}</span>
+							</td>
                             <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="TYPE_0010">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
@@ -248,15 +233,15 @@
 
 <div id="selected" class="tree_wrap tree_workspace approval_picker" style="display: none;">
 	<div id="treeArea" class="scroll_wrap tree_area tree_navigation">
+		<h4 class="role_list_heading">결재선 목록</h4>
 		<div id="lineTree" class="tree">
 			<c:if test="${not empty defaultList}">
 				<ul class="ul_1">
-					<c:forEach var="list" items="${defaultList}" varStatus="status">
-       					<c:set var="spanIcon" 	value="icon_list"/> 
-
-                        <li class="tree_item li_1">
-							<span class="tree_icon ${spanIcon}"></span>
-							<a class="a_btn" id="${list.aprvlineId}" href="javascript:void(0);" onclick="detCall('${list.aprvlineId}');">${list.aprvlineNm}</a>
+					<c:forEach var="list" items="${defaultList}">
+						<li class="role_card_item">
+							<a class="a_btn role_card approval_saved_link" id="${list.aprvlineId}" href="javascript:void(0);" onclick="detCall(this.id);">
+								<strong class="role_card_name">${list.aprvlineNm}</strong>
+							</a>
 						</li>
 					</c:forEach>
 				</ul>
@@ -271,6 +256,8 @@
 		</div>	
 	</div>
 	
-	<!-- 사용자 목록 -->
-    <div id="aprvlineTb" class="tree_info ml25 approval_members"></div>
+	<div class="tree_info ml25 approval_members">
+		<h4 class="role_list_heading">결재선 상세</h4>
+		<div id="aprvlineTb"></div>
+	</div>
 </div>

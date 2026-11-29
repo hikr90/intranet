@@ -108,12 +108,12 @@
 			                                       <c:forEach var="list" items="${defaultList}" varStatus="status"> 
 													<tr>
 														<td class="table_cell">
-															<a class="show_view a_title" onclick="popCall('${list.logId}');"><c:out value="${list.logMsg}"/></a>
+															<a class="show_view a_title" onclick="popCall('${list.logId}');">${list.logMsg}</a>
 														</td>
-														<td class="table_cell"><c:out value="${list.requestUri}"/></td>
-														<td class="table_cell"><c:out value="${list.ipAddress}"/></td>
-														<td class="table_cell"><c:out value="${list.orgNm}"/></td>
-														<td class="table_cell"><c:out value="${list.empNm}"/></td>
+														<td class="table_cell">${list.requestUri}</td>
+														<td class="table_cell">${list.ipAddress}</td>
+														<td class="table_cell">${list.orgNm}</td>
+														<td class="table_cell">${list.empNm}</td>
 														<td class="table_cell"><span class="date">${list.regDt}</span></td>
 													</tr>
 			                                        </c:forEach>

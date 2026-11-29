@@ -20,7 +20,7 @@
 			권한 설명
 		</dt>
 		<dd class="form_value">
-			<c:out value="${defaultInfo.roleDesc}"/>
+			${defaultInfo.roleDesc}
 		</dd>
 	</dl>
     <dl class="form_row">

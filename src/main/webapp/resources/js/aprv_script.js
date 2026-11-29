@@ -121,7 +121,7 @@ function lineCall(aprvId){
 		obj["menuUrl"] = "intrPopupInqy1042.do";
 		obj["areaType"] = "line";
 		obj["aprvId"] = aprvId;
-		obj["width"] = "1100";
+		obj["width"] = "900";
 		obj["height"] = "620";
 		//		
 		ajaxPopup(obj);

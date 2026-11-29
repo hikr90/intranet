@@ -110,6 +110,7 @@
 									    	</dd>
                                             <dt class="form_label">대직자</dt>
                                             <dd class="form_value">
+                                                <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="empCall();">
                                                 <input type="hidden" id="empPcd" name="substIdx" value="">
 												<input type="text" id="empPnm" class="w30per form_input" title="대직자" value="" readonly="readonly">
 											</dd>

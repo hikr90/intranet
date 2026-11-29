@@ -6,26 +6,29 @@
 <!-- 결재선 상세 -->
 <div class="list_panel approval_readonly">
 	<div class="scroll_wrap list_body">
-		<table class="post_table data_table aprvTbl">
+		<table class="post_table data_table aprvTbl approval_roster">
 			<caption>결재선 목록</caption>
 			<colgroup>
-				<col class="w30per">
-				<col class="w35per">
-				<col class="w20per">
+				<col class="approval_order_col">
+				<col>
+				<col class="approval_type_col">
 			</colgroup>
 			<thead>
 				<tr>
-                    <th class="table_header" scope="col">부서</th>
-                    <th class="table_header" scope="col">이름</th>
-                    <th class="table_header" scope="col">결재유형</th>
+                    <th class="table_header" scope="col">순서</th>
+                    <th class="table_header approval_person" scope="col">이름 · 부서</th>
+                    <th class="table_header" scope="col">결재 유형</th>
 				</tr>
 			</thead>
 			<tbody>
 				<!-- 결재선 추가 -->
 				<c:forEach var="list" items="${aprvlineList}" varStatus="status">
 					<tr class="setListTr">
-                        <td class="table_cell">${list.orgNm}</td>
-                        <td class="table_cell">${list.aprvNm} ${list.rankNm}</td>
+                        <td class="table_cell approval_order">${status.count}</td>
+                        <td class="table_cell approval_person">
+							<strong>${list.aprvNm} ${list.rankNm}"</strong>
+							<span>${list.orgNm}"</span>
+						</td>
                         <td class="pd0 table_cell">
 							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${list.aprvtypeCd}">
 							<input type="hidden" id="aprvIdx" name="aprvIdx" value="${list.aprvIdx}">

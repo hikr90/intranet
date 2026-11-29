@@ -197,7 +197,7 @@
 																		</span>
 																	</td>
                                                                     <td class="table_cell role_menu_name">
-                                                                        <c:out value="${list.menuNm}"/>
+                                                                        ${list.menuNm}
 																	</td>
 																</tr>
 								                                </c:forEach>

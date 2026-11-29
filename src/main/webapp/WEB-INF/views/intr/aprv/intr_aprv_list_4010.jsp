@@ -326,7 +326,7 @@
 																			<span class="tree_icon ${spanIcon}"></span>
 																		</c:if>
 																		<c:if test="${list.isleaf eq 'Y'}">
-																			<img class="mr5" src='resources/images/icon/icon_tree_arrow.png' width="13" height="13" />
+																			<img class="mr5" src='resources/images/icon/icon_arrow.png' width="13" height="13" />
 																			<span class="tree_icon ${spanIcon}"></span>
 																			<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
 																		</c:if>
@@ -334,7 +334,7 @@
 															</c:when>
 															<c:when test="${list.lv eq prevLv}">
 																<c:if test="${list.isleaf eq 'Y'}">
-																	<img class="mr5" src='resources/images/icon/icon_tree_arrow.png' width="13" height="13" />
+																	<img class="mr5" src='resources/images/icon/icon_arrow.png' width="13" height="13" />
 																	<span class="tree_icon ${spanIcon}"></span>
 																	<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
 																</c:if>

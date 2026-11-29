@@ -6,7 +6,7 @@
 <%@ taglib prefix="spring" 	uri="http://www.springframework.org/tags" %>
 
 <!-- 휴가 조회 -->
-<div class="post_view mg0 mt20 form_panel leave_form">
+<div class="post_view mg0 form_panel leave_form">
     <dl class="form_row">
         <dt class="form_label">휴가자</dt>
         <dd class="form_value">${defaultInfo.orgNm} ${defaultInfo.empNm} ${defaultInfo.rankNm}</dd>

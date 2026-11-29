@@ -77,28 +77,20 @@
 </script>
 
 <form id="popForm">
-<div class="pop_area">
-	<article class="sub_article popup_body popup_panel">
-		<div class="content">
-			<div id="sub_content">					
-				<div class="form_area">
-                       <div class="pop_wrap find_info_wrap">
-                           <div class="popup_header">
-                                <h3 class="popup_heading">비밀번호 변경</h3>
-                            </div>
-                           <input type="hidden" id="chngPwdId" name="chngPwdId" value="">
+	<div class="pop_area">
+		<header class="popup_header">
+			<h3 class="popup_heading">비밀번호 변경</h3>
+		</header>
+		<div class="popup_body find_info_wrap">
+			<input type="hidden" id="chngPwdId" name="chngPwdId" value="">
 
-							<!-- 패스워드 변경 -->                           
-                           	<div id="pwdCon" class="post_con"></div>
-                               
-                            <div class="btn_center form_actions">
-                                <input type="button" id="updateBtn" class="btn_blue_thin btn_action action_compact" value="변경" onclick="popUpdate();">
-                                <input type="button" class="btn_gray_thin btn_action action_compact" value="닫기" onclick="popClose('pwd');">
-                            </div>
-                         </div> 
-				</div><!-- End content_area form_area -->
-			</div><!-- End sub_content -->
-		</div><!-- End content -->
-	</article>
-</div>
+			<!-- 패스워드 변경 -->
+			<div id="pwdCon" class="post_con"></div>
+		</div>
+	
+		<footer class="popup_footer">
+			<input type="button" id="updateBtn" class="btn_blue_thin btn_action action_compact" value="변경" onclick="popUpdate();">
+			<input type="button" class="btn_gray_thin btn_action action_compact" value="닫기" onclick="popClose('pwd');">
+		</footer>
+	</div>
 </form>

@@ -11,8 +11,8 @@
 		// 정산 내역 초기화
 		setCorp();
 		
-		$(document).on("click", "#corp_del", function() {
-			$(this).parent().parent().remove();		// 정산내역 삭제
+		$("#corpCon .corpTbl tbody").on("click", ".entry_remove", function() {
+			$(this).closest("tr").remove();
 		});
 	});
 	
@@ -20,7 +20,7 @@
 	function setCorp(flag) {
 		try {
 			// 목록 추가
-			if(flag == "add"){
+			if(flag == "add" || corplineList.length === 0){
 				//
 				var obj = new Object();
 				obj["useDt"] = "";
@@ -57,26 +57,32 @@
 			
 			str += "<tr class='setCorpTr'>";
             str += 		"<td class='table_cell'>";
-			str += 		"	<input type='text' class='srch_cdt_date srchSdt table_input' name='useDt' value='" + obj["useDt"] + "' readonly='readonly' />";
+			str += 		"	<input type='text' class='srch_cdt_date srchSdt table_input' name='useDt' readonly='readonly' />";
 			str += 		"</td>";
             str += 		"<td class='table_cell'>";
-			str += 			"<input type='text' id='useLoc' class='table_input' name='useLoc' style='width:240px;' value='" + obj["useLoc"] + "'>"
+			str += 			"<input type='text' class='table_input' name='useLoc'>"
 			str += 		"</td>";
             str += 		"<td class='table_cell'>";
-			str += 			"<input type='text' id='useAmt' class='table_input entry_number' name='useAmt' style='width:190px;' value='" + obj["useAmt"] + "' oninput='amtProc(this);'>";
+			str += 			"<input type='text' class='table_input entry_number' name='useAmt' oninput='amtProc(this);'>";
 			str += 		"</td>";
             str += 		"<td class='table_cell'>";
-			str += 			"<input type='text' id='useRsn' class='table_input' name='useRsn' style='width:345px;' value='" + obj["useRsn"] + "'>";
+			str += 			"<input type='text' class='table_input' name='useRsn'>";
 			str += 		"</td>";
             str += 		"<td class='table_cell'>";
-			str += 			"<span id='corp_del' class='task_del' onclick=\"delCall(this);\"></span>";
+			str += 			"<button type='button' class='entry_remove'>삭제</button>";
 			str += 		"</td>";
 			str += "</tr>";
 			//
-			$(".corpTbl").append(str);
+			var row = $(str);
+			var dateInput = row.find("[name='useDt']").val(obj.useDt);
+			row.find("[name='useLoc']").val(obj.useLoc);
+			row.find("[name='useAmt']").val(obj.useAmt);
+			row.find("[name='useRsn']").val(obj.useRsn);
+			//
+			$("#corpCon .corpTbl tbody").append(row);
 			
 			// 달력 생성
-			$('input[name="useDt"]').daterangepicker(
+			dateInput.daterangepicker(
 					{
 						//
 						locale:{
@@ -95,7 +101,7 @@
 			});
 			
 			// 입력 포맷
-			$('input[name="useDt"]').on('apply.daterangepicker', function(ev, picker) {
+			dateInput.on('apply.daterangepicker', function(ev, picker) {
 				$(this).val(picker.startDate.format('YYYY-MM-DD'));
 				$(this).val(picker.endDate.format('YYYY-MM-DD'));
 			});
@@ -110,39 +116,19 @@
 		}
 	}
 	
-	// 화면 상 제거
-	function delCall(t){
-		try {
-			//
-			$(t).closest("tr").remove();
-			
-		} catch (error) {
-	        console.error("[Error] 화면 상 제거 : ", error.message);
-		}
-	}
-	
 	// 목록 초기화
 	function initCorp(f){
 			// 유효성 검증
 		try {
-			if($(".setCorpTr").length==0){
-				alert("<spring:message code="ADD.CNT.NONE"/>");
+			if($(".setCorpTr").length==0 && corplineList.length === 0){
+				setCorp();
 				return;
 			}
 			//			
 			if(confirm("초기화하시겠습니까?")){
 				// 정산 내역 조회
 				$(".setCorpTr").remove();
-				corplineList.forEach(function(item){
-					//
-					var obj = new Object();
-					obj['useDt'] = item.useDt;
-					obj['useLoc'] = item.useLoc;
-					obj['useAmt'] = item.useAmt;
-					obj['useRsn'] = item.useRsn;
-					//
-					addCorp(obj);
-				});
+				setCorp();
 			}
 			
 		} catch (error) {
@@ -229,25 +215,28 @@
 	}
 </script>
 
-<div class="post_table_wrap scroll_wrap">
-	<table class="post_table data_table entry_table corpTbl">
-		<caption>정산내역 등록 목록</caption>
-		<colgroup>
-			<col class="w15per">
-			<col class="w25per">
-			<col class="w20per">
-			<col class="wAutoper">
-			<col class="w10per">
-		</colgroup>
-		<thead>
-			<tr>
-                <th class="table_header" scope="col">사용 일자</th>
-                <th class="table_header" scope="col">사용처</th>
-                <th class="table_header" scope="col">사용 금액</th>
-                <th class="table_header" scope="col">용도</th>
-                <th class="table_header" scope="col">삭제</th>
-			</tr>
-		</thead>
-		<tbody></tbody>
-	</table>
-</div>
+<section class="entry_editor">
+	<h3 class="role_list_heading">정산내역 목록</h3>
+	<div class="post_table_wrap scroll_wrap">
+		<table class="post_table data_table entry_table corpTbl">
+			<caption>정산내역 등록 목록</caption>
+			<colgroup>
+				<col class="w15per">
+				<col class="w25per">
+				<col class="w20per">
+				<col>
+				<col class="entry_remove_col">
+			</colgroup>
+			<thead>
+				<tr>
+	                <th class="table_header" scope="col">사용 일자</th>
+	                <th class="table_header" scope="col">사용처</th>
+	                <th class="table_header" scope="col">사용 금액</th>
+	                <th class="table_header" scope="col">용도</th>
+	                <th class="table_header" scope="col">삭제</th>
+				</tr>
+			</thead>
+			<tbody></tbody>
+		</table>
+	</div>
+</section>

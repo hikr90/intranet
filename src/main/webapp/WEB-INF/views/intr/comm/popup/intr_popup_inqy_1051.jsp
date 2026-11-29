@@ -1,7 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 
 <!-- 결재의견 입력 -->
-<div class="post_view mg0 mt20 form_panel opinion_form">
+<div class="post_view mg0 form_panel opinion_form">
     <dl class="form_row">
         <dt class="form_label">&#10003; 비밀번호</dt>
         <dd class="form_value">

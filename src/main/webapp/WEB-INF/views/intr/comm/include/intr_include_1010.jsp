@@ -12,8 +12,8 @@
 	<title>INTR EMP SYSTEM</title>
 	
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css" media="all">
- 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css" media="all">	
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261128-25" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css?v=20261129" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261129-27" media="all">
     <link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/sementic.css" media="all">
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
 
@@ -32,7 +32,7 @@
 	
 	<script src="${pageContext.request.contextPath }/resources/js/http_request.js"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/head_script.js"></script>
-	<script src="${pageContext.request.contextPath }/resources/js/popup_script.js"></script>
+	<script src="${pageContext.request.contextPath }/resources/js/popup_script.js?v=20261129-3"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/tree_script.js"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/date_script.js"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/file_script.js"></script>

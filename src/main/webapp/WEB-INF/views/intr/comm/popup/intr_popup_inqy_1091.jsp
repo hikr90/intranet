@@ -6,7 +6,7 @@
 <%@ taglib prefix="spring" 	uri="http://www.springframework.org/tags" %>
 
 <!-- 회의 조회 -->
-<div class="post_view mg0 mt20 form_panel business_trip_form">
+<div class="post_view mg0 form_panel business_trip_form">
     <dl class="form_row">
         <dt class="form_label">회의 제목</dt>
         <dd class="form_value">${defaultInfo.mtgTitle}</dd>

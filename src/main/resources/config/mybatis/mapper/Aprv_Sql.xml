@@ -172,6 +172,7 @@
 					ON C_PAY.CODE_CD = AE.METHOD_CD
 				LEFT OUTER JOIN CODE C_REQ
 					ON C_REQ.CODE_CD = AI.REQTYPE_CD
+				WHERE AM.APRV_ID = #{aprvId, jdbcType=VARCHAR}
 			) DATA
 		WHERE DATA.ROW_NUM = '1'
 	</select>

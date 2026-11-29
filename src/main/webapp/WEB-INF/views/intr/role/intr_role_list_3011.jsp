@@ -187,8 +187,8 @@
 							<input type="hidden" name="roleEmpIdx" value="${list.empIdx}">
 						</td>
                         <td class="table_cell role_member_summary">
-							<strong><c:out value="${list.empNm}"/></strong>
-							<span><c:out value="${list.orgNm}"/></span>
+							<strong>${list.empNm}</strong>
+							<span>${list.orgNm}</span>
 						</td>
 					</tr>
 				</c:forEach>

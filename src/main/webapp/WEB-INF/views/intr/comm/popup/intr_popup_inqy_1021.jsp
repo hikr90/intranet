@@ -14,31 +14,35 @@
 </script>
 
 <div id="isFindId" class="isFindId">
-    <div class="form_panel">
+    <div class="form_panel popup_recovery_form">
         <dl class="form_row">
             <dt class="form_label">
-				<label>이름</label>
+				<label for="findNm">이름</label>
 			</dt>
-            <dd class="form_value form_pair">
+            <dd class="form_value">
                 <input class="form_input" type="text" title="이름" name="findNm" id="findNm">
 			</dd>
 		</dl>
         <dl class="form_row">
             <dt class="form_label">
-				<label>이메일</label>
+				<label for="findEmail">이메일</label>
 			</dt>
-            <dd class="form_value form_pair">
-                <input class="form_input" type="text" title="이메일" id="findEmail" name="findEmail">
-                <input type="button" class="btn_blue ml10 btn_action mb5" value="코드 전송" onclick="sendNum(this.form);">
+            <dd class="form_value">
+                <div class="recovery_auth_controls">
+                    <input class="form_input" type="text" title="이메일" id="findEmail" name="findEmail">
+                    <input type="button" class="btn_blue_thin btn_action action_compact recovery_auth_action" value="코드 전송" onclick="sendNum(this.form);">
+                </div>
 			</dd>
 		</dl>
         <dl class="form_row">
             <dt class="form_label">
-				<label>인증코드</label>
+				<label for="inputCode">인증코드</label>
 			</dt>
-            <dd class="form_value form_pair">
-                <input class="form_input" type="text" title="인증번호 입력" id="inputCode">
-                <input type="button" class="btn_navy ml10 btn_action mb5" value="인증하기" onclick="chkNum(this.form);">
+            <dd class="form_value">
+                <div class="recovery_auth_controls">
+                    <input class="form_input" type="text" title="인증번호 입력" id="inputCode">
+                    <input type="button" class="btn_navy_thin btn_action action_compact recovery_auth_action" value="인증하기" onclick="chkNum(this.form);">
+                </div>
 			</dd>
 		</dl>
 	</div>

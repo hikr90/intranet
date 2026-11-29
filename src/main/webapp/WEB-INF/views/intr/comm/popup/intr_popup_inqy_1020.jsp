@@ -344,31 +344,23 @@
 
 <form id="popForm">
 <div class="pop_area">
-	<article class="sub_article popup_body popup_panel">
-		<div class="content">
-			<div id="sub_content">					
-				<div class="form_area">
-                       <div class="find_info_wrap">
-                           <div class="post_wrap">
-                           		<input type="hidden" id="joinCode" name="joinCode" value="">
-								
-                                <h3 class="section_heading">
-									<a class="find_id list_bg" onclick="javascript:chgPopup('intrPopupInqy1021.do');">아이디 찾기</a>
-									<a class="find_pwd" onclick="javascript:chgPopup('intrPopupInqy1022.do');">비밀번호 찾기</a>
-								</h3>
-								
-                               	<div id="findCon" class="post_con"></div>
-                               
-                               <div class="btn_center form_actions">
-                                       <input type="button" id="findBtn" class="btn_blue_thin btn_action action_compact" value="찾기" onclick="popConfirm();">
-                                       <input type="button" id="updateBtn" class="btn_blue_thin hide btn_action action_compact" value="변경" onclick="popUpdate();">
-                                       <input type="button" class="btn_gray_thin btn_action action_compact" value="닫기" onclick="popClose('find');">
-                               </div>
-                           </div><!-- End post_wrap -->
-                         </div> 
-				</div><!-- End content_area form_area -->
-			</div><!-- End sub_content -->
-		</div><!-- End content -->
-	</article>
+	<header class="popup_header">
+		<h3 class="popup_heading">정보 찾기</h3>
+	</header>
+	<div class="popup_body">
+		<input type="hidden" id="joinCode" name="joinCode" value="">
+
+		<h3 class="popup_recovery_tabs">
+			<a class="find_id list_bg" onclick="javascript:chgPopup('intrPopupInqy1021.do');">아이디 찾기</a>
+			<a class="find_pwd" onclick="javascript:chgPopup('intrPopupInqy1022.do');">비밀번호 찾기</a>
+		</h3>
+
+		<div id="findCon" class="post_con"></div>
+	</div>
+	<footer class="popup_footer">
+		<input type="button" id="findBtn" class="btn_blue_thin btn_action action_compact" value="찾기" onclick="popConfirm();">
+		<input type="button" id="updateBtn" class="btn_blue_thin hide btn_action action_compact" value="변경" onclick="popUpdate();">
+		<input type="button" class="btn_gray_thin btn_action action_compact" value="닫기" onclick="popClose('find');">
+	</footer>
 </div>
 </form>
