@@ -55,6 +55,8 @@
 								<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
 								<input type="hidden" id="srchStatNm" name="srchStatNm" value="${param.srchStatNm}">
 								<input type="hidden" id="srchStatCd" name="srchStatCd" value="${param.srchStatCd}">					
+								<input type="hidden" name="srchPrjtCd" value="${param.srchPrjtCd}">
+								<input type="hidden" name="srchPrjtNm" value="${param.srchPrjtNm}">
 								<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
 								
 								<div class="post_wrap">
@@ -67,15 +69,25 @@
                                             <dd class="form_value">${defaultInfo.orgNm} ${defaultInfo.ownerNm} ${defaultInfo.rankNm}</dd>
 										</dl>
                                         <dl class="post_info form_row">
-                                            <dt class="form_label">계약기간</dt>
-                                            <dd class="form_value">
-												<span class="date">
-													${defaultInfo.projSdt} ~ ${defaultInfo.projEdt}
-												</span>	
+                                            <dt class="form_label">프로젝트 유형</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.projtypeNm}
+                                            </dd>
+											<dt class="form_label">계약기간</dt>
+												<dd class="form_value">
+													<span class="date">
+														${defaultInfo.projSdt} ~ ${defaultInfo.projEdt}
+													</span>
 											</dd>
+										</dl>
+                                        <dl class="form_row">
                                             <dt class="form_label">진행상태</dt>
                                             <dd class="form_value">${defaultInfo.statusNm}</dd>
-										</dl>
+                                            <dt class="form_label">발주처</dt>
+                                            <dd class="form_value form_pair">
+                                                <spring:escapeBody htmlEscape="true">${defaultInfo.clientNm}</spring:escapeBody>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
                                             <dd class="post_text form_value form_content">

@@ -120,6 +120,19 @@
 											<div class="right_srch_area">
 												<!-- 진행상태 -->
 												<div class="srch_area">
+													<label class="srch_label">프로젝트 유형</label>
+													<div class="select_wrap">
+														<div id="prjtList" class="sList select_box choice_value">${empty param.srchPrjtNm ? '전체' : param.srchPrjtNm}</div>
+														<input type="hidden" name="srchPrjtCd" value="${param.srchPrjtCd}">
+														<input type="hidden" name="srchPrjtNm" value="${param.srchPrjtNm}">
+														<ul class="sUl select_ul scroll_wrap choice_options">
+															<c:forEach var="type" items="${prjtList}">
+																<li class="choice_item" setNm="${type.codeNm}" setCd="${type.codeCd}">${type.codeNm}</li>
+															</c:forEach>
+														</ul>
+													</div>
+												</div>
+												<div class="srch_area">
 													<label class="srch_label">진행상태</label>
 													<div class="select_wrap">
 														<div id="statList" class="sList select_box choice_value">${empty param.srchStatNm ? '전체' : param.srchStatNm}</div>
@@ -158,7 +171,8 @@
 											<caption>프로젝트 목록 조회</caption>
 											<colgroup>
 												<col class="w5per">
-												<col class="w15per">
+												<col class="w10per">
+												<col class="w10per">
 												<col class="auto">
 												<col class="w20per">
 												<col class="w15per">
@@ -172,6 +186,7 @@
                                                             <label class="checkbox_label" for="check_label"><span class="checkbox_mark check_label"></span></label>
 														</span>
 													</th>
+                                                    <th class="table_header" scope="col">유형</th>
                                                     <th class="table_header" scope="col">진행상태</th>
                                                     <th class="table_header" scope="col">프로젝트명</th>
                                                     <th class="table_header" scope="col">담당자</th>
@@ -188,6 +203,7 @@
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
+                                                        <td class="table_cell">${list.projtypeNm}</td>
                                                         <td class="table_cell">${list.statusNm}</td>
                                                         <td class="_title table_cell">
 															<a class="show_view a_title" onclick="detCall('${list.projId}');">${list.projTitle}</a>
@@ -215,7 +231,7 @@
 		                                        <!-- 글이 없는 경우 -->
 		                                        <c:if test="${empty defaultList}">
 		                                            <tr>
-                                                        <td class="table_cell" align="center" colspan="6">
+                                                        <td class="table_cell" align="center" colspan="7">
 		                                              	      등록된 글이 없습니다.
 		                                                </td>
 		                                            </tr>

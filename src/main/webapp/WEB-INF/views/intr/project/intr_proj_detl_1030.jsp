@@ -43,8 +43,9 @@
 			var projSdt = $("input[name=projSdt]").val().replaceAll("-","")
 			var projEdt = $("input[name=projEdt]").val().replaceAll("-","");
 			var status = $("#statList").text();
+			var prjtList = $("#prjtList").text();
 			
-			// 계약기간
+			// 계약기간 검증
 			if(projSdt == ''){
 				alert("<spring:message code="PROJ.SDT.NONE"/>");
 				$("#projSdt").focus();
@@ -60,7 +61,11 @@
 				$("#projSdt").focus();
 				return;
 			}
-			// 진행상태
+			// 유형, 진행상태 검증
+			if (prjtList == "") {
+				alert("<spring:message code="PROJ.TYPE.NONE"/>");
+				return;
+			}
 			if(status == ''){
 				alert("<spring:message code="PROJ.STAT.NONE"/>");
 				return;
@@ -128,6 +133,8 @@
 							<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
 							<input type="hidden" id="srchStatNm" name="srchStatNm" value="${param.srchStatNm}">
 							<input type="hidden" id="srchStatCd" name="srchStatCd" value="${param.srchStatCd}">					
+							<input type="hidden" name="srchPrjtCd" value="${param.srchPrjtCd}">
+							<input type="hidden" name="srchPrjtNm" value="${param.srchPrjtNm}">
 							<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
 							<input type="hidden" id="empPcd" name="ownerIdx" value="${defaultInfo.ownerIdx}">
 								
@@ -148,12 +155,29 @@
 										</dd>
 									</dl>
                                     <dl class="form_row">
+                                        <dt class="form_label">&#10003; 프로젝트 유형</dt>
+                                        <dd class="form_value form_pair">
+                                            <div class="select_wrap">
+                                                <div id="prjtList" class="sList select_box choice_value">${empty defaultInfo.projtypeNm ? '' : defaultInfo.projtypeNm}</div>
+                                                <input type="hidden" name="projtypeCd" value="${defaultInfo.projtypeCd}">
+                                                <input type="hidden" name="projtypeNm" value="${defaultInfo.projtypeNm}">
+                                                <ul class="sUl select_ul scroll_wrap choice_options">
+                                                    <c:forEach var="type" items="${prjtList}">
+                                                        <c:if test="${not empty type.codeCd}">
+                                                            <li class="choice_item" setNm="${type.codeNm}" setCd="${type.codeCd}">${type.codeNm}</li>
+                                                        </c:if>
+                                                    </c:forEach>
+                                                </ul>
+                                            </div>
+                                        </dd>
                                         <dt class="form_label">&#10003; 계약기간</dt>
                                         <dd class="form_value">
                                             <input type="text" class="srch_cdt_date srchSdt form_input" id="projSdt" name="projSdt" title="계약기간 (시작)" value="${defaultInfo.projSdt}" readonly="readonly" isRequired="Y" />
 												~
                                             <input type="text" class="srch_cdt_date srchEdt form_input" id="projEdt" name="projEdt" title="계약기간 (종료)" value="${defaultInfo.projEdt}" readonly="readonly" isRequired="Y" />
 										</dd>
+									</dl>
+                                    <dl class="form_row">
                                         <dt class="form_label">&#10003; 진행상태</dt>
                                         <dd class="form_value form_pair">
                                         	<div class="select_wrap">
@@ -170,7 +194,11 @@
 												</ul>
 											</div>
                                         </dd>
-									</dl>
+                                        <dt class="form_label">발주처</dt>
+                                        <dd class="form_value form_pair">
+                                            <input type="text" class="form_input" id="clientNm" name="clientNm" title="발주처" maxlength="100" value="<spring:escapeBody htmlEscape="true">${defaultInfo.clientNm}</spring:escapeBody>">
+                                        </dd>
+                                    </dl>
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="post_text">&#10003; 개요/설명</label></dt>
                                         <dd class="post_text form_value form_content">

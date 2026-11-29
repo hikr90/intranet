@@ -213,6 +213,9 @@
 					<if test="srchEdt != null and srchEdt != ''">
 						AND P.PROJ_SDT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
+					<if test="srchPrjtCd != null and srchPrjtCd != ''">
+						AND P.PROJTYPE_CD = #{srchPrjtCd, jdbcType=VARCHAR}
+					</if>
 					<if test="srchStatCd != null and srchStatCd != ''">
 						AND P.STATUS_CD = #{srchStatCd, jdbcType=VARCHAR}
 					</if>

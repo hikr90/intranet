@@ -8,6 +8,7 @@
 			,	SUB_DATA.PROJ_ID
 			,	SUB_DATA.PROJ_TITLE
 			,	SUB_DATA.PROJ_CONT
+			,	PT.CODE_NM AS PROJTYPE_NM
 			,	SUB_DATA.STATUS_CD
 			,	C.CODE_NM AS STATUS_NM
 			,	SUB_DATA.PROJ_SDT
@@ -25,6 +26,7 @@
 				,	P.PROJ_CONT
 				,	TO_CHAR(P.PROJ_SDT, 'YYYYMMDD') AS PROJ_SDT
 				,	TO_CHAR(P.PROJ_EDT, 'YYYYMMDD') AS PROJ_EDT
+				,	P.PROJTYPE_CD
 				,	P.STATUS_CD
 				,	P.OWNER_IDX
 				,	E.EMP_NM AS OWNER_NM
@@ -61,12 +63,17 @@
 				<if test="srchIdx != null and srchIdx != ''">
 					AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 				</if>
+				<if test="srchPrjtCd != null and srchPrjtCd != ''">
+					AND P.PROJTYPE_CD = #{srchPrjtCd, jdbcType=VARCHAR}
+				</if>
 				<if test="srchStatCd != null and srchStatCd != ''">
 					AND P.STATUS_CD = #{srchStatCd, jdbcType=VARCHAR}
 				</if>
 		) SUB_DATA
 		LEFT OUTER JOIN CODE C
 			ON C.CODE_CD = SUB_DATA.STATUS_CD
+		LEFT OUTER JOIN CODE PT
+			ON PT.CODE_CD = SUB_DATA.PROJTYPE_CD AND PT.GRP_KEY = 'Prjt'
 		WHERE 1=1
 			<if test="(sIdx != null and sIdx != '') and (eIdx != null and eIdx != '')">
 				AND SUB_DATA.NUM BETWEEN #{sIdx, jdbcType=NUMERIC} AND #{eIdx, jdbcType=NUMERIC}
@@ -82,8 +89,11 @@
 			,	P.PROJ_CONT
 			,	TO_CHAR(P.PROJ_SDT, 'YYYY-MM-DD') AS PROJ_SDT
 			,	TO_CHAR(P.PROJ_EDT, 'YYYY-MM-DD') AS PROJ_EDT
+			,	P.PROJTYPE_CD
+			,	PT.CODE_NM AS PROJTYPE_NM
+			,	P.CLIENT_NM
 			,	P.STATUS_CD
-			,	C.CODE_NM AS STATUS_NM
+			,	S.CODE_NM AS STATUS_NM
 			,	P.OWNER_IDX
 			,	E.EMP_NM AS OWNER_NM
 			,	E.ORG_CD
@@ -106,8 +116,10 @@
 		LEFT OUTER JOIN RANK R
 			ON R.RANK_CD = E.RANK_CD
 			AND R.USE_YN = 'Y'
-		LEFT OUTER JOIN CODE C
-			ON C.CODE_CD = P.STATUS_CD
+		LEFT OUTER JOIN CODE S
+			ON S.CODE_CD = P.STATUS_CD
+		LEFT OUTER JOIN CODE PT
+			ON PT.CODE_CD = P.PROJTYPE_CD AND PT.GRP_KEY = 'Prjt'
 		WHERE P.PROJ_ID = #{projId, jdbcType=VARCHAR}
 	</select>
 	
@@ -120,6 +132,8 @@
 			,	PROJ_CONT
 			,	PROJ_SDT
 			,	PROJ_EDT
+			,	PROJTYPE_CD
+			,	CLIENT_NM
 			,	STATUS_CD
 			,	OWNER_IDX
 			,	REG_IDX
@@ -135,6 +149,8 @@
 			,	#{projCont, jdbcType=VARCHAR}
 			,	TO_DATE(#{projSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 			,	TO_DATE(#{projEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+			,	#{projtypeCd, jdbcType=VARCHAR}
+			,	#{clientNm, jdbcType=VARCHAR}
 			,	#{statusCd, jdbcType=VARCHAR}
 			,	#{ownerIdx, jdbcType=VARCHAR}
 			,	#{regIdx, jdbcType=VARCHAR}
@@ -158,13 +174,15 @@
 		/* projProcDao1030 : 프로젝트 수정 처리 */
 		UPDATE PROJECT
 			SET PROJ_TITLE = #{projTitle, jdbcType=VARCHAR}
-				, PROJ_CONT = #{projCont, jdbcType=VARCHAR}
-				, STATUS_CD = #{statusCd, jdbcType=VARCHAR}
-				, PROJ_SDT = TO_DATE(#{projSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-				, PROJ_EDT = TO_DATE(#{projEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-				, OWNER_IDX = #{ownerIdx, jdbcType=VARCHAR}
-				, MOD_IDX = #{modIdx, jdbcType=VARCHAR}
-				, MOD_DT = SYSDATE
+				, 	PROJ_CONT = #{projCont, jdbcType=VARCHAR}
+				, 	PROJTYPE_CD = #{projtypeCd, jdbcType=VARCHAR}
+				, 	CLIENT_NM = #{clientNm, jdbcType=VARCHAR}
+				, 	STATUS_CD = #{statusCd, jdbcType=VARCHAR}
+				, 	PROJ_SDT = TO_DATE(#{projSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				, 	PROJ_EDT = TO_DATE(#{projEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				, 	OWNER_IDX = #{ownerIdx, jdbcType=VARCHAR}
+				, 	MOD_IDX = #{modIdx, jdbcType=VARCHAR}
+				, 	MOD_DT = SYSDATE
 		WHERE PROJ_ID = #{projId, jdbcType=VARCHAR}
 	</update>	
 </mapper>
