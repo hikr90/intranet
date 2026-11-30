@@ -112,7 +112,6 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .role_members .data_table .table_cell { border-inline: 0; padding-block: 9px; }
 .role_members .data_table .role_member_summary { text-align: left; padding-inline: 0 12px; }
 .role_member_summary > span { display: block; margin-top: 4px; color: #727272; font-size: 1.3rem; }
-.role_members .data_table tbody tr:has(input:checked) { background: #edf2fb; }
 .role_members_actions { display: flex; gap: 5px; margin-top: var(--role_action_gap); }
 .role_members_actions > :first-child { margin-right: auto; }
 
@@ -216,7 +215,6 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .approval_history_entry:focus-visible { outline: 2px solid #214b97; outline-offset: -2px; }
 .approval_history_meta { display: block; color: #626870; font-size: 1.3rem; }
 .approval_history_result { color: #214b97; text-align: right; }
-.approval_history_entry[aria-pressed="true"] { background-color: #edf2fb; }
 .approval_history_entry[aria-pressed="true"] .approval_history_name { color: #214b97; font-weight: 700; }
 .approval_history_empty { padding: 12px 14px; }
 .approval_opinion { margin-top: 14px; border: 1px solid #d6d6d6; }
@@ -374,13 +372,11 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .pop_area .data_table .table_header, .pop_area .data_table .table_cell { padding-block: 9px; }
 .pop_area .pop_con > .lookup_results { height: 218px; }
 .pop_area .pop_con .scroll_wrap { max-height: 100%; overflow: auto; }
-.pop_area .list_bg:not(.find_id, .find_pwd) { background-color: transparent; }
 .pop_area .approval_picker .tree_navigation, .pop_area .approval_selection_list { border: 1px solid #d6d6d6; box-sizing: border-box; }
 .pop_area .approval_members { border: 1px solid #d6d6d6; padding: 0; }
 #lineCon, #lineCon > .approval_picker { width: 100%; min-width: 0; }
 #lineCon .approval_members { flex: 1; min-width: 0; }
 #lineCon .approval_saved_link { display: block; }
-#lineCon .approval_saved_link.list_bg { background-color: #edf2fb; }
 #lineCon .approval_order_col { width: 60px; }
 #lineCon .approval_remove_col { width: 90px; }
 #lineCon .approval_type_col { width: 22%; }
@@ -403,7 +399,6 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .organization_columns .role_list_heading { flex-shrink: 0; }
 .organization_columns .organization_panel > .tree_navigation { flex: 1; min-height: 0; width: auto; height: auto; margin-left: 0 !important; }
 .organization_panel .pop_a_btn::before { content: ""; flex: 0 0 13px; height: 13px; background: url("../images/icon/icon_arrow.png") center / contain no-repeat; }
-.organization_panel .pop_a_btn.organization_selected { background: #edf2fb; }
 .organization_fields { min-height: 0; overflow: auto; }
 .organization_fields .form_row { min-height: 44px; }
 .organization_fields .form_label, .organization_fields .form_value { height: auto; padding: 11px 10px; vertical-align: middle; overflow-wrap: anywhere; }
@@ -532,8 +527,6 @@ button.role_employee_department { cursor: pointer; }
 button.role_employee_department::before { border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
 button.role_employee_department[aria-expanded="true"]::before { transform: rotate(45deg); }
 button.role_employee_department:hover, .role_employee_row:hover { background: #f3f6f8; }
-.role_employee_row:has(input:checked) { background: #edf2fb; }
-.popup_employee_tree .role_employee_row:has(input:checked) { background: transparent; }
 .role_list_columns, .role_card { display: grid; grid-template-columns: minmax(0, 1fr) 55px; align-items: center; gap: 8px; padding-inline: 13px; }
 .role_list_columns { padding-block: 6px; background: #f3f6f8; color: #555; font-size: 1.2rem; }
 .role_list_columns > :last-child, .role_card_status { text-align: center; }
@@ -541,7 +534,6 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_card_item:last-child { border-bottom: 1px solid #d6d6d6; }
 .role_card { padding-block: 10px; background: #fff; color: #333; }
 .role_card:hover, .role_card:focus-visible { background: #f3f6f8; color: #333; text-decoration: none; }
-.role_card.list_bg { background: #edf2fb; }
 .role_card.list_bg .role_card_name { color: #214b97; }
 .role_card_name, .role_card_description { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .role_card_status { color: #555; font-size: 1.2rem; }
@@ -633,7 +625,11 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
     text-align: left;
 }
 
-.list_bg {
+.list_bg,
+.role_card.list_bg,
+.role_employee_row.list_bg,
+.popup_employee_tree .role_employee_row:has(input[type="radio"]:checked),
+#projCon .tree_item:has(input[type="radio"]:checked) {
     background-color: #edf2fb;
 }
 

@@ -10,8 +10,8 @@
 	function viewNote(element){
 		var note = $(element).siblings(".approval_note_text").text();
 		//
-		$(element).closest(".approval_history_list").find(".approval_history_entry").attr("aria-pressed", "false");
-		$(element).attr("aria-pressed", "true");
+		$(element).closest(".approval_history_list").find(".approval_history_entry").attr("aria-pressed", "false").removeClass("list_bg");
+		$(element).attr("aria-pressed", "true").addClass("list_bg");
 		$("#lineCon .approval_opinion_text").text(note || "등록된 의견이 없습니다.");
 	}
 </script>

@@ -23,6 +23,9 @@
 	function syncMenuSelection(panel) {
 		var menus = panel.find("tbody input[type=checkbox]");
 		var selected = menus.filter(":checked").length;
+		menus.each(function() {
+			$(this).closest("tr").toggleClass("list_bg", this.checked);
+		});
 		//
 		panel.find(".role_selection_heading input").prop({checked: selected > 0 && selected === menus.length, indeterminate: selected > 0 && selected < menus.length});
 	}

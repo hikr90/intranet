@@ -38,6 +38,9 @@
 	function syncRoleSelection(panel) {
 		var users = panel.find("input.empIdx, input[id=roleEmpIdx]");
 		var selected = users.filter(":checked").length;
+		users.each(function() {
+			$(this).closest(".role_employee_row, tr").toggleClass("list_bg", this.checked);
+		});
 		//
 		panel.find(".role_selection_heading input").prop({checked: selected > 0 && selected === users.length, indeterminate: selected > 0 && selected < users.length});					
 	}

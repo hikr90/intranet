@@ -113,6 +113,10 @@
 								ORDER BY E.EMP_NM
 							) INTR_SUB
 					) RESULT
+				<if test="srchPnm != null and srchPnm != ''">
+					WHERE RESULT.ISLEAF = 'Y'
+						AND REGEXP_REPLACE(LOWER(RESULT.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchPnm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+				</if>
 				START WITH RESULT.UPPR_ORG_CD IS NULL
 				CONNECT BY PRIOR RESULT.ORG_CD = RESULT.UPPR_ORG_CD
 				ORDER SIBLINGS BY RESULT.ORG_NM ASC, RESULT.EMP_NM ASC
