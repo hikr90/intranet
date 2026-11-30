@@ -45,12 +45,10 @@
 	}
 	
 	// 선택 항목 음영 처리
-	$(document).on('click','.pop_a_btn',function() {
-		$(".pop_a_btn").each(function() {
-			$(this).removeClass('list_bg');
-		})
-		//
-		$(this).addClass('list_bg');
+	$(document).off('click.organization', '#empTree .pop_a_btn').on('click.organization', '#empTree .pop_a_btn', function() {
+		var selected = $(this);
+		selected.closest('#empTree').find('.organization_selected').removeClass('organization_selected');
+		selected.addClass('organization_selected');
 		
 		// 사원 검색
         $.ajax({
@@ -61,7 +59,8 @@
             },
             dataType : 'json',
             success : function(data){
-            	var json = eval(data);
+                if (!selected.is('#empTree .organization_selected')) { return; }
+                var json = data;
             	// 사원 정보 세팅
             	$("#orgNm").text(json.orgNm);
             	$("#rankNm").text(json.rankNm);
