@@ -246,7 +246,7 @@ function requiredProc(){
 // 주소 조회
 function addrProc() {
 	try {
-			new daum.Postcode({
+			new kakao.Postcode({
 		        oncomplete: function(data) {
         	    // 주소 선택 후 동작
             	var data = data.address;

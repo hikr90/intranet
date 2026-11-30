@@ -4,7 +4,7 @@
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
-<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
 <script>
 	$(document).ready(function(){
 		$('.left_area').html('');
@@ -114,10 +114,7 @@
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
 		
-	<div class="main_wrap">
-		<!-- 좌측 메뉴 -->
-		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
-		
+	<div class="main_wrap mypage_layout">
 		<div class="content_wrap">
 			<div class="content_area">
 				<article class="sub_article">
@@ -125,7 +122,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-                                    <h2 class="content_heading">My Page
+                                    <h2 class="content_heading">마이페이지
 		                            	<span class="float_right">
                                             <input type="button" class="btn_blue_thin btn_action action_compact" value="비밀번호 변경" onclick="popCall();">
 										</span>
@@ -136,84 +133,52 @@
 		                            <input type="hidden" name="setRankCd" value="${defaultInfo.rankCd}">
 		                            <input type="hidden" name="isMale" value="${defaultInfo.isMale}">
 		                            
-                                    <div class="form_panel">
-                                        <dl class="form_row">
-                                               <dt class="form_label">
-			                           			<label>프로필</label>
-			                           		</dt>
-                                            <dd class="form_value">
-			                                	<div>
-			                                    	<div class="emp_profile">
-			                                        	<c:choose>
-															<c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                 								<img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-			                                        		</c:when>
-			                                        		<c:otherwise>
-					                                        	<img id="empImg" class="emp_img" width="200" height="200" src="resources/images/icon/icon_profile.png">
-			                                        		</c:otherwise>
-			                                        	</c:choose>
-			                                        </div>
-			                                        
-                                                    <div class="profile_box form_profile"></div>
-			                               		</div>
-			                               </dd>
-		                               </dl>
-                                       <dl class="form_row">
-                                               <dt class="form_label"><label>사원명</label></dt>
-                                               <dd class="form_value form_pair">
-			                           			${defaultInfo.empNm}
-		                               		</dd>
-                                               <dt class="form_label">
-		                               			<label>성별</label>
-		                               		</dt>
-                                               <dd class="form_value form_pair">
-		                               			<c:if test="${defaultInfo.isMale eq 'Y'}">남자</c:if> 
-		                               			<c:if test="${defaultInfo.isMale ne 'Y'}">여자</c:if> 
-		                                    </dd>
-		                              	</dl>
-                                          <dl class="form_row">
-                                              <dt class="form_label"><label>부서</label></dt>
-                                            <dd class="form_value form_pair">
-		                                    	${defaultInfo.orgNm}
-		                                    </dd>
-                                            <dt class="form_label"><label>직급</label></dt>
-                                            <dd class="form_value form_pair">
-			                                	${defaultInfo.rankNm}
-		                                    </dd>
-		                              	</dl>
-                                          <dl class="form_row">
-                                              <dt class="form_label"><label>연락처</label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" maxlength="13" value="${defaultInfo.mobNo}" onkeyup="mobProc(this);">
-		                                    </dd>
-		                                        
-                                            <dt class="form_label"><label>메일 주소</label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="메일 주소" id="email" name="email" value="${defaultInfo.email}">
-		                                    </dd>
-		                             	</dl>
-                                         <dl class="form_row">
-                                             <dt class="form_label"><label>주소</label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="주소" id="addr" readonly="readonly" id="addr" name="addr" value="${defaultInfo.addr}">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="주소 검색" onclick="addrProc();">
-		                                    </dd>
-                                            <dt class="form_label"><label>상세 주소</label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="상세주소" id="addrInfo" name="addrInfo" value="${defaultInfo.addrInfo}">
-		                                    </dd>
-		                             	</dl>
-                                         <dl class="form_row">
-                                             <dt class="form_label"><label>아이디</label></dt>
-                                            <dd class="form_value form_pair">
-		                                    	${defaultInfo.empId}
-		                                        <input type="hidden" title="아이디" name="empId" value="${defaultInfo.empId}">
-		                                    </dd>
-                                            <dt class="form_label"><label>관리자 여부</label></dt>
-                                            <dd class="form_value form_pair">${empVO.roleYn}</dd>
-		                             	</dl>
-									</div><!-- End post_write -->
-		                              
+                                    <div class="mypage_profile">
+                                        <c:choose>
+                                            <c:when test="${defaultInfo.profileYn eq 'Y'}">
+                                                <img id="empImg" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                            </c:when>
+                                            <c:otherwise>
+                                                <img id="empImg" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
+                                            </c:otherwise>
+                                        </c:choose>
+                                        <div>
+                                            <h3>${defaultInfo.empNm}</h3>
+                                            <p>${defaultInfo.orgNm} · ${defaultInfo.rankNm}</p>
+                                            <dl class="mypage_profile_meta">
+                                                <div><dt>아이디</dt><dd>${defaultInfo.empId}</dd></div>
+                                                <div><dt>성별</dt><dd>${defaultInfo.isMale eq 'Y' ? '남자' : '여자'}</dd></div>
+                                                <div><dt>권한</dt><dd>${empVO.roleYn eq 'Y' ? '관리자' : '사용자'}</dd></div>
+                                            </dl>
+                                        </div>
+                                    </div>
+
+                                    <section class="form_panel mypage_contact">
+                                        <h3 class="role_list_heading">연락처 및 주소</h3>
+                                        <div class="mypage_contact_fields">
+                                            <label class="mypage_field" for="mobNo">
+                                                <span>연락처</span>
+                                                <input class="form_input" type="text" id="mobNo" name="mobNo" maxlength="13" value="${defaultInfo.mobNo}" onkeyup="mobProc(this);">
+                                            </label>
+                                            <label class="mypage_field" for="email">
+                                                <span>메일 주소</span>
+                                                <input class="form_input" type="text" id="email" name="email" value="${defaultInfo.email}">
+                                            </label>
+                                            <div class="mypage_field mypage_field_wide">
+                                                <label for="addr">주소</label>
+                                                <div class="mypage_address">
+                                                    <input class="form_input" type="text" id="addr" name="addr" value="${defaultInfo.addr}" readonly>
+                                                    <button type="button" class="btn_blue btn_action action_compact" onclick="addrProc();">주소 검색</button>
+                                                </div>
+                                            </div>
+                                            <label class="mypage_field mypage_field_wide" for="addrInfo">
+                                                <span>상세 주소</span>
+                                                <input class="form_input" type="text" id="addrInfo" name="addrInfo" value="${defaultInfo.addrInfo}">
+                                            </label>
+                                        </div>
+                                    </section>
+
+
                                     <div class="btn_right btn_wrap">
                                         <button type="button" class="btn_navy_thin btn_action action_compact" onclick="updProc(this.form);">수정완료</button>
                                         <button type="button" id="cancel" class="btn_gray_thin btn_action action_compact" onclick="location.href='${menuType eq '0' ? 'intrMainInqy1020.do' : 'intrMainInqy1030.do'}'">취소</button>
