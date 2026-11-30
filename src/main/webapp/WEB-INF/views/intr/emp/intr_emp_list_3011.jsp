@@ -27,7 +27,7 @@
 		<!-- 사원명 -->
 		<div class="float_right">
 			<div class="srch_area">
-				<label class="srch_label">업무명 및 상세</label>
+				<label class="srch_label">업무명</label>
 				<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
 			
                 <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
