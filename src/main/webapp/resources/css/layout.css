@@ -206,6 +206,74 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 
 .dashboard_row { display: flex; justify-content: space-between; align-items: flex-start; }
 .dashboard_card { overflow: hidden; width: calc(33.3% - 10px); background-color: #fff; border: 1px solid #d2d2d2; position: relative; padding: 30px; box-sizing: border-box; margin: 0 auto; border-radius: 10px; }
+
+:is(.user_dashboard, .admin_dashboard) .dashboard_canvas { max-width: calc(100% - 24px); }
+:is(.user_dashboard, .admin_dashboard) .dashboard_row { display: grid; grid-template-columns: repeat(3, minmax(0, calc(33.3% - 10px))); column-gap: calc(10px + 0.033333%); justify-content: center; align-items: stretch; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_card { width: 100%; min-width: 0; margin: 0; padding: 0; border-radius: 0; }
+.user_dashboard .user_banner { grid-column: span 2; display: flex; flex-direction: column; }
+.user_banner_view { flex: 1; min-height: 0; overflow: hidden; margin: 14px 14px 0; }
+.user_banner_track { display: flex; height: 100%; transition: transform .25s ease; }
+.user_banner_track.show_second { transform: translateX(-100%); }
+.user_banner_slide { display: flex; flex: 0 0 100%; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(22px, 5vw, 70px); background: #fff; border: 1px solid #d6d6d6; color: #214b97; }
+.user_banner_slide h2 { margin: 0; color: inherit; font-size: clamp(2.4rem, 3.4vw, 4.4rem); line-height: 1.2; }
+.user_banner_slide p { margin: 0; font-size: 1.6rem; }
+.user_banner_nav { margin: 12px 14px 14px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
+.user_banner_nav button { min-width: 62px; min-height: 35px; background: #fff; color: #214b97; border: 1px solid #d6d6d6; font: inherit; cursor: pointer; }
+.user_profile { overflow: auto; }
+.user_profile_identity { display: grid; justify-items: center; gap: 8px; padding: 18px 14px; text-align: center; }
+.user_profile_photo { width: clamp(180px, 26vh, 250px); height: clamp(180px, 26vh, 250px); object-fit: contain; }
+.user_profile_identity h2 { margin: 0; color: #214b97; font-size: 2rem; }
+.user_profile_info { margin: 0; }
+.user_profile_info > div { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; padding: 12px 14px; border-top: 1px solid #d6d6d6; }
+.user_profile_info dd { margin: 0; overflow-wrap: anywhere; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_secondary { display: flex; flex-direction: column; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_secondary .area_title { box-sizing: border-box; flex: 0 0 50px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 0; padding: 12px 14px; background: #f3f6f8; border-bottom: 1px solid #d6d6d6; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_heading { display: flex; align-items: center; gap: 5px; margin: 0; color: #214b97; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_heading_action { flex-shrink: 0; color: #214b97; white-space: nowrap; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_secondary .area_content { flex: 1; min-height: 0; overflow: auto; margin: 0; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_feed { margin: 0; padding: 0; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_feed .dashboard_item { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; padding: 9px 14px !important; line-height: 1.5; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_feed .dashboard_item + .dashboard_item { border-top: 1px solid #e2e5e8; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_link { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_feed .dashboard_link::before { content: ""; display: inline-block; width: 4px; height: 4px; margin-right: 7px; border-radius: 50%; vertical-align: middle; background: #214b97; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_date { flex-shrink: 0; }
+.user_dashboard_empty { margin: 0; padding: 9px 14px; }
+@media (max-width: 760px) {
+	:is(.user_dashboard, .admin_dashboard) .dashboard_row { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+	.user_dashboard .user_banner { grid-column: auto; }
+	.user_dashboard .user_profile { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.user_banner_track { transition: none; }
+}
+
+.admin_dashboard .dashboard_featured { grid-column: span 2; }
+.admin_dashboard .dashboard_primary { display: flex; flex-direction: column; }
+:is(.user_dashboard, .admin_dashboard) .dashboard_primary .area_title { box-sizing: border-box; flex: 0 0 50px; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; background: #f3f6f8; border-bottom: 1px solid #d6d6d6; }
+.admin_dashboard .dashboard_primary .area_content { flex: 1; min-height: 0; }
+.admin_chart_content { position: relative; box-sizing: border-box; padding: 12px 14px; }
+.admin_role_list { margin: 0; padding: 0; list-style: none; }
+.admin_role_group { padding: 10px 14px; border-bottom: 1px solid #e2e5e8; }
+.admin_role_heading { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.admin_role_heading > span { white-space: nowrap; color: #536072; }
+.admin_role_owners { margin-top: 4px; color: #536072; overflow-wrap: anywhere; }
+.admin_role_more { margin-top: 5px; }
+.admin_role_more summary { width: fit-content; color: #214b97; cursor: pointer; }
+.admin_dashboard .dashboard_secondary .area_content:has(> :is(.admin_staff_metrics, .reference_list)) { display: grid; align-content: safe center; }
+.admin_staff_metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; padding: 24px 10px; text-align: center; }
+.admin_staff_metrics > div + div { border-left: 1px solid #d6d6d6; }
+.admin_staff_metrics dd { margin: 6px 0 0; color: #214b97; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.admin_staff_metrics dd strong { font-size: 3rem; font-weight: 500; }
+.admin_staff_metrics dd small { margin-left: 3px; font-size: 1.3rem; }
+.admin_dashboard .reference_list { margin: 0; padding: 14px; box-sizing: border-box; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.admin_dashboard .reference_download { display: grid; align-content: center; justify-items: center; gap: 5px; box-sizing: border-box; height: 100%; min-height: 110px; padding: 8px 3px; border: 1px solid #d6d6d6; text-align: center; white-space: normal; overflow-wrap: anywhere; }
+.admin_dashboard .reference_item { margin: 0; text-align: center; }
+.admin_dashboard .reference_item::before { display: none; }
+.admin_dashboard .reference_item img { width: 40px; height: 40px; object-fit: contain; }
+@media (max-width: 760px) {
+	.admin_dashboard .dashboard_featured { grid-column: auto; }
+}
+
 .department_dashboard { --featured_width: 1070px; }
 .dashboard_featured { width: var(--featured_width); }
 
@@ -498,11 +566,6 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .query_results .post_table_wrap { overflow-x: auto; }
 .query_results:has(.data_table) { border: 0; }
 .query_results .data_table .table_header, .query_results .data_table .table_cell { border: 1px solid #d6d6d6; padding: 9px 10px; text-align: center; }
-
-
-/* ========================================== Banner ========================================== */
-.banr_popup { position: fixed; top: 15%; right: 25%; padding: 20px; background: #fff; border: 3px solid #214b97; box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2); z-index: 1000; display: none; }
-.banr_close { margin-top: 15px; text-align: right; }
 
 
 /* ========================================== Tab ========================================== */

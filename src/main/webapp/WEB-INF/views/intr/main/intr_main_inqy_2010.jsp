@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
@@ -14,6 +15,7 @@
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
 
+	<div class="admin_dashboard">
 	<div class="top_wrap">
 		<div class="top_area">
 			<article class="main_article">
@@ -30,7 +32,7 @@
 										</h3>
 									</div>
 									
-									<div class="area_content ml30">
+									<div class="area_content admin_chart_content">
 										<canvas id="myChart" width="900" height="300"></canvas>
 										<script>
 										var json = ${orgList};
@@ -52,6 +54,7 @@
 											  		}]
 											  },
 											  options: {
+												    maintainAspectRatio: false,
 												    plugins: {
 												      legend: { display: true },   // 범례
 												      tooltip: { enabled: true }   // 툴팁
@@ -80,46 +83,41 @@
                                         </h3><a href="intrRoleInqy3010.do" class="dashboard_heading_action">전체보기</a>
 									</div>
 
-									<div class="area_content">
-										<div class="post_table_wrap scroll_wrap">
-											<table class="post_table permission_table">
-												<caption>로그인 권한 목록 조회</caption>
-												<colgroup>
-													<col class="auto">
-													<col class="w70per">
-												</colgroup>
-												<thead>
-													<tr>
-                                                        <th class="table_header" scope="col">권한</th>
-                                                        <th class="table_header" scope="col">소유자</th>
-													</tr>
-												</thead>
-												<tbody>
-					                                <c:if test="${not empty roleList}">
-						                                <c:forEach var="list1" items="${roleList}" varStatus="status1">
-															<c:if test="${list1.roleCd ne roleList[status1.index + 1].roleCd}">
-																<tr>
-                                                                    <td class="align_center table_cell">${list1.roleNm}</td>
-                                                                    <td class="title align_left table_cell">
-																		<c:forEach var="list2" items="${roleList}" varStatus="status2">
-																			<c:if test="${list1.roleCd eq list2.roleCd}">
-																				<span class="c_214b97">${list2.empNm}</span>
-																				&nbsp;
-																			</c:if>
-																		</c:forEach>
-																	</td>
-																</tr>					                                
-					                                		</c:if>
-					                                	</c:forEach>
-													</c:if>
-													<c:if test="${empty roleList}">
-														<tr>
-                                                            <td class="align_center table_cell" colspan="2">권한 소유자가 없습니다.</td>
-														</tr>
-													</c:if>
-												</tbody>
-											</table>
-										</div>
+									<div class="area_content admin_role_content scroll_wrap">
+										<c:if test="${empty roleList}">
+											<p class="user_dashboard_empty">권한 소유자가 없습니다.</p>
+										</c:if>
+										<ul class="admin_role_list">
+											<c:set var="roleStart" value="0"/>
+											<c:forEach var="role" items="${roleList}" varStatus="status">
+												<c:if test="${status.last or role.roleCd ne roleList[status.index + 1].roleCd}">
+													<c:set var="roleEnd" value="${status.index}"/>
+													<c:set var="ownerCount" value="${roleEnd - roleStart + 1}"/>
+													<li class="admin_role_group">
+														<div class="admin_role_heading">
+															<strong><spring:escapeBody htmlEscape="true">${role.roleNm}</spring:escapeBody></strong>
+															<span>총 ${ownerCount}명</span>
+														</div>
+														<div class="admin_role_owners">
+															<c:forEach var="owner" items="${roleList}" begin="${roleStart}" end="${ownerCount gt 3 ? roleStart + 2 : roleEnd}" varStatus="status">
+																<c:if test="${not status.first}"> · </c:if><spring:escapeBody htmlEscape="true">${owner.empNm}</spring:escapeBody>
+															</c:forEach>
+														</div>
+														<c:if test="${ownerCount gt 3}">
+															<details class="admin_role_more">
+																<summary>외 ${ownerCount - 3}명</summary>
+																<div class="admin_role_owners">
+																	<c:forEach var="owner" items="${roleList}" begin="${roleStart + 3}" end="${roleEnd}" varStatus="status">
+																		<c:if test="${not status.first}"> · </c:if><spring:escapeBody htmlEscape="true">${owner.empNm}</spring:escapeBody>
+																	</c:forEach>
+																</div>
+															</details>
+														</c:if>
+													</li>
+													<c:set var="roleStart" value="${roleEnd + 1}"/>
+												</c:if>
+											</c:forEach>
+										</ul>
 									</div>
 								</div>
 								<!-- 권한 부여 현황 -->	
@@ -148,28 +146,11 @@
 									</div>
 									
 									<div class="area_content">
-										<table class="post_table mt10">
-											<caption>입·퇴사 현황</caption>
-											<colgroup>
-												<col class="auto">
-												<col class="auto">
-												<col class="auto">
-											</colgroup>
-											<thead>
-												<tr>
-                                                    <th class="table_header" scope="col">신규</th>
-                                                    <th class="table_header" scope="col">퇴사</th>
-                                                    <th class="table_header" scope="col">재직</th>
-												</tr>
-											</thead>
-											<tbody>
-												<tr>
-                                                    <td class="align_center c_ff0000 table_cell">${empList[0].newCnt}</td>
-                                                    <td class="align_center c_0000ff table_cell">${empList[0].leavCnt}</td>
-                                                    <td class="align_center table_cell">${empList[0].empCnt}</td>
-												</tr>
-											</tbody>
-										</table>
+										<dl class="admin_staff_metrics">
+											<div><dt>신규</dt><dd><strong>${fn:substringBefore(empList[0].newCnt, '명')}</strong><small>명</small></dd></div>
+											<div><dt>퇴사</dt><dd><strong>${fn:substringBefore(empList[0].leavCnt, '명')}</strong><small>명</small></dd></div>
+											<div><dt>재직</dt><dd><strong>${fn:substringBefore(empList[0].empCnt, '명')}</strong><small>명</small></dd></div>
+										</dl>
 									</div>
 								</div>
 								<!-- 입·퇴사 현황 -->
@@ -214,19 +195,19 @@
 									<div class="area_content">
                                         <ul class="reference_list">
                                             <li class="reference_item">
-                                                <a class="dashboard_link" href="javascript:void(0);" onclick="docDown('excel')">
+                                                <a class="dashboard_link reference_download" href="javascript:void(0);" onclick="docDown('excel')">
 													<img src='resources/images/manual/manual_excel.png' width="100" height="100"/>
 													<span class="reference_label">기초 데이터</span>
 												</a>
 											</li>
                                             <li class="reference_item">
-                                                <a class="dashboard_link" href="javascript:void(0);" onclick="docDown('word')">
+                                                <a class="dashboard_link reference_download" href="javascript:void(0);" onclick="docDown('word')">
 													<img src='resources/images/manual/manual_word.png' width="100" height="100"/>
 													<span class="reference_label">테이블 설계서</span>
 												</a>
 											</li>
                                             <li class="reference_item">
-                                                <a class="dashboard_link" href="javascript:void(0);" onclick="docDown('ppt')">
+                                                <a class="dashboard_link reference_download" href="javascript:void(0);" onclick="docDown('ppt')">
 													<img src='resources/images/manual/manual_ppt.png' width="100" height="100"/>
 													<span class="reference_label">포트폴리오</span>
 												</a>
@@ -243,6 +224,7 @@
 		</div>
 	</div>
 
+</div>
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>
 </form>	
 </body>

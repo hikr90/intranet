@@ -11,7 +11,7 @@
                         <a class="header_link" href="javascript:void(0);" onclick="orgCall();"><img src='resources/images/icon/icon_org.png' width="30" height="30" title="조직도 이동" /></a>
 					</li>
                     <li class="header_item">
-                        <a class="header_link" href="javascript:void(0);" onclick="userCall();"><img src='resources/images/icon/icon_user.png' width="35" height="35" title="사용자 이동" /></a>
+                        <a class="header_link" href="javascript:void(0);" onclick="userCall();"><img src='resources/images/icon/icon_option.png' width="35" height="35" title="사용자 이동" /></a>
 					</li>
 					<c:if test="${empVO.roleYn eq 'Y'}">
                         <li class="header_item">

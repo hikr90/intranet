@@ -4,186 +4,31 @@
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
-<link href='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.css' rel='stylesheet' />
-<script src='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.js'></script>
 
 <!DOCTYPE html>
 <html>
 <head></head>
 <script>
-	//
-	var calList = JSON.parse('${calList}');
-	document.addEventListener('DOMContentLoaded', function() {
-		//
-		var calendar = document.getElementById('calendar');
-	    var mtgCont = new FullCalendar.Calendar(calendar, {
-	    	//
-	        locale: 'en',  							// 언어
-			eventLimit: true,						// 이벤트 내용 초과 시, MORE로 표현
-			displayEventTime: false, 			// 이벤트 시간 여부
-			navLinks: false, 						// 날짜 선택할 경우 상세 데이터 조회 
-			selectable: false,						// 네모 선택 여부
-			height: '100%',
-			headerToolbar: {
-				start: 'prev,next today',
-				center: 'title',
-			    end: 'dayGridMonth'
-			},
-			dateClick: function(info) {
-				// 음영 처리
-				$('.fc-day').removeClass('set_date');
-				$(info.dayEl).addClass('set_date');
-				
-				// date 포맷
-				var dateObj = info.date;
-				viewCall(dateObj);
-			 },
-			 eventClick: function(info) {
-				// 음영 처리	 
-				$('.fc-day').removeClass('set_date');
-				$(info.el).closest('td').addClass('set_date');
-				
-				// date 포맷
-				var dateObj = info.event.start;
-				viewCall(dateObj);
-				
-			 },
-			// 데이터
-			events : calList,
-			eventColor : '#214b97'
-		});
-	    //
-	    mtgCont.render();
-	});
-	
-	// 캘린더 목록 조회
-	function viewCall(dateObj){
-		try {
-			// 변수 지정
-			var year = dateObj.getFullYear();
-			var month = String(dateObj.getMonth() + 1).padStart(2, '0');  // 월은 0부터 시작
-			var date = String(dateObj.getDate()).padStart(2, '0');	// 일은 최소 두자리
-			var calDate = year + month + date;
-			//
-			$.ajax({
-					type:	"post" , 
-					traditional: true,
-					url:	"intrMtgInqy2010.do",
-					data:	{
-						"mtgDt": calDate
-					},
-					success : function(data){
-	   					$("#calInfo").html(data);
-					},
-					error : function(res, status, error){
-						//
-						alert("<spring:message code="PROC.ERROR"/>");
-					}
-			});
-			
-		} catch (error) {
-	        console.error("[Error] 캘린더 목록 조회 : ", error.message);
-		}
-	}
-	
-	// 회의 조회 팝업
-	function mtgCall(mtgId){
-		try {
-			//
-			var obj = new Object();
-			
-			obj["menuUrl"] = "intrPopupInqy1091.do";
-			obj["mtgId"] = mtgId;
-			obj["areaType"] = "mtg";
-			obj["width"] = "700";
-			obj["height"] = "500";
-			//		
-			ajaxPopup(obj);
-			
-		} catch (error) {
-	        console.error("[Error] 회의 조회 팝업 : ", error.message);
-		}
-	}
-	
 	$(document).ready(function(){
-		// 배너 생성
-		var banrPop = $('#banrPop');
-	    if (banrPop.length > 0) {
-	    	var banrId = "${banrInfo.banrId}";
-
-	        // 쿠키 조회
-	        function getCookie(name) {
-	            var nameEQ = name + "=";
-	            var ca = document.cookie.split(';');
-	            for(var i=0; i < ca.length; i++) {
-	                var c = ca[i];
-	                while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-	                if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
-	            }
-	            return null;
-	        }
-
-	        // 쿠키 세팅
-	        function setCookie(name, value) {
-	            var date = new Date();
-	            date.setDate(date.getDate() + 1); // 오늘, 23:59:59까지 유효
-	            date.setHours(0); 
-	            date.setMinutes(0);
-	            date.setSeconds(0);
-	            var expires = "; expires=" + date.toUTCString();
-	            document.cookie = name + "=" + (value || "")  + expires + "; path=/";
-	        }
-
-	        // 오늘 하루 보지 않기 미 체크 시, 배너 표시
-	        if (getCookie(banrId) !== 'done') {
-	            banrPop.show(); // 쿠키가 없으면 배너 표시
-	        }
-
-	        // 닫기
-	        $('#closeBanr').on('click', function() {
-	            var noMoreToday = $('#noMoreToday').is(':checked');
-	            
-	            if (noMoreToday) {
-	                // '오늘 하루 보지 않기' 체크 시 쿠키 설정
-	            	setCookie(banrId, 'done');
-	            }
-	            
-	            // 팝업 숨김
-	            banrPop.hide();
-	        });
-	    }
+		// 메인 배너
+		var bannerIndex = 0;
+		var banners = $("#userMainBanners .user_banner_slide");
+		//
+		$("#userMainBanners .user_banner_nav button").on("click", function(){
+			bannerIndex = (bannerIndex + Number($(this).attr("data-step")) + banners.length) % banners.length;
+			//
+			$("#userMainBanners .user_banner_track").toggleClass("show_second", bannerIndex == 1);
+			$("#userMainBanners .user_banner_count").text((bannerIndex + 1) + " / " + banners.length);
+		});
 	});
 </script>
-
-<style>
-	.fc-daygrid-event-harness { width:20px; }
-</style>
 
 <body id="main">
 <form id="form" method="POST" onsubmit="return false;">
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
 
-	<!-- 회의 팝업 -->
- 	<div id="mtgArea" class="popupArea hide">
-		<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_1090.jsp"></c:import>	
-	</div>
-	
-	<!-- 배너 -->
-	<c:if test="${not empty banrInfo}">
-        <div id="banrPop" class="banr_popup">
-            <a href="${banrInfo.banrUrl}" target="_blank">
-                <img id="banrImg" class="banr_img" src="intrBanrInqy1099.do?fileId=${banrInfo.fileId}">
-            </a>
-            
-            <div class="banr_close">
-                <label for="noMoreToday"><input type="checkbox" id="noMoreToday" class="check_box"><span class="fs_14">오늘 하루 보지 않기</span></label>&nbsp;
-                 <label for="closeBanr"><button id="closeBanr" class="closeBanr"></button><span class="fs_14">닫기</span></label>
-            </div>
-        </div>
-    </c:if>
-
-	<div class="main_area">
+	<div class="main_area user_dashboard">
 		<div class="top_area">
 			<article class="main_article">
 				<div class="content">
@@ -193,77 +38,44 @@
 					<div class="top_box">
 						<div class="wrap dashboard_canvas">
                             <div class="top_wrap dashboard_row">
-                                <div class="top_area dashboard_card dashboard_primary">
-									<!-- full calendar -->
-									<div id="calendar">
-												
+								<section id="userMainBanners" class="dashboard_card dashboard_primary user_banner">
+									<header class="area_title"><h3 class="dashboard_heading"><img src="resources/images/icon/icon_banr.png" width="20" height="20" alt="">배너 안내</h3></header>
+									<div class="user_banner_view">
+										<div class="user_banner_track">
+											<div class="user_banner_slide">
+												<h2>업무 보고 안내</h2>
+												<p>이번 주 업무 내용을 업무 관리에서 정리해 주세요.</p>
+											</div>
+											<div class="user_banner_slide">
+												<h2>전자결재 이용 안내</h2>
+												<p>결재 조회에서 제출한 문서의 진행 상태를 확인하세요.</p>
+											</div>
+										</div>
 									</div>
-								</div>
-								
-								<!-- 회의 관리 -->
-                                <div class="top_area dashboard_card dashboard_primary">
-									<div class="area_title">
-                                        <h3 class="dashboard_heading">
-											<img src='resources/images/icon/icon_srch.png' width="20" height="20"/>
-											회의 관리
-										</h3>
+									<div class="user_banner_nav">
+										<button type="button" data-step="-1">이전</button>
+										<span class="user_banner_count" aria-live="polite">1 / 2</span>
+										<button type="button" data-step="1">다음</button>
 									</div>
-									
-									<div id="calInfo" class="area_content">
-                                        <ul class="dashboard_feed scroll_wrap meeting_agenda">
-											<c:forEach var="list" items="${calInfo}">
-                                                <li class="dashboard_item meeting_agenda_item">
-                                                    <a href="javascript:mtgCall('${list.mtgId}');" class="bold dashboard_link">
-														<fmt:parseDate value="${list.mtgStm}" var="parseStm" pattern="HHmm"/>
-														<fmt:formatDate value="${parseStm}" var="formatStm" pattern="HH:mm"/>
-														
-														<fmt:parseDate value="${list.mtgEtm}" var="parseEtm" pattern="HHmm"/>
-														<fmt:formatDate value="${parseEtm}" var="formatEtm" pattern="HH:mm"/>
-														[${formatStm} ~ ${formatEtm}] ${list.mtgTitle}
-													</a><br>
-													<span class="ellipsis">${list.mtgCont}</span>
-													<span class="dashboard_date">
-														${list.orgNm} ${list.empNm}
-													</span>
-												</li>
-											</c:forEach>
-											
-											<c:if test="${empty calInfo}">
-                                                <li class="pl20 dashboard_item">
-													등록된 회의가 없습니다.
-												</li>												
-											</c:if>
-										</ul>
+								</section>
+								<section class="dashboard_card dashboard_primary user_profile">
+									<header class="area_title"><h3 class="dashboard_heading"><img src="resources/images/icon/icon_user.png" width="20" height="20" alt="">사용자 정보</h3></header>
+									<div class="user_profile_identity">
+										<c:choose>
+											<c:when test="${empInfo.profileYn eq 'Y'}">
+												<img class="user_profile_photo" src="intrEmpInqy1099.do?fileId=${empInfo.fileId}" alt="프로필 사진">
+											</c:when>
+											<c:otherwise>
+												<img class="user_profile_photo" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
+											</c:otherwise>
+										</c:choose>
+										<h2>${empVO.empNm}</h2>
 									</div>
-								</div>
-								<!-- 회의 관리 -->
-								
-								<!-- 마이페이지 -->
-                                <div class="top_area dashboard_card dashboard_primary dashboard_profile">
-									<div class="emp_profile">
-                                       	<c:choose>
-                                       		<c:when test="${empInfo.profileYn eq 'Y'}">
-                                        <img id="empImg" class="emp_img profile_photo" width="250" height="250" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-                                       		</c:when>
-                                       		<c:otherwise>
-	                                        	<img id="empImg" class="emp_img" width="250" height="250" src="resources/images/icon/icon_profile.png">
-                                       		</c:otherwise>
-                                       	</c:choose>
-									</div>
-                                    
-
-                                        <ul class="profile_summary">
-                                               <li class="profile_detail">${empVO.empNm}</li>
-                                            <li class="profile_detail">${empVO.orgNm}</li>
-                                            <li class="profile_detail">${empVO.rankNm}</li>
-	                                    </ul>
-	                                    
-                                        <ul class="profile_summary">
-                                            <li class="profile_detail"><span class="profile_label">${not empty empInfo.dutyTitle ? empInfo.dutyTitle : '등록된 담당업무가 없습니다.'}</span></li>
-	                                    </ul>
-
-								</div>
-								<!-- 마이페이지 -->
+									<dl class="user_profile_info">
+										<div><dt>부서</dt><dd>${empVO.orgNm}<c:if test="${not empty empVO.rankNm}"> · ${empVO.rankNm}</c:if></dd></div>
+										<div><dt>담당업무</dt><dd>${not empty empInfo.dutyTitle ? empInfo.dutyTitle : '등록된 담당업무가 없습니다.'}</dd></div>
+									</dl>
+								</section>
 							</div>
 						</div><!-- End wrap -->
 					</div><!-- End widget_box -->
@@ -351,11 +163,11 @@
 								<div class="bottom_area dashboard_card dashboard_secondary">
 									<div class="area_title">
 										<h3 class="dashboard_heading">
-											<img src="resources/images/icon/icon_note.png" width="20" height="20"/>
+											<img src="resources/images/icon/icon_note.png" width="25" height="25"/>
 											업무 현황
 										</h3>
+										<a href="#" class="dashboard_heading_action">전체보기</a>
 									</div>
-									<div class="area_content"></div>
 								</div>
 								<!-- 업무 현황 -->
 							</div>

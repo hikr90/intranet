@@ -40,34 +40,6 @@
 		</if>
 	</select>
 	
-	<select id="banrInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		/* banrInqyDao1020 : 배너 조회 (메인) */
-		SELECT
-				B.BANR_ID
-			,	B.BANR_NM
-			,	TO_CHAR(B.BANR_SDT, 'YYYYMMDD') AS BANR_SDT
-			,	TO_CHAR(B.BANR_EDT, 'YYYYMMDD') AS BANR_EDT
-			,	B.BANR_URL
-			,	B.USE_YN
-			,	B.FILE_ID
-			,	B.DISP_ORDER
-			,	F.FILE_SNO
-			,	F.FILE_NM
-			,	F.SAVE_FILE_NM
-			,	F.FILETYPE_CD
-			,	F.FILE_PATH
-			,	F.FILE_EXT
-			,	F.FILE_SIZE
-		FROM BANR B
-		INNER JOIN FILE_INFO F
-			ON F.FILE_ID = B.FILE_ID
-			AND F.FILETYPE_CD = 'BANR'
-			AND F.USE_YN = 'Y'
-		WHERE B.USE_YN = 'Y'
-			AND TRUNC(SYSDATE) BETWEEN TRUNC(B.BANR_SDT) AND TRUNC(B.BANR_EDT)
-		ORDER BY B.DISP_ORDER ASC, B.BANR_ID ASC
-	</select>
-	
 	<insert id="banrProcDao1010" parameterType="java.util.HashMap" useGeneratedKeys="false">
 		/* banrProcDao1010 : 배너 저장 (등록) 처리 */
 		INSERT INTO BANR

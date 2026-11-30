@@ -20,14 +20,6 @@ public class BanrDao {
 		return defaultInfo;
 	}
 	
-	// 배너 조회 (메인)
-	public HashMap<String, Object> banrInqyDao1020(HashMap<String, Object> paramMap) {
-		//
-		HashMap<String, Object> defaultInfo = null;
-		defaultInfo = sqlsession.selectOne("banr.banrInqyDao1020", paramMap);
-		return defaultInfo;
-	}
-	
 	// 배너 저장 (등록)
 	public int banrProcDao1010(HashMap<String, Object> paramMap) {
 		//

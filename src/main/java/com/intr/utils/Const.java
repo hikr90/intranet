@@ -20,7 +20,7 @@ public class Const {
 	public static final String RSLT_0020 		= "RSLT_0020"; 				// 반송
 	public static final String RSLT_0030 		= "RSLT_0030"; 				// 취소
 	
-	public static final String PROC_0010 			= "PROC_0010"; 			// 조회
+	public static final String PROC_0010 		= "PROC_0010"; 			// 조회
 	public static final String PROC_0020 		= "PROC_0020"; 			// 처리
 
 	public static final String SUCCESS 		= "Y"; 									// 성공
@@ -70,7 +70,7 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	public static final String FILE_PATH = "INTR\\FILE"; 						// 파일
 	public static final String TEMP_PATH = "INTR\\TEMP"; 				// 임시
-	public static final String MANU_PATH  = "INTR\\MANUAL"; 			// 매뉴얼
+	public static final String MANU_PATH  = "dev\\workspace\\intr-system\\intranet\\docs"; 			// 매뉴얼
 	
 	//--------------------------------------------------------------------------------------------
 	// 로그인

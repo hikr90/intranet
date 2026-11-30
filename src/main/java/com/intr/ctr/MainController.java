@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.ResponseBody;
 import com.intr.dao.AprvDao;
 import com.intr.dao.RoleDao;
 import com.intr.dao.StatsDao;
-import com.intr.dao.BanrDao;
 import com.intr.dao.BoardDao;
 import com.intr.dao.EmpDao;
 import com.intr.dao.MtgDao;
@@ -32,7 +31,6 @@ import com.intr.svc.RoleService;
 import com.intr.svc.CoreService;
 import com.intr.svc.EmpService;
 import com.intr.svc.MainService;
-import com.intr.svc.MtgService;
 import com.intr.svc.TempService;
 import com.intr.utils.Const;
 import com.intr.vo.EmpVO;
@@ -58,8 +56,6 @@ public class MainController {
 	@Autowired
 	RoleService roleService;
 	
-	@Autowired
-	MtgService mtgService;
 	
 	@Autowired
 	AprvDao aprvDao;
@@ -75,9 +71,6 @@ public class MainController {
 	
 	@Autowired
 	MtgDao mtgDao;
-	
-	@Autowired
-	BanrDao banrDao;
 	
 	@Autowired
 	RoleDao roleDao;
@@ -132,15 +125,6 @@ public class MainController {
 			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
 
-			//--------------------------------------------------------------------------------------------
-			// 캘린더 조회
-			//--------------------------------------------------------------------------------------------
-			mtgService.mtgInqyService2010(model, paramMap);
-
-			//--------------------------------------------------------------------------------------------
-			// 캘린더 목록 조회
-			//--------------------------------------------------------------------------------------------
-			mtgService.mtgInqyService2020(model, paramMap);
 			
 			//--------------------------------------------------------------------------------------------
 			// 공지사항 목록 조회
@@ -153,12 +137,6 @@ public class MainController {
 			//--------------------------------------------------------------------------------------------
 			defaultList = aprvDao.aprvInqyDao1010(paramMap);
 			model.addAttribute("aprvList", defaultList);
-			
-			//--------------------------------------------------------------------------------------------
-			// 배너 조회
-			//--------------------------------------------------------------------------------------------
-			defaultInfo = banrDao.banrInqyDao1020(paramMap);
-			model.addAttribute("banrInfo", defaultInfo);
 			
 			//--------------------------------------------------------------------------------------------
 			// 사원 조회
