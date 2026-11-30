@@ -25,7 +25,7 @@ select {
   
 @font-face {
     font-family: 'NanumSquare';
-    font-style: bold;
+    font-style: normal;
     font-weight: 700;
     src: url(./file/NanumSquareB.eot);
     src: local('Nanum Square Bold'),

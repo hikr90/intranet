@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -84,6 +85,8 @@
 										</div>
 										
 										<div class="post_table_wrap">
+											<c:set var="logCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
+											<div class="list_cnt list_cnt_above">총 <span class="bold">${logCount}</span>건</div>
 											<table class="post_table data_table">
 												<caption>로그 목록 조회</caption>
 												<colgroup>
@@ -129,9 +132,8 @@
 												</tbody>
 											</table>
 											
-											<c:if test="${not empty defaultList}">
+											<c:if test="${logCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
-													<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
 													<ul class="paging">
 														<li class="">${pageMenu}</li>
 													</ul>

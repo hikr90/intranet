@@ -135,8 +135,10 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .post_table .table_header { color: #214b97; font-weight: 700; background-color: #f3f6f8; text-align: center; border: 1px solid #d6d6d6; padding: 5px 8px; }
 .post_table .table_cell { border-bottom: 1px solid #d6d6d6; border-left: 1px solid #d6d6d6; border-right: 1px solid #d6d6d6; vertical-align: middle; padding: var(--cell_padding, 14px 8px); color: #4c4c4c; }
 
+.post_table.data_table { border-top: 2px solid #214b97; }
 .data_table .table_header { padding: 14px 8px; vertical-align: middle; }
 .data_table .table_cell { text-align: center; }
+.data_table .table_header, .data_table .table_cell { line-height: 10px; }
 .table_cell._title { text-align: left; }
 .menu_tree .table_header { padding: 14px 8px; }
 
@@ -619,11 +621,9 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
 /* ========================================== Content ========================================== */
-
-.list_cnt {
-    margin-top: 10px;
-    text-align: left;
-}
+.list_cnt { margin-top: 10px; text-align: left; }
+.list_cnt.list_cnt_above { margin: 0 0 6px; }
+.list_cnt_above .bold { color: #444; font-weight: 700; }
 
 .list_bg,
 .role_card.list_bg,
@@ -633,17 +633,8 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
     background-color: #edf2fb;
 }
 
-.title {
-    color: #214b97 !important;
-}
-
-.ellipsis {
-    width: 350px;
-    display: inline-block;
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
+.title { color: #214b97 !important; }
+.ellipsis { width: 350px; display: inline-block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ========================================== Search ========================================== */
 .srch_cdt_date,

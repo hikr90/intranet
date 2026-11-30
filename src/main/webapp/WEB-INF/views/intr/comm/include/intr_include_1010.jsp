@@ -11,9 +11,9 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
 	<title>INTR EMP SYSTEM</title>
 	
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css?v=20261201-1" media="all">
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css?v=20261129-2" media="all">
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261201-2" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261201-7" media="all">
     <link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/sementic.css" media="all">
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
 
