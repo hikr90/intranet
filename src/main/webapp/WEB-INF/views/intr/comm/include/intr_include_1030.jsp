@@ -3,34 +3,15 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <header class="site_header">
-	<div class="wrap header_canvas">
+	<div class="header_canvas">
+		<a class="header_brand" href="${sessionScope.menuType eq '1' ? 'intrMainInqy1030.do' : 'intrMainInqy1020.do'}"><img src="resources/images/icon/icon_logo.png" width="24" height="24" alt="">INTR SYSTEM</a>
 		<div class="header_wrap">
 			<div class="header_state">
-				<ul class="header_list">
-                    <li class="header_item">
-                        <a class="header_link" href="javascript:void(0);" onclick="orgCall();"><img src='resources/images/icon/icon_org.png' width="30" height="30" title="조직도 이동" /></a>
-					</li>
-                    <li class="header_item">
-                        <a class="header_link" href="javascript:void(0);" onclick="userCall();"><img src='resources/images/icon/icon_option.png' width="35" height="35" title="사용자 이동" /></a>
-					</li>
-					<c:if test="${empVO.roleYn eq 'Y'}">
-                        <li class="header_item">
-                            <a class="header_link" href="javascript:void(0);" onclick="adminCall();"><img src='resources/images/icon/icon_admin.png' width="35" height="35" title="관리자 이동" /></a>
-						</li>
-					</c:if>
-                    <li class="header_item">
-                        <a class="header_link" href="javascript:void(0);" onclick="logoutProc();"><img src='resources/images/icon/icon_logout.png' width="32" height="32" title="로그아웃" /></a>
-					</li>
-				</ul><br><br>
-				
-				<span class="fs_14">
-					<a href="intrMainInqy1040.do?menuType=${menuType}&empIdx=${empVO.empIdx}">
-						<strong>환영합니다, ${empVO.empNm}님</strong>
-					</a> 
-				</span>
+				<a class="header_account" href="intrMainInqy1040.do?menuType=${menuType}&empIdx=${empVO.empIdx}">My Page</a>
+				<button type="button" class="header_action" onclick="orgCall();">조직도</button>
+				<button type="button" class="header_action" onclick="logoutProc();">로그아웃</button>
 			</div>
 		</div>
-			
 		<div class="menu_wrap">
 			<nav class="nav">
 				<ul class="ul_1">
@@ -49,6 +30,12 @@
 					</c:forEach>
 				</ul>
 			</nav>
+			<c:if test="${empVO.roleYn eq 'Y'}">
+				<div class="header_modes">
+					<button type="button" class="${sessionScope.menuType eq '1' ? '' : 'header_mode_active'}" aria-pressed="${sessionScope.menuType ne '1'}" onclick="userCall();">사용자</button>
+					<button type="button" class="${sessionScope.menuType eq '1' ? 'header_mode_active' : ''}" aria-pressed="${sessionScope.menuType eq '1'}" onclick="adminCall();">관리자</button>
+				</div>
+			</c:if>
 		</div>
 	</div>
 </header>

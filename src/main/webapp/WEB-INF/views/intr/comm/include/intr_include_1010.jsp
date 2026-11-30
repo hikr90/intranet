@@ -13,7 +13,7 @@
 	
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css" media="all">
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/common.css?v=20261129-2" media="all">
-	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261130-14" media="all">
+	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/layout.css?v=20261130-27" media="all">
     <link rel="stylesheet" href="${pageContext.request.contextPath }/resources/css/sementic.css" media="all">
 	<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css"/>
 
@@ -31,7 +31,7 @@
 	<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
 	
 	<script src="${pageContext.request.contextPath }/resources/js/http_request.js"></script>
-	<script src="${pageContext.request.contextPath }/resources/js/head_script.js"></script>
+	<script src="${pageContext.request.contextPath }/resources/js/head_script.js?v=20261130-23"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/popup_script.js?v=20261129-3"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/tree_script.js"></script>
 	<script src="${pageContext.request.contextPath }/resources/js/date_script.js"></script>

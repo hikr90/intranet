@@ -1,7 +1,11 @@
 package com.intr.svcImpl;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
@@ -88,13 +92,32 @@ public class CoreServiceImpl implements CoreService{
 			//--------------------------------------------------------------------------------------------
 			// 좌측 메뉴 조회
 			//--------------------------------------------------------------------------------------------
-			tempMap = new HashMap<String, Object>();
-			tempMap.put("menuCd", utilService.nvlProc((String)paramMap.get("menuCd")));
-			tempMap.put("idxSet", utilService.nvlProc((String)paramMap.get("idxSet")));
-			tempMap.put("menuType", utilService.nvlProc((String)paramMap.get("menuType")));
+			Map<String, HashMap<String, Object>> menusByCode = new HashMap<>();
+			Map<String, List<HashMap<String, Object>>> childrenByCode = new HashMap<>();
+
+			// 메뉴 그룹화
+			for (HashMap<String, Object> menu : defaultList) {
+				String code = (String) menu.get("menuCd");
+				String parentCode = (String) menu.get("upprMenuCd");
+				menusByCode.put(code, menu);
+				List<HashMap<String, Object>> children = childrenByCode.get(parentCode);
+				if (children == null) {
+					children = new ArrayList<HashMap<String, Object>>();
+					childrenByCode.put(parentCode, children);
+				}
+				children.add(menu);
+			}
+
+			// 펼치기 메뉴 지정
+			Set<String> openMenus = new HashSet<>();
+			String selectedCode = (String) session.getAttribute("setMenu");
+			while (menusByCode.containsKey(selectedCode) && openMenus.add(selectedCode)) {
+				selectedCode = (String) menusByCode.get(selectedCode).get("upprMenuCd");
+			}
 			//
-			defaultList = coreDao.coreInqyDao1010(tempMap);
-			model.addAttribute("leftList", defaultList);
+			model.addAttribute("sidebarRoot", menusByCode.get(session.getAttribute("setUpprMenu")));
+			model.addAttribute("sidebarChildren", childrenByCode);
+			model.addAttribute("sidebarOpen", openMenus);
 			
 		} catch (Exception e) {
 			//
