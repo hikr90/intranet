@@ -52,7 +52,7 @@
 	</div>
 	<footer class="popup_footer">
 		<button type="button" class="btn_navy_thin btn_action action_compact" onclick="popConfirm('proj');">확인</button>
-		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="popClose('proj');">취소</button>
+		<button type="button" class="btn_outline btn_action action_compact" onclick="popClose('proj');">취소</button>
 	</footer>
 </div>
 </html>

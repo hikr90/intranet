@@ -51,6 +51,6 @@
 	</div>
 </div>
 <div class="role_detail_actions">
-	<button type="button" class="btn_navy_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
-	<button type="button" class="btn_gray_thin btn_action action_compact" onclick="delArea('tree_info');">취소</button>
+	<button type="button" class="btn_blue_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
+	<button type="button" class="btn_outline btn_action action_compact" onclick="delArea('tree_info');">취소</button>
 </div>

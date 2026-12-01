@@ -338,7 +338,7 @@
 										
 										<div class="srch_area float_right mt25">
                                             <button type="button" class="btn_navy btn_action" onclick="addTask(true);">추가</button>
-                                            <button type="button" class="btn_gray btn_action" onclick="initTask();">초기화</button>
+                                            <button type="button" class="btn_outline btn_action" onclick="initTask();">초기화</button>
 										</div>
 									</div>
 									

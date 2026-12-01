@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -77,7 +76,7 @@
 			str +=             "</ul>";
 			str +=         "</div>";
 			str +=     "</td>";
-			str +=     "<td class='table_cell'><button type='button' class='approval_remove'>삭제</button></td>";
+			str +=     "<td class='table_cell'><button type='button' class='btn_gray approval_remove'>삭제</button></td>";
 			str += "</tr>";
 			//
 			var row = $(str);

@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -13,7 +12,7 @@
 
 <div class="template_editor_heading">
     <h3 class="section_heading">양식 편집</h3>
-    <button type="button" class="btn_blue_thin btn_action action_compact" onclick="modProc(this.form);">수정</button>
+    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modProc(this.form);">수정</button>
 </div>
 
 <div class="mt0 form_panel template_fields">

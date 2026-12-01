@@ -152,7 +152,7 @@
 									</div><!-- End post_write -->
                                     <div class="btn_right btn_wrap">
                                         <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modProc(this.form);">수정완료</button>
-                                        <button type="button" class="btn_gray_thin btn_action action_compact" onclick="detCall();">취소</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="detCall();">취소</button>
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End content_area form_area -->

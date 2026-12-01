@@ -296,8 +296,8 @@
 								</div><!-- End post_write -->
 								
                                 <div class="btn_right btn_wrap">
-                                    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
-                                    <button type="button" class="btn_gray_thin btn_action action_compact" onclick="listCall();">취소</button>
+                                    <button type="button" class="btn_blue_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
+                                    <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
 								</div>
 							</div><!-- End post_wrap -->
 						</div><!-- End form_area -->

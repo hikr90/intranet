@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -16,6 +15,6 @@
 	</div>
 	<footer class="popup_footer">
 		<input type="button" class="btn_blue_thin btn_action action_compact" value="확인" onclick="opinConf('opin');">
-		<input type="button" class="btn_gray_thin btn_action action_compact" value="취소" onclick="popClose('opin');">
+		<input type="button" class="btn_outline btn_action action_compact" value="취소" onclick="popClose('opin');">
 	</footer>
 </div>

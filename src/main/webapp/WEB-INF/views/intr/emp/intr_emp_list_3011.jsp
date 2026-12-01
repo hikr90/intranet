@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
@@ -31,7 +30,7 @@
 				<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
 			
                 <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
-                <input type="button" class="btn_gray btn_action" value="초기화" onclick="initCall();">
+                <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 			</div>
 		</div>
 	</div>

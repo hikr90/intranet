@@ -127,7 +127,9 @@
 									<input type="hidden" id="hireCd" name="hireCd" value="${param.hireCd}">
 									<input type="hidden" id="hireNm" name="hireNm" value="${param.hireNm}">
 		
-                                    <h2 class="content_heading">사원 상세</h2>
+                                    <h2 class="content_heading document_heading">사원 상세
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                    </h2>
                                     <div class="form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label"><label>프로필</label></dt>
@@ -213,13 +215,10 @@
                                                     <button type="button" class="btn_navy_thin btn_action action_compact" onclick="resiProc(this.form);">복직 처리</button>
 												</c:when>
 												<c:otherwise>
-                                                    <button type="button" class="btn_gray_thin btn_action action_compact" onclick="modCall('${defaultInfo.empIdx}')">수정</button>
+                                                    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall('${defaultInfo.empIdx}')">수정</button>
                                                     <button type="button" class="btn_navy_thin btn_action action_compact" onclick="resiProc(this.form);">퇴사 처리</button>
 												</c:otherwise>
 											</c:choose>
-										</div>
-										<div class="float_left">
-                                            <button type="button" class="btn_blue_thin btn_action action_compact" onclick="listCall();">목록으로</button>
 										</div>
 									</div>
 		                        </div><!-- End post_wrap -->

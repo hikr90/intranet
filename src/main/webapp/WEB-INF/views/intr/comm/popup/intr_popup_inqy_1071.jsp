@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -69,7 +68,7 @@
 			str += 			"<input type='text' class='table_input' name='useRsn'>";
 			str += 		"</td>";
             str += 		"<td class='table_cell'>";
-			str += 			"<button type='button' class='entry_remove'>삭제</button>";
+			str += 			"<button type='button' class='btn_gray entry_remove'>삭제</button>";
 			str += 		"</td>";
 			str += "</tr>";
 			//

@@ -181,7 +181,7 @@
 
                                     <div class="btn_right btn_wrap">
                                         <button type="button" class="btn_navy_thin btn_action action_compact" onclick="updProc(this.form);">수정완료</button>
-                                        <button type="button" id="cancel" class="btn_gray_thin btn_action action_compact" onclick="location.href='${menuType eq '0' ? 'intrMainInqy1020.do' : 'intrMainInqy1030.do'}'">취소</button>
+                                        <button type="button" id="cancel" class="btn_outline btn_action action_compact" onclick="location.href='${menuType eq '0' ? 'intrMainInqy1020.do' : 'intrMainInqy1030.do'}'">취소</button>
 		                            </div>
 		                    	</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

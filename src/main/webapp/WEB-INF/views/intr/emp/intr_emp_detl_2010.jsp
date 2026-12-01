@@ -42,7 +42,9 @@
 									<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
 									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
 		
-                                    <h2 class="content_heading">사원 상세</h2>
+                                    <h2 class="content_heading document_heading">사원 상세
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                    </h2>
                                     <div class="form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label"><label>프로필</label></dt>
@@ -115,9 +117,6 @@
 	                                	</dl>    
 									</div>
 		                                
-	                                <div class="float_right">
-                                        <button type="button" class="btn_blue_thin btn_action action_compact" onclick="listCall();">목록으로</button>
-									</div>
 		                        </div><!-- End post_wrap -->
 							</div><!-- End content_area form_area -->
 						</div><!-- End sub_content -->

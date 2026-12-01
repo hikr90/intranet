@@ -265,9 +265,10 @@ input[type="radio"]:not(.radio_input) { appearance: none; flex-shrink: 0; cursor
 
 /* ========================================== Button ========================================== */
 .btn_action { height: 35px; line-height: 35px; border: 0; box-sizing: border-box; vertical-align: middle; width: 75px; color: #fff !important; font-size: 1.5rem; font-weight: 700; }
-.btn_blue, .btn_blue_thin { background-color: #214b97; }
-.btn_gray, .btn_gray_thin { background-color: #575757; }
-.btn_navy, .btn_navy_thin { background-color: #354257; }
+.btn_blue, .btn_blue_thin { background-color: #214b97; border: 1px solid #214b97; }
+.btn_gray, .btn_gray_thin { background-color: #575757; border: 1px solid #575757; }
+.btn_navy, .btn_navy_thin { background-color: #354257; border: 1px solid #354257; }
+.btn_action.btn_outline { border: 1px solid #d6d6d6; background-color: #fff; color: #727272 !important; }
 .btn_green_thin { background-color: #107c41; }
 .btn_wrap { overflow: hidden; text-align: center; }
 .btn_center { text-align: center; }

@@ -186,7 +186,7 @@ input.srch_cdt_date::placeholder { color: currentColor !important; opacity: 1; }
 .entry_editor .table_input { width: 100%; min-width: 0; box-sizing: border-box; }
 .entry_editor .entry_remove_col { width: 64px; }
 .entry_editor .entry_date_col { width: 155px; }
-.entry_editor .entry_remove { box-sizing: border-box; width: 46px; height: 28px; padding: 0; border: 1px solid #d6d6d6; background: #fff; color: #333; font: inherit; white-space: nowrap; cursor: pointer; }
+.entry_editor .entry_remove { box-sizing: border-box; width: 46px; height: 28px; padding: 0; color: #fff; font: inherit; white-space: nowrap; cursor: pointer; }
 .entry_identifier { text-align: center; }
 .entry_number { text-align: center; }
 
@@ -430,7 +430,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 #lineCon .approval_type .choice_options { left: 0; margin: 0; padding: 0; }
 #lineCon .approval_type .choice_item { line-height: 34px; }
 #lineCon .approval_type .choice_item:first-child { border-top: 0; }
-#lineCon .approval_remove { min-width: 62px; min-height: 35px; padding: 0 10px; border: 1px solid #d6d6d6; background: #fff; color: #333; font: inherit; cursor: pointer; }
+.approval_remove { min-width: 62px; min-height: 35px; padding: 0 10px; color: #fff; font: inherit; cursor: pointer; }
 .pop_area .approval_selection_list { border: 0; --list_body_height: 380px; }
 .organization_columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; height: var(--body_height); margin-top: 14px; }
 .organization_search { display: flex; align-items: center; gap: 4px; }

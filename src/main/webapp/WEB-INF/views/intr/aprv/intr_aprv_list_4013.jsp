@@ -38,7 +38,7 @@
 			str += "    			</ul>";
 			str += "  		</div>";
 			str += "		</td>";
-            str += "		<td class='table_cell'><div id='divArea' onclick=\"delCall(this);\"><a>삭제</a></div></td>";
+            str += "		<td class='table_cell'><button type='button' class='btn_gray approval_remove' onclick=\"delCall(this);\">삭제</button></td>";
 			str += "</tr>";
 			//
 			$(".aprvTbl").append(str);
@@ -130,7 +130,7 @@
 							</td>
                             <td class="table_cell">
 								<c:if test="${status.index ne 0}">
-									<div id='divArea' onclick="delCall(this);"><a>삭제</a></div>
+									<button type='button' class='btn_gray approval_remove' onclick="delCall(this);">삭제</button>
 								</c:if>
 							</td>
 						</tr>

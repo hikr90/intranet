@@ -94,7 +94,7 @@
 								<div class="post_wrap">
                                     <h2 class="content_heading">회의 상세
 		                       			<span class="float_right">
-                                            <button type="button" class="btn_blue_thin btn_action action_compact" onclick="listCall();">목록으로</button>
+                                            <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
 		                            	</span>
 		                            </h2>
                                     <div class="post_view form_panel form_document">

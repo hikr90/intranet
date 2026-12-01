@@ -1,5 +1,4 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -52,7 +51,7 @@
 	</div>
 	<footer class="popup_footer">
 		<button type="button" class="btn_navy_thin btn_action action_compact" onclick="popConfirm('emp');">확인</button>
-		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="popClose('emp');">취소</button>
+		<button type="button" class="btn_outline btn_action action_compact" onclick="popClose('emp');">취소</button>
 	</footer>
 </div>
 </html>

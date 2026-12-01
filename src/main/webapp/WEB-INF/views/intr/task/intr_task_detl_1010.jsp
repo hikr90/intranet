@@ -44,7 +44,7 @@
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading">업무일지 상세
-                                        <button type="button" class="btn_blue_thin float_right btn_action action_compact" onclick="listCall();">목록으로</button>
+                                        <button type="button" class="btn_outline float_right btn_action action_compact" onclick="listCall();">목록으로</button>
 		                            </h2>
 									<div id="taskWrap">
 										<!-- 업무 작성 -->
