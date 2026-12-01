@@ -5,25 +5,44 @@
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
 <script type="text/javascript">
+	var detailRequest;
+
 	$(document).ready(function() {
-		$(document).ready(function() {
-			// 첫번째 템플릿 클릭
-			$("#tempTree").find("ul li:first-child").find('.a_btn').trigger('click');
-		});
+		var picker = $("#templateList");
 		
-		// 선택 항목 음영 처리
-		$(document).on('click','.a_btn',function() {
-			//
-			$(".a_btn").each(function() {
-				$(this).removeClass('list_bg');
-			});
-			//
-			$(this).addClass('list_bg');
-		})
+		// 셀렉트박스 선택
+		picker.on("click", "#templateChoice", function() {
+			$(this).attr("aria-expanded", String($(this).attr("aria-expanded") !== "true"));
+		});
+		// 셀렉트박스 항목 선택
+		picker.on("click", ".template_option", function() {
+			detCall(this.value);
+			$("#templateChoice").trigger("focus");
+		});
+		// 셀렉트박스 외부 선택
+		$(document).on("click", function(event) {
+			if (!$(event.target).closest("#templateList .select_wrap").length) {
+				$("#templateChoice").attr("aria-expanded", "false");
+			}
+		});
+		// 첫 번째 양식 조회
+		detCall();
 	});
 
+	// 에디터 초기화
+	function clearEditor(message) {
+		if (detailRequest) {
+			detailRequest.abort();
+			detailRequest = null;
+		}
+		if (CKEDITOR.instances.editor) {
+			CKEDITOR.instances.editor.destroy(true);
+		}
+		$("#templateEditor").text(message);
+	}
+
 	// 기안문 양식 조회
-	function listCall(f){
+	function listCall(){
 		try {
 			//
 			var param = $("#form").serialize();
@@ -35,9 +54,9 @@
 	            dataType : 'html',
 	            success : function(data){
 	            	//
-	            	$(".tree_info").html("");
-	            	$(".tree").html(data);
-	            	setTree("tree_area");
+					var selectedCode = $("#tempCd").val();
+					$("#templateList").html(data);
+					detCall(selectedCode);
 	            },
 	            error : function(data){
 					alert("<spring:message code="PROC.ERROR"/>");
@@ -52,20 +71,40 @@
 	// 기안문 양식 상세보기
 	function detCall(tempCd){
 		try {
-			// 양식 코드 지정
-			$("#tempCd").val(tempCd);
+			//
+			var options = $("#templateOptions .template_option");
+			var selected = options.filter(function() {
+				return this.value === tempCd;
+			}).first();
+			//
+			if (!selected.length) selected = options.first();
+			if (!selected.length) {
+				clearEditor("표시할 양식이 없습니다.");
+				return;
+			}
+
+			// 선택 양식 세팅
+			$("#tempCd").val(selected.val());
+			options.removeAttr("aria-current");
+			selected.attr("aria-current", "true");
+			$("#templateChoice").text(selected.text().trim()).attr("aria-expanded", "false");
+			clearEditor("양식을 불러오는 중입니다.");
+			//
 			var param = $("#form").serialize();
 			//
-			$.ajax({
+			detailRequest = $.ajax({
 	    		type : 'post',
 	        	url : 'intrTempInqy1020.do',
 	            data : param,
 	            dataType : 'html',
 	            success : function(data){
-	            	    $(".tree_info").html(data);
+					$("#templateEditor").html(data);
 	            },
-	            error : function(data){
-					alert("<spring:message code="PROC.ERROR"/>");
+	            error : function(xhr, status){
+					if (status !== "abort") {
+						$("#templateEditor").text("양식을 불러오지 못했습니다.");
+						alert("<spring:message code="PROC.ERROR"/>");
+					}
 	            }
 	      	});
 			
@@ -77,13 +116,11 @@
 	// 기안문 양식 수정 처리
 	function modProc(f){
 		try {
+			CKEDITOR.instances.editor.updateElement();
 			// 유효성 검증
 			if(!requiredProc()){return;};
 			//
 			if(confirm("수정하시겠습니까?")){
-				//
-				var editCont = CKEDITOR.instances.editor.getData();
-				$("#editor").val(editCont);
 				//
 				var param = $("#form").serialize();
 				$.ajax({
@@ -92,11 +129,10 @@
 		            data : param,
 		            dataType : 'html',
 		            success : function(data){
-		            	    $(".tree_info").html(""); // 등록 화면 초기화
 		    				alert("<spring:message code="PROC.SUCCESS"/>");
 		    				
 		    				// 재 조회
-		            		$("#listCall").trigger("click");	
+							listCall();
 		            },
 		            error : function(data){
 						alert("<spring:message code="PROC.ERROR"/>");
@@ -125,39 +161,12 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="tempCd" name="tempCd" value="0">
-									<input type="button" id="listCall" class="hide" onclick="listCall(this.form);">
-								
-                                    <h2 class="content_heading">기안문 관리</h2>
-		                            <div class="srch_wrap">
-		                            	<div class="right_srch_area">
-											<!-- 제목 -->
-											<div class="srch_area">
-												<label class="srch_label">제목</label>		
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
-											
-                                                <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
-                                                <input type="button" class="btn_gray btn_action" value="초기화" onclick="initCall();">
-											</div>
+									<h2 class="content_heading">양식 관리</h2>
+									<div class="template_workspace">
+										<div id="templateList">
+											<jsp:include page="/WEB-INF/views/intr/temp/intr_temp_list_1011.jsp" />
 										</div>
-		                            </div>
-									
-									<div class="tree_wrap tree_workspace template_workspace">
-										<div id="tree_area" class="scroll_wrap tree_area tree_navigation mr20">
-											<div id="tempTree" class="tree">
-												<ul class="ul_1">
-												<c:forEach var="list" items="${defaultList}" varStatus="status">
-				           						   	<c:set var="spanIcon" 	value="icon_list"/> 
-		
-													<li class="tree_item li_1">
-													<span class="tree_icon ${spanIcon}"></span>
-													<a class="a_btn" id="${list.tempCd}" href="javascript:" onclick="detCall('${list.tempCd}');">${list.tempNm}</a>
-												</c:forEach>
-												</ul>
-											</div>
-										</div>
-										
-										<div class="tree_info tree_detail" id="tree_info"></div>
+										<section id="templateEditor"></section>
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End content_area form_area -->
