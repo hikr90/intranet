@@ -150,7 +150,7 @@
 												<!-- 수행일자 -->
 												<div class="srch_area">
 													<label class="srch_label">수행일자</label>
-													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="${param.srchDt}" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="${param.srchDt}" placeholder="연도-월-일" readonly="readonly" />
 												</div>
 												
 												<!-- 프로젝트명 -->

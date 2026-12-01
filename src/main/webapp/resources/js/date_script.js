@@ -24,6 +24,11 @@ function initDatepicker() {
         $(this).val(picker.startDate.format('YYYY-MM-DD'));
     });
 
+	// 달력 커스텀 처리
+    $('.srch_wrap .srch_cdt_date').each(function () {
+        styleCalendar($(this).data('daterangepicker'));
+    });
+
     // flatpickr (시간) 초기화
     flatpickr(".time_picker", { // id보다는 class 권장 (중복 방지)
         enableTime: true,
@@ -31,6 +36,40 @@ function initDatepicker() {
         dateFormat: "H:i",
         time_24hr: true
     });
+}
+
+// 달력 커스텀 처리
+function styleCalendar(picker) {
+    const container = picker.container.addClass('search_calendar');
+    const renderCalendar = picker.renderCalendar;
+    let showMonthControls = false;
+	//
+    container.on('click', '.search_calendar_month', function () {
+        showMonthControls = !showMonthControls;
+        $(this).attr('aria-expanded', String(showMonthControls))
+            .siblings('.search_calendar_month_controls').prop('hidden', !showMonthControls);
+    });
+	//
+    picker.element.on('hide.daterangepicker', function () {
+        showMonthControls = false;
+    });
+	//
+    picker.renderCalendar = function (side) {
+        const focusedField = $(document.activeElement).closest(container).length  ? $(document.activeElement).attr('aria-label') : null;
+        renderCalendar.call(this, side);
+        if (side !== 'left') return;
+		//
+        const header = container.find('.drp-calendar.left th.month');
+        const monthSelect = header.children('.monthselect').attr('aria-label', '월');
+        const yearSelect = header.children('.yearselect').attr('aria-label', '연도');
+        const month = this.leftCalendar.month;
+        const heading = $('<button type="button" class="search_calendar_month"></button>').text(month.year() + '년 ' + (month.month() + 1) + '월').attr('aria-expanded', String(showMonthControls));
+        const controls = $('<div class="search_calendar_month_controls"></div>').prop('hidden', !showMonthControls).append(yearSelect, monthSelect);
+		//            
+        header.prepend(heading, controls);
+        if (showMonthControls && focusedField === '연도') yearSelect.trigger('focus');
+        if (showMonthControls && focusedField === '월') monthSelect.trigger('focus');
+    };
 }
 
 // 월 (0 포함) 표현

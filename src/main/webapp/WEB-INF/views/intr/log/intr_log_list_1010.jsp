@@ -66,9 +66,9 @@
 												<!-- 요청일자 -->
 												<div class="srch_area">
 													<label class="srch_label">요청일자</label>
-													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${param.srchSdt}" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${param.srchSdt}" placeholder="연도-월-일" readonly="readonly" />
 													~
-													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${param.srchEdt}" readonly="readonly"/>
+													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${param.srchEdt}" placeholder="연도-월-일" readonly="readonly"/>
 												</div>
 												
 												<!-- 요청자 -->

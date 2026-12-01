@@ -332,7 +332,7 @@
 									<div class="srch_wrap">
 										<div class="srch_area">
 											<label class="srch_label">작성일자</label>
-											<input type="text" class="srch_cdt_date srchDt" id="srchDt" name="srchDt" value="${param.srchDt}" readonly="readonly" />
+											<input type="text" class="srch_cdt_date srchDt" id="srchDt" name="srchDt" value="${param.srchDt}" placeholder="연도-월-일" readonly="readonly" />
                                             <input type="button" id="srchBtn" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
 										</div>
 										
