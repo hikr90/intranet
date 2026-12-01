@@ -162,6 +162,8 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .data_table .table_header { padding: 14px 8px; vertical-align: middle; }
 .data_table .table_cell { text-align: center; }
 .data_table .table_header, .data_table .table_cell { line-height: 10px; }
+.post_table.data_table:not(.entry_editor .entry_table) > :is(thead, tbody, tfoot) > tr { height: 39px; }
+.post_table.data_table:not(.entry_editor .entry_table) > :is(thead, tbody, tfoot) > tr > :is(.table_header, .table_cell):has(.check_box, input[type="checkbox"]) { padding-block: 10px; }
 .table_cell._title { text-align: left; }
 .menu_tree .table_header { padding: 14px 8px; }
 
