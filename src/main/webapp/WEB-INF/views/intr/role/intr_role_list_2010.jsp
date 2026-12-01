@@ -20,7 +20,7 @@
 	});
 	
 	// 전체 체크 박스 갱신
-	function syncMenuSelection(panel) {
+	function syncMenu(panel) {
 		var menus = panel.find("tbody input[type=checkbox]");
 		var selected = menus.filter(":checked").length;
 		menus.each(function() {
@@ -34,7 +34,7 @@
 	$(document).on("change", "#menuArea .role_selection_heading input", function() {
 		var panel = $(this).closest(".role_members");
 		panel.find("tbody input[type=checkbox]").prop("checked", this.checked);
-		syncMenuSelection(panel);
+		syncMenu(panel);
 	});
 	
 	// 개별·하위 메뉴 선택 처리
@@ -59,7 +59,7 @@
 			});
 		}
 		// 전체 선택 갱신
-		syncMenuSelection(panel);
+		syncMenu(panel);
 	});
 
 	// 대메뉴명 클릭 시 체크 전환

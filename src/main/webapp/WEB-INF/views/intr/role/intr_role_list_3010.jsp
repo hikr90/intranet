@@ -35,7 +35,7 @@
 	});
 
 	// 패널별 전체 선택 상태
-	function syncRoleSelection(panel) {
+	function syncRole(panel) {
 		var users = panel.find("input.empIdx, input[id=roleEmpIdx]");
 		var selected = users.filter(":checked").length;
 		users.each(function() {
@@ -49,11 +49,11 @@
 		var panel = $(this).closest("#empInfo, .role_members");
 		panel.find("input.empIdx, input[id=roleEmpIdx]").prop("checked", this.checked);
 		//
-		syncRoleSelection(panel);
+		syncRole(panel);
 	});
 
 	$(document).on("change", "#empArea input.empIdx, #empArea input[id=roleEmpIdx]", function() {
-		syncRoleSelection($(this).closest("#empInfo, .role_members"));
+		syncRole($(this).closest("#empInfo, .role_members"));
 	});
 		
 	// 권한 조회

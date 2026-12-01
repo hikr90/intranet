@@ -58,8 +58,8 @@
 				
 			});
 			$("#menuInfo input[name=menuCd]").prop("checked", false);
-			syncMenuSelection($("#menuInfo .role_members"));
-			syncMenuSelection($("#roleInfo .role_members"));
+			syncMenu($("#menuInfo .role_members"));
+			syncMenu($("#roleInfo .role_members"));
 			
 		} catch (error) {
 	        console.error("[Error] 목록 이동 : ", error.message);
@@ -81,7 +81,7 @@
 			});
 			
 			// 권한 목록 체크 초기화
-			syncMenuSelection($("#roleInfo .role_members"));
+			syncMenu($("#roleInfo .role_members"));
 			
 		} catch (error) {
 	        console.error("[Error] 권한 목록 화면 상 제거 : ", error.message);

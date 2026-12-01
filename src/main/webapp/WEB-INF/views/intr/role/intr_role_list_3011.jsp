@@ -61,8 +61,8 @@
 
 			// 체크 해제
 			checkedEmployees.prop("checked", false);
-			syncRoleSelection($("#empInfo"));
-			syncRoleSelection($("#empTree .role_members"));
+			syncRole($("#empInfo"));
+			syncRole($("#empTree .role_members"));
 			
 		} catch (error) {
 	        console.error("[Error] 목록 이동 : ", error.message);
@@ -84,7 +84,7 @@
 			});
 			
 			// 권한 사용자 체크 초기화
-			syncRoleSelection($("#empTree .role_members"));
+			syncRole($("#empTree .role_members"));
 			
 		} catch (error) {
 	        console.error("[Error] 권한 목록 화면 상 제거 : ", error.message);
