@@ -7,7 +7,7 @@ $(function(){
 		//		
 		if($(targetUl).css("display") === "none") {
 			// 셀렉트박스 선택 값 표시
-			if ($(this).is(".srch_wrap .select_box")) {
+			if ($(this).is(".srch_wrap .select_box, .form_select .select_box")) {
 				const selectedLabel = $(this).text().trim();
 				targetUl.children(".choice_item").removeAttr("aria-current").filter(function () {
 					return $(this).text().trim() === selectedLabel;

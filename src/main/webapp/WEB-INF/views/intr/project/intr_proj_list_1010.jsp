@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -167,6 +168,8 @@
 										</div>
 									
 									<div class="post_table_wrap">
+										<c:set var="projectCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
+										<div class="list_cnt list_cnt_above">총 <span class="bold">${projectCount}</span>건</div>
 										<table class="post_table data_table">
 											<caption>프로젝트 목록 조회</caption>
 											<colgroup>
@@ -174,7 +177,6 @@
 												<col class="w10per">
 												<col class="w10per">
 												<col class="auto">
-												<col class="w20per">
 												<col class="w15per">
 												<col class="w15per">
 											</colgroup>
@@ -189,9 +191,8 @@
                                                     <th class="table_header" scope="col">유형</th>
                                                     <th class="table_header" scope="col">진행상태</th>
                                                     <th class="table_header" scope="col">프로젝트명</th>
+                                                    <th class="table_header" scope="col">기간</th>
                                                     <th class="table_header" scope="col">담당자</th>
-                                                    <th class="table_header" scope="col">시작일</th>
-                                                    <th class="table_header" scope="col">종료일</th>
 												</tr>
 											</thead>
 											<tbody>
@@ -208,30 +209,23 @@
                                                         <td class="_title table_cell">
 															<a class="show_view a_title" onclick="detCall('${list.projId}');">${list.projTitle}</a>
 														</td>
-                                                        <td class="table_cell">${list.orgNm} ${list.ownerNm} ${list.rankNm}</td>
                                                         <td class="table_cell">
 															<span class="date">
-																<fmt:parseDate value="${list.projSdt}" var="parseDt" pattern="yyyyMMdd"/>
-																<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-																
-																${formatDt}
+																<fmt:parseDate value="${list.projSdt}" var="projectStartDate" pattern="yyyyMMdd"/>
+																<fmt:parseDate value="${list.projEdt}" var="projectEndDate" pattern="yyyyMMdd"/>
+																<fmt:formatDate value="${projectStartDate}" pattern="yyyy-MM-dd"/>
+																<c:if test="${not empty projectStartDate and not empty projectEndDate}"> ~ </c:if>
+																<fmt:formatDate value="${projectEndDate}" pattern="yyyy-MM-dd"/>
 															</span>
 														</td>
-                                                        <td class="table_cell">
-															<span class="date">
-																<fmt:parseDate value="${list.projEdt}" var="parseDt" pattern="yyyyMMdd"/>
-																<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-																
-																${formatDt} 
-															</span>	
-														</td>
+                                                        <td class="table_cell">${list.orgNm} ${list.ownerNm} ${list.rankNm}</td>
 			                                        </tr>
 		                                        </c:forEach>
 		                                        
 		                                        <!-- 글이 없는 경우 -->
 		                                        <c:if test="${empty defaultList}">
 		                                            <tr>
-                                                        <td class="table_cell" align="center" colspan="7">
+                                                        <td class="table_cell" align="center" colspan="6">
 		                                              	      등록된 글이 없습니다.
 		                                                </td>
 		                                            </tr>
@@ -240,9 +234,8 @@
 										</table>
 									</div>
 									
-									<c:if test="${not empty defaultList}">
+									<c:if test="${projectCount gt Const.BLOCKLIST}">
 										<div class="paging_area">
-											<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
 											<ul class="paging">
 												<li class="">${pageMenu}</li>
 											</ul>

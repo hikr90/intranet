@@ -60,7 +60,9 @@
 								<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
 								
 								<div class="post_wrap">
-                                    <h2 class="content_heading">프로젝트 상세</h2>
+                                    <h2 class="content_heading document_heading">프로젝트 상세
+                                        <button type="button" class="btn_gray_thin btn_action action_compact" onclick="listCall();">목록으로</button>
+                                    </h2>
                                     <div class="post_view form_panel form_document">
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
@@ -99,7 +101,6 @@
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
                                             <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall();">수정</button>
-                                            <button type="button" class="btn_gray_thin btn_action action_compact" onclick="listCall();">목록으로</button>
 										</div>
 									</div>
 								</div><!-- End post_wrap -->

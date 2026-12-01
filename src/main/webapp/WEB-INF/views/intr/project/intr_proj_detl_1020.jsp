@@ -157,7 +157,7 @@
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label">프로젝트 유형 <span class="required_mark">*</span></dt>
-                                        <dd class="form_value form_pair">
+                                        <dd class="form_value form_pair form_select">
                                             <div class="select_wrap">
                                                 <div id="prjtList" class="sList select_box choice_value">${prjtList[1].codeNm}</div>
                                                 <input type="hidden" name="projtypeCd" value="${prjtList[1].codeCd}">
@@ -180,7 +180,7 @@
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label">진행상태 <span class="required_mark">*</span></dt>
-                                        <dd class="form_value form_pair">
+                                        <dd class="form_value form_pair form_select">
                                         	<div class="select_wrap">
 												<div id="statList" class="sList select_box choice_value">${statList[1].codeNm}</div>
 												<input type="hidden" id="statusCd" name="statusCd" value="${statList[1].codeCd}">
