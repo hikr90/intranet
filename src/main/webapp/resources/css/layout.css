@@ -342,11 +342,20 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .dashboard_date { float: inline-end; }
 .meeting_agenda { width: 100%; height: 360px; }
 .meeting_empty { margin-right: 15px; line-height: 30px; }
-.employee_statistics { height: clamp(200px, calc(100vh - 420px), 550px); overflow: auto; }
+
+/* ========================================== Statistics ========================================== */
+.statistics_list_meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
+.statistics_unit { color: #53647c; font-size: 1.3rem; }
+
+.employee_statistics { max-height: clamp(200px, calc(100vh - 420px), 550px); overflow: auto; }
+.employee_statistics .data_table { min-width: 880px; font-variant-numeric: tabular-nums; }
+.employee_statistics .statistics_department { width: 125px; }
+.employee_statistics .statistics_total { width: 95px; }
+.employee_statistics .table_header, .employee_statistics .table_cell { padding-inline: 4px; }
+.employee_statistics tbody .table_cell.bold, .employee_statistics tfoot .table_cell { background-color: #f3f6f8; }
 
 .meeting_agenda .meeting_agenda_item { margin-right: 20px; line-height: 30px; border-bottom: 2px solid #f6f6f6; }
 .meeting_agenda_card { border: 2px solid #f6f6f6; }
-
 
 /* ========================================== File ========================================== */
 .upload_label { display: inline-block; color: #fff; font-size: inherit; line-height: normal; text-align: center; cursor: pointer; background-color: #214b97; }

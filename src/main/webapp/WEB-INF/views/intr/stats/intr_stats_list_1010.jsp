@@ -2,6 +2,7 @@
 
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
+<%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
@@ -80,26 +81,40 @@
 											</div>
 		                                </div>
 									</div>
+									<div class="statistics_list_meta">
+										<div class="list_cnt list_cnt_above">총 <span class="bold">${fn:length(orgList)}</span>건</div>
+										<span id="statisticsUnit" class="statistics_unit">
+											<c:choose>
+												<c:when test="${param.srchHireNm eq 'Y'}">입사 · 명</c:when>
+												<c:when test="${param.srchHireNm eq 'N'}">퇴사 · 명</c:when>
+												<c:otherwise>입사 / 퇴사 · 명</c:otherwise>
+											</c:choose>
+										</span>
+									</div>
 									<div class="post_table_wrap scroll_wrap employee_statistics">
-										<table class="post_table data_table">
+										<table class="post_table data_table" aria-describedby="statisticsUnit">
 										    <caption>입·퇴사 현황 목록</caption>
 										    <colgroup>
-										        <col class="w30per">
-										        <c:forEach var="col" begin="1" end="12">
-										            <col class="w15per">
+										        <col class="statistics_department">
+										        <c:forEach var="ym" items="${ymList}">
+										            <col>
 										        </c:forEach>
-										        <col class="w15per"> </colgroup>
+										        <col class="statistics_total">
+										    </colgroup>
 										    <thead>
 										        <!-- 연도 + 합계 (부서) -->
 										        <tr>
-                                                    <th class="table_header">부서</th>
+                                                    <th class="table_header" scope="col">부서</th>
 										            <c:forEach var="ym" items="${ymList}">
-                                                        <th class="table_header">${ym.yearNm}</th>
+                                                        <th class="table_header" scope="col">${ym.yearNm}</th>
 										            </c:forEach>
-                                                    <th class="bg_total table_header">합계 (부서)</th>
+                                                    <th class="table_header" scope="col">부서 합계</th>
 										        </tr>
 										    </thead>
 										    <tbody>
+										        <c:if test="${empty orgList}">
+										            <tr><td class="table_cell" colspan="${fn:length(ymList) + 2}">검색 결과가 없습니다.</td></tr>
+										        </c:if>
 										        <c:forEach var="org" items="${orgList}">
 										            <tr>
                                                         <td class="table_cell">${org.orgNm}</td>
@@ -135,7 +150,7 @@
 										    
 										    <tfoot>
 										        <tr>
-                                                    <td class="bg_total table_total_label table_cell">합계 (월)</td>
+                                                    <th class="table_total_label table_cell" scope="row">월 합계</th>
 										            <c:forEach var="ym" items="${ymList}">
 										                <%-- 합계(월) --%>
 										                <c:set var="colKey" value="전체 합계_${ym.yearMm}" />
