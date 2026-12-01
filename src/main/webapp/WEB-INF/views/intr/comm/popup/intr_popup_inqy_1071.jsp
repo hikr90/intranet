@@ -99,7 +99,9 @@
 					    timePickerSeconds: false,                 					// 초 표시 여부
 					    singleDatePicker: true	                 						// 캘린더 한가지만 사용 여부
 			});
-			
+			// 달력 커스텀 처리
+			styleCalendar(dateInput.data('daterangepicker'));
+
 			// 입력 포맷
 			dateInput.on('apply.daterangepicker', function(ev, picker) {
 				$(this).val(picker.startDate.format('YYYY-MM-DD'));
@@ -221,7 +223,7 @@
 		<table class="post_table data_table entry_table corpTbl">
 			<caption>정산내역 등록 목록</caption>
 			<colgroup>
-				<col class="w15per">
+				<col class="entry_date_col">
 				<col class="w25per">
 				<col class="w20per">
 				<col>

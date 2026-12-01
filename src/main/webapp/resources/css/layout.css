@@ -129,8 +129,8 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .srch_area { display: inline-block; vertical-align: middle; margin: 0 6px 15px 0; }
 .srch_wrap .right_srch_area > .float_right { display: inline-block; float: none !important; vertical-align: middle; }
 .srch_wrap .srch_area:has(> .srch_cdt_text + .btn_action, > .srch_cdt_date + .btn_action) { white-space: nowrap; }
-.srch_wrap .srch_cdt_date { width: 142px !important; padding-right: 32px; background: #fff url("../images/icon/icon_calender.png") no-repeat right 10px center / 16px 16px; cursor: pointer; }
-.srch_wrap .srch_cdt_date::placeholder { color: #64738d !important; opacity: 1; }
+input.srch_cdt_date { width: 142px !important; max-width: 100%; padding-right: 32px; background: #fff url("../images/icon/icon_calender.png") no-repeat right 10px center / 16px 16px; cursor: pointer; }
+input.srch_cdt_date::placeholder { color: currentColor !important; opacity: 1; }
 .daterangepicker.search_calendar { border: 1px solid #d7dce3; border-radius: 0; box-shadow: 0 4px 12px #26375326; }
 .daterangepicker.search_calendar::before, .daterangepicker.search_calendar::after { display: none; }
 .daterangepicker.search_calendar .calendar-table { border-radius: 0; padding: 0 4px; }
@@ -183,6 +183,7 @@ details[open] > summary.sidebar_entry::after { content: "▾"; }
 .entry_editor .entry_table tbody > tr:last-child > .table_cell { border-bottom: 0; }
 .entry_editor .table_input { width: 100%; min-width: 0; box-sizing: border-box; }
 .entry_editor .entry_remove_col { width: 64px; }
+.entry_editor .entry_date_col { width: 155px; }
 .entry_editor .entry_remove { box-sizing: border-box; width: 46px; height: 28px; padding: 0; border: 1px solid #d6d6d6; background: #fff; color: #333; font: inherit; white-space: nowrap; cursor: pointer; }
 .entry_identifier { text-align: center; }
 .entry_number { text-align: center; }

@@ -25,7 +25,7 @@ function initDatepicker() {
     });
 
 	// 달력 커스텀 처리
-    $('.srch_wrap .srch_cdt_date').each(function () {
+    $('.srch_cdt_date').each(function () {
         styleCalendar($(this).data('daterangepicker'));
     });
 
@@ -40,6 +40,7 @@ function initDatepicker() {
 
 // 달력 커스텀 처리
 function styleCalendar(picker) {
+    picker.element.attr('placeholder', '연도-월-일');
     const container = picker.container.addClass('search_calendar');
     const renderCalendar = picker.renderCalendar;
     let showMonthControls = false;
