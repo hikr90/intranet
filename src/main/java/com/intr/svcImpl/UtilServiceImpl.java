@@ -131,7 +131,6 @@ public class UtilServiceImpl implements UtilService{
 		Integer blockList = Integer.valueOf(String.valueOf(paramMap.get("blockList")));
 		Integer blockPage = Integer.valueOf(String.valueOf(paramMap.get("blockPage")));
 		//
-		boolean isPrevPage,isNextPage;
 		StringBuffer sb; 
 		//
 		int totalPage,	/* 전체 페이지수 */
@@ -139,7 +138,6 @@ public class UtilServiceImpl implements UtilService{
             endPage;		/* 마지막 페이지 번호 */
 		
 		// 전체 페이지 수
-		isPrevPage=isNextPage=false;
 		totalPage = (int)(listCnt/blockList);
 		if(listCnt%blockList!=0)totalPage++;
 		
@@ -151,8 +149,6 @@ public class UtilServiceImpl implements UtilService{
 		endPage = startPage + blockPage - 1; 
 		// 
 		if(endPage > totalPage)endPage = totalPage; // 마지막 페이지 수가 전체 페이지 수보다 크면 마지막 페이지 값을 변경
-		if(endPage < totalPage)isNextPage = true; // 마지막 페이지가 전체 페이지보다 작을 경우 다음 페이징이 적용할 수 있도록 변수 값 설정
-		if(startPage > 1)isPrevPage = true; // 시작 페이지의 값이 1보다 작으면 이전 페이지 적용
 		
 		// HTML 코드 작성
 		sb = new StringBuffer();
@@ -160,13 +156,13 @@ public class UtilServiceImpl implements UtilService{
 		//--------------------------------------------------------------------------------------------
 		// < (이전) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
-		if(isPrevPage){
+		if(nowPage > 1){
 			sb.append("<a class=\"pageBtn _prev\" href='"+pageUrl+"&page=");
-			sb.append( startPage-1 );
+			sb.append(nowPage - 1);
 			sb.append("'>이전 페이지로 이동</a>");
 		} else {
 			// < (클릭이 되지 않음)
-			sb.append("<a class=\"pageBtn _first\" href=\"#none\">이전 페이지로 이동</a>");
+			sb.append("<a class=\"pageBtn _first\">이전 페이지로 이동</a>");
 		}
 		//--------------------------------------------------------------------------------------------
 		// 페이지 목록 출력
@@ -194,12 +190,12 @@ public class UtilServiceImpl implements UtilService{
 		//--------------------------------------------------------------------------------------------
 		// > (다음) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
-		if(isNextPage){
+		if(nowPage < totalPage){
 			sb.append("<a class=\"pageBtn _next\" href='"+pageUrl+"&page=");
-			sb.append(endPage + 1);
+			sb.append(nowPage + 1);
 			sb.append("'>다음 페이지로 이동</a>"); // 클릭이 되는 화살표
 		} else {
-			sb.append("<a class=\"pageBtn _last\" href=\"#none\">다음 페이지로 이동</a>"); // 클릭이 안되는 화살표
+			sb.append("<a class=\"pageBtn _last\">다음 페이지로 이동</a>"); // 클릭이 안되는 화살표
 		}
 		//
 		return sb.toString();

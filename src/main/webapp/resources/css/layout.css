@@ -498,16 +498,15 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 /* ========================================== Paging ========================================== */
 .paging { display: inline-block; }
 .paging_area { overflow: hidden; min-height: 36px; text-align: center; vertical-align: middle; padding-right: 100px; }
-.paging_area a.pageBtn { overflow: hidden; display: inline-block; vertical-align: middle; text-indent: -5000px; background-image: url("../images/icon/icon_paging_arrow.png"); background-position: 13px 13px; background-repeat: no-repeat; }
-.paging_area a.pageBtn, .paging_area ul.paging > li > a { color: #666; width: 39px; height: 36px; border: 1px solid #bfbfbf; background-color: #fff;  box-sizing: border-box; }
-.paging_area a.pageBtn._first { background-position: -28px 12px; position:relative; top:9px; }
-.paging_area a.pageBtn._prev { background-position: -28px 12px; position:relative; top:9px; color: #214b97; border-color: #214b97; vertical-align:middle; }
-.paging_area a.pageBtn._next { -webkit-transform: rotate(180deg); transform: rotate(180deg); background-position: -28px 12px; color: #214b97; border-color: #214b97; vertical-align:middle; }
-.paging_area a.pageBtn._last { -webkit-transform: rotate(180deg); transform: rotate(180deg); background-position: -28px 12px; }
-.paging_area ul.paging { display: inline-block; vertical-align: middle; margin: 0 10px; }
-.paging_area ul.paging > li { display: inline-block; vertical-align:middle; margin:10px;}
-.paging_area ul.paging > li > a { display: block; font-size: 1.5rem; font-weight: 700; padding-top: 10px;}
-.paging_area ul.paging > li._active a { color: #214b97; border-color: #214b97; vertical-align:middle; }
+.paging_area a.pageBtn { overflow: hidden; display: inline-block; vertical-align: middle; text-indent: -5000px; background-image: url("../images/icon/icon_paging_arrow.png"); background-position: -32px 8px; background-repeat: no-repeat; }
+.paging_area a.pageBtn, .paging_area ul.paging > li > a { color: #666; width: 30px; height: 28px; border: 1px solid #bfbfbf; border-radius: 0; background-color: #fff; box-sizing: border-box; }
+.paging_area a.pageBtn._next, .paging_area a.pageBtn._last { transform: rotate(180deg); }
+.paging_area a.pageBtn:not([href]) { opacity: .45; cursor: default; }
+.paging_area ul.paging { display: inline-block; vertical-align: middle; margin: 10px 0; font-size: 0; line-height: 0; }
+.paging_area ul.paging > li { display: inline-block; vertical-align: middle; }
+.paging_area ul.paging > li, .paging_area ul.paging > a.pageBtn { margin-inline: 3px; }
+.paging_area ul.paging > li > a { display: block; font-size: 1.5rem; font-weight: 700; line-height: 26px; }
+.paging_area ul.paging > li._active a { color: #fff; border-color: #214b97; background-color: #214b97; vertical-align: middle; }
 
 
 /* ========================================== Tree ========================================== */
@@ -688,6 +687,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 
 .title { color: #214b97 !important; }
 .ellipsis { width: 350px; display: inline-block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.table_cell.cell_ellipsis { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 
 /* ========================================== Search ========================================== */
 .srch_cdt_date,
