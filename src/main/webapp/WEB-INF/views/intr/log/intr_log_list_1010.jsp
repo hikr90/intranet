@@ -90,11 +90,11 @@
 											<table class="post_table data_table">
 												<caption>로그 목록 조회</caption>
 												<colgroup>
+													<col class="w40per">
+													<col class="w15per">
 													<col class="w10per">
-													<col class="w20per">
-													<col class="w15per">
-													<col class="w15per">
-													<col class="w15per">
+													<col class="w10per">
+													<col class="w10per">
 													<col class="w15per">
 												</colgroup>
 												<thead>
@@ -110,8 +110,8 @@
 												<tbody>
 			                                       <c:forEach var="list" items="${defaultList}" varStatus="status"> 
 													<tr>
-														<td class="table_cell">
-															<a class="show_view a_title" onclick="popCall('${list.logId}');">${list.logMsg}</a>
+														<td class="_title table_cell cell_ellipsis">
+															<a class="show_view a_title" onclick="popCall('${list.logId}');"><c:out value="${list.logMsg}" /></a>
 														</td>
 														<td class="table_cell">${list.requestUri}</td>
 														<td class="table_cell">${list.ipAddress}</td>
