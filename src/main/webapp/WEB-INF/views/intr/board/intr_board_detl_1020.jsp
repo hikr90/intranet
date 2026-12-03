@@ -6,9 +6,14 @@
 
 <head>
 	<script type="text/javascript">
+		$(function() {
+			CKEDITOR.replace("brdCont", { height: 320 });
+		});
+
 		// 공지사항 등록 처리
 		function regProc(f){
 			try {
+				if (CKEDITOR.instances.brdCont) CKEDITOR.instances.brdCont.updateElement();
 	  			// 유효성 검증
 				if(!requiredProc()){return;};
 				
@@ -121,7 +126,7 @@
                                         <dd class="form_value">${empVO.empNm} ${empVO.rankNm}</dd>
 									</dl>
                                     <dl class="form_row">
-                                        <dt class="form_label"><label for="post_text">내용 <span class="required_mark">*</span></label></dt>
+                                        <dt class="form_label"><label for="brdCont">내용 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
                                             <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y"></textarea>
 										</dd>
@@ -130,7 +135,7 @@
                                         <dt class="form_label">첨부 파일</dt>
                                         <dd class="form_value">
                                             <div class="file_box form_upload">
-                                                <label class="upload_label" for="fileUpd">업로드</label>
+                                                <label class="upload_label btn_action btn_outline" for="fileUpd">업로드</label>
 												<h4 class="file_text">업로드할 파일을 선택해주세요.</h4>
                                                 <input type="file" id="fileUpd" name="fileUpd" class="btn_blue btn_action upload_input" multiple="multiple">
 											</div>
@@ -142,7 +147,7 @@
 											<div class="file_wrap">
 												<!-- 파일 목록 -->
 												<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
-													<c:param name="fileNm"></c:param>
+													<c:param name="attachmentEditable" value="true" />
 												</c:import>
 											</div>
 										</dd>

@@ -84,7 +84,7 @@ public class BoardServiceImpl implements BoardService{
 	}
 
 	// 공지사항 상세화면 조회
-	public void boardInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public void boardInqyService1020(Model model, HashMap<String, Object> paramMap, boolean isCount) throws Exception {
 		//
 		HashMap<String, Object> defaultInfo = null;
 		List<HashMap<String, Object>> defaultList = null;
@@ -105,12 +105,12 @@ public class BoardServiceImpl implements BoardService{
 			//--------------------------------------------------------------------------------------------
 			// 조회수 처리
 			//--------------------------------------------------------------------------------------------
-			HttpSession session = request.getSession();
-			String readHit = (String)session.getAttribute("readHit");
-			//
-			if(readHit==null) {
-				boardDao.boardProcDao1050(paramMap);
-				session.setAttribute("readHit", "hit");
+			if (isCount) {
+				HttpSession session = request.getSession();
+				if (session.getAttribute("readHit") == null) {
+					boardDao.boardProcDao1050(paramMap);
+					session.setAttribute("readHit", "hit");
+				}
 			}
 
 		} catch (Exception e) {

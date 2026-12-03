@@ -83,7 +83,7 @@
 															<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
 															<c:forEach var="list" items="${fileList}" varStatus="status">
 																<li class="fileLi${status.index}">
-																	<img src='resources/images/icon/icon_file.png' width="20" height="20" />
+																	<img src='resources/images/icon/icon_attach.png' width="20" height="20" />
 																	<a href="javascript:#" onclick="fileProc('${list.fileId}', '${list.fileSno}');">${list.fileNm}&nbsp;</a>
 																</li>
 															</c:forEach>

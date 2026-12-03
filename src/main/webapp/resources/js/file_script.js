@@ -3,30 +3,43 @@ var tempList = new Array();
 $(function() {
 	/* ================== file ================== */
 	// 업로드
-	$("#fileUpd").on('change', function() {
-		// 파일, 화면 내 파일 추가
-		var thisFiles = this.files; 
-		var fileStr = "";
+	$("#fileUpd[multiple]").on("change", function() {
+		var list = $("#fileUl.attachment_list");
+		var html = "";
+		if (!list.length) return;
 		
-		// 다중 파일 처리 
-		for(var i=0;i<thisFiles.length;i++){
-			// 임시 목록 추가
-			tempList.push(thisFiles[i]);
-			
-			// 전체 파일 목록 기준 인덱스
-			var fileIdx = tempList.length - 1;
-			
-			// 화면 내 파일 추가
-			fileStr += "<li id='fileLi" + fileIdx + "'>";
-		    fileStr += "    <input type='hidden' id='fileId" + fileIdx + "' name='insert" + fileIdx + "' />";
-		    fileStr += "    <img src='resources/images/icon/icon_file.png' width='20' height='20' />";
-		    fileStr += "    <a href='javascript:void(0);' onclick=\"fileDel('insert', '" + fileIdx + "');\"><span>" + thisFiles[i].name + "</span></a>";
-		    fileStr += "</li>";
-		}		
-		
-		// 추가 후 초기화 
-		$("#fileUl").append(fileStr);
-		fileStr = "";
+		// 파일 목록 생성
+		Array.from(this.files).forEach(function(file) {
+			var index = tempList.push(file) - 1;
+			var fileName = file.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+			//				
+			html += '<li class="attachment_row" data-file-index="' + index + '">';
+			html += '<img class="attachment_icon" src="resources/images/icon/icon_attach.png" alt="">';
+			html += '<span class="attachment_name" title="' + fileName + '">' + fileName + '</span>';
+			html += '<button type="button" class="attachment_remove" title="첨부파일 삭제">&times;</button>';
+			html += '</li>';
+		});
+		//
+		list.append(html);
+		this.value = "";
+	});
+
+	// 단일 파일 저장
+	$("#fileUpd:not([multiple])").on("change", function() {
+		tempList = Array.from(this.files);
+	});
+
+	// 파일 삭제 처리
+	$("#fileUl.attachment_list").on("click", ".attachment_remove", function() {
+		var row = $(this).closest(".attachment_row");
+		var index = row.attr("data-file-index");
+		if (index !== undefined) {
+			tempList[Number(index)] = null;
+		} else {
+			var marker = row.children("input[data-delete-name]");
+			marker.attr("name", marker.attr("data-delete-name")).insertAfter(row.parent());
+		}
+		row.remove();
 	});
 
 	/* ================== profile ================== */
@@ -78,35 +91,6 @@ $(function() {
 });
  
 
-// 첨부파일 삭제
-function fileDel(status, idx) {
-    try {
-        // 대상
-        var fileId = $("#fileId" + idx);
-        var fileLi = $("#fileLi" + idx);
-
-        // 현재 상태
-        var name = fileId.attr("name");
-        var currentStatus = name.indexOf("none") > -1 ? "none" : status;
-
-        // 상태 변경
-        var nextStatus = currentStatus === "none" ? status : "none";
-
-        // name 변경
-        fileId.attr("name", name.replace(currentStatus, nextStatus));
-
-        // 화면 처리
-        fileLi.find("span").css(
-            "text-decoration",
-            nextStatus === "none" ? "line-through" : ""
-        );
-
-    } catch (error) {
-        console.error("[Error] 첨부파일 삭제 : ", error.message);
-    }
-}
-
-
 // 폼 데이터 생성
 function setFormData(){
 	//
@@ -116,9 +100,11 @@ function setFormData(){
 		//
 		fileList = new FormData(document.getElementById("form"));
 		//
-		for(var i=0;i<tempList.length;i++){
-			fileList.append("fileList", tempList[i]);
-		}
+		var isAttachment = $("#fileUpd[multiple]").length > 0;
+		tempList.filter(Boolean).forEach(function(file, index) {
+			if (isAttachment) fileList.append("insert" + index, "");
+			fileList.append("fileList", file);
+		});
 		
 	} catch (error) {
         console.error("[Error] 폼 데이터 생성 : ", error.message);

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -142,15 +143,17 @@
 										</div>
 										
 										<div class="post_table_wrap">
+											<c:set var="noticeCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
+											<div class="list_cnt list_cnt_above">총 <span class="bold">${noticeCount}</span>건</div>
 											<table class="post_table data_table">
 												<caption>공지사항 목록 조회</caption>
 												<colgroup>
 													<col class="w5per">
 													<col class="auto">
-													<col class="w15per">
-													<col class="w15per">
-													<col class="w15per">
 													<col class="w5per">
+													<col class="w15per">
+													<col class="w15per">
+													<col class="w15per">
 													<col class="w5per">
 												</colgroup>
 												<thead>
@@ -162,11 +165,11 @@
 															</span>
 														</th>
                                                         <th class="table_header" scope="col">제목</th>
+                                                        <th class="table_header" scope="col">사용여부</th>
                                                         <th class="table_header" scope="col">부서</th>
                                                         <th class="table_header" scope="col">작성자</th>
                                                         <th class="table_header" scope="col">작성일자</th>
                                                         <th class="table_header" scope="col">조회수</th>
-                                                        <th class="table_header" scope="col">사용여부</th>
 													</tr>
 												</thead>
 												<tbody>
@@ -179,11 +182,12 @@
 															</span>
 														</td>
                                                         <td class="_title table_cell">
-															<a class="show_view a_title" onclick="detCall('${list.brdId}');">${list.brdTitle}</a>
 															<c:if test="${list.fileYn eq 'Y'}">
-																<img id="fileImg" src='resources/images/icon/icon_file.png' width="15" height="15" />
+																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
 															</c:if>
+															<a class="show_view a_title" onclick="detCall('${list.brdId}');">${list.brdTitle}</a>
 														</td>
+                                                        <td class="table_cell">${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}</td>
                                                         <td class="table_cell">${list.orgNm}</td>
                                                         <td class="table_cell">${list.empNm} ${list.rankNm}</td>
                                                         <td class="table_cell">
@@ -194,7 +198,6 @@
 															</span>	
 														</td>
                                                         <td class="table_cell">${list.readHit}</td>
-                                                        <td class="table_cell">${list.useYn}</td>
 			                                        </tr>
 			                                        </c:forEach>
 			                                        
@@ -209,9 +212,8 @@
 												</tbody>
 											</table>
 											
-											<c:if test="${not empty defaultList}">
+											<c:if test="${noticeCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
-													<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
 													<ul class="paging">
 														<li class="">${pageMenu}</li>
 													</ul>

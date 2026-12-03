@@ -98,13 +98,13 @@
 												<tr>
                                                     <td class="table_cell">${list.num}</td>
                                                     <td class="_title table_cell">
+														<c:if test="${list.fileYn eq 'Y'}">
+															<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
+														</c:if>
 														<a class="show_view a_title" onclick="detCall('${list.brdId}');">
 															<script>document.write(isNew('${list.regDt}'))</script>
 															${list.brdTitle}
 														</a>
-														<c:if test="${list.fileYn eq 'Y'}">
-															<img id="fileImg" src='resources/images/icon/icon_file.png' width="15" height="15" />
-														</c:if>
 													</td>
                                                     <td class="table_cell">${list.orgNm}</td>
                                                     <td class="table_cell">${list.empNm} ${list.rankNm}</td>

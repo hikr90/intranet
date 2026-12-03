@@ -65,6 +65,16 @@
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
                                             <dd class="form_value">${defaultInfo.brdTitle}</dd>
+                                            <dt class="form_label">사용여부</dt>
+                                            <dd class="form_value">${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}</dd>
+										</dl>
+                                        <dl class="post_info form_row">
+                                            <dt class="form_label">부서</dt>
+                                            <dd class="form_value">${defaultInfo.orgNm}</dd>
+                                            <dt class="form_label">작성자</dt>
+                                            <dd class="form_value">${defaultInfo.empNm}</dd>
+										</dl>
+                                        <dl class="form_row">
                                             <dt class="form_label">작성일</dt>
                                             <dd class="form_value">
 												<span class="date">
@@ -74,31 +84,21 @@
 												</span>	
 											</dd>
 										</dl>
-                                        <dl class="post_info form_row">
-                                            <dt class="form_label">부서</dt>
-                                            <dd class="form_value">${defaultInfo.orgNm}</dd>
-                                            <dt class="form_label">작성자</dt>
-                                            <dd class="form_value">${defaultInfo.empNm}</dd>
-										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">내용</dt>
-                                            <dd class="post_text form_value form_content">
-												<pre>${defaultInfo.brdCont}</pre>
+                                            <dd class="post_text form_value form_content notice_content">
+												<div class="notice_body">${defaultInfo.brdCont}</div>
 											</dd>
 										</dl>
                                         <dl class="post_file form_row">
                                             <dt class="form_label">첨부파일</dt>
                                             <dd class="post_file form_value form_attachments">
 												<div class="file_wrap">
-													<ul id="fileUl">
-														<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
-														<c:forEach var="list" items="${fileList}" varStatus="status">
-															<li class="${status.index != 0 ? 'nbsp' : ''}">
-																<img src='resources/images/icon/icon_file.png' width="15" height="15"/>
-																<a href="#" onclick="fileProc('${list.fileId}', '${list.fileSno}');">${list.fileNm}</a>
-															</li>
-														</c:forEach>
-													</ul>
+													<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
+													<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
+														<c:param name="attachmentDownload" value="true" />
+													</c:import>
+													<c:if test="${empty fileList}">첨부파일이 없습니다.</c:if>
 												</div>
 											</dd>
 										</dl>

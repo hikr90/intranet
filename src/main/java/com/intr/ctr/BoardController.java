@@ -83,7 +83,7 @@ public class BoardController {
 			//--------------------------------------------------------------------------------------------
 			// 공지사항 상세화면 조회
 			//--------------------------------------------------------------------------------------------
-			boardService.boardInqyService1020(model, paramMap);
+			boardService.boardInqyService1020(model, paramMap, false);
 			
 		} catch (Exception e) {
 			//
@@ -107,7 +107,7 @@ public class BoardController {
 			//--------------------------------------------------------------------------------------------
 			// 공지사항 상세화면 조회
 			//--------------------------------------------------------------------------------------------
-			boardService.boardInqyService1020(model, paramMap);
+			boardService.boardInqyService1020(model, paramMap, false);
 			
 		} catch (Exception e) {
 			//
@@ -155,7 +155,7 @@ public class BoardController {
 			//--------------------------------------------------------------------------------------------
 			// 공지사항 상세화면 조회
 			//--------------------------------------------------------------------------------------------
-			boardService.boardInqyService1020(model, paramMap);
+			boardService.boardInqyService1020(model, paramMap, true);
 			
 		} catch (Exception e) {
 			//
