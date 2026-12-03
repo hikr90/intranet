@@ -122,7 +122,7 @@
                                             <dt class="form_label">파일 첨부</dt>
                                             <dd class="form_value">
                                                 <div class="file_box form_upload">
-                                                    <label class="upload_label" for="fileUpd">업로드</label>
+                                                    <label class="upload_label btn_action btn_outline" for="fileUpd">업로드</label>
 													<h4 class="file_text">업로드할 파일을 선택해주세요.</h4>
                                                     <input type="file" id="fileUpd" name="fileUpd" class="btn_blue btn_action upload_input" multiple="multiple">
 												</div>
@@ -134,7 +134,7 @@
 												<div class="file_wrap">
 													<!-- 파일 목록 -->
 													<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
-														<c:param name="fileNm"></c:param>
+														<c:param name="attachmentEditable" value="true" />
 													</c:import>
 												</div>
 											</dd>

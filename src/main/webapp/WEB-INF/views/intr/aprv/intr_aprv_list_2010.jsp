@@ -135,13 +135,13 @@
                                                         <td class="table_cell">${list.tempNm}</td>
                                                         <td class="table_cell">${list.aprvstepNm}</td>
                                                         <td class="_title table_cell">
+															<c:if test="${list.fileYn eq 'Y'}">
+																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
+															</c:if>
 															<a class="show_view a_title" onclick="detCall('${list.temptypeCd}', '${list.detUrl}', '${list.aprvId}');">
 																<script>document.write(isNew('${list.regDt}'))</script>
 																${list.aprvTitle}
 															</a>
-															<c:if test="${list.fileYn eq 'Y'}">
-																<img id="fileImg" src='resources/images/icon/icon_file.png' width="15" height="15" />
-															</c:if>
 														</td>
                                                         <td class="table_cell">${list.orgNm} ${list.empNm} ${list.rankNm}</td>
                                                         <td class="table_cell">

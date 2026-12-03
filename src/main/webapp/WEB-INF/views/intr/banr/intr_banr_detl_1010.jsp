@@ -154,7 +154,7 @@
                                             <dd class="form_value">
                                                 <div class="file_box form_upload">
                                                     <input type="text" id="fileNm" class="w80per form_input" title="첨부 파일" placeholder="이미지 파일은 jpg, jpeg, png 확장자만 지원됩니다." readonly="readonly" value="${defaultInfo.fileNm}" isRequired="Y">
-                                                    <label for="fileUpd" class="mb5 upload_label">업로드</label>
+                                                    <label for="fileUpd" class="mb5 upload_label btn_action btn_outline">업로드</label>
                                                     <input class="upload_input" type="file" id="fileUpd" name="fileUpd" title="첨부파일" accept=".jpg,.jpeg,.png" onchange="fileUpload(this);">
 													<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
 												</div>
