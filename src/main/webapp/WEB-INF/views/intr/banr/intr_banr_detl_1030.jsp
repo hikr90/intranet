@@ -46,7 +46,7 @@
 			if (/^www\./i.test(link)) link = "https://" + link;
 			//
 			try {
-				// URL 검증 (외부링크 여부)
+				//
 				var url = new URL(link, window.location.href);
 				return (url.protocol == "http:" || url.protocol == "https:") && url.origin != window.location.origin;
 					
