@@ -699,7 +699,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .tab_scroll_controls { flex-shrink: 0; padding: 0 5px; height: 40px; display: flex; align-items: flex-end; }
 .tab_wrapper {  border-left: 1px solid #d6d6d6;	border-bottom: 1px solid #d6d6d6; flex-grow: 1; overflow-x: hidden; white-space: nowrap; margin: 0; }
 .tab_wrapper_with_action { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.tab_wrapper_with_action > .btn_action { flex-shrink: 0; }
+.tab_wrapper_with_action > .btn_action { flex-shrink: 0; position: relative; top: -2px; }
 
 
 /* ========================================== Loading Bar ========================================== */
