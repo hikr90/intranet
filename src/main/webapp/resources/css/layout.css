@@ -398,6 +398,12 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 /* ========================================== File ========================================== */
 .upload_label { display: inline-block; color: #fff; font-size: inherit; line-height: normal; text-align: center; cursor: pointer; background-color: #214b97; }
 .form_upload .upload_label { vertical-align: middle; height: 35px; line-height: 35px; width: 75px; }
+.banr_upload { display: flex; align-items: center; gap: 6px; position: relative; }
+.banr_upload .form_input { flex: 1; min-width: 0; }
+.banr_upload .upload_label { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 75px; box-sizing: border-box; margin: 0; line-height: normal; }
+.banr_upload .upload_input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.banr_upload .upload_input:focus-visible + .upload_label { outline: 2px solid #214b97; outline-offset: 2px; }
+.banr_preview_image:not([hidden]) { display: block; max-width: min(100%, 520px); max-height: 350px; object-fit: contain; }
 .upload_input { position: absolute; overflow: hidden; clip:rect(0,0,0,0); }
 .form_profile .upload_label { padding: 12px 10px; }
 

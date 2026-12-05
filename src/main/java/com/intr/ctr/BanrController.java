@@ -36,28 +36,95 @@ public class BanrController {
 	//
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
-	// 배너 관리 조회
+	// 배너 목록 화면
 	@RequestMapping("/intrBanrInqy1010.do")
 	public String intrBanrInqy1010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
-			// --------------------------------------------------------------------------------------------
+			//--------------------------------------------------------------------------------------------
 			// 메뉴 조회
-			// --------------------------------------------------------------------------------------------
+			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
 
-			// --------------------------------------------------------------------------------------------
-			// 배너 관리 조회
-			// --------------------------------------------------------------------------------------------
+			//--------------------------------------------------------------------------------------------
+			// 배너 목록 조회
+			//--------------------------------------------------------------------------------------------
 			banrService.banrInqyService1010(model, paramMap);
 
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 배너 관리 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 배너 목록 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BANR + Const.INTR_BANR_LIST_1010;
+	}
+
+	// 배너 등록 화면 조회
+	@RequestMapping("/intrBanrInqy1020.do")
+	public String intrBanrInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 배너 등록 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BANR + Const.INTR_BANR_DETL_1020;
+	}
+
+	// 배너 상세 화면 조회
+	@RequestMapping("/intrBanrInqy1030.do")
+	public String intrBanrInqy1030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 배너 상세 조회
+			//--------------------------------------------------------------------------------------------
+			banrService.banrInqyService1020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 배너 상세 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
 		return Const.VIEW_PATH_BANR + Const.INTR_BANR_DETL_1010;
+	}
+
+	// 배너 수정 화면 조회
+	@RequestMapping("/intrBanrInqy1040.do")
+	public String intrBanrInqy1040(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 수정할 배너 상세 조회
+			//--------------------------------------------------------------------------------------------
+			banrService.banrInqyService1020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 배너 수정 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BANR + Const.INTR_BANR_DETL_1030;
 	}
 
 	// 배너 사진 조회
@@ -69,7 +136,7 @@ public class BanrController {
 		//
 		try {
 			// --------------------------------------------------------------------------------------------
-			// 사원 이미지 조회
+			// 배너 이미지 조회
 			// --------------------------------------------------------------------------------------------
 			defaultList = fileDao.fileInqyDao1020((String)paramMap.get("fileId"));
 
@@ -90,23 +157,22 @@ public class BanrController {
 		}
 	}
 
-	// 배너 저장 처리
+	// 배너 등록 처리
 	@RequestMapping("/intrBanrProc1010.do")
 	@ResponseBody
-	public String intrBanrProc1010(Model model, @RequestParam HashMap<String, Object> paramMap,
-			MultipartHttpServletRequest request) throws Exception {
+	public String intrBanrProc1010(Model model, @RequestParam HashMap<String, Object> paramMap, MultipartHttpServletRequest request) throws Exception {
 		//
 		String defaultStr = "";
 		//
 		try {
-			// --------------------------------------------------------------------------------------------
-			// 배너 저장
-			// --------------------------------------------------------------------------------------------
+			//--------------------------------------------------------------------------------------------
+			// 배너 등록
+			//--------------------------------------------------------------------------------------------
 			defaultStr = banrService.banrProcService1010(model, paramMap, request);
 
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 배너 저장 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 배너 등록 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
@@ -116,19 +182,41 @@ public class BanrController {
 	// 배너 삭제 처리
 	@RequestMapping("/intrBanrProc1020.do")
 	@ResponseBody
-	public String intrBanrProc1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	public String intrBanrProc1020(Model model, @RequestParam String [] deleteList, HashMap<String, Object> paramMap) throws Exception {
 		//
 		String defaultStr = "";
 		//
 		try {
-			// --------------------------------------------------------------------------------------------
+			//--------------------------------------------------------------------------------------------
 			// 배너 삭제
-			// --------------------------------------------------------------------------------------------
-			defaultStr = banrService.banrProcService1020(model, paramMap);
+			//--------------------------------------------------------------------------------------------
+			defaultStr = banrService.banrProcService1020(model, deleteList);
 
 		} catch (Exception e) {
 			//
 			logger.debug("Exception : 배너 삭제 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return defaultStr;
+	}
+
+	// 배너 수정 처리
+	@RequestMapping("/intrBanrProc1030.do")
+	@ResponseBody
+	public String intrBanrProc1030(Model model, @RequestParam HashMap<String, Object> paramMap, MultipartHttpServletRequest request) throws Exception {
+		//
+		String defaultStr = "";
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 배너 수정
+			//--------------------------------------------------------------------------------------------
+			defaultStr = banrService.banrProcService1030(model, paramMap, request);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 배너 수정 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//

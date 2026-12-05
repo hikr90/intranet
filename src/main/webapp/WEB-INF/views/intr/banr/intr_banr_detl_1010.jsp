@@ -7,131 +7,34 @@
 
 <head>
 	<script type="text/javascript">
-		// 저장 처리
-		function saveProc(){
+		// 목록으로
+		function listCall() {
 			try {
-				// 유효성 검증
-				if(!requiredProc()){return;};
-
-				// 확장자 검증
-				var fileInput = $("#fileUpd");
-				if (fileInput.val() != '') {
-					// 정규표현식을 사용하여 확장자 검사 (jpg, jpeg, png)
-					var fileName = fileInput.get(0).files[0].name;
-					var allowedExt = /\.(jpe?g|png)$/i;
-					
-					if (!allowedExt.test(fileName)) {
-						alert("<spring:message code="BANR.FILE.EXT"/>");
-						fileInput.val('');
-						return; 
-					}
-				}
-				// Date 검증
-			    var banrSdt = new Date($("input[name=banrSdt]").val());
-			    var banrEdt = new Date($("input[name=banrEdt]").val());
-			    
-				if(banrSdt > banrEdt){
-					alert("<spring:message code="BANR.DT.PAST"/>");
-					return;
-				}
 				//
-				if(confirm("등록하시겠습니까?")){
-					//
-					var fileList = setFormData();
-		   			$.ajax({
-						url:"intrBanrProc1010.do",
-						processData : false,
-						contentType : false,
-						data: fileList,
-						type : 'post',
-		   				success : function(data){
-		   						var json = eval(data);
-		   						
-		   						if(json[0].res=='YES'){
-		   							alert("<spring:message code="PROC.SUCCESS"/>");
-			   						location.href = "intrBanrInqy1010.do";
-			   						
-		   						}else{
-		   							alert("<spring:message code="PROC.FAIL"/>");
-									return;	   							
-		   						}
-		   				},
-		   				error : function(res, status, error){
-		   					alert("<spring:message code="PROC.ERROR"/>");
-		   				}
-		   			});
-				}
-				
+				formSubmit('intrBanrInqy1010.do');
+
 			} catch (error) {
-		        console.error("[Error] 저장 처리 : ", error.message);
+		        console.error("[Error] 목록으로 : ", error.message);
 			}
 		}
-		
-		// 삭제 처리
-		function deleteProc(){
-			try {
-				// 유효성 검증
-				if($("#fileNm").val() == ''){
-					alert("<spring:message code="BANR.FILE.NONE"/>");
-					return;
-				}
-				//
-				if(confirm("삭제하시겠습니까?")){
-					var param = $("#form").serialize();
-					//
-					$.ajax({
-		   				type:	"post" , 
-		   				traditional: true,
-		   				url:	"intrBanrProc1020.do",
-		   				data:	param,
-		   				success : function(data){
-		   					var json = eval(data);
 
-		   					if(json[0].res=="YES"){
-		   						alert("<spring:message code="PROC.SUCCESS"/>");
-		   	   					location.href="intrBanrInqy1010.do";
-		   	   					
-		   					} else {
-		   						alert("<spring:message code="PROC.ERROR"/>");
-		   						return;
-		   					}
-		   				},
-		   				error : function(res, status, error){
-		   					//
-		   					alert("<spring:message code="PROC.ERROR"/>");
-		   				}
-		   			});
-				}
-				
+		// 수정 화면
+		function modCall() {
+			try {
+				//
+				formSubmit('intrBanrInqy1040.do');
+
 			} catch (error) {
-		        console.error("[Error] 삭제 처리 : ", error.message);
-			}
-		}
-		
-		// 첨부파일 업로드 이벤트
-		function fileUpload(f){
-			if (f.files && f.files.length > 0) {
-				//
-				var fileName = f.files[0].name;
-				$("#fileNm").val(fileName);
-				$("#isUploadImg").val('Y');
-				//
-				var allowedExt = /\.(jpe?g|png)$/i;
-				if (!allowedExt.test(fileName)) {
-					alert("<spring:message code="BANR.FILE.EXT"/>");
-					$("#fileNm").val('');
-					f.value = '';
-					return;
-				}
+		        console.error("[Error] 수정 화면 : ", error.message);
 			}
 		}
 	</script>
 </head>
 <body id="main">
-<form id="form" method="POST" enctype="multipart/form-data">
+<form id="form" method="POST">
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
-	
+
 	<div class="main_wrap">
 		<!-- 좌측 메뉴 -->
 		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
@@ -140,86 +43,62 @@
 			<div class="content_area">
 				<article class="sub_article">
 					<div class="content">
-						<div id="sub_content">					
+						<div id="sub_content">
 							<div class="form_area">
 								<input type="hidden" id="banrId" name="banrId" value="${defaultInfo.banrId}">
-								<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
-								<input type="hidden" id="filetypeCd" name="filetypeCd" value="BANR">
-								
+								<input type="hidden" id="page" name="page" value="${param.page}">
+								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
+
 								<div class="post_wrap">
-                                    <h2 class="content_heading">배너 관리</h2>
+                                    <h2 class="content_heading document_heading">배너 상세
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                    </h2>
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
-                                            <dt class="form_label">첨부 파일 <span class="required_mark">*</span></dt>
-                                            <dd class="form_value">
-                                                <div class="file_box form_upload">
-                                                    <input type="text" id="fileNm" class="w80per form_input" title="첨부 파일" placeholder="이미지 파일은 jpg, jpeg, png 확장자만 지원됩니다." readonly="readonly" value="${defaultInfo.fileNm}" isRequired="Y">
-                                                    <label for="fileUpd" class="mb5 upload_label btn_action btn_outline">업로드</label>
-                                                    <input class="upload_input" type="file" id="fileUpd" name="fileUpd" title="첨부파일" accept=".jpg,.jpeg,.png" onchange="fileUpload(this);">
-													<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
-												</div>
-											</dd>
+                                            <dt class="form_label">첨부 파일</dt>
+                                            <dd class="form_value">${defaultInfo.fileNm}</dd>
                                             <dt class="form_label">등록자</dt>
-                                            <dd class="form_value"></dd>
+                                            <dd class="form_value">${defaultInfo.empNm}</dd>
 										</dl>
                                         <dl class="post_info form_row">
-                                            <dt class="form_label">배너명 <span class="required_mark">*</span></dt>
-											<dd class="form_value">
-											    <input type="text" id="banrNm" name="banrNm" class="form_input" title="배너명" value="${defaultInfo.banrNm}" isRequired="Y">
-											</dd>
-                                            
-                                            <dt class="form_label">게시일자 <span class="required_mark">*</span></dt>
+                                            <dt class="form_label">배너명</dt>
+                                            <dd class="form_value">${defaultInfo.banrNm}</dd>
+                                            <dt class="form_label">게시일자</dt>
                                             <dd class="form_value">
-												<fmt:parseDate value="${defaultInfo.banrSdt}" var="parseSdt" pattern="yyyyMMdd"/>
-												<fmt:formatDate value="${parseSdt}" var="fomatSdt" pattern="yyyy-MM-dd"/>
-                                                <input type="text" class="srch_cdt_date srchSdt form_input" id="banrSdt" name="banrSdt" value="${fomatSdt}" title="게시일자 (시작)" readonly="readonly" isRequired="Y" />
-													~
-												<fmt:parseDate value="${defaultInfo.banrEdt}" var="parseEdt" pattern="yyyyMMdd"/>
-												<fmt:formatDate value="${parseEdt}" var="fomatEdt" pattern="yyyy-MM-dd"/>
-                                                <input type="text" class="srch_cdt_date srchEdt form_input" id="srchEdt" name="banrEdt" value="${fomatEdt}" title="게시일자 (종료)" readonly="readonly" isRequired="Y" />
+												<span class="date">
+													<fmt:parseDate value="${defaultInfo.banrSdt}" var="parseSdt" pattern="yyyyMMdd"/>
+													<fmt:formatDate value="${parseSdt}" var="formatSdt" pattern="yyyy-MM-dd"/>
+													<fmt:parseDate value="${defaultInfo.banrEdt}" var="parseEdt" pattern="yyyyMMdd"/>
+													<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
+													${formatSdt} ~ ${formatEdt}
+												</span>
 											</dd>
 										</dl>
-										
                                         <dl class="post_info form_row">
                                             <dt class="form_label">링크 URL</dt>
-                                            <dd class="form_value">
-                                                <input type="text" id="banrUrl" name="banrUrl" class="form_input" value="${defaultInfo.banrUrl}" placeholder="예시, https://www.example.com">
-											</dd>
+                                            <dd class="form_value">${defaultInfo.banrUrl}</dd>
                                             <dt class="form_label">사용여부</dt>
-                                            <dd class="form_value form_pair">
-	                                        	<div class="radio_box enter-check_box">
-	                                            	<span class="radio-area">
-                                                        <input class="radio_input" type="radio" id="chk-yes" name="useYn" value="Y" <c:if test="${defaultInfo.useYn eq 'Y' or empty defaultInfo}">checked="checked"</c:if>>
-                                                        <label class="radio_label_lead radio_label" for="chk-yes">Y<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            	<span class="radio-area">
-                                                        <input class="radio_input" type="radio" id="chk-no" name="useYn" value="N" <c:if test="${defaultInfo.useYn eq 'N'}">checked="checked"</c:if>>
-                                                        <label class="radio_label" for="chk-no">N<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            </div>
-	                                        </dd>
+                                            <dd class="form_value">${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}</dd>
 										</dl>
-			
                                         <dl class="form_row">
                                             <dt class="form_label">미리보기</dt>
                                             <dd class="post_text form_value form_content">
-												<c:choose>
-													<c:when test="${not empty defaultInfo}">
-														<img id="banrImg" class="banr_img" width="480" height="380" src="intrBanrInqy1099.do?fileId=${defaultInfo.fileId}">
-													</c:when>
-													<c:otherwise>
-														등록된 배너가 없습니다.													
-													</c:otherwise>
-												</c:choose>
-												
+												<c:if test="${not empty defaultInfo.fileNm}">
+													<c:url var="banrImageUrl" value="/intrBanrInqy1099.do">
+														<c:param name="fileId" value="${defaultInfo.fileId}"/>
+													</c:url>
+													<img id="banrImg" class="banr_preview_image" src="${banrImageUrl}" alt="배너 이미지">
+												</c:if>
 											</dd>
 										</dl>
 									</div><!-- End post_view -->
-		
+
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
-                                            <button type="button" class="btn_blue_thin btn_action action_compact" onclick="saveProc();">저장</button>
-                                            <button type="button" class="btn_gray_thin btn_action action_compact" onclick="deleteProc();">삭제</button>
+                                            <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall();">수정</button>
 										</div>
 									</div>
 								</div><!-- End post_wrap -->
@@ -231,6 +110,6 @@
 		</div>
 	</div>
 </form>
-</body>		
+</body>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>

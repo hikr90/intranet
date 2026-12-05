@@ -241,7 +241,10 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	// 배너
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_BANR_DETL_1010 = "intr_banr_detl_1010.jsp"; 			// 배너 관리
+	public static final String INTR_BANR_LIST_1010 = "intr_banr_list_1010.jsp";				// 배너 목록
+	public static final String INTR_BANR_DETL_1010 = "intr_banr_detl_1010.jsp";			// 배너 상세
+	public static final String INTR_BANR_DETL_1020 = "intr_banr_detl_1020.jsp";			// 배너 등록
+	public static final String INTR_BANR_DETL_1030 = "intr_banr_detl_1030.jsp";			// 배너 수정
 
 	//--------------------------------------------------------------------------------------------
 	// 로그
