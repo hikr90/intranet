@@ -173,13 +173,11 @@
 				    <if test="srchEdt != null and srchEdt !=''">
 				    	AND E.HIRE_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 				    </if>
-					<if test="useCd != null and useCd != ''">
-						<if test="useCd eq 'USE_0010'">
-							AND E.LEAV_DT IS NULL
-						</if>
-						<if test="useCd eq 'USE_0020'">
-							AND E.LEAV_DT IS NOT NULL
-						</if>
+					<if test="srchHireCd == 'HIRE_0010'.toString()">
+						AND E.LEAV_DT IS NULL
+					</if>
+					<if test="srchHireCd == 'HIRE_0020'.toString()">
+						AND E.LEAV_DT IS NOT NULL
 					</if>
 			</when>
 			<when test="pageUrl.contains('Aprv')">

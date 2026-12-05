@@ -96,142 +96,143 @@
 									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 									<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
 									<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
-									<input type="hidden" id="hireCd" name="hireCd" value="${param.hireCd}">
-									<input type="hidden" id="hireNm" name="hireNm" value="${param.hireNm}">
+									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
+									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
 									<input type="hidden" id="filetypeCd" name="filetypeCd" value="EMP">
 								
-                                    <h2 class="content_heading">사원 상세</h2>
-                                    <div class="form_panel">
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>프로필</label></dt>
-                                            <dd class="form_value">
-	                                        	<div class="profile_wrap inline_flex">
-
-		                                        		<c:choose>
-															<c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                 								<img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-		                                        			</c:when>
-		                                        			<c:otherwise>
-				                                        		<img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
-		                                        			</c:otherwise>
-		                                        		</c:choose>
-
-	                                        	
-                                                    <div class="profile_box ml20 form_profile">
-		                                        		<br>
-		                                        		<c:choose>
-		                                        			<c:when test="${empty fileList}">
-		                                        				<span id="profText">사진을 등록해주세요.</span>
-		                                        			</c:when>
-		                                        			<c:otherwise>
-		                                        				<span id="profText">${fileList[0].fileNm}</span>
-		                                        			</c:otherwise>
-		                                        		</c:choose>
-			                                        	<div class="mt5">
-                                                            <label for="profBtn" class="btn_blue btn_action upload_label">등록</label>
-                                                            <input class="upload_input" type="file" id="profBtn">
-															<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
-                                                            <input type="button" class="btn_gray btn_action" id="profDel" value="삭제">
-		                                        		</div>
-		                                        	</div>
-	                                        	</div>
-	                                        </dd>
-	                                    </dl>
+                                    <h2 class="content_heading">사원 수정</h2>
+                                    <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label"><label>사원명 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="사원명" id="empNm" name="empNm" value="${defaultInfo.empNm}" isRequired="Y">
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"></dt>
-                                            <dd class="form_value"></dd>
-	                                    </dl>
+                                            </dd>
+
+                                            <dt class="form_label"><label>성별</label></dt>
+                                            <dd class="form_value form_pair">
+                                                <div class="radio_box enter-check_box">
+                                                    <span class="radio-area">
+                                                        <input class="radio_input" type="radio" id="chk-yes" name="isMale" value="Y" <c:if test="${defaultInfo.isMale eq 'Y'}">checked="checked"</c:if>>
+                                                        <label class="radio_label_lead radio_label" for="chk-yes">남자<span class="radio_mark"></span></label>
+                                                    </span>
+                                                    <span class="radio-area">
+                                                        <input class="radio_input" type="radio" id="chk-no" name="isMale" value="N" <c:if test="${defaultInfo.isMale eq 'N'}">checked="checked"</c:if>>
+                                                        <label class="radio_label" for="chk-no">여자<span class="radio_mark"></span></label>
+                                                    </span>
+                                                </div>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>부서 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-												<div class="select_wrap">
-													<div id="orgList" class="sList select_box choice_value">${defaultInfo.orgNm}</div>
-													<input type="hidden" name="setOrgCd" value="${defaultInfo.orgCd}">
-													<input type="hidden" name="setOrgNm" value="${defaultInfo.orgNm}">
-												
+                                            <dd class="form_value form_pair form_select">
+                                                <div class="select_wrap">
+													<div id="orgList" class="sList select_box choice_value">
+														${defaultInfo.orgNm}
+													</div>
+													<input type="hidden" id="setOrgCd" name="setOrgCd" value="${defaultInfo.orgCd}">
+													<input type="hidden" id="setOrgNm" name="setOrgNm" value="${defaultInfo.orgNm}">
+
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${orgList}">
-															<c:if test="${not empty list.orgCd}"><li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">${list.orgNm}</li></c:if>
+															<c:if test="${not empty list.orgCd}">
+																<li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">
+																	${list.orgNm}
+																</li>
+															</c:if>
 														</c:forEach>
 													</ul>
-												</div>
-	                                        </dd>
-	                                        
+                                                </div>
+                                            </dd>
+
                                             <dt class="form_label"><label>직급 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-												<div class="select_wrap">
-													<div id="rankList" class="sList select_box choice_value">${defaultInfo.rankNm}</div>
-													<input type="hidden" name="setRankCd" value="${defaultInfo.rankCd}">
-													<input type="hidden" name="setRankNm" value="${defaultInfo.rankNm}">
-												
+                                            <dd class="form_value form_pair form_select">
+                                                <div class="select_wrap">
+													<div id="rankList" class="sList select_box choice_value">
+														${defaultInfo.rankNm}
+													</div>
+													<input type="hidden" id="setRankCd" name="setRankCd" value="${defaultInfo.rankCd}">
+													<input type="hidden" id="setRankNm" name="setRankNm" value="${defaultInfo.rankNm}">
+
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${rankList}">
-															<c:if test="${not empty list.rankCd}"><li class="choice_item" setNm="${list.rankNm}" setCd="${list.rankCd}">${list.rankNm}</li></c:if>
+															<c:if test="${not empty list.rankCd}">
+																<li class="choice_item" setNm="${list.rankNm}" setCd="${list.rankCd}">
+																	${list.rankNm}
+																</li>
+															</c:if>
 														</c:forEach>
 													</ul>
-												</div>
-	                                        </dd>
-	                                    </dl>
+                                                </div>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>연락처 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" maxlength="13" value="${defaultInfo.mobNo}" onkeyup="mobProc(this);" isRequired="Y">
-	                                        </dd>
-	
-                                            <dt class="form_label"><label>성별</label></dt>
+                                                <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" value="${defaultInfo.mobNo}" maxlength="13" onkeyup="mobProc(this);" isRequired="Y" >
+                                            </dd>
+
+                                            <dt class="form_label"><label>이메일 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-	                                        	<div class="radio_box enter-check_box">
-	                                            	<span class="radio-area">
-                                                        <input type="radio" id="chk-yes" class="radio_input isMale" name="isMale" value="Y" <c:if test="${defaultInfo.isMale eq 'Y'}">checked="checked"</c:if>>
-                                                        <label class="radio_label_lead radio_label" for="chk-yes">남자<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            	<span class="radio-area">
-                                                        <input type="radio" id="chk-no" class="radio_input isMale" name="isMale" value="N" <c:if test="${defaultInfo.isMale eq 'N'}">checked="checked"</c:if>>
-                                                        <label class="radio_label" for="chk-no">여자<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            </div>
-	                                        </dd>
-	                                    </dl>
+                                                <input class="form_input" type="text" title="이메일" id="email" name="email" value="${defaultInfo.email}" isRequired="Y">
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="주소" readonly="readonly" id="addr" name="addr" value="${defaultInfo.addr}" isRequired="Y">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="주소 검색" onclick="addrProc();">
-	                                        </dd>
-	                                        
+                                                <input type="button" class="btn_blue btn_action" value="주소 검색" onclick="addrProc();">
+                                            </dd>
+
                                             <dt class="form_label"><label>상세 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="상세주소" id="addrInfo" name="addrInfo" value="${defaultInfo.addrInfo}" isRequired="Y">
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>메일 주소 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="메일 주소" id="email" name="email" value="${defaultInfo.email}" isRequired="Y">
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"></dt>
-                                            <dd class="form_value"></dd>
-	                                    </dl>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>아이디 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="아이디" id="empId" name="empId" value="${defaultInfo.empId}" readonly="readonly" isRequired="Y">
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"></dt>
+                                                <input class="form_input" type="text" title="아이디" name="empId" value="${defaultInfo.empId}" id="empId" readonly="readonly" isRequired="Y">
+                                            </dd>
+
                                             <dd class="form_value"></dd>
-										</dl>	                                    
-									</div>
-		                                
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">프로필 사진</dt>
+                                            <dd class="form_value">
+                                                <div class="employee_photo">
+                                                    <c:choose>
+                                                        <c:when test="${defaultInfo.profileYn eq 'Y'}">
+                                                            <img class="emp_img" id="empImg" width="56" height="56" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <img class="emp_img" id="empImg" width="56" height="56" src="resources/images/icon/icon_profile.png" alt="">
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                    <div>
+                                                        <span id="profText" aria-live="polite">
+                                                            <c:choose>
+                                                                <c:when test="${not empty fileList}">
+                                                                    ${fileList[0].fileNm}
+                                                                </c:when>
+                                                                <c:when test="${defaultInfo.profileYn eq 'Y'}">등록된 사진</c:when>
+                                                                <c:otherwise>사진을 등록해주세요.</c:otherwise>
+                                                            </c:choose>
+                                                        </span>
+                                                        <div class="employee_photo_actions">
+                                                            <input class="upload_input" type="file" id="profBtn" accept=".png,.jpg,.jpeg">
+                                                            <label for="profBtn" class="upload_label btn_blue btn_action">사진 선택</label>
+                                                            <input type="hidden" id="isUploadImg" name="isUploadImg" value="">
+                                                            <button type="button" class="btn_outline btn_action" id="profDel">삭제</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </dd>
+                                        </dl>
+									</div><!-- End post_write -->
+
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
-                                            <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modProc()">수정완료</button>
+                                            <button type="button" class="btn_blue_thin btn_action action_compact" onclick="modProc()">수정완료</button>
                                             <button type="button" class="btn_outline btn_action action_compact" onclick="detCall();">취소</button>
 										</div>
 									</div>

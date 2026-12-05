@@ -150,128 +150,130 @@
 									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 									<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
 									<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
-									<input type="hidden" id="hireCd" name="hireCd" value="${param.hireCd}">
-									<input type="hidden" id="hireNm" name="hireNm" value="${param.hireNm}">
+									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
+									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
 									<input type="hidden" id="filetypeCd" name="filetypeCd" value="EMP">
 		
                                     <h2 class="content_heading">사원 등록</h2>
-                                    <div class="form_panel">
-                                        <dl class="form_row">
-                                            <dt class="form_label">
-	                                        	<label>사진 등록</label>
-	                                        </dt>
-                                            <dd class="form_value">
-	                                        	<div class="profile_wrap inline_flex">
-
-		                                        		<img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
-
-	    
-                                                    <div class="profile_box ml20 form_profile">
-		                                        		<br><span id="profText">사진을 등록해주세요.</span>
-			                                        	<div class="mt5">
-                                                            <label for="profBtn" class="btn_blue btn_action upload_label">등록</label>
-                                                            <input class="upload_input" type="file" id="profBtn">
-															<input type="hidden" id="isUploadImg" name="isUploadImg" value="N">
-                                                            <input type="button" class="btn_gray btn_action" id="profDel" value="삭제">
-		                                        		</div>
-		                                        	</div>
-	                                        	</div>
-	                                        </dd>
-	                                    </dl>
+                                    <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label"><label>사원명 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="사원명" id="empNm" name="empNm" isRequired="Y">
-	                                        </dd>
+                                            </dd>
 	                                        
                                             <dt class="form_label"><label>성별</label></dt>
                                             <dd class="form_value form_pair">
-	                                        	<div class="radio_box enter-check_box">
-	                                            	<span class="radio-area">
+                                                <div class="radio_box enter-check_box">
+                                                    <span class="radio-area">
                                                         <input class="radio_input" type="radio" id="chk-yes" name="isMale" value="Y" checked="checked">
                                                         <label class="radio_label_lead radio_label" for="chk-yes">남자<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            	<span class="radio-area">
+                                                    </span>
+                                                    <span class="radio-area">
                                                         <input class="radio_input" type="radio" id="chk-no" name="isMale" value="N" >
                                                         <label class="radio_label" for="chk-no">여자<span class="radio_mark"></span></label>
-	                                            	</span>
-	                                            </div>
-	                                        </dd>
-	                                    </dl>
+                                                    </span>
+                                                </div>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>부서 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-												<div class="select_wrap">
+                                            <dd class="form_value form_pair form_select">
+                                                <div class="select_wrap">
 													<div id="orgList" class="sList select_box choice_value">부서를 선택해주세요.</div>
 													<input type="hidden" id="setOrgCd" name="setOrgCd" value="">
 													<input type="hidden" id="setOrgNm" name="setOrgNm" value="">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${orgList}">
-															<c:if test="${not empty list.orgCd}"><li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">${list.orgNm}</li></c:if>
+															<c:if test="${not empty list.orgCd}">
+																<li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">
+																	${list.orgNm}
+																</li>
+															</c:if>
 														</c:forEach>
 													</ul>
-												</div>
-	                                        </dd>
+                                                </div>
+                                            </dd>
 	                                        
                                             <dt class="form_label"><label>직급 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	<div class="select_wrap">
+                                            <dd class="form_value form_pair form_select">
+                                                <div class="select_wrap">
 													<div id="rankList" class="sList select_box choice_value">직급을 선택해주세요.</div>
 													<input type="hidden" id="setRankCd" name="setRankCd" value="">
 													<input type="hidden" id="setRankNm" name="setRankNm" value="">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${rankList}">
-															<c:if test="${not empty list.rankCd}"><li class="choice_item" setNm="${list.rankNm}" setCd="${list.rankCd}">${list.rankNm}</li></c:if>
+															<c:if test="${not empty list.rankCd}">
+																<li class="choice_item" setNm="${list.rankNm}" setCd="${list.rankCd}">
+																	${list.rankNm}
+																</li>
+															</c:if>
 														</c:forEach>
 													</ul>
-												</div>
-	                                        </dd>
-	                                    </dl>
+                                                </div>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>연락처 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="연락처" id="mobNo" name="mobNo" maxlength="13" onkeydown="mobProc(this);" isRequired="Y" >
-	                                        </dd>
+                                            </dd>
 											
-                                            <dt class="form_label"></dt>
-                                            <dd class="form_value"></dd>
-	                                    </dl>
+                                            <dt class="form_label"><label>이메일 <span class="required_mark">*</span></label></dt>
+                                            <dd class="form_value form_pair">
+                                                <input class="form_input" type="text" title="이메일" id="email" name="email" isRequired="Y">
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="주소" readonly="readonly" id="addr" name="addr" isRequired="Y">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="주소 검색" onclick="addrProc();">
-	                                        </dd>
+                                                <input type="button" class="btn_blue btn_action" value="주소 검색" onclick="addrProc();">
+                                            </dd>
 	                                        
                                             <dt class="form_label"><label>상세 주소 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="상세주소" id="addrInfo" name="addrInfo" isRequired="Y">
-	                                        </dd>
-	                                    </dl>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>아이디 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
                                                 <input class="form_input" type="text" title="아이디" name="empId" id="empId" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'')" isRequired="Y">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="중복 확인" onclick="chqEmpId(this.form)">
-	                                        </dd>
+                                                <input type="button" class="btn_blue btn_action" value="중복 확인" onclick="chqEmpId(this.form)">
+                                            </dd>
 	                                        
-                                            <dt class="form_label"><label>메일 주소 <span class="required_mark">*</span></label></dt>
-                                            <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="메일 주소" id="email" name="email" isRequired="Y">
-	                                        </dd>
-	                                    </dl>
+                                            <dd class="form_value"></dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>비밀번호 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-	                                            <input type="password" title="비밀번호" id="empPwd" name="empPwd" isRequired="Y">
-	                                        </dd>
+                                                <input class="form_input" type="password" title="비밀번호" id="empPwd" name="empPwd" isRequired="Y">
+                                            </dd>
                                             <dt class="form_label"><label>비밀번호 확인 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-	                                        	<input type="password" title="비밀번호 (확인)" id="chqPwd" name="chqPwd" isRequired="Y">
-	                                       	</dd>
-	                                    </dl>
+                                                <input class="form_input" type="password" title="비밀번호 (확인)" id="chqPwd" name="chqPwd" isRequired="Y">
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">프로필 사진</dt>
+                                            <dd class="form_value">
+                                                <div class="employee_photo">
+                                                    <img class="emp_img" id="empImg" width="56" height="56" src="resources/images/icon/icon_profile.png" alt="프로필 사진">
+                                                    <div>
+                                                        <span id="profText" aria-live="polite">사진을 등록해주세요.</span>
+                                                        <div class="employee_photo_actions">
+                                                            <input class="upload_input" type="file" id="profBtn" accept=".png,.jpg,.jpeg">
+                                                            <label for="profBtn" class="upload_label btn_blue btn_action">사진 선택</label>
+                                                            <input type="hidden" id="isUploadImg" name="isUploadImg" value="N">
+                                                            <button type="button" class="btn_outline btn_action" id="profDel">삭제</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </dd>
+                                        </dl>
 									</div><!-- End post_write -->
 										
                                     <div class="btn_right btn_wrap">

@@ -119,94 +119,89 @@
 									<input type="hidden" id="page" name="page" value="${param.page}">
 									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 									<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-									<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
 									<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
 									<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
+									<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
 									<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
 									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
-									<input type="hidden" id="hireCd" name="hireCd" value="${param.hireCd}">
-									<input type="hidden" id="hireNm" name="hireNm" value="${param.hireNm}">
+									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
+									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
 		
                                     <h2 class="content_heading document_heading">사원 상세
                                         <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
                                     </h2>
-                                    <div class="form_panel">
+                                    <div class="post_view form_panel">
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>프로필</label></dt>
+                                            <dt class="form_label">사원명</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.empNm}
+                                            </dd>
+                                            <dt class="form_label">성별</dt>
+                                            <dd class="form_value form_pair">
+                                                <c:choose>
+                                                    <c:when test="${defaultInfo.isMale eq 'Y'}">남자</c:when>
+                                                    <c:otherwise>여자</c:otherwise>
+                                                </c:choose>
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">부서</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.orgNm}
+                                            </dd>
+                                            <dt class="form_label">직급</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.rankNm}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">연락처</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.mobNo}
+                                            </dd>
+                                            <dt class="form_label">이메일</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.email}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">주소</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.addr}
+                                            </dd>
+                                            <dt class="form_label">상세 주소</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.addrInfo}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">아이디</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.empId}
+                                            </dd>
+                                            <dt class="form_label">재직 여부</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.leavYn eq 'Y' ? '재직' : (defaultInfo.leavYn eq 'N' ? '퇴사' : '')}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">프로필 사진</dt>
                                             <dd class="form_value">
-	                                        	<div>
-	                                        	<div class="emp_profile">
-	                                        		<c:choose>
-														<c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                 							<img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-	                                        			</c:when>
-	                                        			<c:otherwise>
-			                                        		<img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
-	                                        			</c:otherwise>
-	                                        		</c:choose>
-	                                        	</div>
-	                                        	</div>
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>z사원명</label></dt>
-                                            <dd class="form_value form_pair">
-	                                            ${defaultInfo.empNm}
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"><label>성별</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	<c:choose>
-	                                        		<c:when test="${defaultInfo.isMale eq 'Y'}">남자</c:when>
-	                                        		<c:otherwise>여자</c:otherwise>
-	                                        	</c:choose>
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>부서</label></dt>
-                                            <dd class="form_value form_pair">
-												${defaultInfo.orgNm}
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"><label>직급</label></dt>
-                                            <dd class="form_value form_pair">
-												${defaultInfo.rankNm}
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>연락처</label></dt>
-                                            <dd class="form_value form_pair">
-												${defaultInfo.mobNo}
-	                                        </dd>
-	                                    
-                                            <dt class="form_label"><label>재직 여부</label></dt>
-                                            <dd class="form_value">${defaultInfo.leavYn}</dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>주소</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	${defaultInfo.addr}
-	                                        </dd>
-	                                        
-                                            <dt class="form_label"><label>상세 주소</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	${defaultInfo.addrInfo}
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>메일 주소</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	${defaultInfo.email}
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label"><label>아이디</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	${defaultInfo.empId}
-	                                        </dd>
-	                                	</dl>    
-									</div>
-		                                
+                                                <div class="employee_photo">
+                                                    <c:choose>
+                                                        <c:when test="${defaultInfo.profileYn eq 'Y'}">
+                                                            <img id="empImg" class="emp_img" width="56" height="56" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <img id="empImg" class="emp_img" width="56" height="56" src="resources/images/icon/icon_profile.png" alt="">
+                                                            <span>등록된 사진이 없습니다.</span>
+                                                        </c:otherwise>
+                                                    </c:choose>
+                                                </div>
+                                            </dd>
+                                        </dl>
+                                    </div>
+
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
 											<c:choose>
@@ -215,8 +210,8 @@
                                                     <button type="button" class="btn_navy_thin btn_action action_compact" onclick="resiProc(this.form);">복직 처리</button>
 												</c:when>
 												<c:otherwise>
-                                                    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall('${defaultInfo.empIdx}')">수정</button>
-                                                    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="resiProc(this.form);">퇴사 처리</button>
+                                                    <button type="button" class="btn_blue_thin btn_action action_compact" onclick="modCall('${defaultInfo.empIdx}')">수정</button>
+                                                    <button type="button" class="btn_outline btn_action action_compact" onclick="resiProc(this.form);">퇴사 처리</button>
 												</c:otherwise>
 											</c:choose>
 										</div>

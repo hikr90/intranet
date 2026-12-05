@@ -49,22 +49,22 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label>프로필</label></dt>
                                             <dd class="form_value">
-	                                        	<div>
-	                                        	<div class="emp_profile">
-	                                        		<c:choose>
-														<c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                 							<img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-	                                        			</c:when>
-	                                        			<c:otherwise>
-			                                        		<img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
-	                                        			</c:otherwise>
-	                                        		</c:choose>
-	                                        	</div>
-	                                        	</div>
+                                                <div>
+                                                    <div class="emp_profile">
+                                                        <c:choose>
+                                                            <c:when test="${defaultInfo.profileYn eq 'Y'}">
+                                                                <img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
+                                                            </c:when>
+                                                            <c:otherwise>
+                                                                <img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
+                                                            </c:otherwise>
+                                                        </c:choose>
+                                                    </div>
+                                                </div>
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>z사원명</label></dt>
+                                            <dt class="form_label"><label>사원명</label></dt>
                                             <dd class="form_value form_pair">
 	                                            ${defaultInfo.empNm}
 	                                        </dd>
@@ -95,7 +95,9 @@
 	                                        </dd>
 	                                    
                                             <dt class="form_label"><label>재직 여부</label></dt>
-                                            <dd class="form_value">${defaultInfo.leavYn}</dd>
+                                            <dd class="form_value">
+                                                ${defaultInfo.leavYn}
+                                            </dd>
 	                                    </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>주소</label></dt>

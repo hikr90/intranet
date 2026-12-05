@@ -194,7 +194,7 @@ input.srch_cdt_date::placeholder { color: currentColor !important; opacity: 1; }
 .post_table .table_total_label { font-weight: 700; color: #214b97; background-color: #f3f6f8; }
 
 /* ========================================== Form ========================================== */
-.form_panel { position: relative; border-top: 1px solid #162f58; margin: 20px 0px; border-bottom: 1px solid #162f58; }
+.form_panel { position: relative; border-top: 1px solid #d6d6d6; margin: 20px 0px; border-bottom: 1px solid #d6d6d6; }
 .form_panel::after { content: ''; width: 100%; height: 1px; position: absolute; bottom: 0; left: 0; }
 .form_panel .form_input { width: 100%; margin-bottom: 5px; height: 35px; line-height: 23px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; }
 .form_panel .form_input::-webkit-input-placeholder { color: #bababa; font-size: 1.5rem; }
@@ -407,6 +407,12 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .banr_preview_image.banr_detail_preview { max-width: min(100%, 1040px); }
 .upload_input { position: absolute; overflow: hidden; clip:rect(0,0,0,0); }
 .form_profile .upload_label { padding: 12px 10px; }
+.employee_photo { display: flex; align-items: center; gap: 12px; }
+.employee_photo .emp_img { flex: 0 0 56px; width: 56px; height: 56px; object-fit: cover; }
+.employee_photo_actions { display: flex; flex-wrap: wrap; gap: 5px; position: relative; margin-top: 5px; }
+.employee_photo_actions .upload_input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.employee_photo_actions .upload_label { display: inline-flex; align-items: center; justify-content: center; height: 35px; box-sizing: border-box; margin: 0; }
+.employee_photo_actions .upload_input:focus-visible + .upload_label { outline: 2px solid #214b97; outline-offset: 2px; }
 
 .post_file ul { float: left; }
 .post_file ul li { display: inline-block; text-align: center; padding-top: 5px; padding-bottom: 5px; padding-right: 10px; }
@@ -685,7 +691,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .tab_container { width: 100%; margin: 10px 0 0 0; display: flex; align-items: flex-end; }
 .tab_list { list-style: none; padding: 0; margin: 0; display: inline-flex; }
 .tab_item { margin-left: -1px; }
-.tab_item .tab_link { font-size: 1.7rem; height: 30px; min-width: 80px; display: block; padding: 10px 15px; text-decoration: none; color: #444; border: 1px solid #d6d6d6; border-bottom: none; transition: background-color 0.3s, color 0.3s; }
+.tab_item .tab_link { font-size: 1.6rem; height: 20px; min-width: 80px; display: block; padding: 10px 15px; text-decoration: none; color: #444; border: 1px solid #d6d6d6; border-bottom: none; transition: background-color 0.3s, color 0.3s; }
 .tab_link:hover { background-color: #d6d6d6; }
 .tab_item.active .tab_link { color: #ffffff; background-color: #214b97;  border-color: #214b97;  margin-bottom: -3px;  z-index: 10; position: relative; }
 .tab_content_area { border: none; background-color: #fff; }
@@ -736,8 +742,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .content_heading {
     float: left;
     color: #214b97;
-    font-size: 2.4rem;
-    font-weight: 700;
+    font-size: 2rem;
 }
 
 .section_heading {
