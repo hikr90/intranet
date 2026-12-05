@@ -86,11 +86,11 @@
 										
 										<div class="post_table_wrap">
 											<c:set var="logCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-											<div class="list_cnt list_cnt_above">총 <span class="bold">${logCount}</span>건</div>
 											<table class="post_table data_table">
 												<caption>로그 목록 조회</caption>
 												<colgroup>
-													<col class="w40per">
+													<col class="w5per">
+													<col class="w35per">
 													<col class="w15per">
 													<col class="w10per">
 													<col class="w10per">
@@ -99,6 +99,7 @@
 												</colgroup>
 												<thead>
 													<tr>
+														<th class="table_header" scope="col">번호</th>
 														<th class="table_header" scope="col">메시지</th>
 														<th class="table_header" scope="col">요청 URI</th>
 														<th class="table_header" scope="col">IP 주소</th>
@@ -110,6 +111,7 @@
 												<tbody>
 			                                       <c:forEach var="list" items="${defaultList}" varStatus="status"> 
 													<tr>
+														<td class="table_cell">${list.listCnt - list.num + 1}</td>
 														<td class="_title table_cell cell_ellipsis">
 															<a class="show_view a_title" onclick="popCall('${list.logId}');"><c:out value="${list.logMsg}" /></a>
 														</td>
@@ -124,7 +126,7 @@
 			                                        <!-- 글이 없는 경우 -->
 			                                        <c:if test="${empty defaultList}">
 			                                            <tr>
-                                                            <td class="table_cell" align="center" colspan="6">
+                                                            <td class="table_cell" align="center" colspan="7">
 			                                              	      등록된 이력이 없습니다.
 			                                                </td>
 			                                            </tr>

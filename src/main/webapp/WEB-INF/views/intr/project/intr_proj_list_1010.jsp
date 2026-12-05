@@ -169,10 +169,10 @@
 									
 									<div class="post_table_wrap">
 										<c:set var="projectCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-										<div class="list_cnt list_cnt_above">총 <span class="bold">${projectCount}</span>건</div>
 										<table class="post_table data_table">
 											<caption>프로젝트 목록 조회</caption>
 											<colgroup>
+												<col class="w5per">
 												<col class="w5per">
 												<col class="w10per">
 												<col class="w10per">
@@ -188,6 +188,7 @@
                                                             <label class="checkbox_label" for="check_label"><span class="checkbox_mark check_label"></span></label>
 														</span>
 													</th>
+                                                    <th class="table_header" scope="col">번호</th>
                                                     <th class="table_header" scope="col">유형</th>
                                                     <th class="table_header" scope="col">진행상태</th>
                                                     <th class="table_header" scope="col">프로젝트명</th>
@@ -204,6 +205,7 @@
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
+                                                        <td class="table_cell">${list.listCnt - list.num + 1}</td>
                                                         <td class="table_cell">${list.projtypeNm}</td>
                                                         <td class="table_cell">${list.statusNm}</td>
                                                         <td class="_title table_cell">
@@ -225,7 +227,7 @@
 		                                        <!-- 글이 없는 경우 -->
 		                                        <c:if test="${empty defaultList}">
 		                                            <tr>
-                                                        <td class="table_cell" align="center" colspan="6">
+                                                        <td class="table_cell" align="center" colspan="7">
 		                                              	      등록된 글이 없습니다.
 		                                                </td>
 		                                            </tr>

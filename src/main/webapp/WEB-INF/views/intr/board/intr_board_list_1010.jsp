@@ -144,10 +144,10 @@
 										
 										<div class="post_table_wrap">
 											<c:set var="noticeCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-											<div class="list_cnt list_cnt_above">총 <span class="bold">${noticeCount}</span>건</div>
 											<table class="post_table data_table">
 												<caption>공지사항 목록 조회</caption>
 												<colgroup>
+													<col class="w5per">
 													<col class="w5per">
 													<col class="auto">
 													<col class="w5per">
@@ -164,6 +164,7 @@
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark check_label"></span></label>
 															</span>
 														</th>
+                                                        <th class="table_header" scope="col">번호</th>
                                                         <th class="table_header" scope="col">제목</th>
                                                         <th class="table_header" scope="col">사용여부</th>
                                                         <th class="table_header" scope="col">부서</th>
@@ -181,6 +182,7 @@
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
+                                                        <td class="table_cell">${list.listCnt - list.num + 1}</td>
                                                         <td class="_title table_cell">
 															<c:if test="${list.fileYn eq 'Y'}">
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
@@ -204,7 +206,7 @@
 			                                        <!-- 글이 없는 경우 -->
 			                                        <c:if test="${empty defaultList}">
 			                                            <tr>
-                                                            <td class="table_cell" align="center" colspan="7">
+                                                            <td class="table_cell" align="center" colspan="8">
 			                                              	      등록된 글이 없습니다.
 			                                                </td>
 			                                            </tr>

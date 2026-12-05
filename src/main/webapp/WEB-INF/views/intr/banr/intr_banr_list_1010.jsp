@@ -143,10 +143,10 @@
 
 										<div class="post_table_wrap">
 											<c:set var="banrCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-											<div class="list_cnt list_cnt_above">총 <span class="bold">${banrCount}</span>건</div>
 											<table class="post_table data_table">
 												<caption>배너 목록 조회</caption>
 												<colgroup>
+													<col class="w5per">
 													<col class="w5per">
 													<col class="auto">
 													<col class="w15per">
@@ -162,6 +162,7 @@
                                                                 <label class="checkbox_label" for="banrSelectAll"><span class="checkbox_mark"></span></label>
 															</span>
 														</th>
+                                                        <th class="table_header" scope="col">번호</th>
                                                         <th class="table_header" scope="col">배너명</th>
                                                         <th class="table_header" scope="col">게시 시작일</th>
                                                         <th class="table_header" scope="col">게시 종료일</th>
@@ -178,6 +179,7 @@
                                                                     <label class="checkbox_label" for="deleteIdx${status.index}"><span class="checkbox_mark"></span></label>
 																</span>
 															</td>
+                                                            <td class="table_cell">${list.listCnt - list.num + 1}</td>
                                                             <td class="_title table_cell">
 																<a class="show_view a_title" onclick="detCall('${list.banrId}');">${list.banrNm}</a>
 															</td>
@@ -191,7 +193,7 @@
 													<!-- 배너가 없는 경우 -->
 													<c:if test="${empty defaultList}">
 														<tr>
-                                                            <td class="table_cell" align="center" colspan="6">조회된 배너가 없습니다.</td>
+                                                            <td class="table_cell" align="center" colspan="7">조회된 배너가 없습니다.</td>
 														</tr>
 													</c:if>
 												</tbody>
