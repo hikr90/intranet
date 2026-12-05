@@ -139,7 +139,7 @@
 											</ul>
 										</div>
 									</div>
-		                                <div class="srch_wrap">
+		                                <div class="srch_wrap mt5">
 											<div class="right_srch_area">
 												<!-- 제목 -->
 												<div class="srch_area">

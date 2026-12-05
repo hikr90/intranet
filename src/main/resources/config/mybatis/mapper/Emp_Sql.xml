@@ -44,12 +44,6 @@
 		            <if test="srchEdt != null and srchEdt !=''">
 		            	AND E.HIRE_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 		            </if>
-		            <if test="orgNm != null and orgNm != ''">
-		  				AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="rankNm != null and rankNm != ''">
-						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
 					<if test="srchHireCd == 'HIRE_0010'.toString()">
 						AND E.LEAV_DT IS NULL
 					</if>

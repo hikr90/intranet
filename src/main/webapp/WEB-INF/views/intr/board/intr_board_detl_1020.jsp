@@ -90,8 +90,6 @@
 							<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
 							<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
 							<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
-							<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
-							<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
 							<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
 							<input type="hidden" id="filetypeCd" name="filetypeCd" value="BOARD">
 								

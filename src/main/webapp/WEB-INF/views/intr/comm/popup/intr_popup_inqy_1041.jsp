@@ -217,8 +217,6 @@
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="TYPE_0010">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
 								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${empVO.empIdx}">
-								<input type="hidden" id="orgNm" name="orgNm" value="${empVO.orgNm}">
-								<input type="hidden" id="rankNm" name="rankNm" value="${empVO.rankNm}">
 								<input type="hidden" id="empNm" name="empNm" value="${empVO.empNm}">
 							</td>
                             <td class="table_cell"></td>

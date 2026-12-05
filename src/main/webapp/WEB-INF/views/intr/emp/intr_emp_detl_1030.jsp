@@ -94,8 +94,6 @@
 									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
 									<input type="hidden" id="page" name="page" value="${param.page}">
 									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
-									<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
-									<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
 									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
 									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
 									<input type="hidden" id="filetypeCd" name="filetypeCd" value="EMP">

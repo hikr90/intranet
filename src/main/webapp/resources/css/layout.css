@@ -581,7 +581,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .tree_workspace .tree_navigation { height: var(--navigation_height, 420px); position: relative; border: solid 2px #f6f6f6; }
 .tree_workspace .tree_radio { margin: 3px; }
 
-.role_workspace { --role_panel_height: clamp(200px, calc(100vh - 480px), 525px); --role_action_gap: 20px; --role_panel_with_actions_height: calc(var(--role_panel_height) - var(--role_action_gap) - 35px); }
+.role_workspace { --role_panel_height: clamp(215px, calc(100vh - 465px), 540px); --role_action_gap: 20px; --role_panel_with_actions_height: calc(var(--role_panel_height) - var(--role_action_gap) - 35px); }
 .role_workspace .tree_workspace { --navigation_height: var(--role_panel_height); }
 .role_workspace .tree_navigation { box-sizing: border-box; }
 .role_workspace .menu_assignment { --detail_height: var(--role_panel_height); }
@@ -605,6 +605,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .tree_workspace .role_list_panel { border: 1px solid #d6d6d6; background: #fff; }
 .role_list_heading { color: #333; margin: 0; padding: 12px 14px; font-size: 1.5rem; font-weight: 700; }
 .role_selection_heading { border-bottom: 1px solid #d6d6d6; }
+.role_members .post_table.data_table:is(.menuTbl, .roleMenuTbl, .roleEmpTbl) { border-top: 0; }
 .role_selection_heading > label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .role_selection_heading .checkbox_input:indeterminate + .checkbox_label .checkbox_mark { background: #fff linear-gradient(#214b97, #214b97) center / 8px 2px no-repeat; }
 .role_employee_tree { margin: 0; padding: 4px 0; list-style: none; }

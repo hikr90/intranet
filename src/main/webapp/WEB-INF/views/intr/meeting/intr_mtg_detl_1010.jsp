@@ -87,8 +87,6 @@
 								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}"> 
 								<input type="hidden" id="srchDt" name="srchDt" value="${param.srchDt}">
-								<input type="hidden" id="orgNm" name="orgNm" value="${param.orgNm}">
-								<input type="hidden" id="rankNm" name="rankNm" value="${param.rankNm}">
 								<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
 								
 								<div class="post_wrap">
