@@ -144,15 +144,12 @@
 		WHERE BANR_ID = #{banrId, jdbcType=VARCHAR}
 	</update>
 	
-	<update id="banrProcDao1030" parameterType="java.util.HashMap">
-		/* banrProcDao1030 : 배너 삭제 처리 (수정)  */
-		UPDATE BANR
-			SET USE_YN = 'N'
-				,	MOD_IDX = #{modIdx, jdbcType=VARCHAR}
-				,	MOD_DT = SYSDATE
+	<delete id="banrProcDao1030" parameterType="java.util.HashMap">
+		/* banrProcDao1030 : 배너 삭제 처리 (삭제) */
+		DELETE FROM BANR
 		WHERE BANR_ID IN
-			<foreach collection="deleteList" item="deleteIdx" separator="," open="(" close=")">
-				#{deleteIdx, jdbcType=VARCHAR}
-			</foreach>
-	</update>
+		<foreach collection="deleteList" item="deleteIdx" separator="," open="(" close=")">
+			#{deleteIdx, jdbcType=VARCHAR}
+		</foreach>
+	</delete>
 </mapper>

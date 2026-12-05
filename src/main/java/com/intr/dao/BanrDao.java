@@ -56,7 +56,7 @@ public class BanrDao {
 	public int banrProcDao1030(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.update("banr.banrProcDao1030", paramMap);
+		resInt = sqlsession.delete("banr.banrProcDao1030", paramMap);
 		return resInt;
 	}
 }

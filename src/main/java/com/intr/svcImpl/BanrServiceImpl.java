@@ -135,7 +135,7 @@ public class BanrServiceImpl implements BanrService {
 	            }
 	        }
 
-	        // 배너 사용 중지
+	        // 배너 삭제
 	        resInt = banrDao.banrProcDao1030(paramMap);
 
 	        // 첨부파일 사용 중지

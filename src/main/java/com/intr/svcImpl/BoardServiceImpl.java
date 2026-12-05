@@ -184,7 +184,7 @@ public class BoardServiceImpl implements BoardService{
 	        }
 
 	        // 공지사항 DB 삭제
-	        resInt = boardDao.boardProcDao1020(paramMap);
+	        resInt = boardDao.boardProcDao1030(paramMap);
 
 	        // 파일 DB 삭제
 	        for (String fileId : fileIds) {
