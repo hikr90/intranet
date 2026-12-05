@@ -6,6 +6,7 @@
 		<li class="attachment_row">
 			<img class="attachment_icon" src="resources/images/icon/icon_attach.png" alt="">
 			<span class="attachment_name" title="<c:out value='${list.fileNm}' />"><c:out value="${list.fileNm}" /></span>
+			<span class="attachment_size" data-file-size="${list.fileSize}"></span>
 			<c:if test="${param.attachmentEditable eq 'true'}">
 				<input type="hidden" name="none${status.index}" value="<c:out value='${list.fileSno}' />" data-delete-name="delete${status.index}">
 				<button type="button" class="attachment_remove" title="첨부파일 삭제">×</button>

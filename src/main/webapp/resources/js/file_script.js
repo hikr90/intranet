@@ -1,6 +1,9 @@
 var tempList = new Array();
 
 $(function() {
+	$(".attachment_size[data-file-size]").each(function() {
+		$(this).text(formatFileSize($(this).attr("data-file-size")));
+	});
 	/* ================== file ================== */
 	// 업로드
 	$("#fileUpd[multiple]").on("change", function() {
@@ -16,6 +19,7 @@ $(function() {
 			html += '<li class="attachment_row" data-file-index="' + index + '">';
 			html += '<img class="attachment_icon" src="resources/images/icon/icon_attach.png" alt="">';
 			html += '<span class="attachment_name" title="' + fileName + '">' + fileName + '</span>';
+			html += '<span class="attachment_size">' + formatFileSize(file.size) + '</span>';
 			html += '<button type="button" class="attachment_remove" title="첨부파일 삭제">&times;</button>';
 			html += '</li>';
 		});
@@ -90,6 +94,19 @@ $(function() {
 	});
 });
  
+
+// 파일 용량 표시
+function formatFileSize(size) {
+	if (size === "" || size == null) return "";
+	var bytes = Number(size);
+	var units = ["B", "KB", "MB", "GB", "TB"];
+	var unit = 0;
+	while (bytes >= 1024 && unit < units.length - 1) {
+		bytes /= 1024;
+		unit++;
+	}
+	return Number(bytes.toFixed(1)) + " " + units[unit];
+}
 
 // 폼 데이터 생성
 function setFormData(){
