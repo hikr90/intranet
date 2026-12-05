@@ -35,12 +35,10 @@
 				// 아이디, 비밀번호 값 검증
 				if ($.trim(empId.val()) == "") {
 					alert("<spring:message code="LOGIN.ID.NONE" javaScriptEscape="true"/>");
-					empId.focus();
 					return;
 				}
 				if ($.trim(empPwd.val()) == "") {
 					alert("<spring:message code="LOGIN.PWD.NONE" javaScriptEscape="true"/>");
-					empPwd.focus();
 					return;
 				}
 

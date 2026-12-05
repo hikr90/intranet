@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.intr.dao.AprvDao;
+import com.intr.dao.BanrDao;
 import com.intr.dao.RoleDao;
 import com.intr.dao.StatsDao;
 import com.intr.dao.BoardDao;
@@ -62,6 +63,9 @@ public class MainController {
 
 	@Autowired
 	BoardDao boardDao;
+
+	@Autowired
+	BanrDao banrDao;
 	
 	@Autowired
 	EmpDao empDao;
@@ -125,7 +129,12 @@ public class MainController {
 			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
 
-			
+			//--------------------------------------------------------------------------------------------
+			// 배너 목록 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = banrDao.banrInqyDao2010(paramMap);
+			model.addAttribute("banrList", defaultList);
+
 			//--------------------------------------------------------------------------------------------
 			// 공지사항 목록 조회
 			//--------------------------------------------------------------------------------------------

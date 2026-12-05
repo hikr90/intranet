@@ -28,6 +28,14 @@ public class BanrDao {
 		return defaultInfo;
 	}
 	
+	// 사용자 메인 배너 목록 조회
+	public List<HashMap<String, Object>> banrInqyDao2010(HashMap<String, Object> paramMap) {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		defaultList = sqlsession.selectList("banr.banrInqyDao2010", paramMap);
+		return defaultList;
+	}
+
 	// 배너 저장 (등록)
 	public int banrProcDao1010(HashMap<String, Object> paramMap) {
 		//

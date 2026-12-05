@@ -90,7 +90,7 @@
 													<c:url var="banrImageUrl" value="/intrBanrInqy1099.do">
 														<c:param name="fileId" value="${defaultInfo.fileId}"/>
 													</c:url>
-													<img id="banrImg" class="banr_preview_image" src="${banrImageUrl}" alt="배너 이미지">
+													<img id="banrImg" class="banr_preview_image banr_detail_preview" src="${banrImageUrl}" alt="배너 이미지">
 												</c:if>
 											</dd>
 										</dl>

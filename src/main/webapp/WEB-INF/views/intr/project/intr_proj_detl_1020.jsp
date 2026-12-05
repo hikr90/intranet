@@ -38,17 +38,14 @@
 				// 계약기간 검증
 				if(projSdt == ''){
 					alert("<spring:message code="PROJ.SDT.NONE"/>");
-					$("#projSdt").focus();
 					return;
 				}
 				if(projEdt == ''){
 					alert("<spring:message code="PROJ.EDT.NONE"/>");
-					$("#projEdt").focus();
 					return;
 				}
 				if(projSdt > projEdt){
 					alert("<spring:message code="PROJ.DT.PAST"/>");
-					$("#projSdt").focus();
 					return;
 				}
 				// 유형, 진행상태 검증

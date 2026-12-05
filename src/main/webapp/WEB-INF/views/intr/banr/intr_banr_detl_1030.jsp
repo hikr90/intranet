@@ -39,11 +39,33 @@
 			$("#isUploadImg").val(file ? "Y" : "");
 		}
 
+		// 외부 링크 확인
+		function checkBanrUrl() {
+			var link = $("#banrUrl").val().trim();
+			if (!link) return true;
+			if (/^www\./i.test(link)) link = "https://" + link;
+			//
+			try {
+				// URL 검증 (외부링크 여부)
+				var url = new URL(link, window.location.href);
+				return (url.protocol == "http:" || url.protocol == "https:") && url.origin != window.location.origin;
+					
+			} catch (error) {
+				return false;
+			}
+		}
+
 		// 배너 수정 처리
 		function modProc(f) {
 			try {
 				// 유효성 검증
 				if (!requiredProc()) return;
+
+				// 링크 URL 확인
+				if (!checkBanrUrl()) {
+					alert("<spring:message code="BANR.URL.EXTERNAL"/>");
+					return;
+				}
 
 				if ($("#srchSdt").val() > $("#srchEdt").val()) {
 					alert("<spring:message code="BANR.DT.PAST"/>");

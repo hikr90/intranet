@@ -79,6 +79,25 @@
 		WHERE B.BANR_ID = #{banrId, jdbcType=VARCHAR}
 	</select>
 	
+	<select id="banrInqyDao2010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* banrInqyDao2010 : 사용자 메인 배너 목록 조회 */
+		SELECT
+				B.BANR_NM
+			,	B.BANR_URL
+			,	B.FILE_ID
+		FROM BANR B
+		WHERE B.USE_YN = 'Y'
+			AND B.BANR_SDT &lt; TRUNC(SYSDATE) + 1
+			AND B.BANR_EDT &gt;= TRUNC(SYSDATE)
+			AND EXISTS (
+				SELECT 1 FROM FILE_INFO F
+				WHERE F.FILE_ID = B.FILE_ID
+					AND F.FILETYPE_CD = 'BANR'
+					AND F.USE_YN = 'Y'
+			)
+		ORDER BY B.DISP_ORDER ASC, B.BANR_ID ASC
+	</select>
+
 	<insert id="banrProcDao1010" parameterType="java.util.HashMap" useGeneratedKeys="false">
 		/* banrProcDao1010 : 배너 저장 (등록) 처리 */
 		INSERT INTO BANR

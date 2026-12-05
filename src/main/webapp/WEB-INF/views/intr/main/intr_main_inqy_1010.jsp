@@ -13,12 +13,44 @@
 		// 메인 배너
 		var bannerIndex = 0;
 		var banners = $("#userMainBanners .user_banner_slide");
+		var bannerTrack = $("#userMainBanners .user_banner_track");
+		var bannerCount = $("#userMainBanners .user_banner_count");
+
+		// 배너 링크 설정
+		$("#userMainBanners .user_banner_link").each(function(){
+			try {
+				var link = $(this).attr("data-url").trim();
+				if (!link) return;
+				if (/^www\./i.test(link)) link = "https://" + link;
+				var url = new URL(link, window.location.href);
+				if (url.protocol != "http:" && url.protocol != "https:") return;
+				$(this).attr("href", url.href);
+			} catch (error) {
+				console.error("[Error] 배너 링크 : ", error.message);
+			}
+		});
 		//
-		$("#userMainBanners .user_banner_nav button").on("click", function(){
-			bannerIndex = (bannerIndex + Number($(this).attr("data-step")) + banners.length) % banners.length;
+		if (banners.length < 2) return;
+
+		// 배너 이동
+		function moveBanner(step){
+			bannerIndex = (bannerIndex + step + banners.length) % banners.length;
 			//
-			$("#userMainBanners .user_banner_track").toggleClass("show_second", bannerIndex == 1);
-			$("#userMainBanners .user_banner_count").text((bannerIndex + 1) + " / " + banners.length);
+			bannerTrack.css("transform", "translateX(" + (-bannerIndex * 100) + "%)");
+			bannerCount.text((bannerIndex + 1) + " / " + banners.length);
+		}
+
+		// 10초마다 다음 배너 표시
+		function nextBanner(){
+			moveBanner(1);
+		}
+
+		// 이전·다음 버튼
+		var bannerTimer = setInterval(nextBanner, 10000);
+		$("#userMainBanners .user_banner_nav button").on("click", function(){
+			moveBanner(Number($(this).attr("data-step")));
+			clearInterval(bannerTimer);
+			bannerTimer = setInterval(nextBanner, 10000);
 		});
 	});
 </script>
@@ -39,27 +71,46 @@
 						<div class="wrap dashboard_canvas">
                             <div class="top_wrap dashboard_row">
 								<section id="userMainBanners" class="dashboard_card dashboard_primary user_banner">
-									<header class="area_title"><h3 class="dashboard_heading"><img src="resources/images/icon/icon_banr.png" width="20" height="20" alt="">배너 안내</h3></header>
+									<header class="area_title">
+										<h3 class="dashboard_heading">
+										<img src="resources/images/icon/icon_banr.png" width="20" height="20" alt="">배너 안내</h3>
+									</header>
 									<div class="user_banner_view">
 										<div class="user_banner_track">
-											<div class="user_banner_slide">
-												<h2>업무 보고 안내</h2>
-												<p>이번 주 업무 내용을 업무 관리에서 정리해 주세요.</p>
-											</div>
-											<div class="user_banner_slide">
-												<h2>전자결재 이용 안내</h2>
-												<p>결재 조회에서 제출한 문서의 진행 상태를 확인하세요.</p>
-											</div>
+											<c:forEach var="list" items="${banrList}">
+												<div class="user_banner_slide">
+													<c:choose>
+														<c:when test="${not empty list.banrUrl}">
+															<a class="user_banner_link" data-url="<spring:escapeBody htmlEscape="true">${list.banrUrl}</spring:escapeBody>" target="_blank" rel="noopener">
+																<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
+															</a>
+														</c:when>
+														<c:otherwise>
+															<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
+														</c:otherwise>
+													</c:choose>
+												</div>
+											</c:forEach>
+											<c:if test="${empty banrList}">
+												<div class="user_banner_slide">
+													<img src="resources/images/banner/default_banner.jpg" alt="현재 게시 중인 배너가 없습니다.">
+												</div>
+											</c:if>
 										</div>
 									</div>
-									<div class="user_banner_nav">
-										<button type="button" data-step="-1">이전</button>
-										<span class="user_banner_count" aria-live="polite">1 / 2</span>
-										<button type="button" data-step="1">다음</button>
-									</div>
+									<c:if test="${empty banrList or banrList.size() gt 1}">
+										<div class="user_banner_nav">
+											<button type="button" data-step="-1" <c:if test="${empty banrList}">disabled</c:if>>이전</button>
+											<span class="user_banner_count" aria-live="polite">1 / ${empty banrList ? 1 : banrList.size()}</span>
+											<button type="button" data-step="1" <c:if test="${empty banrList}">disabled</c:if>>다음</button>
+										</div>
+									</c:if>
 								</section>
 								<section class="dashboard_card dashboard_primary user_profile">
-									<header class="area_title"><h3 class="dashboard_heading"><img src="resources/images/icon/icon_user.png" width="20" height="20" alt="">사용자 정보</h3></header>
+									<header class="area_title">
+									<h3 class="dashboard_heading">
+										<img src="resources/images/icon/icon_user.png" width="20" height="20" alt="">사용자 정보</h3>
+									</header>
 									<div class="user_profile_identity">
 										<c:choose>
 											<c:when test="${empInfo.profileYn eq 'Y'}">

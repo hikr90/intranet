@@ -287,11 +287,11 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 :is(.user_dashboard, .admin_dashboard) .dashboard_card { width: 100%; min-width: 0; margin: 0; padding: 0; border-radius: 0; }
 .user_dashboard .user_banner { grid-column: span 2; display: flex; flex-direction: column; }
 .user_banner_view { flex: 1; min-height: 0; overflow: hidden; margin: 14px 14px 0; }
+.user_banner_view:last-child { margin-bottom: 14px; }
 .user_banner_track { display: flex; height: 100%; transition: transform .25s ease; }
-.user_banner_track.show_second { transform: translateX(-100%); }
-.user_banner_slide { display: flex; flex: 0 0 100%; box-sizing: border-box; flex-direction: column; justify-content: center; gap: 12px; padding: clamp(22px, 5vw, 70px); background: #fff; border: 1px solid #d6d6d6; color: #214b97; }
-.user_banner_slide h2 { margin: 0; color: inherit; font-size: clamp(2.4rem, 3.4vw, 4.4rem); line-height: 1.2; }
-.user_banner_slide p { margin: 0; font-size: 1.6rem; }
+.user_banner_slide { flex: 0 0 100%; min-width: 0; box-sizing: border-box; background: #fff; border: 1px solid #d6d6d6; }
+.user_banner_link { display: block; height: 100%; }
+.user_banner_slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .user_banner_nav { margin: 12px 14px 14px; display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
 .user_banner_nav button { min-width: 62px; min-height: 35px; background: #fff; color: #214b97; border: 1px solid #d6d6d6; font: inherit; cursor: pointer; }
 .user_profile { overflow: auto; }
@@ -404,6 +404,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .banr_upload .upload_input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
 .banr_upload .upload_input:focus-visible + .upload_label { outline: 2px solid #214b97; outline-offset: 2px; }
 .banr_preview_image:not([hidden]) { display: block; max-width: min(100%, 520px); max-height: 350px; object-fit: contain; }
+.banr_preview_image.banr_detail_preview { max-width: min(100%, 1040px); }
 .upload_input { position: absolute; overflow: hidden; clip:rect(0,0,0,0); }
 .form_profile .upload_label { padding: 12px 10px; }
 
