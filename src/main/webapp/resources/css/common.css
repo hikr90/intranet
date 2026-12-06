@@ -157,7 +157,10 @@ pre { font-family: 'NanumSquare'; font-size: 1.5rem; }
 
 /* ========================================== Width, Height ========================================== */
 .w5per { width: 5% !important; }
+.w8per { width: 8% !important; }
 .w10per { width: 10% !important; }
+.w12per { width: 12% !important; }
+.w14per { width: 14% !important; }
 .w15per { width: 15% !important; }
 .w20per { width: 20% !important; }
 .w25per { width: 25% !important; }

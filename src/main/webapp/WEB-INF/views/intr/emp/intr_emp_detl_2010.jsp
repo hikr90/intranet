@@ -9,7 +9,7 @@
 	function listCall() {
 		try {
 			//
-			formSubmit('intrEmpInqy1010.do');
+			formSubmit('intrEmpInqy2010.do');
 			
 		} catch (error) {
 	        console.error("[Error] 목록으로 : ", error.message);
@@ -45,22 +45,21 @@
                                     </h2>
                                     <div class="form_panel">
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>프로필</label></dt>
+                                            <dt class="form_label">프로필 사진</dt>
                                             <dd class="form_value">
-                                                <div>
-                                                    <div class="emp_profile">
-                                                        <c:choose>
-                                                            <c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                                                <img id="empImg" class="emp_img" width="200" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}">
-                                                            </c:when>
-                                                            <c:otherwise>
-                                                                <img class="emp_img" id="empImg" width="200" height="200" src="resources/images/icon/icon_profile.png">
-                                                            </c:otherwise>
-                                                        </c:choose>
-                                                    </div>
+                                                <div class="employee_photo employee_photo_detail">
+                                                    <c:choose>
+                                                        <c:when test="${defaultInfo.profileYn eq 'Y'}">
+                                                            <img id="empImg" class="emp_img" width="180" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                                        </c:when>
+                                                        <c:otherwise>
+                                                            <img id="empImg" class="emp_img" width="180" height="200" src="resources/images/icon/icon_profile.png" alt="">
+                                                            <span>등록된 사진이 없습니다.</span>
+                                                        </c:otherwise>
+                                                    </c:choose>
                                                 </div>
-	                                        </dd>
-	                                    </dl>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>사원명</label></dt>
                                             <dd class="form_value form_pair">
@@ -87,16 +86,15 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>연락처</label></dt>
+                                            <dt class="form_label">연락처</dt>
                                             <dd class="form_value form_pair">
-												${defaultInfo.mobNo}
-	                                        </dd>
-	                                    
-                                            <dt class="form_label"><label>재직 여부</label></dt>
-                                            <dd class="form_value">
-                                                ${defaultInfo.leavYn}
+                                                ${defaultInfo.mobNo}
                                             </dd>
-	                                    </dl>
+                                            <dt class="form_label">이메일</dt>
+                                            <dd class="form_value form_pair">
+                                                ${defaultInfo.email}
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>주소</label></dt>
                                             <dd class="form_value form_pair">
@@ -104,17 +102,11 @@
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label>메일 주소</label></dt>
-                                            <dd class="form_value form_pair">
-	                                        	${defaultInfo.email}
-	                                        </dd>
-	                                    </dl>
-                                        <dl class="form_row">
                                             <dt class="form_label"><label>아이디</label></dt>
                                             <dd class="form_value form_pair">
 	                                        	${defaultInfo.empId}
 	                                        </dd>
-	                                	</dl>    
+                                        </dl>
 									</div>
 		                                
 		                        </div><!-- End post_wrap -->

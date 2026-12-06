@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
@@ -52,22 +53,6 @@
                                     <h2 class="content_heading">사원 조회</h2>
 									<div class="srch_wrap">
 										<div class="right_srch_area">
-											<!-- 재직여부 -->
-											<div class="srch_area">
-												<label class="srch_label">재직여부</label>
-												<div class="select_wrap">
-													<div id="hireList" class="sList select_box choice_value">${empty param.srchHireNm ? '전체' : param.srchHireNm}</div>
-													<input type="hidden" name="srchHireCd" value="${param.srchHireCd}">
-													<input type="hidden" name="srchHireNm" value="${param.srchHireNm}">
-												
-													<ul class="sUl select_ul scroll_wrap choice_options">
-														<c:forEach var="list" items="${hireList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
-														</c:forEach>
-													</ul>
-												</div>
-											</div>
-											
 											<!-- 입사일자 -->
 											<div class="srch_area">
 												<label class="srch_label">입사일자</label>
@@ -89,43 +74,54 @@
 		                                </div>
 									</div>
 									<div class="post_table_wrap">
+										<c:set var="empCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
 										<table class="post_table data_table">
 											<caption>사원 목록페이지 입니다.</caption>
 											<colgroup>
-												<col class="w15per">
-												<col class="w15per">
-												<col class="w15per">
-												<col class="w15per">
+												<col class="w5per">
+												<col class="auto">
+												<col class="w20per">
 												<col class="w10per">
-												<col class="w10per">
+												<col class="w12per">
+												<col class="w14per">
 											</colgroup>
 											<thead>
 												<tr>
-                                                    <th class="table_header" scope="col">입사일</th>
+                                                    <th class="table_header" scope="col">번호</th>
+                                                    <th class="table_header" scope="col">사원명</th>
                                                     <th class="table_header" scope="col">부서</th>
                                                     <th class="table_header" scope="col">직급</th>
-                                                    <th class="table_header" scope="col">사원명</th>
+                                                    <th class="table_header" scope="col">입사일</th>
                                                     <th class="table_header" scope="col">연락처</th>
-                                                    <th class="table_header" scope="col">재직여부</th>
 												</tr>
 											</thead>
 											<tbody>
-		                                    	<c:forEach var="list" items="${defaultList}" varStatus="status"> 
+											<c:forEach var="list" items="${defaultList}" varStatus="status">
 													<tr>
+                                                        <td class="table_cell">
+                                                            ${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}
+                                                        </td>
+                                                        <td class="table_cell">
+															<a class="show_view a_title" onclick="detCall('${list.empIdx}');">
+																${list.empNm}
+															</a>
+														</td>
+                                                        <td class="table_cell">
+                                                            ${list.orgNm}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${list.rankNm}
+                                                        </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.hireDt}" var="parseDt" pattern="yyyyMMdd"/>
 																<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-																${fomatDt} 
+																${fomatDt}
 															</span>
 														</td>
-                                                        <td class="table_cell">${list.orgNm}</td>
-                                                        <td class="table_cell">${list.rankNm}</td>
                                                         <td class="table_cell">
-															<a class="show_view a_title" onclick="detCall('${list.empIdx}');">${list.empNm}</a>
-														</td>
-                                                        <td class="table_cell">${list.mobNo}</td>
-                                                        <td class="table_cell">${list.leavYn}</td>
+                                                            ${list.mobNo}
+                                                        </td>
 			                                        </tr>
 		                                        </c:forEach>
 		                                        
@@ -143,10 +139,14 @@
 								
 								<c:if test="${not empty defaultList}">
 									<div class="paging_area">
-										<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
-										<ul class="paging">
-											<li class="">${pageMenu}</li>
-										</ul>
+										<div class="list_cnt">총 건수 : ${empCount}건</div>
+										<c:if test="${empCount gt Const.BLOCKLIST}">
+											<ul class="paging">
+												<li class="">
+												${pageMenu}
+											</li>
+											</ul>
+										</c:if>
 									</div><!-- End paging_wrap -->
 								</c:if>	
 								</div><!-- End post_wrap -->

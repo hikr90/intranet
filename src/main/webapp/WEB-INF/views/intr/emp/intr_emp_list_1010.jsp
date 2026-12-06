@@ -117,12 +117,12 @@
 											<colgroup>
 												<col class="w5per">
 												<col class="auto">
-												<col style="width: 20%;">
-												<col style="width: 10%;">
-												<col style="width: 8%;">
-												<col style="width: 12%;">
-												<col style="width: 14%;">
-												<col style="width: 14%;">
+												<col class="w20per">
+												<col class="w10per">
+												<col class="w8per">
+												<col class="w12per">
+												<col class="w14per">
+												<col class="w14per">
 											</colgroup>
 											<thead>
 												<tr>

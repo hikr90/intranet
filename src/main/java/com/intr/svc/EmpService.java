@@ -7,7 +7,7 @@ import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 public interface EmpService {
 	// 사원 정보
-	void empInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 목록 조회
+	void empInqyService1010(Model model, HashMap<String, Object> paramMap, boolean isEmployed) throws Exception; 		// 목록 조회
 	void empInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 부서 직급 조회
 	void empInqyService1030(Model model, HashMap<String, Object> paramMap) throws Exception;			// 상세 조회
 	void empInqyService1040(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 부서 (전체) 조회

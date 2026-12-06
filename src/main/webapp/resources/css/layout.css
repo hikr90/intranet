@@ -409,6 +409,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .form_profile .upload_label { padding: 12px 10px; }
 .employee_photo { display: flex; align-items: center; gap: 12px; }
 .employee_photo .emp_img { flex: 0 0 56px; width: 56px; height: 56px; object-fit: cover; }
+.employee_photo_detail .emp_img { flex-basis: 180px; width: 180px; height: 200px; object-fit: contain; object-position: left center; }
 .employee_photo_actions { display: flex; flex-wrap: wrap; gap: 5px; position: relative; margin-top: 5px; }
 .employee_photo_actions .upload_input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
 .employee_photo_actions .upload_label { display: inline-flex; align-items: center; justify-content: center; height: 35px; box-sizing: border-box; margin: 0; }

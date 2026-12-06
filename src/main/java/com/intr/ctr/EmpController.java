@@ -49,7 +49,7 @@ public class EmpController {
 			//--------------------------------------------------------------------------------------------
 			// 사원 목록 조회
 			//--------------------------------------------------------------------------------------------
-			empService.empInqyService1010(model, paramMap);
+			empService.empInqyService1010(model, paramMap, false);
 			
 		} catch (Exception e) {
 			//
@@ -180,7 +180,7 @@ public class EmpController {
 			//--------------------------------------------------------------------------------------------
 			// 사원 목록 조회
 			//--------------------------------------------------------------------------------------------
-			empService.empInqyService1010(model, paramMap);
+			empService.empInqyService1010(model, paramMap, true);
 			
 		} catch (Exception e) {
 			//

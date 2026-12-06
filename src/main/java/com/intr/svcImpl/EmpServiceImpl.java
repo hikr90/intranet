@@ -45,7 +45,7 @@ public class EmpServiceImpl implements EmpService {
 	HttpServletRequest request;
 
 	// 사원 목록 조회
-	public void empInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public void empInqyService1010(Model model, HashMap<String, Object> paramMap, boolean isEmployed) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		//
@@ -53,6 +53,9 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 페이징 처리
 			// --------------------------------------------------------------------------------------------
+			if (isEmployed) {
+				paramMap.put("srchHireCd", "HIRE_0010");
+			}
 			utilService.setPaging(model, paramMap);
 
 			// --------------------------------------------------------------------------------------------
