@@ -38,130 +38,98 @@ public class EmpDao {
 	}
 	
 	// 부서 목록 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao1040(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao1040(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao1040", paramMap);
+		defaultList = sqlsession.selectList("emp.empInqyDao1040", paramMap);
 		return defaultList;
 	}
 	
 	// 직급 목록 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao1050(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao1050(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao1050", paramMap);
+		defaultList = sqlsession.selectList("emp.empInqyDao1050", paramMap);
 		return defaultList;
 	}
 	
 	// 부서 목록 (전체) 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao1060(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao1060(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao1060", paramMap);
+		defaultList = sqlsession.selectList("emp.empInqyDao1060", paramMap);
 		return defaultList;
 	}
 	
 	// 사원 상세 조회
-	public HashMap<String, Object> intrEmpInqyDao1070(HashMap<String, Object> paramMap) {
+	public HashMap<String, Object> empInqyDao1070(HashMap<String, Object> paramMap) {
 		//
 		HashMap<String, Object> defaultInfo = null;
-		defaultInfo = sqlsession.selectOne("emp.intrEmpInqyDao1070",paramMap);
+		defaultInfo = sqlsession.selectOne("emp.empInqyDao1070",paramMap);
 		return defaultInfo;
 	}
 	
 	// 사원 아이디 중복 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao1080(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao1080(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao1080", paramMap);
+		defaultList = sqlsession.selectList("emp.empInqyDao1080", paramMap);
 		return defaultList;
 	}
 	
 	// 부서 사원 트리 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao1090(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao1090(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao1090", paramMap);
+		defaultList = sqlsession.selectList("emp.empInqyDao1090", paramMap);
 		return defaultList;
 	}
 	
 	// 부서 현황
-	public List<HashMap<String, Object>> intrEmpInqyDao2010(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> empInqyDao2010(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao2010");
+		defaultList = sqlsession.selectList("emp.empInqyDao2010");
 		return defaultList;
-	}
-	
-	// 담당업무 조회
-	public List<HashMap<String, Object>> intrEmpInqyDao2020(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.intrEmpInqyDao2020", paramMap);
-		return defaultList;
-	}
-	
-	// 담당업무 등록 조회
-	public HashMap<String, Object> intrEmpInqyDao2030(HashMap<String, Object> paramMap) {
-		//
-		HashMap<String, Object> defaultInfo = null;
-		defaultInfo = sqlsession.selectOne("emp.intrEmpInqyDao2030",paramMap);
-		return defaultInfo;
 	}
 	
 	// 사원 등록
-	public int intrEmpProcDao1010(HashMap<String, Object> paramMap) {
+	public int empProcDao1010(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.insert("emp.intrEmpProcDao1010", paramMap);
+		resInt = sqlsession.insert("emp.empProcDao1010", paramMap);
 		return resInt;
 	}
 	
 	// 사원 수정
-	public int intrEmpProcDao1020(HashMap<String, Object> paramMap) {
+	public int empProcDao1020(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.update("emp.intrEmpProcDao1020", paramMap);
+		resInt = sqlsession.update("emp.empProcDao1020", paramMap);
 		return resInt;
 	}
 	
 	// 사원 복직, 퇴사 처리
-	public int intrEmpProcDao1030(HashMap<String, Object> paramMap) {
+	public int empProcDao1030(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.update("emp.intrEmpProcDao1030", paramMap);
+		resInt = sqlsession.update("emp.empProcDao1030", paramMap);
 		return resInt;
 	}
 	
 	// 사원 삭제 처리
-	public int intrEmpProcDao1040(HashMap<String, Object> paramMap) {
+	public int empProcDao1040(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.update("emp.intrEmpProcDao1040", paramMap);
+		resInt = sqlsession.update("emp.empProcDao1040", paramMap);
 		return resInt;
 	}
 	
 	// 사원  비밀번호 수정
-	public int intrEmpProcDao1050(HashMap<String, Object> paramMap) {
+	public int empProcDao1050(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
-		resInt = sqlsession.update("emp.intrEmpProcDao1050", paramMap);
-		return resInt;
-	}
-
-	// 담당업무 저장 처리
-	public int intrEmpProcDao1060(HashMap<String, Object> paramMap) {
-		//
-		int resInt = 0;
-		resInt = sqlsession.update("emp.intrEmpProcDao1060", paramMap);
-		return resInt;
-	}
-	
-	// 담당업무 삭제 처리
-	public int intrEmpProcDao1070(HashMap<String, Object> paramMap) {
-		//
-		int resInt = 0;
-		resInt = sqlsession.delete("emp.intrEmpProcDao1070", paramMap);
+		resInt = sqlsession.update("emp.empProcDao1050", paramMap);
 		return resInt;
 	}
 }

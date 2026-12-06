@@ -55,6 +55,7 @@ public class Const {
 	public static final String VIEW_PATH_BOARD 		= INTR_PATH + "/board/"; 						// 공지사항
 	public static final String VIEW_PATH_TASK 			= INTR_PATH + "/task/"; 						// 업무
 	public static final String VIEW_PATH_EMP 			= INTR_PATH + "/emp/";	 						// 사원
+	public static final String VIEW_PATH_DUTY 			= INTR_PATH + "/duty/";	 						// 담당업무
 	public static final String VIEW_PATH_TEMP 			= INTR_PATH + "/temp/";	 					// 기안문 양식
 	public static final String VIEW_PATH_ROLE 			= INTR_PATH + "/role/";	 						// 권한
 	public static final String VIEW_PATH_APRV 			= INTR_PATH + "/aprv/";	 						// 결재
@@ -161,13 +162,16 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_EMP_LIST_1010 = "intr_emp_list_1010.jsp";					// 사원 목록 (사용자)
 	public static final String INTR_EMP_LIST_2010 = "intr_emp_list_2010.jsp";					// 사원 목록 (관리자)
-	public static final String INTR_EMP_LIST_3010 = "intr_emp_list_3010.jsp";					// 담당업무 조회
-	public static final String INTR_EMP_LIST_3011 = "intr_emp_list_3011.jsp";					// 담당업무 조회 (AJAX)
-	public static final String INTR_EMP_LIST_3012 = "intr_emp_list_3012.jsp";					// 담당업무 등록 (AJAX)
 	public static final String INTR_EMP_DETL_1010 = "intr_emp_detl_1010.jsp";				// 사원 등록
 	public static final String INTR_EMP_DETL_1020 = "intr_emp_detl_1020.jsp";				// 사원 수정
 	public static final String INTR_EMP_DETL_1030 = "intr_emp_detl_1030.jsp";				// 사원 상세
 	public static final String INTR_EMP_DETL_2010 = "intr_emp_detl_2010.jsp";				// 사원 조회
+
+	//--------------------------------------------------------------------------------------------
+	// 담당업무
+	//--------------------------------------------------------------------------------------------
+	public static final String INTR_DUTY_LIST_1010 = "intr_duty_list_1010.jsp";				// 담당업무 조회
+	public static final String INTR_DUTY_DETL_1010 = "intr_duty_detl_1010.jsp";			// 담당업무 등록
 
 	//--------------------------------------------------------------------------------------------
 	// 기안문 양식

@@ -26,6 +26,7 @@
 		<mapper resource="config/mybatis/mapper/Banr_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Board_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Core_Sql.xml" />
+		<mapper resource="config/mybatis/mapper/Duty_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Emp_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/File_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Log_Sql.xml" />

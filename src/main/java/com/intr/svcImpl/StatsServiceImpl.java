@@ -63,7 +63,7 @@ public class StatsServiceImpl implements StatsService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1040(paramMap);
+			defaultList = empDao.empInqyDao1040(paramMap);
 			model.addAttribute("orgList", defaultList);
 			
 		} catch (Exception e) {

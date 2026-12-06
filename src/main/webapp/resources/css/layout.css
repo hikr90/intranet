@@ -713,6 +713,27 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .list_cnt.list_cnt_above { margin: 0 0 6px; }
 .list_cnt_above .bold { color: #444; font-weight: 700; }
 
+/* 담당업무 */
+.srch_wrap .duty_search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.duty_search .srch_area, .duty_search_actions { margin: 0 0 10px; }
+.duty_search .srch_area { flex: 0 1 150px; min-width: 0; }
+.duty_search .duty_search_name { flex-basis: 220px; }
+.duty_search .srch_cdt_text { width: 100%; box-sizing: border-box; }
+.duty_search_actions { display: flex; gap: 4px; }
+.duty_table.data_table :is(.duty_title, .duty_detail) { text-align: left; line-height: 1.5; overflow-wrap: anywhere; }
+.duty_table tbody tr:not(:has(.duty_toggle[aria-expanded="true"])) > :is(.duty_title, .duty_detail) { padding-block: 0; }
+.duty_table tbody tr:not(:has(.duty_toggle[aria-expanded="true"])) > .table_cell:not(.duty_detail) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.duty_table .duty_detail_text { white-space: pre-wrap; }
+.duty_table .duty_detail_collapsed { overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; }
+.duty_table .duty_toggle_cell { padding: 4px; }
+.duty_toggle:not([hidden]) + .duty_toggle_empty { display: none; }
+.duty_toggle { width: 24px; height: 24px; color: #777; vertical-align: middle; }
+.duty_toggle::before { content: ""; display: inline-block; width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); }
+.duty_toggle[aria-expanded="true"]::before { transform: rotate(45deg); }
+.duty_deputy .form_input { width: min(100%, 280px); }
+.duty_deputy .btn_action { vertical-align: middle; }
+
+
 .list_bg,
 .role_card.list_bg,
 .role_employee_row.list_bg,

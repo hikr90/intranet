@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="duty"> 
+	<select id="dutyInqyDao1010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* dutyInqyDao1010 : 담당업무 조회 */
+		SELECT 
+		            SUB_DATA.*
+		FROM (
+				SELECT 
+		    			E.EMP_IDX
+		    		,	ED.DUTY_ID
+		    		,	ED.DUTY_TITLE
+		    		,	ED.DUTY_CONT
+		    		,	ED.TPIC_IDX
+					,   O.ORG_NM || ' ' || E.EMP_NM || ' ' || R.RANK_NM AS EMP_INFO
+					,	TPIC_O.ORG_NM || ' ' || TPIC_E.EMP_NM || ' ' || TPIC_R.RANK_NM AS TPIC_INFO
+                    ,	SUBSTR(E.MOB_NO, 1, 3) || '-' || SUBSTR(E.MOB_NO, 4, 4) || '-' || SUBSTR(E.MOB_NO, 8, 4) AS MOB_NO
+                    ,	ROW_NUMBER() OVER(ORDER BY E.HIRE_DT DESC, E.EMP_IDX DESC) AS NUM
+                    ,   COUNT(E.EMP_IDX) OVER() AS LIST_CNT
+ 		        FROM EMP_INFO E										/* 등록자 */
+ 		        LEFT OUTER JOIN EMP_DUTY ED
+ 		        	ON ED.EMP_IDX = E.EMP_IDX
+		        LEFT OUTER JOIN ORG O
+		        	ON O.ORG_CD = E.ORG_CD
+                    AND O.USE_YN = 'Y'
+		        LEFT OUTER JOIN RANK R
+		            ON R.RANK_CD = E.RANK_CD
+                    AND R.USE_YN = 'Y'
+                LEFT OUTER JOIN EMP_INFO TPIC_E 		/* 대직자 */
+                	ON TPIC_E.EMP_IDX = ED.TPIC_IDX
+		        LEFT OUTER JOIN ORG TPIC_O
+		        	ON TPIC_O.ORG_CD = TPIC_E.ORG_CD
+                    AND TPIC_O.USE_YN = 'Y'
+		        LEFT OUTER JOIN RANK TPIC_R
+		            ON TPIC_R.RANK_CD = TPIC_E.RANK_CD
+                    AND TPIC_R.USE_YN = 'Y'
+		        WHERE E.LEAV_DT IS NULL
+		            <if test="srchNm != null and srchNm != ''">
+		            	AND ( 
+		            		REGEXP_REPLACE(LOWER(ED.DUTY_TITLE),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+		            			OR
+		            		REGEXP_REPLACE(LOWER(ED.DUTY_CONT),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+		            		)
+		            </if>
+		            <if test="orgNm != null and orgNm != ''">
+		  				AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+					</if>
+					<if test="rankNm != null and rankNm != ''">
+						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+					</if>
+        	) SUB_DATA
+ 		WHERE 1=1 
+ 			<if test="(sIdx != null and sIdx !='') and (eIdx != null and eIdx !='')">
+ 				AND SUB_DATA.NUM BETWEEN #{sIdx, jdbcType=VARCHAR} AND #{eIdx, jdbcType=VARCHAR}
+        	</if>
+        ORDER BY SUB_DATA.EMP_IDX ASC
+	</select>
+	
+	<select id="dutyInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* dutyInqyDao1020 : 담당업무 상세 조회 */
+		SELECT
+				E.EMP_IDX
+			,	ED.DUTY_ID
+		    ,	ED.DUTY_TITLE
+		    ,	ED.DUTY_CONT
+		    ,	ED.TPIC_IDX
+			,   E.EMP_NM
+			,	TPIC_E.EMP_NM AS TPIC_NM
+		FROM EMP_INFO E										/* 등록자 */
+        LEFT OUTER JOIN EMP_DUTY ED
+        	ON ED.EMP_IDX = E.EMP_IDX
+       	LEFT OUTER JOIN ORG O
+			ON O.ORG_CD = E.ORG_CD
+            AND O.USE_YN = 'Y'
+       	LEFT OUTER JOIN RANK R
+        	ON R.RANK_CD = E.RANK_CD
+            AND R.USE_YN = 'Y'
+   		LEFT OUTER JOIN EMP_INFO TPIC_E 		/* 대직자 */
+        	ON TPIC_E.EMP_IDX = ED.TPIC_IDX
+       	LEFT OUTER JOIN ORG TPIC_O
+       		ON TPIC_O.ORG_CD = TPIC_E.ORG_CD
+            AND TPIC_O.USE_YN = 'Y'
+       	LEFT OUTER JOIN RANK TPIC_R
+        	ON TPIC_R.RANK_CD = TPIC_E.RANK_CD
+            AND TPIC_R.USE_YN = 'Y'
+		WHERE 1=1
+			AND E.EMP_IDX = #{empIdx, jdbcType=VARCHAR}
+	</select>
+	
+	<update id="dutyProcDao1010" parameterType="java.util.HashMap">
+		/* dutyProcDao1010 : 담당업무 저장 처리 */
+		MERGE INTO EMP_DUTY ED1
+	    USING (
+	        SELECT
+	            	#{dutyId, jdbcType=VARCHAR} AS DUTY_ID
+	            , 	#{dutyTitle, jdbcType=VARCHAR} AS DUTY_TITLE
+	            , 	#{dutyCont, jdbcType=VARCHAR} AS DUTY_CONT
+	            , 	#{empIdx, jdbcType=VARCHAR} AS EMP_IDX
+	            , 	#{tpicIdx, jdbcType=VARCHAR} AS TPIC_IDX
+	        FROM DUAL
+	    ) ED2
+	    ON (ED1.DUTY_ID = ED2.DUTY_ID AND ED1.EMP_IDX = ED2.EMP_IDX)
+	    WHEN MATCHED THEN
+	        UPDATE SET
+	            	ED1.DUTY_TITLE = ED2.DUTY_TITLE
+	            , 	ED1.DUTY_CONT = ED2.DUTY_CONT
+	            , 	ED1.TPIC_IDX = ED2.TPIC_IDX
+	            , 	ED1.MOD_IDX = #{modIdx, jdbcType=VARCHAR}
+	            , 	ED1.MOD_DT = SYSDATE
+	    WHEN NOT MATCHED THEN
+	        INSERT (
+	            	DUTY_ID
+	            , 	DUTY_TITLE
+	            , 	DUTY_CONT
+	            , 	EMP_IDX
+	            , 	TPIC_IDX
+	            , 	REG_IDX
+	            , 	REG_DT
+	        )
+	        VALUES (
+	            (
+	                SELECT 'DUTY_' ||
+	                    LPAD(NVL(MAX(REPLACE(DUTY_ID, 'DUTY_')), 0) + 1, 4, '0')
+	                FROM EMP_DUTY
+	            )
+	            , 	ED2.DUTY_TITLE
+	            , 	ED2.DUTY_CONT
+	            , 	ED2.EMP_IDX
+	            , 	ED2.TPIC_IDX
+	            , 	#{regIdx, jdbcType=VARCHAR}
+	            , 	SYSDATE
+	        )
+	        WHERE ED2.DUTY_ID IS NULL
+	</update>
+	
+	<delete id="dutyProcDao1020" parameterType="java.util.HashMap">
+		/* dutyProcDao1020 : 담당업무 삭제 처리 */
+		DELETE FROM EMP_DUTY
+			WHERE EMP_IDX = #{empIdx, jdbcType=VARCHAR}
+				AND DUTY_ID = #{dutyId, jdbcType=VARCHAR}
+	</delete>
+</mapper>

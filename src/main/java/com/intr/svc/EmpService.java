@@ -15,10 +15,6 @@ public interface EmpService {
 	String empInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 사원 아이디 중복 조회
 	void empInqyService2030(Model model, HashMap<String, Object> paramMap) throws Exception;		// 부서 사원 트리 조회
 	void empInqyService2040(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 부서 사원 수 조회
-	//
-	void empInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 담당업무 조회
-	void empInqyService3011(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 담당업무 조회 (AJAX)
-	void empInqyService3012(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 담당업무 등록 조회 (AJAX)
 	
 	// 사원 관리
 	String empProcService1010(Model model, HashMap<String, Object> paramMap, MultipartHttpServletRequest request) throws Exception; 	// 등록
@@ -26,7 +22,4 @@ public interface EmpService {
 	String empProcService1030(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 복직, 퇴사
 	String empProcService1040(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 삭제
 	String empProcService1050(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 사원 비밀번호 수정
-	//
-	String empProcService2010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 담당업무 저장
-	String empProcService2020(Model model, HashMap<String, Object> paramMap) throws Exception; 	// 담당업무 삭제
 }

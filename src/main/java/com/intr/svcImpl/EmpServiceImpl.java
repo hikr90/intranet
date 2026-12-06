@@ -84,13 +84,13 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1040(paramMap);
+			defaultList = empDao.empInqyDao1040(paramMap);
 			model.addAttribute("orgList", defaultList);
 
 			// --------------------------------------------------------------------------------------------
 			// 직급 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1050(paramMap);
+			defaultList = empDao.empInqyDao1050(paramMap);
 			model.addAttribute("rankList", defaultList);
 
 		} catch (Exception e) {
@@ -108,7 +108,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 상세 정보
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.intrEmpInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1070(paramMap);
 			model.addAttribute("defaultInfo", defaultInfo);
 
 		} catch (Exception e) {
@@ -126,7 +126,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 목록 (전체) 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1060(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("orgList", defaultList);
 
 		} catch (Exception e) {
@@ -146,7 +146,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 아이디 중복 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1080(paramMap);
+			defaultList = empDao.empInqyDao1080(paramMap);
 			//
 			if (defaultList.size() > 0) {
 				resStr = "YES";
@@ -174,7 +174,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 사원 트리 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1090(paramMap);
 			model.addAttribute("defaultList", defaultList);
 
 		} catch (Exception e) {
@@ -192,72 +192,8 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 현황
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao2010(paramMap);
+			defaultList = empDao.empInqyDao2010(paramMap);
 			model.addAttribute("empCnt", defaultList);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-
-	// 담당업무 조회
-	public void empInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 페이징 처리
-			// --------------------------------------------------------------------------------------------
-			utilService.setPaging(model, paramMap);
-
-			// --------------------------------------------------------------------------------------------
-			// 담당업무 조회
-			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao2020(paramMap);
-			model.addAttribute("defaultList", defaultList);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-
-	// 담당업무 조회 (AJAX)
-	public void empInqyService3011(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 페이징 처리
-			// --------------------------------------------------------------------------------------------
-			utilService.setPaging(model, paramMap);
-
-			// --------------------------------------------------------------------------------------------
-			// 담당업무 조회
-			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao2020(paramMap);
-			model.addAttribute("defaultList", defaultList);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-
-	// 담당업무 등록 조회 (AJAX)
-	public void empInqyService3012(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		HashMap<String, Object> defaultInfo = null;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 담당업무 등록 조회
-			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.intrEmpInqyDao2030(paramMap);
-			model.addAttribute("defaultInfo", defaultInfo);
 
 		} catch (Exception e) {
 			//
@@ -288,7 +224,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 등록
 			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1010(paramMap);
+			resInt = empDao.empProcDao1010(paramMap);
 			//
 			if (resInt > 0) {
 				resStr = "YES";
@@ -321,7 +257,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 기존 사원 정보 조회
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.intrEmpInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1070(paramMap);
 			paramMap.put("fileId", defaultInfo.get("fileId"));
 			
 			// --------------------------------------------------------------------------------------------
@@ -340,7 +276,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 수정
 			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1020(paramMap);
+			resInt = empDao.empProcDao1020(paramMap);
 			//
 			if (resInt > 0) {
 				resStr = "YES";
@@ -370,7 +306,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 복직, 퇴사 처리
 			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1030(paramMap);
+			resInt = empDao.empProcDao1030(paramMap);
 			//
 			if (resInt > 0) {
 				resStr = "YES";
@@ -403,13 +339,13 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 기존 사원 정보 조회
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.intrEmpInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1070(paramMap);
 			fileId = utilService.nvlProc((String) defaultInfo.get("fileId"));
 			
 			// --------------------------------------------------------------------------------------------
 			// 사원 삭제
 			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1040(paramMap);
+			resInt = empDao.empProcDao1040(paramMap);
 			//
 			if (resInt > 0) {
 				// 이미지 삭제
@@ -452,7 +388,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 수정
 			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1050(paramMap);
+			resInt = empDao.empProcDao1050(paramMap);
 			//
 			if (resInt > 0) {
 				resStr = "YES";
@@ -468,66 +404,6 @@ public class EmpServiceImpl implements EmpService {
 			throw e;
 		}
 
-		return defaultStr;
-	}
-
-	// 담당업무 저장 처리
-	public String empProcService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		String defaultStr = "";
-		String resStr = "NO";
-		int resInt = 0;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 담당업무 저장 처리
-			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1060(paramMap);
-			//
-			if (resInt > 0) {
-				resStr = "YES";
-			}
-
-			// --------------------------------------------------------------------------------------------
-			// 결과 반환
-			// --------------------------------------------------------------------------------------------
-			defaultStr = String.format("[{'res':'%s'}]", resStr);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-
-		return defaultStr;
-	}
-
-	// 담당업무 삭제 처리
-	public String empProcService2020(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		String defaultStr = "";
-		String resStr = "NO";
-		int resInt = 0;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 담당업무 삭제 처리
-			// --------------------------------------------------------------------------------------------
-			resInt = empDao.intrEmpProcDao1070(paramMap);
-			//
-			if (resInt > 0) {
-				resStr = "YES";
-			}
-
-			// --------------------------------------------------------------------------------------------
-			// 결과 반환
-			// --------------------------------------------------------------------------------------------
-			defaultStr = String.format("[{'res':'%s'}]", resStr);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-		//
 		return defaultStr;
 	}
 }

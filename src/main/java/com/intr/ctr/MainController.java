@@ -150,7 +150,7 @@ public class MainController {
 			//--------------------------------------------------------------------------------------------
 			// 사원 조회
 			//--------------------------------------------------------------------------------------------
-			defaultInfo = empDao.intrEmpInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1070(paramMap);
 			model.addAttribute("empInfo", defaultInfo);
 
 		} catch (Exception e) {
@@ -185,7 +185,7 @@ public class MainController {
 			//--------------------------------------------------------------------------------------------
 			// 부서 현황
 			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.intrEmpInqyDao2010(paramMap);
+			defaultList = empDao.empInqyDao2010(paramMap);
 			//
 			for (int i=0;i<defaultList.size();i++) {
 				//

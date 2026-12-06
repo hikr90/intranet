@@ -180,6 +180,41 @@
 						AND E.LEAV_DT IS NOT NULL
 					</if>
 			</when>
+			<when test="pageUrl.contains('Duty')">
+				SELECT
+						COUNT(E.EMP_IDX) AS LIST_CNT
+				FROM EMP_INFO E
+				LEFT OUTER JOIN EMP_DUTY ED
+					ON ED.EMP_IDX = E.EMP_IDX
+				LEFT OUTER JOIN ORG O
+					ON O.ORG_CD = E.ORG_CD
+					AND O.USE_YN = 'Y'
+				LEFT OUTER JOIN RANK R
+					ON R.RANK_CD = E.RANK_CD
+					AND R.USE_YN = 'Y'
+				LEFT OUTER JOIN EMP_INFO TPIC_E
+					ON TPIC_E.EMP_IDX = ED.TPIC_IDX
+				LEFT OUTER JOIN ORG TPIC_O
+					ON TPIC_O.ORG_CD = TPIC_E.ORG_CD
+					AND TPIC_O.USE_YN = 'Y'
+				LEFT OUTER JOIN RANK TPIC_R
+					ON TPIC_R.RANK_CD = TPIC_E.RANK_CD
+					AND TPIC_R.USE_YN = 'Y'
+				WHERE E.LEAV_DT IS NULL
+					<if test="srchNm != null and srchNm != ''">
+						AND (
+							REGEXP_REPLACE(LOWER(ED.DUTY_TITLE),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+							OR
+							REGEXP_REPLACE(LOWER(ED.DUTY_CONT),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+						)
+					</if>
+					<if test="orgNm != null and orgNm != ''">
+						AND REGEXP_REPLACE(LOWER(O.ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{orgNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+					</if>
+					<if test="rankNm != null and rankNm != ''">
+						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+					</if>
+			</when>
 			<when test="pageUrl.contains('Aprv')">
 				SELECT 
 					COUNT(A.APRV_ID) AS LIST_CNT 
