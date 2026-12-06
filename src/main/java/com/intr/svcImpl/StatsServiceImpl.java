@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 
-import com.intr.dao.EmpDao;
+import com.intr.dao.InsaDao;
 import com.intr.dao.StatsDao;
 import com.intr.svc.StatsService;
 import com.intr.svc.UtilService;
@@ -20,10 +20,28 @@ public class StatsServiceImpl implements StatsService {
 	StatsDao statsDao;
 
 	@Autowired
-	EmpDao empDao;
-
-	@Autowired
 	UtilService utilService;
+	
+	@Autowired
+	InsaDao insaDao;
+	
+	// 부서 현황
+	public void empInqyService2040(Model model, HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
+		try {
+			// --------------------------------------------------------------------------------------------
+			// 부서 현황
+			// --------------------------------------------------------------------------------------------
+			defaultList = statsDao.statsInqyDao1010(paramMap);
+			model.addAttribute("empCnt", defaultList);
+
+		} catch (Exception e) {
+			//
+			throw e;
+		}
+	}
 
 	// 입·퇴사 현황 조회
 	public void statsInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
@@ -35,7 +53,7 @@ public class StatsServiceImpl implements StatsService {
 			// --------------------------------------------------------------------------------------------
 			// 입·퇴사 현황 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = statsDao.statsInqyDao1020(paramMap);
+			defaultList = statsDao.statsInqyDao1030(paramMap);
 			for (HashMap<String, Object> row : defaultList) {
 				key = row.get("orgNm") + "_" + row.get("yearMm");
 				statList.put(key, row);
@@ -46,7 +64,7 @@ public class StatsServiceImpl implements StatsService {
 			// --------------------------------------------------------------------------------------------
 			// 통계 연도 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = statsDao.statsInqyDao1030(paramMap);
+			defaultList = statsDao.statsInqyDao1040(paramMap);
 			model.addAttribute("yearList", defaultList);
 
 			// --------------------------------------------------------------------------------------------
@@ -57,13 +75,13 @@ public class StatsServiceImpl implements StatsService {
 			// --------------------------------------------------------------------------------------------
 			// 통계 연월 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = statsDao.statsInqyDao1040(paramMap);
+			defaultList = statsDao.statsInqyDao1050(paramMap);
 			model.addAttribute("ymList", defaultList);
 
 			// --------------------------------------------------------------------------------------------
 			// 부서 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1040(paramMap);
+			defaultList = insaDao.insaInqyDao1010(paramMap);
 			model.addAttribute("orgList", defaultList);
 			
 		} catch (Exception e) {

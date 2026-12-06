@@ -167,7 +167,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 부서 사원 트리 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("empList",defaultList);
 
 			//--------------------------------------------------------------------------------------------
@@ -385,7 +385,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 조직도 팝업 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("empList", defaultList);
 			
 		} catch (Exception e) {
@@ -406,7 +406,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 조직도 트리 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("empList", defaultList);
 			
 		} catch (Exception e) {
@@ -428,7 +428,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 조직도 트리 조회
 			//--------------------------------------------------------------------------------------------
-			defaultInfo = empDao.empInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1040(paramMap);
 			
 		} catch (Exception e) {
 			//

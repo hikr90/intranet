@@ -221,7 +221,7 @@ public class AprvServiceImpl implements AprvService{
 			//--------------------------------------------------------------------------------------------
 			// 부서 사원 트리 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("empList",defaultList);
 			
 		} catch (Exception e) {

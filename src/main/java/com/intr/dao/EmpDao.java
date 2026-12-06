@@ -37,15 +37,15 @@ public class EmpDao {
 		return defatulInfo;
 	}
 	
-	// 부서 목록 조회
-	public List<HashMap<String, Object>> empInqyDao1040(HashMap<String, Object> paramMap) {
+	// 사원 상세 조회
+	public HashMap<String, Object> empInqyDao1040(HashMap<String, Object> paramMap) {
 		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.empInqyDao1040", paramMap);
-		return defaultList;
+		HashMap<String, Object> defaultInfo = null;
+		defaultInfo = sqlsession.selectOne("emp.empInqyDao1040",paramMap);
+		return defaultInfo;
 	}
 	
-	// 직급 목록 조회
+	// 사원 아이디 중복 조회
 	public List<HashMap<String, Object>> empInqyDao1050(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
@@ -53,43 +53,11 @@ public class EmpDao {
 		return defaultList;
 	}
 	
-	// 부서 목록 (전체) 조회
+	// 부서 사원 트리 조회
 	public List<HashMap<String, Object>> empInqyDao1060(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		defaultList = sqlsession.selectList("emp.empInqyDao1060", paramMap);
-		return defaultList;
-	}
-	
-	// 사원 상세 조회
-	public HashMap<String, Object> empInqyDao1070(HashMap<String, Object> paramMap) {
-		//
-		HashMap<String, Object> defaultInfo = null;
-		defaultInfo = sqlsession.selectOne("emp.empInqyDao1070",paramMap);
-		return defaultInfo;
-	}
-	
-	// 사원 아이디 중복 조회
-	public List<HashMap<String, Object>> empInqyDao1080(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.empInqyDao1080", paramMap);
-		return defaultList;
-	}
-	
-	// 부서 사원 트리 조회
-	public List<HashMap<String, Object>> empInqyDao1090(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.empInqyDao1090", paramMap);
-		return defaultList;
-	}
-	
-	// 부서 현황
-	public List<HashMap<String, Object>> empInqyDao2010(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("emp.empInqyDao2010");
 		return defaultList;
 	}
 	

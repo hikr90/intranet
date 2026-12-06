@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartHttpServletRequest;
 
 import com.intr.dao.EmpDao;
 import com.intr.dao.FileDao;
+import com.intr.dao.InsaDao;
 import com.intr.dao.MainDao;
 import com.intr.svc.EmpService;
 import com.intr.svc.FileService;
@@ -37,6 +38,9 @@ public class EmpServiceImpl implements EmpService {
 
 	@Autowired
 	EmpDao empDao;
+	
+	@Autowired
+	InsaDao insaDao;
 
 	@Autowired
 	FileDao fileDao;
@@ -84,13 +88,13 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1040(paramMap);
+			defaultList = insaDao.insaInqyDao1010(paramMap);
 			model.addAttribute("orgList", defaultList);
 
 			// --------------------------------------------------------------------------------------------
 			// 직급 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1050(paramMap);
+			defaultList = insaDao.insaInqyDao1020(paramMap);
 			model.addAttribute("rankList", defaultList);
 
 		} catch (Exception e) {
@@ -108,26 +112,8 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 상세 정보
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.empInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1040(paramMap);
 			model.addAttribute("defaultInfo", defaultInfo);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-
-	// 부서 직급 조회
-	public void empInqyService1040(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 부서 목록 (전체) 조회
-			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1060(paramMap);
-			model.addAttribute("orgList", defaultList);
 
 		} catch (Exception e) {
 			//
@@ -146,7 +132,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 사원 아이디 중복 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1080(paramMap);
+			defaultList = empDao.empInqyDao1050(paramMap);
 			//
 			if (defaultList.size() > 0) {
 				resStr = "YES";
@@ -165,7 +151,7 @@ public class EmpServiceImpl implements EmpService {
 		return defaultStr;
 	}
 
-	// 부서 사원 트리 조회
+	// 사원 트리 조회
 	public void empInqyService2030(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
@@ -174,26 +160,8 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 사원 트리 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1090(paramMap);
+			defaultList = empDao.empInqyDao1060(paramMap);
 			model.addAttribute("defaultList", defaultList);
-
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-
-	// 부서 현황
-	public void empInqyService2040(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			// --------------------------------------------------------------------------------------------
-			// 부서 현황
-			// --------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao2010(paramMap);
-			model.addAttribute("empCnt", defaultList);
 
 		} catch (Exception e) {
 			//
@@ -257,7 +225,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 기존 사원 정보 조회
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.empInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1040(paramMap);
 			paramMap.put("fileId", defaultInfo.get("fileId"));
 			
 			// --------------------------------------------------------------------------------------------
@@ -339,7 +307,7 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 기존 사원 정보 조회
 			// --------------------------------------------------------------------------------------------
-			defaultInfo = empDao.empInqyDao1070(paramMap);
+			defaultInfo = empDao.empInqyDao1040(paramMap);
 			fileId = utilService.nvlProc((String) defaultInfo.get("fileId"));
 			
 			// --------------------------------------------------------------------------------------------

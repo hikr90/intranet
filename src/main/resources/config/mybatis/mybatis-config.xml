@@ -29,6 +29,7 @@
 		<mapper resource="config/mybatis/mapper/Duty_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Emp_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/File_Sql.xml" />
+		<mapper resource="config/mybatis/mapper/Insa_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Log_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Main_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Mtg_Sql.xml" />
