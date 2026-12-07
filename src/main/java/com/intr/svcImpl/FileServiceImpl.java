@@ -16,6 +16,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
@@ -540,11 +541,27 @@ public class FileServiceImpl implements FileService {
 				zos = new ZipOutputStream(fos);
 				
 				// 압축할 파일을 임시 경로에 생성
+				Set<String> entryNames = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
 				for(int i=0;i<defaultList.size();i++) {
 					//
-					File f = new File(filePath + (String)defaultList.get(i).get("saveFileNm"));
+					HashMap<String, Object> fileInfo = defaultList.get(i);
+					File f = new File(filePath + (String)fileInfo.get("saveFileNm"));
+					String fileNm = utilService.nvlProc((String)fileInfo.get("fileNm")).replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_").replaceFirst("[. ]+$", "");
+					//
+					if (fileNm.isBlank()) {
+						fileNm = f.getName();
+					}
+
+					int extensionIndex = fileNm.lastIndexOf('.');
+					String baseName = extensionIndex > 0 ? fileNm.substring(0, extensionIndex) : fileNm;
+					String extension = extensionIndex > 0 ? fileNm.substring(extensionIndex) : "";
+					String entryName = fileNm;
+					for (int duplicate = 2; !entryNames.add(entryName); duplicate++) {
+						entryName = baseName + " (" + duplicate + ")" + extension;
+					}
+
 					fis = new FileInputStream(f); // 압축 대상 스트림 오픈
-					zos.putNextEntry(new ZipEntry(f.getName())); // 압축 리스트 추가
+					zos.putNextEntry(new ZipEntry(entryName)); // 압축 리스트 추가
 					// 
 					byte [] bytes = new byte[1024];
 					int length;
