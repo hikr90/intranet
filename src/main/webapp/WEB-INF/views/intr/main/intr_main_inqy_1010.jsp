@@ -154,7 +154,9 @@
 											<c:forEach var="list" items="${boardList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
                                                     <a class="dashboard_link" href="intrBoardInqy2020.do?brdId=${list.brdId}&pageUrl=Board">
-														<script>document.write(isNew('${list.regDt}'))</script>
+														<c:if test="${list.isNew eq 'Y'}">
+															<span class="new_badge">[신규]</span>
+														</c:if>
 														${list.brdTitle}
 													</a>
 													<span class="date dashboard_date">
@@ -189,7 +191,9 @@
 											<c:forEach var="list" items="${aprvList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
                                                     <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&temptypeCd=${list.temptypeCd}&returnUrl=${list.returnUrl}&pageUrl=Aprv">
-														<script>document.write(isNew('${list.regDt}'))</script>	
+														<c:if test="${list.isNew eq 'Y'}">
+															<span class="new_badge">[신규]</span>
+														</c:if>
 														${list.aprvTitle}
 													</a>
 													<span class="date dashboard_date">

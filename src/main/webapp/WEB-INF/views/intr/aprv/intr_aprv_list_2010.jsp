@@ -139,7 +139,9 @@
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
 															</c:if>
 															<a class="show_view a_title" onclick="detCall('${list.temptypeCd}', '${list.detUrl}', '${list.aprvId}');">
-																<script>document.write(isNew('${list.regDt}'))</script>
+																<c:if test="${list.isNew eq 'Y'}">
+																	<span class="new_badge">[신규]</span>
+																</c:if>
 																${list.aprvTitle}
 															</a>
 														</td>

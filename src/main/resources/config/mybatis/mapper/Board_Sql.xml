@@ -12,6 +12,7 @@
 	        , 	SUB_DATA.RANK_NM
 	        , 	SUB_DATA.LIST_CNT
 	        , 	SUB_DATA.REG_DT
+	        , 	SUB_DATA.IS_NEW
 	        , 	SUB_DATA.READ_HIT
 	        , 	CASE WHEN SUB_DATA.FILE_CNT &gt; 0
 	            	THEN 'Y'
@@ -27,6 +28,10 @@
 	            ,	O.ORG_NM
 	            ,	R.RANK_NM
 	            ,	TO_CHAR(B.REG_DT, 'YYYYMMDD') AS REG_DT
+	            ,	CASE WHEN TRUNC(B.REG_DT) BETWEEN TRUNC(SYSDATE) - 3 AND TRUNC(SYSDATE)
+	                    THEN 'Y'
+	                    ELSE 'N'
+	                END AS IS_NEW
 	            ,	B.READ_HIT
 	            ,	ROW_NUMBER() OVER(ORDER BY B.REG_DT DESC, B.BRD_ID DESC) AS NUM
 	            ,	COUNT(B.BRD_ID) OVER() AS LIST_CNT

@@ -24,6 +24,7 @@ a { text-decoration: none; cursor:pointer; color: #214b97; }
 a:hover { color: #3482fe; text-decoration: underline; text-underline-position : under; }
 a:active, a:link, a:visited { color: #333; }
 .pop_a_btn { color: #333; }
+.new_badge { color: #ff0000; font-weight: bold; }
 
 h1, h2, h3, h4, h5 { font-weight: normal; }
 h3 a { color: #333; }

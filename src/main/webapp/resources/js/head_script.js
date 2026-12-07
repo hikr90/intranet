@@ -354,31 +354,6 @@ function numProc(num){
 	}
 }
 
-// 신규 등록 판단 (3일)
-function isNew(regDt) {
-    if (!regDt) return "";
-
-	// Date 객체 생성
-    var year = parseInt(regDt.substring(0, 4));
-    var month = parseInt(regDt.substring(4, 6)) - 1; // 월은 0부터 시작
-    var day = parseInt(regDt.substring(6, 8));
-    
-	var contDt = new Date(year, month, day);
-    var today = new Date();
-
-    // Date 비교
-    today.setHours(0, 0, 0, 0); 
-    
-    var timeDiff = today.getTime() - contDt.getTime();
-    var dayDiff = Math.floor(timeDiff / (1000 * 60 * 60 * 24));     // 1일 = 24 * 60 * 60 * 1000 밀리초
-
-    // 3일 이내 (0, 1, 2)이면 NEW 마크업 반환
-    if (dayDiff >= 0 && dayDiff <= 3) {
-        return '<span style="color: red; font-weight: bold;">[NEW]</span> ';
-    }
-    return "";
-}
-
 // 탭 show/hide 체크
 function isTabOverlow() {
     let tabList = $(".tab_list"); 						// 탭 목록 전체 (실제 콘텐츠 너비)
