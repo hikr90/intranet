@@ -7,6 +7,7 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -36,6 +37,7 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -394,7 +396,9 @@ public class FileServiceImpl implements FileService {
 	        response.setContentType("Pragma: no-cache"); 
 			response.setContentType("application/octet-stream;charset=8859_1;");
 			//
-			response.setHeader("Content-Disposition", value);
+			if (!response.containsHeader("Content-Disposition")) {
+				response.setHeader("Content-Disposition", value);
+			}
 			response.setHeader("Content-Transfer-Encoding", "binary;");
 	
 			// 파일 읽어오기
@@ -463,8 +467,9 @@ public class FileServiceImpl implements FileService {
 		//
 		String tempPath = "";
 		String fileNm = (String)paramMap.get("fileId") + ".zip";
-		String saveFileNm = fileNm;
-		fileNm = fileNm.replaceAll(" ", "");
+		String saveFileNm = fileNm.replace(" ", "");
+		String zipTitle = utilService.nvlProc((String)paramMap.get("zipTitle"));
+		zipTitle = zipTitle.replaceAll("[\\\\/:*?\"<>|\\p{Cntrl}]", "_").strip();
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
@@ -475,6 +480,12 @@ public class FileServiceImpl implements FileService {
 			//--------------------------------------------------------------------------------------------
 			// 파일 다운로드
 			//--------------------------------------------------------------------------------------------
+			if (!zipTitle.isEmpty()) {
+				String disposition = ContentDisposition.attachment()
+						.filename(zipTitle + "_첨부파일.zip", StandardCharsets.UTF_8)
+						.build().toString();
+				response.setHeader("Content-Disposition", disposition);
+			}
 			downProc(tempPath, fileNm, saveFileNm, request, response);
 
 			//--------------------------------------------------------------------------------------------

@@ -67,6 +67,7 @@
 								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 								<input type="hidden" id="aprvId" name="aprvId" value="${defaultInfo.aprvId}">
 								<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
+								<input type="hidden" name="zipTitle" value="<spring:escapeBody htmlEscape="true">${defaultInfo.aprvTitle}</spring:escapeBody>">
 								<input type="hidden" id="currAprvSno" name="currAprvSno" value="${defaultInfo.currAprvSno}">
 								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
