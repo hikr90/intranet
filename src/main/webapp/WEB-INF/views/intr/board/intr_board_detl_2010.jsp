@@ -52,7 +52,9 @@
                                         <div class="post_view form_panel">
                                             <dl class="form_row">
                                                 <dt class="form_label">제목</dt>
-                                                <dd class="form_value">${defaultInfo.brdTitle}</dd>
+                                                <dd class="form_value">
+                                                    ${defaultInfo.brdTitle}
+                                                </dd>
                                                 <dt class="form_label">작성일</dt>
                                                 <dd class="form_value">
 													<span class="date">
@@ -62,38 +64,43 @@
 													</span>	
 												</dd>
                                                 <dt class="form_label">조회수</dt>
-                                                <dd class="form_value">${defaultInfo.readHit}</dd>
+                                                <dd class="form_value">
+                                                    ${defaultInfo.readHit}
+                                                </dd>
 											</dl>
                                             <dl class="post_info form_row">
                                                 <dt class="form_label">부서</dt>
-                                                <dd class="form_value">${defaultInfo.orgNm}</dd>
+                                                <dd class="form_value">
+                                                    ${defaultInfo.orgNm}
+                                                </dd>
                                                 <dt class="form_label">직급</dt>
-                                                <dd class="form_value">${defaultInfo.rankNm}</dd>
+                                                <dd class="form_value">
+                                                    ${defaultInfo.rankNm}
+                                                </dd>
                                                 <dt class="form_label">작성자</dt>
-                                                <dd class="form_value">${defaultInfo.empNm}</dd>
+                                                <dd class="form_value">
+                                                    ${defaultInfo.empNm}
+                                                </dd>
 											</dl>
-				
+                                            <dl class="form_row">
+                                                <dt class="form_label">내용</dt>
+                                                <dd class="post_text form_value form_content notice_content">
+													<div class="notice_body">
+														${defaultInfo.brdCont}
+													</div>
+												</dd>
+											</dl>
+
                                             <dl class="post_file form_row">
                                                 <dt class="form_label">첨부파일</dt>
                                                 <dd class="post_file form_value form_attachments">
 													<div class="file_wrap">
-														<ul id="fileUl"> 
-															<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
-															<c:forEach var="list" items="${fileList}" varStatus="status">
-																<li class="fileLi${status.index}">
-																	<img src='resources/images/icon/icon_attach.png' width="20" height="20" />
-																	<a href="javascript:#" onclick="fileProc('${list.fileId}', '${list.fileSno}');">${list.fileNm}&nbsp;</a>
-																</li>
-															</c:forEach>
-														</ul>
+														<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
+													<input type="hidden" name="zipTitle" value="<spring:escapeBody htmlEscape="true">${defaultInfo.brdTitle}</spring:escapeBody>">
+														<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
+															<c:param name="attachmentDownload" value="true" />
+														</c:import>
 													</div>
-												</dd>
-											</dl>
-			
-                                            <dl class="form_row">
-                                                <dt class="form_label">내용</dt>
-                                                <dd class="post_text form_value form_content">
-													<pre>${defaultInfo.brdCont}</pre>
 												</dd>
 											</dl>
 										</div><!-- End post_view -->
