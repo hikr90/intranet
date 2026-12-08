@@ -63,21 +63,13 @@
 														${fomatDt} 
 													</span>	
 												</dd>
-                                                <dt class="form_label">조회수</dt>
-                                                <dd class="form_value">
-                                                    ${defaultInfo.readHit}
-                                                </dd>
 											</dl>
                                             <dl class="post_info form_row">
                                                 <dt class="form_label">부서</dt>
                                                 <dd class="form_value">
                                                     ${defaultInfo.orgNm}
                                                 </dd>
-                                                <dt class="form_label">직급</dt>
-                                                <dd class="form_value">
-                                                    ${defaultInfo.rankNm}
-                                                </dd>
-                                                <dt class="form_label">작성자</dt>
+                                                <dt class="form_label">사용자</dt>
                                                 <dd class="form_value">
                                                     ${defaultInfo.empNm}
                                                 </dd>
@@ -85,9 +77,7 @@
                                             <dl class="form_row">
                                                 <dt class="form_label">내용</dt>
                                                 <dd class="post_text form_value form_content notice_content">
-													<div class="notice_body">
-														${defaultInfo.brdCont}
-													</div>
+													<div class="notice_body">${defaultInfo.brdCont}</div>
 												</dd>
 											</dl>
 

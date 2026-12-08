@@ -182,12 +182,27 @@
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
-                                                        <td class="table_cell">${list.listCnt - list.num + 1}</td>
+                                                        <td class="table_cell">${list.pinYn eq 'Y' ? '-' : list.listCnt - list.num + 1}</td>
                                                         <td class="_title table_cell">
+															<c:if test="${list.pinYn eq 'Y'}">
+																<img alt="상단 고정" src='resources/images/icon/icon_pin.png' width="15" height="15" />
+															</c:if>
 															<c:if test="${list.fileYn eq 'Y'}">
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
 															</c:if>
-															<a class="show_view a_title" onclick="detCall('${list.brdId}');">${list.brdTitle}</a>
+															<a class="show_view a_title" onclick="detCall('${list.brdId}');">
+																<c:if test="${list.isNew eq 'Y'}">
+																	<span class="new_badge">[신규]</span>
+																</c:if>
+																<c:choose>
+																	<c:when test="${list.pinYn eq 'Y'}">
+																		<strong>${list.brdTitle}</strong>
+																	</c:when>
+																	<c:otherwise>
+																		${list.brdTitle}
+																	</c:otherwise>
+																</c:choose>
+															</a>
 														</td>
                                                         <td class="table_cell">${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}</td>
                                                         <td class="table_cell">${list.orgNm}</td>

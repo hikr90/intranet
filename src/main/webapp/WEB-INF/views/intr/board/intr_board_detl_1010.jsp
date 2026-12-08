@@ -63,24 +63,28 @@
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
                                             <dd class="form_value">${defaultInfo.brdTitle}</dd>
+                                            <dt class="form_label">작성일자</dt>
+                                            <dd class="form_value">
+												<span class="date">
+													<fmt:parseDate value="${defaultInfo.regDt}" var="parseDt" pattern="yyyyMMdd"/>
+													<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
+													${fomatDt}
+												</span>
+											</dd>
+										</dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">상단 고정</dt>
+                                            <dd class="form_value">
+                                                ${defaultInfo.pinYn eq 'Y' ? '예' : '아니오'}
+                                            </dd>
                                             <dt class="form_label">사용여부</dt>
                                             <dd class="form_value">${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}</dd>
-										</dl>
+                                        </dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">부서</dt>
                                             <dd class="form_value">${defaultInfo.orgNm}</dd>
                                             <dt class="form_label">작성자</dt>
                                             <dd class="form_value">${defaultInfo.empNm}</dd>
-										</dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label">작성일</dt>
-                                            <dd class="form_value">
-												<span class="date">
-													<fmt:parseDate value="${defaultInfo.regDt}" var="parseDt" pattern="yyyyMMdd"/>
-													<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-													${fomatDt} 
-												</span>	
-											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">내용</dt>

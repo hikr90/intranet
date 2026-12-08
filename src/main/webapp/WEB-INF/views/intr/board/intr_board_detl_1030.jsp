@@ -105,6 +105,21 @@
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="brdTitle" name="brdTitle" title="제목" value="${defaultInfo.brdTitle}" isRequired="Y">
 											</dd>
+										</dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">상단 고정</dt>
+                                            <dd class="form_value form_pair">
+                                                <div class="radio_box enter-check_box">
+                                                    <span class="radio-area">
+                                                        <input class="radio_input" type="radio" id="pin-yes" name="pinYn" value="Y" <c:if test="${defaultInfo.pinYn eq 'Y'}">checked="checked"</c:if>>
+                                                        <label class="radio_label_lead radio_label" for="pin-yes">예<span class="radio_mark"></span></label>
+                                                    </span>
+                                                    <span class="radio-area">
+                                                        <input class="radio_input" type="radio" id="pin-no" name="pinYn" value="N" <c:if test="${defaultInfo.pinYn eq 'N'}">checked="checked"</c:if>>
+                                                        <label class="radio_label" for="pin-no">아니오<span class="radio_mark"></span></label>
+                                                    </span>
+                                                </div>
+                                            </dd>
                                             <dt class="form_label">사용여부</dt>
                                             <dd class="form_value form_pair">
 	                                        	<div class="radio_box enter-check_box">
@@ -118,7 +133,7 @@
 	                                            	</span>
 	                                            </div>
 	                                        </dd>
-										</dl>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">부서</dt>
                                             <dd class="form_value">${defaultInfo.orgNm}</dd>
