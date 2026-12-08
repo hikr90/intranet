@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -214,7 +215,7 @@
 								<span>${empVO.orgNm}</span>
 							</td>
                             <td class="table_cell">기안
-								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="TYPE_0010">
+								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
 								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${empVO.empIdx}">
 								<input type="hidden" id="empNm" name="empNm" value="${empVO.empNm}">

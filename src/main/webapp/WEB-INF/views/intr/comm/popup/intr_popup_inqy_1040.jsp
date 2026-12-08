@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -66,7 +67,7 @@
 			$("#" + tabCd + " .setListTr").each(function(idx){
 					var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 				//
-				if(aprvtypeCd == 'TYPE_0020') aprvCnt++;
+				if(aprvtypeCd == '${Const.TYPE_0020}') aprvCnt++;
 				if(idx != 0 && (aprvtypeCd == '' || aprvtypeCd == null || aprvtypeCd == 'undefined')){
 					alert((idx + 1) + "번째 항목의 결재 유형이 선택되지 않았습니다.");
 					aprvYn = false;
