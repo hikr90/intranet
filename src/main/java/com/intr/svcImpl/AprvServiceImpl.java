@@ -368,7 +368,7 @@ public class AprvServiceImpl implements AprvService{
 			}
 			
 			else if(temptypeCd.equals(Const.TEMP_EXP)) {
-				// 가지급결의서 등록 (APRV_REL_EXP)
+				// 지출결의서 등록 (APRV_REL_EXP)
 				paramMap.put("prepayAmt", utilService.nvlProc((String)paramMap.get("prepayAmt")).replaceAll("[^0-9]", ""));
 				aprvDao.aprvProcDao1050(paramMap);
 			}

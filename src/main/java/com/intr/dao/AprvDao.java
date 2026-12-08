@@ -141,7 +141,7 @@ public class AprvDao {
 		return resInt;
 	}
 	
-	// 가지급결의서 등록 (APRV_REL_EXP)
+	// 지출결의서 등록 (APRV_REL_EXP)
 	public int aprvProcDao1050(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;

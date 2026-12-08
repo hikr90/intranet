@@ -57,7 +57,7 @@
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 										
 								<div class="post_wrap">
-                                    <h2 class="content_heading document_heading">가지급결의서
+                                    <h2 class="content_heading document_heading">지출결의서
                                             <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
 		                        	</h2>
                                     <div class="post_view form_panel">

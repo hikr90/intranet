@@ -28,7 +28,7 @@ public class Const {
 	public static final String FAIL 				= "N"; 									// 실패
 	
 	public static final String TEMP_LEAV 		= "Leav"; 						// 휴가 신청서
-	public static final String TEMP_EXP 		= "Exp"; 							// 가지급결의서
+	public static final String TEMP_EXP 		= "Exp"; 							// 지출결의서
 	public static final String TEMP_ITEM 		= "Item"; 							// 물품반출입 신청서
 	public static final String TEMP_CORP 		= "Corp"; 						// 법인카드 정산서
 	
@@ -209,13 +209,13 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_APRV_LIST_1010 = "intr_aprv_list_1010.jsp"; 				// 기안 작성 목록
 	public static final String INTR_APRV_DETL_1010 = "intr_aprv_detl_1010.jsp"	;			// 기안 작성 상세 (휴가 신청서)
-	public static final String INTR_APRV_DETL_1011 = "intr_aprv_detl_1011.jsp"	;			// 기안 작성 상세 (가지급결의서)
+	public static final String INTR_APRV_DETL_1011 = "intr_aprv_detl_1011.jsp"	;			// 기안 작성 상세 (지출결의서)
 	public static final String INTR_APRV_DETL_1012 = "intr_aprv_detl_1012.jsp"	;			// 기안 작성 상세 (물품반출입 신청서)
 	public static final String INTR_APRV_DETL_1013 = "intr_aprv_detl_1013.jsp"	;			// 기안 작성 상세 (법인카드 정산서)
 	
 	public static final String INTR_APRV_LIST_2010 = "intr_aprv_list_2010.jsp"; 				// 결재 조회
 	public static final String INTR_APRV_DETL_2010 = "intr_aprv_detl_2010.jsp"	;		// 결재 상세 (휴가 신청서)
-	public static final String INTR_APRV_DETL_2011 = "intr_aprv_detl_2011.jsp"	;			// 결재 상세 (가지급결의서)
+	public static final String INTR_APRV_DETL_2011 = "intr_aprv_detl_2011.jsp"	;			// 결재 상세 (지출결의서)
 	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;		// 결재 상세 (물품반출입 신청서)
 	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;		// 결재 상세 (법인카드 정산서)
 

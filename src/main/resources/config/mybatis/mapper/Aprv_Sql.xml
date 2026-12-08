@@ -530,7 +530,7 @@
 	</insert>
 	
 	<insert id="aprvProcDao1050" parameterType="java.util.HashMap">
-		/* aprvProcDao1050 : 가지급결의서 등록 (APRV_REL_EXP) */
+		/* aprvProcDao1050 : 지출결의서 등록 (APRV_REL_EXP) */
 		INSERT INTO APRV_REL_EXP
 		(
 				APRV_ID
