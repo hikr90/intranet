@@ -11,6 +11,7 @@
 - 기존 디렉터리, 파일명, `Const.java`의 뷰 상수, URL과 메서드 번호 체계를 따른다. 메서드 시그니처, 파라미터 전달 방식, 처리 순서, 단계별 주석, 예외 처리와 로그 형식도 참고 구현에 맞춘다.
 - 일반 요청은 해당 컨트롤러의 `paramMap` 패턴을 따른다. 다건 삭제는 공지사항처럼 JSP에서 `deleteList` 배열을 보내고 컨트롤러와 서비스에서 `String [] deleteList`를 사용한다.
 - 목록 서비스는 JSP에서 전달한 `paramMap`으로 `setPaging`을 호출한 뒤 DAO를 조회해 `defaultList`에 담는다. 상세 서비스는 DAO를 직접 조회해 `defaultInfo`에 담는다. 페이징 계산을 다시 구현하거나 서비스에서 `pageUrl`을 덮어쓰지 않는다.
+- 서비스에서 DAO 조회 결과를 모델에 추가할 때는 인접 메서드와 같은 위치에 결과 변수를 선언하고, DAO 호출 결과를 변수에 담은 뒤 별도 줄에서 `model.addAttribute()`를 호출한다. 결재선 유형 조회는 `AprvServiceImpl`의 `defaultList` 사용 형식을 따른다.
 - 파일 처리는 기존 `setFormData()`와 `fileUpload()`를 재사용한다. 배너처럼 첨부파일이 필수인 화면은 기존 공통 필수값 검사 방식을 따른다.
 
 ## MyBatis

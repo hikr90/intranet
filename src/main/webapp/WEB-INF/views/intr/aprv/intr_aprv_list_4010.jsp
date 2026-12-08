@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -20,6 +21,28 @@
 		});
 		$(this).addClass('list_bg');
 	});	
+
+	// 부서 하위 항목 펼침 및 접기
+	$(document).ready(function() {
+		$("#empInfo").on("click", "button.role_employee_department", function() {
+			this.setAttribute("aria-expanded", String(this.getAttribute("aria-expanded") !== "true"));
+			//
+			var collapsedLevel = Infinity;
+			$("#empInfo .role_employee_item").each(function() {
+				var level = Number(this.dataset.level);
+				this.hidden = level > collapsedLevel;
+				if (!this.hidden) {
+					collapsedLevel = $(this).find('[aria-expanded="false"]').length ? level : Infinity;
+				}
+			});
+		});
+	});
+
+	// 선택한 사원 표시
+	$(document).on("change", "#empInfo input[name='radioIdx']", function() {
+		$("#empInfo .role_employee_row").removeClass("list_bg");
+		$(this).closest(".role_employee_row").addClass("list_bg");
+	});
 
 	// 결재선 조회
 	function listCall(f){
@@ -101,21 +124,18 @@
 	function moveBtn(f){
 		try {
 			//
-			var cIdx = $("input[name=radioIdx]:checked");
-			var obj = new Object();
-			//			
-			if(cIdx.length==0){
+			var cIdx = $("#empInfo input[name='radioIdx']:checked");
+			if(cIdx.length == 0){
 				alert("<spring:message code="CHECK.NONE"/>");
 				return;
 			}
 			//
-			obj["aprvIdx"] = cIdx.val();										// 사번
-			obj["empNm"] = cIdx.attr("empNm");							// 사원
-			obj["orgNm"] = cIdx.attr("orgNm");							// 부서
-			obj["rankNm"] = cIdx.attr("rankNm");						// 직급
-			obj["aprvNm"] = "";													// 결재 유형
-			
-			// 목록 생성
+			var obj = new Object();
+			obj["aprvIdx"] = cIdx.val();
+			obj["empNm"] = cIdx.attr("empNm");
+			obj["orgNm"] = cIdx.attr("orgNm");
+			obj["rankNm"] = cIdx.attr("rankNm");
+			//
 			addLine(obj);
 			
 		} catch (error) {
@@ -148,9 +168,9 @@
 		//
 		$(".setListTr").each(function(idx){
 			// 결재자 확인
-			var aprvtypeCd = $(this).find("input[name='aprvtypeCd']").val();
+			var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 			
-			if(aprvtypeCd == 'TYPE_0020'){		// 결재
+			if(aprvtypeCd == '${Const.TYPE_0020}'){		// 결재
 				aprvCnt++;
 			}
 			
@@ -185,7 +205,7 @@
 				let  aprvlineList = [];
 				
 				$(".setListTr").each(function(idx){
-		   			let aprvtypeCd = $(this).find("input[name='aprvtypeCd']").val();
+						let aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 		   			let aprvIdx = $(this).find("input[name='aprvIdx']").val();
 					//		   			
 		   			aprvlineList.push({
@@ -270,105 +290,48 @@
 	                                </div>
 	                                <!-- end Form srch_wrap  -->
 										
-									<div class="tree_wrap tree_workspace approval_workspace">
-										<div id="treeArea" class="scroll_wrap tree_area tree_navigation">
-											<div id="lineTree" class="tree">
-												<c:if test="${not empty defaultList}">
-													<ul class="ul_1">
-														<c:forEach var="list" items="${defaultList}" varStatus="status">
-					           						   		<c:set var="spanIcon" 	value="icon_list"/> 
-			
-                                                            <li class="tree_item li_1">
-																<span class="tree_icon ${spanIcon}"></span>
-																<a class="a_btn" id="${list.aprvlineId}" href="#" onclick="detCall('${list.aprvlineId}');">${list.aprvlineNm}</a>
+									<div class="tree_wrap tree_workspace role_member_workspace approval_workspace">
+										<div id="treeArea" class="tree_area tree_navigation role_list_panel">
+											<h3 class="role_list_heading">결재선 목록</h3>
+											<div id="lineTree" class="tree scroll_wrap">
+												<jsp:include page="intr_aprv_list_4011.jsp"/>
+											</div>
+										</div>
+
+										<div id="empArea" class="emp_area member_assignment">
+											<!-- 사용자 목록 -->
+											<div id="empInfo" class="scroll_wrap tree_area tree_navigation role_list_panel ml20">
+												<h3 class="role_list_heading role_selection_heading">사용자 목록</h3>
+													<ul class="role_employee_tree">
+														<c:forEach var="list" items="${empList}" varStatus="status">
+															<li class="role_employee_item" data-level="${list.lv}" style="--employee-level: ${list.lv}">
+																<c:choose>
+																	<c:when test="${list.isleaf eq 'Y'}">
+																		<label class="role_employee_row">
+																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
+																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="${list.empIdx}" empNm="${list.empNm}" orgNm="${list.orgNm}" rankNm="${list.rankNm}">
+																			${list.empNm}
+																		</label>
+																	</c:when>
+																	<c:when test="${empList[status.index + 1].lv gt list.lv}">
+																		<button type="button" class="role_employee_department" aria-expanded="true">
+																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+																			${list.orgNm}
+																		</button>
+																	</c:when>
+																	<c:otherwise>
+																		<span class="role_employee_department">
+																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+																			${list.orgNm}
+																		</span>
+																	</c:otherwise>
+																</c:choose>
 															</li>
 														</c:forEach>
-													</ul>
-												</c:if>
-												<c:if test="${empty defaultList}">
-													<ul class="ul_1">
-                                                        <li class="tree_item li_1">
-															등록된 결재선이 없습니다.
-														</li>
-													</ul>
-												</c:if>
-											</div>	
-										</div>
-										
-                                        <div id="empArea" class="emp_area member_assignment">
-											<!-- 사용자 목록 -->
-											<div id="empInfo" class="scroll_wrap tree_area tree_navigation ml20">
-												<div class="tree">
-													<ul class="ul_1">
-																					
-													<c:forEach var="list" items="${empList}" varStatus="status">
-														<c:set var="spanIcon"	value="icon_folder"/>
-														<c:set var="spanNm"	value="${list.orgNm}"/>
-										
-														<c:set var="nextLv"	value=""/>
-														<c:set var="prevLv"	value=""/>
-																						
-														<c:if test="${list.isleaf eq 'Y'}">
-															<c:set var="spanIcon" 	value="icon_list"/> 
-															<c:set var="spanNm"	value="${list.empNm}"/>
-														</c:if>
-																						
-														<c:if test="${empty list.lv }">
-															<c:set var="nextLv"	value="1"/>
-														</c:if>
-																							
-														<!-- 태그 열기 -->
-														<c:choose>
-															<c:when test="${list.lv gt prevLv}">
-																<ul class="ul_${list.lv}">
-																	<li class="tree_item li_${list.lv}">
-																		<c:if test="${list.isleaf eq 'N'}">
-																			<span class="tree_icon ${spanIcon}"></span>
-																		</c:if>
-																		<c:if test="${list.isleaf eq 'Y'}">
-																			<img class="mr5" src='resources/images/icon/icon_arrow.png' width="13" height="13" />
-																			<span class="tree_icon ${spanIcon}"></span>
-																			<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
-																		</c:if>
-																		<label for="radio${status.index}">${spanNm}</label>
-															</c:when>
-															<c:when test="${list.lv eq prevLv}">
-																<c:if test="${list.isleaf eq 'Y'}">
-																	<img class="mr5" src='resources/images/icon/icon_arrow.png' width="13" height="13" />
-																	<span class="tree_icon ${spanIcon}"></span>
-																	<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
-																</c:if>
-																<label for="radio${status.index}">${spanNm}</label>
-															</c:when>
-														</c:choose>
-												
-														<!-- 태그 닫기 -->										
-														<c:choose>
-															<c:when test="${list.lv gt nextLv}">
-																</li>
-																									
-																<c:forEach begin="1" end="${list.lv - nextLv}" varStatus="status">
-																	<c:if test="${list.lv ne '1'}">
-																			</ul>
-																		</li>
-																	</c:if>
-																</c:forEach>
-																									
-															</c:when>
-															<c:when test="${list.lv eq nextLv}">
-																</li>
-															</c:when>
-														</c:choose>
-																								
-														<c:set var="prevLv" value="${list.lv}" />
-													</c:forEach>
-												</div>	
+											</ul>
 											</div>
 
-											<!-- 화살표 -->
-											<div id="treeArrow" class="tree_arrow" onclick="moveBtn(this.form);"></div>
-											
-											<!-- 사용자 목록 -->
+											<button type="button" id="treeArrow" class="btn_blue_thin btn_action action_compact role_member_add" onclick="moveBtn(this.form);">추가</button>
 											<div id="aprvlineTb" class="tree_info tree_detail"></div>
 										</div><!-- End emp_area -->
 									</div><!-- End tree_wrap -->

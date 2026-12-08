@@ -233,11 +233,14 @@ public class AprvServiceImpl implements AprvService{
 	// 결재선 등록 조회
 	public void aprvInqyService4020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 공통코드 (결재선) 조회
+			// 결재 타입 조회
 			//--------------------------------------------------------------------------------------------
-			utilService.getCodeList(model, "Type", "typeList");
+			defaultList = aprvDao.aprvInqyDao4030(paramMap);
+			model.addAttribute("aprvtypeList", defaultList);
 			
 		} catch (Exception e) {
 			//
@@ -256,11 +259,6 @@ public class AprvServiceImpl implements AprvService{
 			//--------------------------------------------------------------------------------------------
 			defaultList = aprvDao.aprvInqyDao4020(paramMap);
 			model.addAttribute("aprvlineList", defaultList);
-			
-			//--------------------------------------------------------------------------------------------
-			// 공통코드 (결재선) 조회
-			//--------------------------------------------------------------------------------------------
-			utilService.getCodeList(model, "Type", "typeList");
 			
 			//--------------------------------------------------------------------------------------------
 			// 결재 타입 조회
