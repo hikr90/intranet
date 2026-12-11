@@ -191,7 +191,7 @@
                                         </dd>
                                         <dt class="form_label">발주처</dt>
                                         <dd class="form_value form_pair">
-                                            <input type="text" class="form_input" id="clientNm" name="clientNm" title="발주처" maxlength="100" value="<spring:escapeBody htmlEscape="true">${defaultInfo.clientNm}</spring:escapeBody>">
+                                            <input type="text" class="form_input" id="clientNm" name="clientNm" title="발주처" maxlength="100" value="${defaultInfo.clientNm}">
                                         </dd>
                                     </dl>
                                     <dl class="form_row">

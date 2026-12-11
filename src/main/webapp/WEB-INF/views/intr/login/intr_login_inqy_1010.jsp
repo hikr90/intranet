@@ -116,11 +116,11 @@
 									<c:forEach var="role" items="${defaultList}" varStatus="status">
 										<c:if test="${status.last or role.roleCd ne defaultList[status.index + 1].roleCd}">
 											<li class="login_demo_role">
-												<h4><spring:escapeBody htmlEscape="true">${role.roleNm}</spring:escapeBody></h4>
+												<h4>${role.roleNm}</h4>
 												<div class="login_demo_owners">
 													<c:forEach var="owner" items="${defaultList}">
 														<c:if test="${role.roleCd eq owner.roleCd}">
-															<button type="button" class="login_demo_owner" data-emp-id="<spring:escapeBody htmlEscape="true">${owner.empId}</spring:escapeBody>" data-emp-pwd="<spring:escapeBody htmlEscape="true">${owner.decpwd}</spring:escapeBody>" onclick="setInfo($(this).attr('data-emp-id'), $(this).attr('data-emp-pwd'));"><spring:escapeBody htmlEscape="true">${owner.empNm}</spring:escapeBody></button>
+															<button type="button" class="login_demo_owner" data-emp-id="${owner.empId}" data-emp-pwd="${owner.decpwd}" onclick="setInfo($(this).attr('data-emp-id'), $(this).attr('data-emp-pwd'));">${owner.empNm}</button>
 														</c:if>
 													</c:forEach>
 												</div>

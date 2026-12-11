@@ -85,7 +85,7 @@
                                             <dd class="form_value">${defaultInfo.statusNm}</dd>
                                             <dt class="form_label">발주처</dt>
                                             <dd class="form_value form_pair">
-                                                <spring:escapeBody htmlEscape="true">${defaultInfo.clientNm}</spring:escapeBody>
+                                                ${defaultInfo.clientNm}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">

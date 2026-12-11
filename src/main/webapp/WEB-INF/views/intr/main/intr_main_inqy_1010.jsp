@@ -81,7 +81,7 @@
 												<div class="user_banner_slide">
 													<c:choose>
 														<c:when test="${not empty list.banrUrl}">
-															<a class="user_banner_link" data-url="<spring:escapeBody htmlEscape="true">${list.banrUrl}</spring:escapeBody>" target="_blank" rel="noopener">
+															<a class="user_banner_link" data-url="${list.banrUrl}" target="_blank" rel="noopener">
 																<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
 															</a>
 														</c:when>

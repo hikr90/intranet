@@ -86,7 +86,7 @@
                                                 <dd class="post_file form_value form_attachments">
 													<div class="file_wrap">
 														<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
-													<input type="hidden" name="zipTitle" value="<spring:escapeBody htmlEscape="true">${defaultInfo.brdTitle}</spring:escapeBody>">
+													<input type="hidden" name="zipTitle" value="${defaultInfo.brdTitle}">
 														<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
 															<c:param name="attachmentDownload" value="true" />
 														</c:import>

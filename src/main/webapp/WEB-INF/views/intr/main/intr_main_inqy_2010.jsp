@@ -95,12 +95,12 @@
 													<c:set var="ownerCount" value="${roleEnd - roleStart + 1}"/>
 													<li class="admin_role_group">
 														<div class="admin_role_heading">
-															<strong><spring:escapeBody htmlEscape="true">${role.roleNm}</spring:escapeBody></strong>
+															<strong>${role.roleNm}</strong>
 															<span>총 ${ownerCount}명</span>
 														</div>
 														<div class="admin_role_owners">
 															<c:forEach var="owner" items="${roleList}" begin="${roleStart}" end="${ownerCount gt 3 ? roleStart + 2 : roleEnd}" varStatus="status">
-																<c:if test="${not status.first}"> · </c:if><spring:escapeBody htmlEscape="true">${owner.empNm}</spring:escapeBody>
+																<c:if test="${not status.first}"> · </c:if>${owner.empNm}
 															</c:forEach>
 														</div>
 														<c:if test="${ownerCount gt 3}">
@@ -108,7 +108,7 @@
 																<summary>외 ${ownerCount - 3}명</summary>
 																<div class="admin_role_owners">
 																	<c:forEach var="owner" items="${roleList}" begin="${roleStart + 3}" end="${roleEnd}" varStatus="status">
-																		<c:if test="${not status.first}"> · </c:if><spring:escapeBody htmlEscape="true">${owner.empNm}</spring:escapeBody>
+																		<c:if test="${not status.first}"> · </c:if>${owner.empNm}
 																	</c:forEach>
 																</div>
 															</details>
