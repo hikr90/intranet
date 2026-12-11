@@ -8,25 +8,19 @@
 <script>
 	$(document).ready(function() {
 		// 버튼 제어
-		$("#tcalArea .regBtn").addClass("hide");
-		$("#tcalArea .mdBtn").toggleClass("hide", !${editYn});
+		$("#tcalArea .regBtn, #tcalArea .modBtn, #tcalArea .cancelBtn").addClass("hide");
+		$("#tcalArea .detBtn").toggleClass("hide", !${editYn});
 		$("#tcalArea .closeBtn").removeClass("hide");
-		
-		// 달력 초기화
-		if (${editYn}) {
-			initDatepicker("#tcalCon .calendar_entry_form");
-		}
 	});
 </script>
 
 <!-- 개인 일정 상세 -->
 <div class="post_view mg0 form_panel calendar_entry_form">
+	<input type="hidden" id="tcalId" name="tcalId" value="${defaultInfo.tcalId}">
 	<dl class="form_row">
 		<dt class="form_label">일정 제목</dt>
 		<dd class="form_value">
-			<input type="hidden" id="tcalId" name="tcalId" value="${defaultInfo.tcalId}">
-			<input type="text" id="tcalTitle" name="tcalTitle" class="form_input" title="일정 제목" maxlength="100" isRequired="Y"
-				value="${defaultInfo.tcalTitle}" ${editYn ? '' : 'readonly'}>
+			${defaultInfo.tcalTitle}
 		</dd>
 	</dl>
 	<dl class="post_info form_row">
@@ -34,38 +28,27 @@
 		<dd class="form_value">
 			<fmt:parseDate value="${defaultInfo.tcalSdt}" var="parseSdt" pattern="yyyyMMdd"/>
 			<fmt:formatDate value="${parseSdt}" var="formatSdt" pattern="yyyy-MM-dd"/>
-			<input type="text" id="tcalSdt" name="tcalSdt" class="${editYn ? 'srch_cdt_date srchSdt ' : ''}form_input" title="시작일" value="${formatSdt}" readonly isRequired="Y">
-			~
 			<fmt:parseDate value="${defaultInfo.tcalEdt}" var="parseEdt" pattern="yyyyMMdd"/>
 			<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
-			<input type="text" id="tcalEdt" name="tcalEdt" class="${editYn ? 'srch_cdt_date srchEdt ' : ''}form_input" title="종료일" value="${formatEdt}" readonly isRequired="Y">
+			<span class="date">
+				${formatSdt} ~ ${formatEdt}
+			</span>
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">공개 범위</dt>
 		<dd class="form_value">
-			<div class="radio_box enter-check_box">
-				<c:forEach var="list" items="${scopList}" varStatus="status">
-					<c:if test="${not empty list.codeCd}">
-						<span class="radio-area">
-							<input type="radio" id="tcalScope${status.index}" name="scopeCd" class="radio_input" value="${list.codeCd}"
-								${list.codeCd eq defaultInfo.scopeCd ? 'checked' : ''} ${editYn ? '' : 'disabled'}>
-							<label class="${status.last ? '' : 'radio_label_lead '}radio_label" for="tcalScope${status.index}">
-								${list.codeNm}
-								<span class="radio_mark"></span>
-							</label>
-						</span>
-					</c:if>
-				</c:forEach>
-			</div>
+			<c:forEach var="list" items="${scopList}">
+				<c:if test="${not empty list.codeCd and list.codeCd eq defaultInfo.scopeCd}">
+					${list.codeNm}
+				</c:if>
+			</c:forEach>
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">내용</dt>
 		<dd class="post_text form_value form_content">
-			<textarea id="tcalCont" name="tcalCont" class="form_textarea" title="내용" maxlength="1000" isRequired="Y" ${editYn ? '' : 'readonly'}>
-				${defaultInfo.tcalCont}
-			</textarea>
+			<pre>${defaultInfo.tcalCont}</pre>
 		</dd>
 	</dl>
 </div><!-- End post_view -->

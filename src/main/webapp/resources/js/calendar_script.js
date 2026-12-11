@@ -18,6 +18,7 @@ function initCalendar(calendar, events, options) {
 	var calendarOptions = Object.assign({
 		locale: 'ko',
 		dayMaxEvents: 3,
+		moreLinkClick: 'listDay',
 		displayEventTime: false,
 		navLinks: false,
 		selectable: false,
@@ -25,6 +26,9 @@ function initCalendar(calendar, events, options) {
 		views: {
 			dayGridMonth: {
 				eventDisplay: 'block'
+			},
+			listDay: {
+				listDayFormat: { year: 'numeric', month: 'long', day: 'numeric' }
 			}
 		},
 		headerToolbar: {

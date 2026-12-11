@@ -143,7 +143,8 @@ public class Const {
 	
 	public static final String INTR_POPUP_INQY_2030 = "intr_popup_inqy_2030.jsp";		// 개인 일정 팝업
 	public static final String INTR_POPUP_INQY_2031 = "intr_popup_inqy_2031.jsp";			// 개인 일정 등록
-	public static final String INTR_POPUP_INQY_2032 = "intr_popup_inqy_2032.jsp";		// 개인 일정 수정
+	public static final String INTR_POPUP_INQY_2032 = "intr_popup_inqy_2032.jsp";		// 개인 일정 상세
+	public static final String INTR_POPUP_INQY_2033 = "intr_popup_inqy_2033.jsp";		// 개인 일정 수정
 
 	public static final String INTR_POPUP_INQY_2040 = "intr_popup_inqy_2040.jsp";		// 조직도 팝업
 	public static final String INTR_POPUP_INQY_2041 = "intr_popup_inqy_2041.jsp";			// 조직도 트리

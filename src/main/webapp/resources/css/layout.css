@@ -138,7 +138,7 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 .leav_wrap #calendar.fc .fc-header-toolbar { margin-bottom: 10px; }
 .leav_wrap #calendar.fc .fc-toolbar-title { font-size: 22px; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-col-header-cell { background-color: #f2f6fb; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-day-frame { min-height: 130px; }
+.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-day-frame { min-height: 150px; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-day.fc-day-other { background-color: #f2f6fb; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-day-number { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; margin: 4px; padding: 0 4px; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-day-sun :is(.fc-col-header-cell-cushion, .fc-daygrid-day-number) { color: #9f3846; }
@@ -541,6 +541,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .leave_popup .leave_form .form_content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 .organization_popup { --body_height: 270px; }
 .calendar_popup { --body_height: 310px; }
+#tcalCon:has(#tcalId) { height: auto; }
 #tcalCon .radio_label { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
 #tcalCon .radio_mark { margin: 0; }
 #tcalCon .daterangepicker.search_calendar.single { width: min(270px, 100%); }

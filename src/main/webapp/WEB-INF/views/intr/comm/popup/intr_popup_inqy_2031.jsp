@@ -5,7 +5,7 @@
 	$(document).ready(function() {
 		// 버튼 제어
 		$("#tcalArea .regBtn, #tcalArea .closeBtn").removeClass("hide");
-		$("#tcalArea .mdBtn").addClass("hide");
+		$("#tcalArea .modBtn, #tcalArea .detBtn, #tcalArea .cancelBtn").addClass("hide");
 		
 		// 달력 초기화
 		initDatepicker("#tcalCon .calendar_entry_form");

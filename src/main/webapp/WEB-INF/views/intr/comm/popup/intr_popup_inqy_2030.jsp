@@ -12,9 +12,11 @@
 	</div>
 
 	<footer class="popup_footer">
-		<button type="button" class="btn_navy_thin mdBtn float_left btn_action action_compact hide" onclick="delProc();">삭제</button>
+		<button type="button" class="btn_blue_thin detBtn btn_action action_compact hide" onclick="modCall();">수정</button>
+		<button type="button" class="btn_navy_thin modBtn float_left btn_action action_compact hide" onclick="delProc();">삭제</button>
 		<button type="button" class="btn_blue_thin regBtn btn_action action_compact hide" onclick="regProc();">등록</button>
-		<button type="button" class="btn_blue_thin mdBtn btn_action action_compact hide" onclick="modProc();">수정</button>
+		<button type="button" class="btn_blue_thin modBtn btn_action action_compact hide" onclick="modProc();">수정 완료</button>
+		<button type="button" class="btn_gray_thin cancelBtn btn_action action_compact hide" onclick="detCall($('#tcalId').val());">취소</button>
 		<button type="button" class="btn_gray_thin closeBtn btn_action action_compact hide" onclick="popClose('tcal');">닫기</button>
 	</footer>
 </div>

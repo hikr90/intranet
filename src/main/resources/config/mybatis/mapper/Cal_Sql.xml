@@ -60,9 +60,17 @@
 				AND (TC.REG_IDX = #{empIdx, jdbcType=VARCHAR}
 					OR TC.SCOPE_CD = #{PublicScope, jdbcType=VARCHAR}
 					OR (TC.SCOPE_CD = #{OrgScope, jdbcType=VARCHAR} AND E.ORG_CD = V.ORG_CD))
-				<if test="srchScopCd != null and srchScopCd != ''">
-					AND TC.SCOPE_CD = #{srchScopCd, jdbcType=VARCHAR}
-				</if>
+				<choose>
+					<when test="srchScopCd == PublicScope">
+						AND TC.SCOPE_CD = #{PublicScope, jdbcType=VARCHAR}
+					</when>
+					<when test="srchScopCd == OrgScope">
+						AND E.ORG_CD = V.ORG_CD
+					</when>
+					<when test="srchScopCd == PrivateScope">
+						AND TC.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+					</when>
+				</choose>
 		) C
 		WHERE 1=1
 			<if test="srchCalCd != null and srchCalCd != ''">

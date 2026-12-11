@@ -434,7 +434,7 @@ public class PopupController {
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2031;
 	}
 	
-	// 개인 일정 상세, 수정
+	// 개인 일정 상세 팝업 조회
 	@RequestMapping("/intrPopupInqy2032.do")
 	public String intrPopupInqy2032(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -460,6 +460,32 @@ public class PopupController {
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2032;
 	}
 	
+	// 개인 일정 수정 팝업 조회
+	@RequestMapping("/intrPopupInqy2033.do")
+	public String intrPopupInqy2033(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 개인 일정 상세
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = calDao.calInqyDao1020(paramMap);
+			model.addAttribute("defaultInfo", defaultInfo);
+
+			//--------------------------------------------------------------------------------------------
+			// 공통코드 (공개 범위) 조회
+			//--------------------------------------------------------------------------------------------
+			utilService.getCodeList(model, "Scop", "scopList");
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 개인 일정 상세 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2033;
+	}
+
 	// 조직도 팝업 조회
 	@RequestMapping("/intrPopupInqy2041.do")
 	public String intrPopupInqy2041(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {

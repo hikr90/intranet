@@ -17,12 +17,12 @@
 		initCalendar(calendar, defaultList, {
 			// 날짜 선택 시
 			dateClick: function(info) {
-				tcalRegCall(info.dateStr);
+				regCall(info.dateStr);
 			},
 			// 일정 선택 시
 			eventClick: function(info) {
 				if (info.event.extendedProps.calType === "CAL_0020") {
-					tcalPopup("intrPopupInqy2032.do", { tcalId: info.event.id });
+					detCall(info.event.id);
 					return;
 				}
 				//
@@ -39,20 +39,42 @@
 	});
 
 	// 개인 일정 등록 팝업 조회
-	function tcalRegCall(date) {
-		tcalPopup("intrPopupInqy2031.do", { calDate: date || "" });
-	}
-
-	// 개인 일정 팝업 조회
-	function tcalPopup(menuUrl, paramMap) {
+	function regCall(date) {
 		var obj = new Object();
-		//
-		obj["menuUrl"] = menuUrl;
+		//		
+		obj["menuUrl"] = "intrPopupInqy2031.do";
 		obj["areaType"] = "tcal";
+		obj["calDate"] = date || "";
 		obj["width"] = "700";
 		obj["height"] = "480";
 		//
-		ajaxPopup(Object.assign(obj, paramMap));
+		ajaxPopup(obj);
+	}
+
+	// 개인 일정 상세 팝업 조회
+	function detCall(tcalId) {
+		var obj = new Object();
+		//
+		obj["menuUrl"] = "intrPopupInqy2032.do";
+		obj["areaType"] = "tcal";
+		obj["tcalId"] = tcalId;
+		obj["width"] = "700";
+		obj["height"] = "480";
+		//
+		ajaxPopup(obj);
+	}
+
+	// 개인 일정 수정 팝업 조회
+	function modCall() {
+		var obj = new Object();
+		//
+		obj["menuUrl"] = "intrPopupInqy2033.do";
+		obj["areaType"] = "tcal";
+		obj["tcalId"] = $("#tcalId").val();
+		obj["width"] = "700";
+		obj["height"] = "480";
+		//
+		ajaxPopup(obj);
 	}
 
 	// 개인 일정 등록 처리
@@ -215,7 +237,7 @@
 								<div class="post_wrap">
                                     <h2 class="content_heading">일정 관리
 										<span class="float_right">
-											<input type="button" class="btn_blue_thin btn_action action_compact" value="등록" onclick="tcalRegCall();">
+											<input type="button" class="btn_blue_thin btn_action action_compact" value="등록" onclick="regCall();">
 										</span>
 									</h2>
 									
@@ -257,7 +279,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${resultMap.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
 													
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
