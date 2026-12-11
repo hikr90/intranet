@@ -47,7 +47,7 @@
 			//
 			var obj = new Object();
 			
-			obj["menuUrl"] = "intrPopupInqy1101.do";
+			obj["menuUrl"] = "intrPopupInqy2041.do";
 			obj["areaType"] = "org";
 			obj["width"] = "700";
 			obj["height"] = "550";
@@ -62,5 +62,5 @@
 
 <!-- 조직도 팝업 -->
 <div id="orgArea" class="popupArea hide">
-	<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_1100.jsp"></c:import>	
+	<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_2040.jsp"></c:import>	
 </div>

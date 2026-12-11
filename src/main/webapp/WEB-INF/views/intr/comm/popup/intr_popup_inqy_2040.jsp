@@ -28,7 +28,7 @@
         // 사원 검색
         $.ajax({
     		type : 'post',
-        	url : 'intrPopupInqy1102.do',
+        	url : 'intrPopupInqy2042.do',
             data : {
             	'srchPnm':$("#srchPnm").val()
             },
@@ -52,7 +52,7 @@
 		// 사원 검색
         $.ajax({
     		type : 'post',
-        	url : 'intrPopupInqy1103.do',
+        	url : 'intrPopupInqy2043.do',
             data : {
             	'empIdx':$(this).attr('empIdx')
             },

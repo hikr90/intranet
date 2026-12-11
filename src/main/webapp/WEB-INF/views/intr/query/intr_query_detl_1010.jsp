@@ -161,7 +161,7 @@
 				// 팝업 요청
 				var obj = new Object();
 				//
-				obj["menuUrl"] = "intrPopupInqy1111.do";
+				obj["menuUrl"] = "intrPopupInqy2051.do";
 				obj["areaType"] = "qry";
 				obj["width"] = "700";
 				obj["height"] = "670";
@@ -205,7 +205,7 @@
 <form id="form" method="POST">
 	<!-- API 팝업 -->
 	<div id="qryArea" class="popupArea hide">
-		<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_1110.jsp"></c:import>	
+		<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_2050.jsp"></c:import>	
 	</div>
 
 	<!-- 메뉴 -->

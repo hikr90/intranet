@@ -379,115 +379,6 @@ public class PopupController {
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1091;
 	}
 	
-	// 조직도 팝업 조회
-	@RequestMapping("/intrPopupInqy1101.do")
-	public String intrPopupInqy1101(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 조직도 팝업 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1060(paramMap);
-			model.addAttribute("empList", defaultList);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 조직도 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-		}
-		//
-		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1101;
-	}
-	
-	// 조직도 트리 조회
-	@RequestMapping("/intrPopupInqy1102.do")
-	public String intrPopupInqy1102(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 조직도 트리 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = empDao.empInqyDao1060(paramMap);
-			model.addAttribute("empList", defaultList);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 조직도 트리 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-		}
-		//
-		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1102;
-	}
-	
-	// 조직도 사원 조회
-	@RequestMapping("/intrPopupInqy1103.do")
-	@ResponseBody
-	public HashMap<String, Object> intrPopupInqy1103(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		HashMap<String, Object> defaultInfo = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 조직도 트리 조회
-			//--------------------------------------------------------------------------------------------
-			defaultInfo = empDao.empInqyDao1040(paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 조직도 사원 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-		}
-		//
-		return defaultInfo;
-	}
-	
-	// API 조회
-	@SuppressWarnings("unchecked")
-	@RequestMapping("/intrPopupInqy1111.do")
-	public String intrPopupInqy1111(Model model, @RequestParam HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		List<HashMap<String, Object>> emptyList = new ArrayList<HashMap<String, Object>>();
-		JSONObject jObj = new JSONObject();
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// API 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = queryDao.queryInqyDao1010(paramMap);
-			
-			if(defaultList.size() > 0) {
-				// 데이터 조회 성공
-				jObj.put("totalCnt", String.valueOf(defaultList.size()));
-				jObj.put("isSuccess", "SUCCESS");	
-				jObj.put("message", "쿼리 조회에 성공하였습니다.");
-				jObj.put("data", defaultList);
-				
-			} else {
-				// 검색 결과 없음
-				jObj.put("totalCnt", "0");
-				jObj.put("isSuccess", "FAIL");
-	            jObj.put("message", "검색 결과가 없습니다.");
-				jObj.put("data", defaultList);
-			}
-			
-		} catch (Exception e) {
-			logger.debug("Exception : API 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			
-			// 쿼리 에러
-			jObj.put("totalCnt", "0");
-			jObj.put("isSuccess", "ERROR");
-            jObj.put("message", "입력한 쿼리를 실행시킬 수 없습니다.");
-			jObj.put("data", emptyList);
-			
-		} finally {
-			model.addAttribute("jObj", jObj.toJSONString());
-		}
-		//
-		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1111;
-	}
-	
 	// 비밀번호 변경 팝업 조회 (마이페이지)
 	@RequestMapping("/intrPopupInqy2011.do")
 	public String intrPopupInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
@@ -567,5 +458,114 @@ public class PopupController {
 		}
 		//
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2032;
+	}
+	
+	// 조직도 팝업 조회
+	@RequestMapping("/intrPopupInqy2041.do")
+	public String intrPopupInqy2041(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 조직도 팝업 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = empDao.empInqyDao1060(paramMap);
+			model.addAttribute("empList", defaultList);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 조직도 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2041;
+	}
+	
+	// 조직도 트리 조회
+	@RequestMapping("/intrPopupInqy2042.do")
+	public String intrPopupInqy2042(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 조직도 트리 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = empDao.empInqyDao1060(paramMap);
+			model.addAttribute("empList", defaultList);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 조직도 트리 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2042;
+	}
+	
+	// 조직도 사원 조회
+	@RequestMapping("/intrPopupInqy2043.do")
+	@ResponseBody
+	public HashMap<String, Object> intrPopupInqy2043(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 조직도 트리 조회
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = empDao.empInqyDao1040(paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 조직도 사원 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return defaultInfo;
+	}
+	
+	// API 조회
+	@SuppressWarnings("unchecked")
+	@RequestMapping("/intrPopupInqy2051.do")
+	public String intrPopupInqy2051(Model model, @RequestParam HashMap<String, Object> paramMap) {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		List<HashMap<String, Object>> emptyList = new ArrayList<HashMap<String, Object>>();
+		JSONObject jObj = new JSONObject();
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// API 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = queryDao.queryInqyDao1010(paramMap);
+			
+			if(defaultList.size() > 0) {
+				// 데이터 조회 성공
+				jObj.put("totalCnt", String.valueOf(defaultList.size()));
+				jObj.put("isSuccess", "SUCCESS");	
+				jObj.put("message", "쿼리 조회에 성공하였습니다.");
+				jObj.put("data", defaultList);
+				
+			} else {
+				// 검색 결과 없음
+				jObj.put("totalCnt", "0");
+				jObj.put("isSuccess", "FAIL");
+	            jObj.put("message", "검색 결과가 없습니다.");
+				jObj.put("data", defaultList);
+			}
+			
+		} catch (Exception e) {
+			logger.debug("Exception : API 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			
+			// 쿼리 에러
+			jObj.put("totalCnt", "0");
+			jObj.put("isSuccess", "ERROR");
+            jObj.put("message", "입력한 쿼리를 실행시킬 수 없습니다.");
+			jObj.put("data", emptyList);
+			
+		} finally {
+			model.addAttribute("jObj", jObj.toJSONString());
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2051;
 	}
 }

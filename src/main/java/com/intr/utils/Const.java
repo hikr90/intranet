@@ -135,13 +135,6 @@ public class Const {
 	public static final String INTR_POPUP_INQY_1090 = "intr_popup_inqy_1090.jsp";			// 회의 팝업
 	public static final String INTR_POPUP_INQY_1091 = "intr_popup_inqy_1091.jsp";			// 회의 조회
 	
-	public static final String INTR_POPUP_INQY_1100 = "intr_popup_inqy_1100.jsp";			// 조직도 팝업
-	public static final String INTR_POPUP_INQY_1101 = "intr_popup_inqy_1101.jsp";			// 조직도 트리
-	public static final String INTR_POPUP_INQY_1102 = "intr_popup_inqy_1102.jsp";			// 조직도 트리 조회
-	
-	public static final String INTR_POPUP_INQY_1110 = "intr_popup_inqy_1110.jsp";			// API 팝업
-	public static final String INTR_POPUP_INQY_1111 = "intr_popup_inqy_1111.jsp";				// API 조회
-
 	public static final String INTR_POPUP_INQY_2010 = "intr_popup_inqy_2010.jsp";			// 비밀번호 변경 팝업 (마이페이지)
 	public static final String INTR_POPUP_INQY_2011 = "intr_popup_inqy_2011.jsp";			// 비밀번호 변경 (마이페이지)
 
@@ -151,6 +144,13 @@ public class Const {
 	public static final String INTR_POPUP_INQY_2030 = "intr_popup_inqy_2030.jsp";		// 개인 일정 팝업
 	public static final String INTR_POPUP_INQY_2031 = "intr_popup_inqy_2031.jsp";			// 개인 일정 등록
 	public static final String INTR_POPUP_INQY_2032 = "intr_popup_inqy_2032.jsp";		// 개인 일정 수정
+
+	public static final String INTR_POPUP_INQY_2040 = "intr_popup_inqy_2040.jsp";		// 조직도 팝업
+	public static final String INTR_POPUP_INQY_2041 = "intr_popup_inqy_2041.jsp";			// 조직도 트리
+	public static final String INTR_POPUP_INQY_2042 = "intr_popup_inqy_2042.jsp";		// 조직도 트리 조회
+	
+	public static final String INTR_POPUP_INQY_2050 = "intr_popup_inqy_2050.jsp";		// API 팝업
+	public static final String INTR_POPUP_INQY_2051 = "intr_popup_inqy_2051.jsp";			// API 조회
 	
 	//--------------------------------------------------------------------------------------------
 	// 공지사항
