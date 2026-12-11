@@ -41,6 +41,8 @@
 	<link href='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.css' rel='stylesheet' />
 	
 	<script src='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.js'></script>
+	<script src='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/locales/ko.js'></script>
+	<script src="${pageContext.request.contextPath }/resources/js/calendar_script.js"></script>
 	<script src="${pageContext.request.contextPath }/resources/ckeditor4/ckeditor.js"></script>
 </head>
 

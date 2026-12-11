@@ -28,7 +28,7 @@ import com.intr.vo.EmpVO;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
-public class AprvServiceImpl implements AprvService{
+public class AprvServiceImpl implements AprvService {
 	//
 	@Autowired
 	UtilService utilService;
@@ -183,31 +183,8 @@ public class AprvServiceImpl implements AprvService{
 		}
 	}
 
-	// 일정 관리 조회
-	public void aprvInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 일정 관리 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = aprvDao.aprvInqyDao3010(paramMap);
-			model.addAttribute("defaultList", JSONArray.toJSONString(defaultList));
-			
-			//--------------------------------------------------------------------------------------------
-			// 공통코드 (휴가 타입) 조회
-			//--------------------------------------------------------------------------------------------
-			utilService.getCodeList(model, "Leav", "leavList");
-			
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-	
 	// 결재선 관리 조회
-	public void aprvInqyService4010(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public void aprvInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		//
@@ -215,7 +192,7 @@ public class AprvServiceImpl implements AprvService{
 			//--------------------------------------------------------------------------------------------
 			// 결재선 관리 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = aprvDao.aprvInqyDao4010(paramMap);
+			defaultList = aprvDao.aprvInqyDao3010(paramMap);
 			model.addAttribute("defaultList", defaultList);
 			
 			//--------------------------------------------------------------------------------------------
@@ -231,7 +208,7 @@ public class AprvServiceImpl implements AprvService{
 	}
 	
 	// 결재선 등록 조회
-	public void aprvInqyService4020(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public void aprvInqyService3020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		//
@@ -249,7 +226,7 @@ public class AprvServiceImpl implements AprvService{
 	}
 	
 	// 결재선 상세 조회
-	public void aprvInqyService4030(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public void aprvInqyService3030(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		//
@@ -257,7 +234,7 @@ public class AprvServiceImpl implements AprvService{
 			//--------------------------------------------------------------------------------------------
 			// 결재선 상세 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = aprvDao.aprvInqyDao4020(paramMap);
+			defaultList = aprvDao.aprvInqyDao3020(paramMap);
 			model.addAttribute("aprvlineList", defaultList);
 			
 			//--------------------------------------------------------------------------------------------

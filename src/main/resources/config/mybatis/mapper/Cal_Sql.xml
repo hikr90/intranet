@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cal">
+	<select id="calInqyDao1010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		<bind name="PublicScope" value="@com.intr.utils.Const@SCOP_0010" />
+		<bind name="OrgScope" value="@com.intr.utils.Const@SCOP_0020" />
+		<bind name="PrivateScope" value="@com.intr.utils.Const@SCOP_0030" />
+		<bind name="LeaveType" value="@com.intr.utils.Const@CAL_0010" />
+		<bind name="TaskType" value="@com.intr.utils.Const@CAL_0020" />
+		<bind name="Completed" value="@com.intr.utils.Const@STEP_0020" />
+		/* calInqyDao1010 : 일정 관리 조회 */
+		SELECT
+				C.ID
+			,	C.TITLE
+			,	C.START_DT AS "START"
+			,	C.END_DT AS "END"
+			,	C.CAL_TYPE
+		FROM (
+			SELECT
+					AM.APRV_ID AS ID
+				,	'[' || C_LEAV.CODE_NM || '] ' || AM.APRV_TITLE || '_' || E.EMP_NM AS TITLE
+				,	TO_CHAR(AL.LEAV_SDT, 'YYYY-MM-DD') AS START_DT
+				,	TO_CHAR(AL.LEAV_EDT + 1, 'YYYY-MM-DD') AS END_DT
+				,	#{LeaveType, jdbcType=VARCHAR} AS CAL_TYPE
+				,	E.EMP_NM
+			FROM APRV_MAST AM
+			INNER JOIN APRV_REL_LEAV AL
+				ON AM.APRV_ID = AL.APRV_ID
+				AND AM.APRVSTEP_CD = #{Completed, jdbcType=VARCHAR}
+			LEFT OUTER JOIN EMP_INFO E
+				ON E.EMP_IDX = AL.LEAV_IDX
+			LEFT OUTER JOIN CODE C_LEAV
+				ON C_LEAV.CODE_CD = AL.LEAVTYPE_CD
+			WHERE 1=1
+				<choose>
+					<when test="srchScopCd == OrgScope">
+						AND E.ORG_CD = (
+							SELECT V.ORG_CD FROM EMP_INFO V
+							WHERE V.EMP_IDX = #{empIdx, jdbcType=VARCHAR}
+						)
+					</when>
+					<when test="srchScopCd == PrivateScope">
+						AND AL.LEAV_IDX = #{empIdx, jdbcType=VARCHAR}
+					</when>
+				</choose>
+			UNION ALL
+			SELECT
+					TC.TCAL_ID AS ID
+				,	TC.TCAL_TITLE || CASE WHEN E.EMP_NM IS NOT NULL THEN '_' || E.EMP_NM END AS TITLE
+				,	TO_CHAR(TC.TCAL_SDT, 'YYYY-MM-DD') AS START_DT
+				,	TO_CHAR(TC.TCAL_EDT + 1, 'YYYY-MM-DD') AS END_DT
+				,	#{TaskType, jdbcType=VARCHAR} AS CAL_TYPE
+				,	E.EMP_NM
+			FROM TASK_CALENDAR TC
+			LEFT OUTER JOIN EMP_INFO E
+				ON E.EMP_IDX = TC.REG_IDX
+			LEFT OUTER JOIN EMP_INFO V
+				ON V.EMP_IDX = #{empIdx, jdbcType=VARCHAR}
+			WHERE TC.USE_YN = 'Y'
+				AND (TC.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+					OR TC.SCOPE_CD = #{PublicScope, jdbcType=VARCHAR}
+					OR (TC.SCOPE_CD = #{OrgScope, jdbcType=VARCHAR} AND E.ORG_CD = V.ORG_CD))
+				<if test="srchScopCd != null and srchScopCd != ''">
+					AND TC.SCOPE_CD = #{srchScopCd, jdbcType=VARCHAR}
+				</if>
+		) C
+		WHERE 1=1
+			<if test="srchCalCd != null and srchCalCd != ''">
+				AND C.CAL_TYPE = #{srchCalCd, jdbcType=VARCHAR}
+			</if>
+			<if test="srchNm != null and srchNm != ''">
+				AND REGEXP_REPLACE(LOWER(C.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+			</if>
+		ORDER BY C.START_DT, C.ID
+	</select>
+
+	<select id="calInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* calInqyDao1020 : 개인 일정 상세 조회 */
+		SELECT
+				TC.TCAL_ID
+			,	TC.TCAL_TITLE
+			,	TC.TCAL_CONT
+			,	TO_CHAR(TC.TCAL_SDT, 'YYYYMMDD') AS TCAL_SDT
+			,	TO_CHAR(TC.TCAL_EDT, 'YYYYMMDD') AS TCAL_EDT
+			,	TC.SCOPE_CD
+			,	TC.REG_IDX
+			,	E.EMP_NM
+			,	O.ORG_NM
+			,	R.RANK_NM
+		FROM TASK_CALENDAR TC
+		LEFT OUTER JOIN EMP_INFO E
+			ON E.EMP_IDX = TC.REG_IDX
+		LEFT OUTER JOIN ORG O
+			ON E.ORG_CD = O.ORG_CD
+		LEFT OUTER JOIN RANK R
+			ON E.RANK_CD = R.RANK_CD
+		WHERE TC.TCAL_ID = #{tcalId, jdbcType=VARCHAR}
+	</select>
+
+	<insert id="calProcDao1010" parameterType="java.util.HashMap">
+		/* calProcDao1010 : 개인 일정 등록 처리 */
+		INSERT INTO TASK_CALENDAR
+		(
+				TCAL_ID
+			,	TCAL_TITLE
+			,	TCAL_CONT
+			,	TCAL_SDT
+			,	TCAL_EDT
+			,	SCOPE_CD
+			,	REG_IDX
+			,	REG_DT
+			,	USE_YN
+			,	DISP_ORDER
+		)
+		VALUES
+		(
+				(SELECT 'TCAL_' || LPAD(NVL(MAX(REPLACE(TCAL_ID,'TCAL_')),0) + 1,4,0) AS TCAL_ID FROM TASK_CALENDAR)
+			,	#{tcalTitle, jdbcType=VARCHAR}
+			,	#{tcalCont, jdbcType=VARCHAR}
+			,	TO_DATE(#{tcalSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+			,	TO_DATE(#{tcalEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+			,	#{scopeCd, jdbcType=VARCHAR}
+			,	#{empIdx, jdbcType=VARCHAR}
+			,	SYSDATE
+			,	'Y'
+			,	(SELECT NVL(MAX(DISP_ORDER), 0) + 1 FROM TASK_CALENDAR)
+		)
+	</insert>
+
+	<update id="calProcDao1020" parameterType="java.util.HashMap">
+		/* calProcDao1020 : 개인 일정 수정 처리 */
+		UPDATE TASK_CALENDAR
+		SET
+				TCAL_TITLE = #{tcalTitle, jdbcType=VARCHAR}
+			,	TCAL_CONT = #{tcalCont, jdbcType=VARCHAR}
+			,	TCAL_SDT = TO_DATE(#{tcalSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+			,	TCAL_EDT = TO_DATE(#{tcalEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+			,	SCOPE_CD = #{scopeCd, jdbcType=VARCHAR}
+			,	MOD_IDX = #{empIdx, jdbcType=VARCHAR}
+			,	MOD_DT = SYSDATE
+		WHERE TCAL_ID = #{tcalId, jdbcType=VARCHAR}
+			AND REG_IDX = #{empIdx, jdbcType=VARCHAR}
+	</update>
+
+	<delete id="calProcDao1030" parameterType="java.util.HashMap">
+		/* calProcDao1030 : 개인 일정 삭제 처리 */
+		DELETE TASK_CALENDAR
+		WHERE TCAL_ID = #{tcalId, jdbcType=VARCHAR}
+			AND REG_IDX = #{empIdx, jdbcType=VARCHAR}
+	</delete>
+</mapper>

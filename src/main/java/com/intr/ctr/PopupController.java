@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.intr.dao.AprvDao;
+import com.intr.dao.CalDao;
 import com.intr.dao.RoleDao;
 import com.intr.dao.EmpDao;
 import com.intr.dao.FileDao;
@@ -54,6 +55,9 @@ public class PopupController {
 	
 	@Autowired
 	LogDao logDao;
+
+	@Autowired
+	CalDao calDao;
 	// 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -173,7 +177,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 결재선 목록 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = aprvDao.aprvInqyDao4010(paramMap);
+			defaultList = aprvDao.aprvInqyDao3010(paramMap);
 			model.addAttribute("defaultList",defaultList);
 
 			//--------------------------------------------------------------------------------------------
@@ -222,7 +226,7 @@ public class PopupController {
 			//--------------------------------------------------------------------------------------------
 			// 결재선 상세 조회
 			//--------------------------------------------------------------------------------------------
-			defaultList = aprvDao.aprvInqyDao4020(paramMap);
+			defaultList = aprvDao.aprvInqyDao3020(paramMap);
 			model.addAttribute("aprvlineList", defaultList);
 			
 		} catch (Exception e) {
@@ -518,5 +522,50 @@ public class PopupController {
 		}
 		//
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2021;
+	}
+	
+	// 개인 일정 등록 팝업 조회
+	@RequestMapping("/intrPopupInqy2031.do")
+	public String intrPopupInqy2031(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 공통코드 (공개 범위) 조회
+			//--------------------------------------------------------------------------------------------
+			utilService.getCodeList(model, "Scop", "scopList");
+			model.addAttribute("defaultScopeCd", Const.SCOP_0010);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 개인 일정 등록 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2031;
+	}
+	
+	// 개인 일정 상세, 수정
+	@RequestMapping("/intrPopupInqy2032.do")
+	public String intrPopupInqy2032(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 개인 일정 상세
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = calDao.calInqyDao1020(paramMap);
+			model.addAttribute("defaultInfo", defaultInfo);
+
+			//--------------------------------------------------------------------------------------------
+			// 공통코드 (공개 범위) 조회
+			//--------------------------------------------------------------------------------------------
+			utilService.getCodeList(model, "Scop", "scopList");
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 개인 일정 상세 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2032;
 	}
 }

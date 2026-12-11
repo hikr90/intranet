@@ -308,50 +308,7 @@
 	</select>
 
 	<select id="aprvInqyDao3010" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		/* aprvInqyDao3010 : 일정 관리 조회 */
-		SELECT
-				AM.APRV_ID
-			,	AM.APRV_TITLE
-			,	AM.APRVSTEP_CD
-			, 	C_STEP.CODE_NM AS APRVSTEP_NM
-			,	AL.LEAV_IDX
-			,	AL.LEAVTYPE_CD
-			, 	C_LEAV.CODE_NM AS LEAVTYPE_NM
-			, 	TO_CHAR(AL.LEAV_SDT, 'YYYYMMDD') AS LEAV_SDT
-			, 	TO_CHAR(AL.LEAV_EDT, 'YYYYMMDD') AS LEAV_EDT
-			,	AL.LEAV_DAYS
-			,	AL.LEAV_RSN
-			, 	AL.SUBST_IDX
-			,	AM.APRV_ID AS ID
-			, 	'[' || C_LEAV.CODE_NM || '] ' || AM.APRV_TITLE || '_' || E.EMP_NM AS "TITLE"
-			, 	TO_CHAR(AL.LEAV_SDT, 'YYYY-MM-DD') || ' 00:00:00' AS "START"
-			, 	TO_CHAR(AL.LEAV_EDT + 1, 'YYYY-MM-DD') || ' 00:00:00' AS "END"
-			FROM APRV_MAST AM
-			INNER JOIN APRV_REL_LEAV AL
-				ON AM.APRV_ID = AL.APRV_ID
-				AND AM.APRVSTEP_CD = 'STEP_0020'
-			LEFT OUTER JOIN EMP_INFO E
-				ON E.EMP_IDX = AL.LEAV_IDX
-			LEFT OUTER JOIN ORG O
-				ON O.ORG_CD = E.ORG_CD
-			LEFT OUTER JOIN RANK R
-				ON R.RANK_CD = E.RANK_CD
-			LEFT OUTER JOIN CODE C_STEP
-				ON C_STEP.CODE_CD = AM.APRVSTEP_CD
-			LEFT OUTER JOIN CODE C_LEAV
-				ON C_LEAV.CODE_CD = AL.LEAVTYPE_CD
-			WHERE 1=1
-				<if test="srchLeavCd != null and srchLeavCd != ''">
-					AND AL.LEAVTYPE_CD = #{srchLeavCd, jdbcType=VARCHAR}
-				</if>
-				<if test="srchNm != null and srchNm != ''">
-	            	AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-	            </if>
-			ORDER BY AM.APRV_ID ASC
-	</select>
-	
-	<select id="aprvInqyDao4010" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		/* aprvInqyDao4010 : 결재선 관리 조회 */
+		/* aprvInqyDao3010 : 결재선 관리 조회 */
 		SELECT
 				ALM.APRVLINE_ID
 			,	ALM.APRVLINE_NM
@@ -365,8 +322,8 @@
 			</if>
 	</select>
 	
-	<select id="aprvInqyDao4020" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		/* aprvInqyDao4020 : 결재선 상세 조회 */
+	<select id="aprvInqyDao3020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* aprvInqyDao3020 : 결재선 상세 조회 */
 		SELECT
 				ALM.APRVLINE_ID
 			,	ALM.APRVLINE_NM
@@ -393,14 +350,14 @@
 	</select>
 	
 	<select id="aprvInqyDao4030" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		<bind name="draftTypeCd" value="@com.intr.utils.Const@TYPE_0010" />
+		<bind name="aprvTypeCd" value="@com.intr.utils.Const@TYPE_0010" />
 		/* aprvInqyDao4030 : 결재선 타입 조회 */
 		SELECT
 				CODE_CD AS APRVTYPE_CD
 			,	CODE_NM AS APRVTYPE_NM
 		FROM CODE
 		WHERE GRP_KEY = 'Type'
-			AND CODE_CD != #{draftTypeCd, jdbcType=VARCHAR}
+			AND CODE_CD != #{aprvTypeCd, jdbcType=VARCHAR}
 		ORDER BY DISP_ORDER ASC
 	</select>
 

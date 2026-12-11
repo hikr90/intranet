@@ -20,10 +20,17 @@ public class Const {
 	public static final String RSLT_0010 		= "RSLT_0010"; 				// 승인
 	public static final String RSLT_0020 		= "RSLT_0020"; 				// 반송
 	public static final String RSLT_0030 		= "RSLT_0030"; 				// 취소
+
+	public static final String CAL_0010 			= "CAL_0010"; 				// 업무
+	public static final String CAL_0020 			= "CAL_0020"; 				// 일정
 	
 	public static final String PROC_0010 		= "PROC_0010"; 				// 조회
 	public static final String PROC_0020 		= "PROC_0020"; 			// 처리
 
+	public static final String SCOP_0010 		= "SCOP_0010"; 				// 전체 공개
+	public static final String SCOP_0020 		= "SCOP_0020"; 			// 부서 공개
+	public static final String SCOP_0030 		= "SCOP_0030"; 			// 나만 조회
+	
 	public static final String SUCCESS 		= "Y"; 									// 성공
 	public static final String FAIL 				= "N"; 									// 실패
 	
@@ -67,6 +74,7 @@ public class Const {
 	public static final String VIEW_PATH_STATS  = INTR_PATH + "/stats/";       			// 통계
 	public static final String VIEW_PATH_TASK   = INTR_PATH + "/task/";        				// 업무
 	public static final String VIEW_PATH_TEMP   = INTR_PATH + "/temp/";        			// 기안문 양식
+	public static final String VIEW_PATH_CAL   = INTR_PATH + "/cal/";		        			// 캘린더
 	
 	//--------------------------------------------------------------------------------------------
 	// 파일 다운로드 경로
@@ -139,6 +147,10 @@ public class Const {
 
 	public static final String INTR_POPUP_INQY_2020 = "intr_popup_inqy_2020.jsp";		// 로그 메세지 팝업
 	public static final String INTR_POPUP_INQY_2021 = "intr_popup_inqy_2021.jsp";			// 로그 메세지 상세
+	
+	public static final String INTR_POPUP_INQY_2030 = "intr_popup_inqy_2030.jsp";		// 개인 일정 팝업
+	public static final String INTR_POPUP_INQY_2031 = "intr_popup_inqy_2031.jsp";			// 개인 일정 등록
+	public static final String INTR_POPUP_INQY_2032 = "intr_popup_inqy_2032.jsp";		// 개인 일정 수정
 	
 	//--------------------------------------------------------------------------------------------
 	// 공지사항
@@ -219,13 +231,16 @@ public class Const {
 	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;		// 결재 상세 (물품반출입 신청서)
 	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;		// 결재 상세 (법인카드 정산서)
 
-	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";				// 일정 관리
+	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";				// 결재선 관리
+	public static final String INTR_APRV_LIST_3011 = "intr_aprv_list_3011.jsp";				// 결재선 관리 (AJAX)
+	public static final String INTR_APRV_LIST_3012 = "intr_aprv_list_3012.jsp";				// 결재선 등록
+	public static final String INTR_APRV_LIST_3013 = "intr_aprv_list_3013.jsp";				// 결재선 상세
 
-	public static final String INTR_APRV_LIST_4010 = "intr_aprv_list_4010.jsp";				// 결재선 관리
-	public static final String INTR_APRV_LIST_4011 = "intr_aprv_list_4011.jsp";				// 결재선 관리 (AJAX)
-	public static final String INTR_APRV_LIST_4012 = "intr_aprv_list_4012.jsp";				// 결재선 등록
-	public static final String INTR_APRV_LIST_4013 = "intr_aprv_list_4013.jsp";				// 결재선 상세
-
+	//--------------------------------------------------------------------------------------------
+	// 캘린더
+	//--------------------------------------------------------------------------------------------
+	public static final String INTR_CAL_LIST_1010 = "intr_cal_list_1010.jsp";				// 일정 관리
+	
 	//--------------------------------------------------------------------------------------------
 	// 쿼리
 	//--------------------------------------------------------------------------------------------

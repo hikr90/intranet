@@ -77,7 +77,7 @@ public class AprvDao {
 		return defaultList;
 	}
 	
-	// 일정 관리 조회
+	// 결재선 관리 조회
 	public List<HashMap<String, Object>> aprvInqyDao3010(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
@@ -85,19 +85,11 @@ public class AprvDao {
 		return defaultList;
 	}
 	
-	// 결재선 관리 조회
-	public List<HashMap<String, Object>> aprvInqyDao4010(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("aprv.aprvInqyDao4010", paramMap);
-		return defaultList;
-	}
-	
 	// 결재선 상세 조회
-	public List<HashMap<String, Object>> aprvInqyDao4020(HashMap<String, Object> paramMap) {
+	public List<HashMap<String, Object>> aprvInqyDao3020(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("aprv.aprvInqyDao4020", paramMap);
+		defaultList = sqlsession.selectList("aprv.aprvInqyDao3020", paramMap);
 		return defaultList;
 	}
 	

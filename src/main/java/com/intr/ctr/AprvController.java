@@ -271,7 +271,7 @@ public class AprvController {
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_2013;
 	}
 	
-	// 일정 관리 조회
+	// 결재선 관리 조회
 	@RequestMapping("/intrAprvInqy3010.do")
 	public String intrAprvInqy3010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -282,33 +282,9 @@ public class AprvController {
 			coreService.coreInqyService1010(model, paramMap);
 			
 			//--------------------------------------------------------------------------------------------
-			// 일정 관리 조회
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService3010(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 일정 관리 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3010;
-	}
-
-	// 결재선 관리 조회
-	@RequestMapping("/intrAprvInqy4010.do")
-	public String intrAprvInqy4010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
 			// 결재선 관리 조회
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService4010(model, paramMap);
+			aprvService.aprvInqyService3010(model, paramMap);
 			
 		} catch (Exception e) {
 			//
@@ -316,18 +292,18 @@ public class AprvController {
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_4010;
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3010;
 	}
 	
 	// 결재선 관리 조회 (AJAX)
-	@RequestMapping("/intrAprvInqy4011.do")
-	public String intrAprvInqy4011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	@RequestMapping("/intrAprvInqy3011.do")
+	public String intrAprvInqy3011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 결재선 관리 조회
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService4010(model, paramMap);
+			aprvService.aprvInqyService3010(model, paramMap);
 			
 		} catch (Exception e) {
 			//
@@ -335,18 +311,18 @@ public class AprvController {
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_4011;
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3011;
 	}
 	
 	// 결재선 등록 조회
-	@RequestMapping("/intrAprvInqy4012.do")
-	public String intrAprvInqy4012(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	@RequestMapping("/intrAprvInqy3012.do")
+	public String intrAprvInqy3012(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 결재선 상세 조회
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService4020(model, paramMap);			
+			aprvService.aprvInqyService3020(model, paramMap);			
 			
 		} catch (Exception e) {
 			//
@@ -354,12 +330,12 @@ public class AprvController {
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_4012;
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3012;
 	}
 	
 	// 결재선 상세 조회
-	@RequestMapping("/intrAprvInqy4013.do")
-	public String intrAprvInqy4013(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	@RequestMapping("/intrAprvInqy3013.do")
+	public String intrAprvInqy3013(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
@@ -370,7 +346,7 @@ public class AprvController {
 			//--------------------------------------------------------------------------------------------
 			// 결재선 상세 조회
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService4030(model, paramMap);
+			aprvService.aprvInqyService3030(model, paramMap);
 			
 		} catch (Exception e) {
 			//
@@ -378,7 +354,7 @@ public class AprvController {
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_4013;
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3013;
 	}
 
 	

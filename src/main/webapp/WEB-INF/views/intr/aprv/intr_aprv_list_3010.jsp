@@ -1,127 +1,342 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
-<link href='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.css' rel='stylesheet' />
-<script src='${pageContext.request.contextPath}/resources/fullcalendar-5.10.2/lib/main.js'></script>
-<script>
-	var defaultList = JSON.parse('${defaultList}');
-	document.addEventListener('DOMContentLoaded', function() {
-		//
-		var calendar = document.getElementById('calendar');
-	    var leavCont = new FullCalendar.Calendar(calendar, {
-	    	//
-	        locale: 'en',  							// 언어
-			eventLimit: true,						// 이벤트 내용 초과 시, MORE로 표현
-			displayEventTime: false, 			// 이벤트 시간 여부
-			navLinks: false, 						// 날짜 선택할 경우 상세 데이터 조회 
-			selectable: false,						// 네모 선택 여부
-			headerToolbar: {
-				start: 'prev,next today',
-				center: 'title',
-			    end: 'dayGridMonth,listMonth'
-			},
-			// 네모 선택 시
-			dateClick: function(info) {
-				//
-			},
-			// 휴가 선택 시
-			eventClick: function(info) {
-				var obj = new Object();
-				//
-				obj["menuUrl"] = "intrPopupInqy1081.do";
-				obj["areaType"] = "leav";
-				obj["aprvId"] = info.event.id;
-				obj["width"] = "700"
-				obj["height"] = "460";
-				//		
-				ajaxPopup(obj);
-			},
-			// 데이터
-			events : defaultList,
-			eventColor: '#214b97'
-		});
-	    //
-	    leavCont.render();
+<script type="text/javascript">
+	$(document).ready(function() {
+		// 결재선 UI 초기화
+		AprvLineUI.init();
+		
+		// 첫 결재선 선택
+		$("#lineTree").find("ul li:first-child").find('.a_btn').trigger('click');
 	});
 	
-	// 검색 조회
+	// 결재선 선택
+	$(document).on('click','.a_btn',function() {
+		$(".a_btn").each(function() {
+			$(this).removeClass('list_bg');
+		});
+		$(this).addClass('list_bg');
+	});	
+
+	// 부서 하위 항목 펼침 및 접기
+	$(document).ready(function() {
+		$("#empInfo").on("click", "button.role_employee_department", function() {
+			this.setAttribute("aria-expanded", String(this.getAttribute("aria-expanded") !== "true"));
+			//
+			var collapsedLevel = Infinity;
+			$("#empInfo .role_employee_item").each(function() {
+				var level = Number(this.dataset.level);
+				this.hidden = level > collapsedLevel;
+				if (!this.hidden) {
+					collapsedLevel = $(this).find('[aria-expanded="false"]').length ? level : Infinity;
+				}
+			});
+		});
+	});
+
+	// 선택한 사원 표시
+	$(document).on("change", "#empInfo input[name='radioIdx']", function() {
+		$("#empInfo .role_employee_row").removeClass("list_bg");
+		$(this).closest(".role_employee_row").addClass("list_bg");
+	});
+
+	// 결재선 조회
 	function listCall(f){
 		try {
+			var param = $("#form").serialize();
 			//
-			formSubmit("intrAprvInqy3010.do");
+			$.ajax({
+	    		type : 'post',
+	        	url : 'intrAprvInqy3011.do',
+	            data : param,
+	            dataType : 'html',
+	            success : function(data){
+	            	$("#lineTree").html(data);
+	            	$("#empArea").css("display", "none");
+	            },
+	            error : function(data){
+					alert("<spring:message code="PROC.ERROR"/>");
+	            }
+	      	});
 			
 		} catch (error) {
-	        console.error("[Error] 검색 조회 : ", error.message);
+	        console.error("[Error] 결재선 조회 : ", error.message);
+		}
+	}
+
+	// 결재선 등록
+	function regCall(){
+		try {
+			//
+			$(".a_btn").removeClass('list_bg');
+			var param = $("#form").serialize();
+			//
+			$.ajax({
+	    		type : 'post',
+	        	url : 'intrAprvInqy3012.do',
+	            data : param,
+	            dataType : 'html',
+	            success : function(data){
+	            	    $("#aprvlineTb").html(data);
+	            	    $("#empArea").css("display","inline-flex");
+	            },
+	            error : function(data){
+					alert("<spring:message code="PROC.ERROR"/>");
+	            }
+	      	});
+			
+		} catch (error) {
+	        console.error("[Error] 결재선 등록 : ", error.message);
+		}
+	}
+	
+	// 결재선 상세
+	function detCall(aprvlineId){
+		try {
+			// 결재선 지정
+			$("#aprvlineId").val(aprvlineId);
+			var param = $("#form").serialize();
+			//
+			$.ajax({
+	    		type : 'post',
+	        	url : 'intrAprvInqy3013.do',
+	            data : param,
+	            dataType : 'html',
+	            success : function(data){
+	            	    $("#aprvlineTb").html(data);
+	            	    $("#empArea").css("display","inline-flex");
+	            },
+	            error : function(data){
+					alert("<spring:message code="PROC.ERROR"/>");
+	            }
+	      	});
+			
+		} catch (error) {
+	        console.error("[Error] 결재선 상세 : ", error.message);
+		}
+	}
+	
+	// 결재선 추가
+	function moveBtn(f){
+		try {
+			//
+			var cIdx = $("#empInfo input[name='radioIdx']:checked");
+			if(cIdx.length == 0){
+				alert("<spring:message code="CHECK.NONE"/>");
+				return;
+			}
+			//
+			var obj = new Object();
+			obj["aprvIdx"] = cIdx.val();
+			obj["empNm"] = cIdx.attr("empNm");
+			obj["orgNm"] = cIdx.attr("orgNm");
+			obj["rankNm"] = cIdx.attr("rankNm");
+			//
+			addLine(obj);
+			
+		} catch (error) {
+	        console.error("[Error] 결재선 추가 : ", error.message);
+		}
+	}
+	
+	// 화면 상 제거
+	function delCall(t){
+		try {
+			//
+			$(t).closest("tr").remove();
+			
+		} catch (error) {
+	        console.error("[Error] 화면 상 제거 : ", error.message);
+		}
+	}
+	
+	// 유효성 검증
+	function isAprvLine(){
+		var isLine = true;		// 검증 여부
+		var aprvCnt = 0;		// 결재자 수
+		
+		// 결재선 명칭이 없는 경우
+		if($("#aprvlineNm").val() == ''){
+			alert("<spring:message code="APRV.LINE.NM.NONE"/>");
+			isLine = false;
+			return;
+		}
+		//
+		$(".setListTr").each(function(idx){
+			// 결재자 확인
+			var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
+			
+			if(aprvtypeCd == '${Const.TYPE_0020}'){		// 결재
+				aprvCnt++;
+			}
+			
+			// 결재 유형이 선택되지 않음
+			if(idx != 0 && (aprvtypeCd == '' || aprvtypeCd == null || aprvtypeCd == 'undefined')){
+				alert((idx + 1) + "번째 항목의 결재 유형이 선택되지 않았습니다.");
+				isLine = false;
+				return false;
+			}
+		});
+		
+		// 결재자가 없는 경우
+		if(aprvCnt<1){
+			alert("<spring:message code="APRV.LINE.ONE"/>");
+			isLine = false;
+			return;
+		};
+		//
+		return isLine;
+	}
+	
+	
+	// 결재선 저장 처리
+	function saveProc(aprvlineId){
+		try {
+			// 유효성 검증
+			if(!isAprvLine()) return;
+			
+			// 결재선 저장
+			if(confirm("<spring:message code="APRV.LINE.SAVE"/>")){
+				//
+				let  aprvlineList = [];
+				
+				$(".setListTr").each(function(idx){
+						let aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
+		   			let aprvIdx = $(this).find("input[name='aprvIdx']").val();
+					//		   			
+		   			aprvlineList.push({
+		   				"aprvtypeCd": aprvtypeCd,
+		   				"aprvIdx": aprvIdx
+		   			})
+				});
+				//
+				$.ajax({
+		    		type : 'post',
+		        	url : 'intrAprvProc2010.do',
+		            data : {
+		            	aprvlineId: aprvlineId,
+		            	aprvlineNm: $("#aprvlineNm").val(),
+		            	aprvlineList: JSON.stringify(aprvlineList)
+		            },
+		            success : function(data){
+						alert("<spring:message code="PROC.SUCCESS"/>");
+		            	$("#srchLine").trigger('click');
+		            },
+		            error : function(data){
+						alert("<spring:message code="PROC.ERROR"/>");
+		            }
+		      	});
+			}
+			
+		} catch (error) {
+	        console.error("[Error] 결재선 저장 처리 : ", error.message);
+		}
+	}
+	
+	// 새로고침
+	function initCall(aprvlineId){
+		try {
+			//
+			if(aprvlineId != ''){
+				$("#" + aprvlineId).trigger("click");
+			} else {
+				$("#regBtn").trigger("click");
+			}
+			
+		} catch (error) {
+	        console.error("[Error] 결재선 새로고침 : ", error.message);
 		}
 	}
 </script>
 <body id="main">
-<form id="form" name="form" method="POST">
+<form id="form" onsubmit="return false;">
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
-
-	<!-- 일정 팝업 -->
- 	<div id="leavArea" class="popupArea hide">
-		<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_1080.jsp"></c:import>	
-	</div>
-
+	
 	<div class="main_wrap">
 		<!-- 좌측 메뉴 -->
 		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
-	
+		
 		<div class="content_wrap">
-			<div class="content_area">
+			<div class="content_area"> 
 				<article class="sub_article">
 					<div class="content">
-						<div class="sub_content">					
+						<div id="sub_content">					
 							<div class="form_area">
+								<input type="hidden" id="aprvlineId" name="aprvlineId" value="">
+								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
+							
 								<div class="post_wrap">
-                                    <h2 class="content_heading">일정 관리</h2>
-									
-									<div class="srch_wrap">
+                                    <h2 class="content_heading">결재선 관리
+										<span class="float_right">
+                                            <input type="button" id="regBtn" class="btn_blue_thin btn_action action_compact" value="등록" onclick="regCall();">
+										</span>
+									</h2>
+	                                <div class="srch_wrap">
 										<div class="right_srch_area">
-											<!-- 휴가 타입 -->
+											<!-- 제목 -->
 											<div class="srch_area">
-												<label class="srch_label">휴가 타입</label>
-												<div class="select_wrap">
-													<div id="leavList" class="sList select_box choice_value">${empty param.srchLeavNm ? '전체' : param.srchLeavNm}</div>
-													<input type="hidden" name="srchLeavCd" value="${param.srchLeavCd}">
-													<input type="hidden" name="srchLeavNm" value="${param.srchLeavNm}">
-												
-													<ul class="sUl select_ul scroll_wrap choice_options">
-														<c:forEach var="list" items="${leavList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
-														</c:forEach>
-													</ul>
-												</div>
-											</div>
+												<label class="srch_label">제목</label>		
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
 											
-											<!-- 사원명 -->
-											<div class="float_right">
-												<div class="srch_area">
-													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${resultMap.srchNm}" onkeydown="enterListCall(this.form);">
-													
-                                                    <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
-                                                    <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
-												</div>											
-		                                	</div>
-		                                </div>
-									</div>
-								
-									<div class="leav_wrap">
-										<div class="leav_area">
-											<div id="calendar">
-												
+                                                <input type="button" id="srchLine" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
+                                                <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 											</div>
-										</div><!-- End post_write -->
-									</div><!-- End leav_wrap -->
+	                                	</div>
+	                                </div>
+	                                <!-- end Form srch_wrap  -->
+										
+									<div class="tree_wrap tree_workspace role_member_workspace approval_workspace">
+										<div id="treeArea" class="tree_area tree_navigation role_list_panel">
+											<h3 class="role_list_heading">결재선 목록</h3>
+											<div id="lineTree" class="tree scroll_wrap">
+												<jsp:include page="intr_aprv_list_3011.jsp"/>
+											</div>
+										</div>
+
+										<div id="empArea" class="emp_area member_assignment">
+											<!-- 사용자 목록 -->
+											<div id="empInfo" class="scroll_wrap tree_area tree_navigation role_list_panel ml20">
+												<h3 class="role_list_heading role_selection_heading">사용자 목록</h3>
+													<ul class="role_employee_tree">
+														<c:forEach var="list" items="${empList}" varStatus="status">
+															<li class="role_employee_item" data-level="${list.lv}" style="--employee-level: ${list.lv}">
+																<c:choose>
+																	<c:when test="${list.isleaf eq 'Y'}">
+																		<label class="role_employee_row">
+																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
+																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="${list.empIdx}" empNm="${list.empNm}" orgNm="${list.orgNm}" rankNm="${list.rankNm}">
+																			${list.empNm}
+																		</label>
+																	</c:when>
+																	<c:when test="${empList[status.index + 1].lv gt list.lv}">
+																		<button type="button" class="role_employee_department" aria-expanded="true">
+																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+																			${list.orgNm}
+																		</button>
+																	</c:when>
+																	<c:otherwise>
+																		<span class="role_employee_department">
+																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
+																			${list.orgNm}
+																		</span>
+																	</c:otherwise>
+																</c:choose>
+															</li>
+														</c:forEach>
+											</ul>
+											</div>
+
+											<button type="button" id="treeArrow" class="btn_blue_thin btn_action action_compact role_member_add" onclick="moveBtn(this.form);">추가</button>
+											<div id="aprvlineTb" class="tree_info tree_detail"></div>
+										</div><!-- End emp_area -->
+									</div><!-- End tree_wrap -->
 								</div><!-- End post_wrap -->
-							</div><!-- End form_area -->
+							</div><!-- End content_area form_area -->
 						</div><!-- End sub_content -->
 					</div><!-- End content -->
 				</article>
@@ -130,5 +345,5 @@
 	</div>
 </form>
 </body>
-
+	
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>

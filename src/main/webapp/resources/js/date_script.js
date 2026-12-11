@@ -1,11 +1,12 @@
 $(function() {
-	// 데이트피커 초기화
+	// 달력 초기화
 	initDatepicker();
 });
 
-// daterangepicker 초기화
-function initDatepicker() {
-    $('.srch_cdt_date').daterangepicker({
+// 달력 초기화
+function initDatepicker(parentEl) {
+    var dateFields = parentEl ? $(parentEl).find('.srch_cdt_date') : $('.srch_cdt_date');
+    dateFields.daterangepicker({
         locale: {
             "separator": " ~ ",
             "format": 'YYYY-MM-DD',
@@ -16,21 +17,21 @@ function initDatepicker() {
         singleDatePicker: true,
         showDropdowns: true,
         autoApply: true,
-        parentEl: '.post_view' // 👈 모달 내부에 달력을 생성하도록 지정 (중요)
+        parentEl: parentEl || '.post_view'
     });
 
     // 날짜 선택 시 input에 값 삽입
-    $('.srch_cdt_date').on('apply.daterangepicker', function(ev, picker) {
+    dateFields.on('apply.daterangepicker', function(ev, picker) {
         $(this).val(picker.startDate.format('YYYY-MM-DD'));
     });
 
 	// 달력 커스텀 처리
-    $('.srch_cdt_date').each(function () {
+    dateFields.each(function () {
         styleCalendar($(this).data('daterangepicker'));
     });
 
     // flatpickr (시간) 초기화
-    flatpickr(".time_picker", { // id보다는 class 권장 (중복 방지)
+    flatpickr(parentEl ? parentEl + " .time_picker" : ".time_picker", { // id보다는 class 권장 (중복 방지)
         enableTime: true,
         noCalendar: true,
         dateFormat: "H:i",
@@ -41,14 +42,14 @@ function initDatepicker() {
 // 달력 커스텀 처리
 function styleCalendar(picker) {
     picker.element.attr('placeholder', '연도-월-일');
+	//
     const container = picker.container.addClass('search_calendar');
     const renderCalendar = picker.renderCalendar;
     let showMonthControls = false;
 	//
     container.on('click', '.search_calendar_month', function () {
         showMonthControls = !showMonthControls;
-        $(this).attr('aria-expanded', String(showMonthControls))
-            .siblings('.search_calendar_month_controls').prop('hidden', !showMonthControls);
+        $(this).attr('aria-expanded', String(showMonthControls)).siblings('.search_calendar_month_controls').prop('hidden', !showMonthControls);            
     });
 	//
     picker.element.on('hide.daterangepicker', function () {
