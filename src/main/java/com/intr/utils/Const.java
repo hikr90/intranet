@@ -15,7 +15,6 @@ public class Const {
 	public static final String TYPE_0010 		= "TYPE_0010"; 				// 기안
 	public static final String TYPE_0020 		= "TYPE_0020"; 				// 결재
 	public static final String TYPE_0030 		= "TYPE_0030"; 				// 참조
-	public static final String TYPE_0040 		= "TYPE_0040"; 				// 합의
 	
 	public static final String RSLT_0010 		= "RSLT_0010"; 				// 승인
 	public static final String RSLT_0020 		= "RSLT_0020"; 				// 반송

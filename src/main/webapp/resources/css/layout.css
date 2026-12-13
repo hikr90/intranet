@@ -295,6 +295,9 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 #lineArea:has(.approval_review) .approval_history_title { display: inline; }
 #lineCon:has(> .approval_review) { display: block; height: auto; padding-top: 0 !important; }
 
+.aprv .aprv_pair .form_value { width: auto; }
+.aprv .aprv_picker { display: flex; align-items: center; gap: 6px; }
+.aprv .aprv_picker .form_input { flex: 1; min-width: 0; }
 .document_heading .btn_action { float: inline-end; }
 
 .form_option { cursor: pointer; }

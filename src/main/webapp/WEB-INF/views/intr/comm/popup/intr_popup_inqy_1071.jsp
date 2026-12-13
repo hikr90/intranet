@@ -141,7 +141,7 @@
 	function corpProc(type){
 		try {
 			//
-			var corpLine = "";			// 목록 항목
+			var corpLine = [];			// 목록 항목
 			var corpYn = true; 		// 유효성 플래그
 			var reqCnt = 0;				// 등록 건수
 			//	
@@ -193,7 +193,7 @@
 				//	
 				$(".setCorpTr").each(function(idx){
 					// 추가
-					corplineList.push({
+					corpLine.push({
 						'useLoc' : $(this).find("input[name='useLoc']").val(), 
 						'useAmt' : $(this).find("input[name='useAmt']").val(),
 						'useRsn' : $(this).find("input[name='useRsn']").val(),
@@ -206,6 +206,8 @@
 				});				
 				//	
 	    		$("#total").val("₩" + total.toLocaleString());
+				corplineList = corpLine;
+				$("#corpArea").trigger("linesChanged", [corplineList]);
 				alert("<spring:message code="APRV.CORP.SUCCESS"/>");
 				popClose(type);
 			}

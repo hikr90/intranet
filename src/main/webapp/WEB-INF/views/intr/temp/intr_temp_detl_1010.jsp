@@ -6,7 +6,15 @@
 
 <script>
 	$(document).ready(function() {
-		CKEDITOR.replace('editor',{ height: 500});
+		CKEDITOR.replace('editor', {
+			height: 500,
+			startupShowBorders: false,
+			on: {
+				configLoaded: function() {
+					this.config.extraAllowedContent += ';td p[id]';
+				}
+			}
+		});
 	});
 </script>
 

@@ -6,10 +6,11 @@
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
 <head>
+<script src="${pageContext.request.contextPath }/resources/js/editor_script.js"></script>
 <script type="text/javascript">
 	$(document).ready(function() {
 		// 에디터
-		CKEDITOR.replace('editor',{height: 710});
+		editorCall();
 	});
 
 	// 목록으로
@@ -62,38 +63,30 @@
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 								<input type="hidden" id="formtypeCd" name="formtypeCd" value="LEAV">
 										
-								<div class="post_wrap">
-                                    <h2 class="content_heading document_heading">휴가 신청서
-                                            <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
-		                        	</h2>
+								<div class="post_wrap aprv">
+                                    <h2 class="content_heading">휴가 신청서</h2>
                                     <div class="post_view form_panel">
-                                        <dl class="form_row">
+                                        <dl class="form_row aprv_pair">
                                             <dt class="form_label">
-												<label for="post-title">기안명 <span class="required_mark">*</span></label>
+												<label for="aprvTitle">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <input class="form_input" type="text" id="aprvTitle" title="기안명" name="aprvTitle" isRequired="Y">
 											</dd>
-										</dl>
-                                        <dl class="form_row">
                                             <dt class="form_label">
-												<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
+												<label for="projPnm">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
-                                            <dd class="form_value form_picker project_picker">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
-                                                <input type="text" id="projPnm" class="form_input field_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
+                                            <dd class="form_value">
+                                                <div class="aprv_picker">
+                                                    <input type="text" id="projPnm" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
+                                                    <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
+                                                </div>
 												<input type="hidden" id="projPcd" name="projId" value="">
 											</dd>
 										</dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label">휴가기간 <span class="required_mark">*</span></dt>
-                                            <dd class="form_value">
-                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavSdt" name="leavSdt" title="휴가기간 (시작)" value="" readonly="readonly" isRequired="Y" />
-													~
-                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavEdt" name="leavEdt" title="휴가기간 (종료)" value="" readonly="readonly" isRequired="Y" />
-											</dd>
-                                            <dt class="form_label">휴가 타입 <span class="required_mark">*</span></dt>
-                                            <dd class="form_value form_pair">
+                                        <dl class="form_row aprv_pair">
+                                            <dt class="form_label">휴가 유형 <span class="required_mark">*</span></dt>
+                                            <dd class="form_value form_pair form_select">
 									        	<div class="select_wrap">
 													<div id="leavList" class="sList select_box choice_value">${leavList[1].codeNm}</div>
 													<input type="hidden" id="leavtypeCd" name="leavtypeCd" value="${leavList[1].codeCd}">
@@ -110,9 +103,19 @@
 									    	</dd>
                                             <dt class="form_label">대직자</dt>
                                             <dd class="form_value">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="empCall();">
+                                                <div class="aprv_picker">
+                                                    <input type="text" id="empPnm" class="form_input" title="대직자" value="" readonly="readonly">
+                                                    <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="empCall();">
+                                                </div>
                                                 <input type="hidden" id="empPcd" name="substIdx" value="">
-												<input type="text" id="empPnm" class="w30per form_input" title="대직자" value="" readonly="readonly">
+											</dd>
+										</dl>
+                                        <dl class="form_row">
+                                            <dt class="form_label">휴가 기간 <span class="required_mark">*</span></dt>
+                                            <dd class="form_value">
+                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavSdt" name="leavSdt" title="휴가기간 (시작)" value="" readonly="readonly" isRequired="Y" />
+													~
+                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavEdt" name="leavEdt" title="휴가기간 (종료)" value="" readonly="readonly" isRequired="Y" />
 											</dd>
 										</dl>
                                         <dl class="form_row">
@@ -122,11 +125,13 @@
 											</dd>
 								        </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">기안내용 <span class="required_mark">*</span></label></dt>
+                                            <dt class="form_label"><label for="editor">기안 내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="editor" name="aprvCont" title="기안내용" isRequired="Y">${tempInfo.tempCont}</textarea>
-											</dd>
-										</dl>
+                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="${empVO.orgNm}" empNm="${empVO.empNm}" rankNm="${empVO.rankNm}" title="기안내용" isRequired="Y">
+                                                    ${tempInfo.tempCont}
+                                                </textarea>
+                                            </dd>
+                                        </dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">파일 첨부</dt>
                                             <dd class="form_value">
@@ -150,11 +155,10 @@
 										</dl>
 									</div><!-- End post_write -->
 									
-									<div class="btn_wrap">
-										<div class="float_right">
-                                            <button type="button" class="btn_gray_thin btn_action action_compact" onclick="lineReg();">기안하기</button>
-										</div>
-									</div>
+                                    <div class="btn_right btn_wrap">
+                                        <button type="button" class="btn_blue_thin btn_action action_compact" onclick="lineReg();">기안하기</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
+                                    </div>
 									
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

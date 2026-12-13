@@ -108,12 +108,10 @@
 	function itemProc(type){
 		try {
 			//
-			var itemLine = "";			// 목록 항목
+			var itemLine = [];			// 목록 항목
 			var itemYn = true; 		// 유효성 플래그
 			var reqCnt = 0;
 			//
-			itemLine = [];					// 목록 초기화
-			//	
 			$(".setItemTr").each(function(idx){
 				// 유효성 검증
 				var mgtNo = $(this).find("input[name='mgtNo']").val();
@@ -159,7 +157,7 @@
 			if(confirm("<spring:message code="APRV.ITEM.CONFIRM"/>")){
 				$(".setItemTr").each(function(idx){
 					// 추가
-					itemlineList.push({
+					itemLine.push({
 						'mgtNo' : $(this).find("input[name='mgtNo']").val(), 
 						'itemNm' : $(this).find("input[name='itemNm']").val(),
 						'itemCnt' : $(this).find("input[name='itemCnt']").val(),
@@ -167,6 +165,8 @@
 					});
 				});
 				//
+				itemlineList = itemLine;
+				$("#itemArea").trigger("linesChanged", [itemlineList]);
 				alert("<spring:message code="APRV.ITEM.SUCCESS"/>");
 				popClose(type);
 			}
