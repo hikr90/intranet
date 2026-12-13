@@ -59,11 +59,11 @@ $(function(){
 
 // 메뉴 이동
 function goMenu(element) {
-    var menuUrl = element.dataset.menuUrl;
-    var menuCd = element.dataset.menuCd;
-    var leadMenuCd = element.dataset.leadMenuCd;
-    var menuPos = element.dataset.menuPos;
-    var empIdx = element.dataset.empIdx;
+    var menuUrl = $(element).attr("menuUrl");
+    var menuCd = $(element).attr("menuCd");
+    var leadMenuCd = $(element).attr("leadMenuCd");
+    var menuPos = $(element).attr("menuPos");
+    var empIdx = $(element).attr("empIdx");
 
     // 동적 폼 생성 및 전송
     var form = document.createElement("form");

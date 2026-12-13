@@ -1,8 +1,8 @@
 var tempList = new Array();
 
 $(function() {
-	$(".attachment_size[data-file-size]").each(function() {
-		$(this).text(formatFileSize($(this).attr("data-file-size")));
+	$(".attachment_size[fileSize]").each(function() {
+		$(this).text(formatFileSize($(this).attr("fileSize")));
 	});
 	/* ================== file ================== */
 	// 업로드
@@ -16,7 +16,7 @@ $(function() {
 			var index = tempList.push(file) - 1;
 			var fileName = file.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 			//				
-			html += '<li class="attachment_row" data-file-index="' + index + '">';
+			html += '<li class="attachment_row" fileIndex="' + index + '">';
 			html += '<img class="attachment_icon" src="resources/images/icon/icon_attach.png" alt="">';
 			html += '<span class="attachment_name" title="' + fileName + '">' + fileName + '</span>';
 			html += '<span class="attachment_size">' + formatFileSize(file.size) + '</span>';
@@ -36,12 +36,12 @@ $(function() {
 	// 파일 삭제 처리
 	$("#fileUl.attachment_list").on("click", ".attachment_remove", function() {
 		var row = $(this).closest(".attachment_row");
-		var index = row.attr("data-file-index");
+		var index = row.attr("fileIndex");
 		if (index !== undefined) {
 			tempList[Number(index)] = null;
 		} else {
-			var marker = row.children("input[data-delete-name]");
-			marker.attr("name", marker.attr("data-delete-name")).insertAfter(row.parent());
+			var marker = row.children("input[deleteName]");
+			marker.attr("name", marker.attr("deleteName")).insertAfter(row.parent());
 		}
 		row.remove();
 	});

@@ -6,7 +6,7 @@ $(document).on("click", ".popup_employee_tree button.role_employee_department", 
 	var collapsedLevel = Infinity;
 	department.closest(".popup_employee_tree").children(".role_employee_item").each(function() {
 		var item = $(this);
-		var level = Number(item.attr("data-level"));
+		var level = Number(item.attr("level"));
 		var hidden = level > collapsedLevel;
 		item.prop("hidden", hidden);
 		if (!hidden) {

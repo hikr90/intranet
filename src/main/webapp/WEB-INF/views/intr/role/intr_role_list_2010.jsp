@@ -43,7 +43,7 @@
 		if ($(this).closest(".role_menu_parent").length) {
 			var parentByMenu = Object.create(null);
 			$("#menuInfo input[name=menuCd]").each(function() {
-				parentByMenu[this.value] = this.getAttribute("data-parent-menu");
+				parentByMenu[this.value] = $(this).attr("parentMenu");
 			});
 			//
 			var menuCode = this.value;
@@ -195,7 +195,7 @@
 																<tr class="${list.lv eq 1 ? 'role_menu_parent' : 'role_menu_child'}">
                                                                     <td class="table_cell">
 								                                       <span class="check_box">
-                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="${list.menuCd}" menuNm="${list.menuNm}" menutypeCd="${list.menutypeCd}" data-parent-menu="${list.upprMenuCd}" menuLv="${list.lv}">
+                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="${list.menuCd}" menuNm="${list.menuNm}" menutypeCd="${list.menutypeCd}" parentMenu="${list.upprMenuCd}" menuLv="${list.lv}">
                                                                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label>
 																		</span>
 																	</td>

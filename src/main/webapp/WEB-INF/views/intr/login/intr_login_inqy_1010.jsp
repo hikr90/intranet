@@ -120,7 +120,7 @@
 												<div class="login_demo_owners">
 													<c:forEach var="owner" items="${defaultList}">
 														<c:if test="${role.roleCd eq owner.roleCd}">
-															<button type="button" class="login_demo_owner" data-emp-id="${owner.empId}" data-emp-pwd="${owner.decpwd}" onclick="setInfo($(this).attr('data-emp-id'), $(this).attr('data-emp-pwd'));">${owner.empNm}</button>
+															<button type="button" class="login_demo_owner" empId="${owner.empId}" empPwd="${owner.decpwd}" onclick="setInfo($(this).attr('empId'), $(this).attr('empPwd'));">${owner.empNm}</button>
 														</c:if>
 													</c:forEach>
 												</div>

@@ -19,7 +19,7 @@
 		// 배너 링크 설정
 		$("#userMainBanners .user_banner_link").each(function(){
 			try {
-				var link = $(this).attr("data-url").trim();
+				var link = $(this).attr("url").trim();
 				if (!link) return;
 				if (/^www\./i.test(link)) link = "https://" + link;
 				var url = new URL(link, window.location.href);
@@ -48,7 +48,7 @@
 		// 이전·다음 버튼
 		var bannerTimer = setInterval(nextBanner, 10000);
 		$("#userMainBanners .user_banner_nav button").on("click", function(){
-			moveBanner(Number($(this).attr("data-step")));
+			moveBanner(Number($(this).attr("step")));
 			clearInterval(bannerTimer);
 			bannerTimer = setInterval(nextBanner, 10000);
 		});
@@ -81,7 +81,7 @@
 												<div class="user_banner_slide">
 													<c:choose>
 														<c:when test="${not empty list.banrUrl}">
-															<a class="user_banner_link" data-url="${list.banrUrl}" target="_blank" rel="noopener">
+															<a class="user_banner_link" url="${list.banrUrl}" target="_blank" rel="noopener">
 																<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
 															</a>
 														</c:when>
@@ -100,9 +100,9 @@
 									</div>
 									<c:if test="${empty banrList or banrList.size() gt 1}">
 										<div class="user_banner_nav">
-											<button type="button" data-step="-1" <c:if test="${empty banrList}">disabled</c:if>>이전</button>
+											<button type="button" step="-1" <c:if test="${empty banrList}">disabled</c:if>>이전</button>
 											<span class="user_banner_count" aria-live="polite">1 / ${empty banrList ? 1 : banrList.size()}</span>
-											<button type="button" data-step="1" <c:if test="${empty banrList}">disabled</c:if>>다음</button>
+											<button type="button" step="1" <c:if test="${empty banrList}">disabled</c:if>>다음</button>
 										</div>
 									</c:if>
 								</section>

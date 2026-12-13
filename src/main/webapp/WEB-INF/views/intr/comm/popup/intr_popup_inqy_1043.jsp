@@ -27,7 +27,7 @@
                         <td class="table_cell approval_order">${status.count}</td>
                         <td class="table_cell approval_person">
 							<strong>${list.aprvNm} ${list.rankNm}"</strong>
-							<span>${list.orgNm}"</span>
+							<span>${list.orgNm}</span>
 						</td>
                         <td class="pd0 table_cell">
 							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${list.aprvtypeCd}">

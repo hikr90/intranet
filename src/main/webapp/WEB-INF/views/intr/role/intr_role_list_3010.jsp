@@ -25,7 +25,7 @@
 			//
 			var collapsedLevel = Infinity;
 			$("#empInfo .role_employee_item").each(function() {
-				var level = Number(this.dataset.level);
+				var level = Number($(this).attr("level"));
 				this.hidden = level > collapsedLevel;
 				if (!this.hidden) {
 					collapsedLevel = $(this).find('[aria-expanded="false"]').length ? level : Infinity;
@@ -175,7 +175,7 @@
 													</h3>
 													<ul class="role_employee_tree">
 														<c:forEach var="list" items="${empList}" varStatus="status">
-															<li class="role_employee_item" data-level="${list.lv}" style="--employee-level: ${list.lv}">
+															<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
 																<c:choose>
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">

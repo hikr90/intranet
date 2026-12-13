@@ -8,7 +8,7 @@
 	<div class="pop_tree">
 		<ul class="role_employee_tree popup_employee_tree">
 			<c:forEach var="list" items="${empList}" varStatus="status">
-				<li class="role_employee_item" data-level="${list.lv}" style="--employee-level: ${list.lv}">
+				<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
 					<c:choose>
 						<c:when test="${list.isleaf eq 'Y'}">
 							<label class="role_employee_row">

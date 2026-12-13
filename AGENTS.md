@@ -21,6 +21,9 @@
 
 ## JSP와 화면
 
+- HTML 사용자 정의 속성에 `data-*`를 사용하지 않는다. 기존 `setNm`, `empIdx`처럼 camelCase 속성명을 사용하고 jQuery의 `.attr()`로 읽고 쓴다.
+- 기안 화면의 클래스명에는 `draft`를 사용하지 않는다. 기안 영역은 `aprv`, 하위 요소는 `aprv_pair`, `aprv_picker`처럼 `aprv_` 접두어를 사용한다.
+
 - 경고창(`alert()`) 문구는 `message.properties`에서 관리하고, JSP에서는 `<spring:message>`로 불러온다.
 - 필수값 검증 실패 시 입력란으로 포커스를 옮기는 처리는 공통 `head_script.js`의 `requiredProc()`에만 둔다. 개별 JSP 검증에는 `.focus()`를 추가하지 않는다.
 - 메뉴, 검색 폼, 표, 페이징, 버튼 위치, 함수 이름, 들여쓰기와 주석은 해당 화면의 기존 패턴을 따른다. 등록·수정 화면은 공지사항처럼 각각의 JSP에 구현하고, 등록 화면의 목록 복귀는 하단 취소 버튼으로 처리한다.
