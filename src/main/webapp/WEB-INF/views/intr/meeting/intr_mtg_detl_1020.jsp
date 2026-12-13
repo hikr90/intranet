@@ -21,7 +21,7 @@
 				if ($(this).hasClass('booked')) return;
 				
 				// 숫자 변환 (0900 -> 900)
-				let currentTime = parseInt($(this).data('time'));
+				let currentTime = parseInt($(this).attr('time'));
 				
 				// 시작 선택
 				if(!mtgStm || (mtgStm && mtgEtm)) {
@@ -42,7 +42,7 @@
 		            // 범위 내 예약된 시간이 있는지 조회
 		            let isBlocked = false;
 		            $('.mtg_btn').each(function() {
-		                let btnTime = parseInt($(this).data('time'));
+		                let btnTime = parseInt($(this).attr('time'));
 		                if (btnTime >= start && btnTime <= end) {
 		                    if ($(this).hasClass('booked')) {
 		                        isBlocked = true;
@@ -66,7 +66,7 @@
 		            
 		            // 범위 표시
 		            $('.mtg_btn').each(function() {
-		                let btnTime = parseInt($(this).data('time'));
+		                let btnTime = parseInt($(this).attr('time'));
 		                if (btnTime >= start && btnTime <= end) {
 		                    $(this).addClass('active');
 		                }
@@ -108,7 +108,7 @@
 	                // 리스트 내 booked 클래스 적용
 	                if (bookedList && bookedList.length > 0) {
 	                    $('.mtg_btn').each(function() {
-	                        let btnTime = $(this).data('time'); // "0900"
+	                        let btnTime = $(this).attr('time'); // "0900"
 	                        let btn = $(this);
 
 	                        $.each(bookedList, function(idx, booked) {
@@ -280,7 +280,7 @@
 												    </c:forEach>
 												
 												    <%-- 결과에 따라 클래스 부여 --%>
-												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" data-time="${currTimeStr}"> ${hStr}:${mStr}</a>
+												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" time="${currTimeStr}"> ${hStr}:${mStr}</a>
 												</c:forEach>
 											</div>
 										</dd>

@@ -8,9 +8,9 @@
 			<span class="attachment_name" title="${list.fileNm}">
 				${list.fileNm}
 			</span>
-			<span class="attachment_size" data-file-size="${list.fileSize}"></span>
+			<span class="attachment_size" fileSize="${list.fileSize}"></span>
 			<c:if test="${param.attachmentEditable eq 'true'}">
-				<input type="hidden" name="none${status.index}" value="${list.fileSno}" data-delete-name="delete${status.index}">
+				<input type="hidden" name="none${status.index}" value="${list.fileSno}" deleteName="delete${status.index}">
 				<button type="button" class="attachment_remove" title="첨부파일 삭제">×</button>
 			</c:if>
 			<c:if test="${param.attachmentDownload eq 'true'}">

@@ -19,11 +19,11 @@
 						<c:if test="${list.lv eq 1}">
                             <li class="nav_item li_1">
                                 <a class="nav_link a_1" onclick="goMenu(this);"
-								   data-menu-url="${list.menuUrl}"
-								   data-menu-pos="top"
-								   data-menu-cd="${list.menuCd}"
-								   data-lead-menu-cd="${list.leadMenuCd}"
-								   data-emp-idx="${empVO.empIdx}">${list.menuNm}
+								   menuUrl="${list.menuUrl}"
+								   menuPos="top"
+								   menuCd="${list.menuCd}"
+								   leadMenuCd="${list.leadMenuCd}"
+								   empIdx="${empVO.empIdx}">${list.menuNm}
 								</a>
 							</li>
 						</c:if>

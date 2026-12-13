@@ -25,7 +25,7 @@
 
 			// 미리보기 이미지 갱신
 			var image = document.getElementById("banrImg");
-			var source = banrPreviewUrl || image.dataset.savedSrc;
+			var source = banrPreviewUrl || $(image).attr("savedSrc");
 			if (source) {
 				image.src = source;
 			} else {
@@ -210,7 +210,7 @@
 															<c:param name="fileId" value="${defaultInfo.fileId}"/>
 														</c:url>
 													</c:if>
-													<img id="banrImg" class="banr_preview_image" alt="배너 이미지" data-saved-src="${banrImageUrl}"
+													<img id="banrImg" class="banr_preview_image" alt="배너 이미지" savedSrc="${banrImageUrl}"
 														<c:if test="${empty banrImageUrl}">hidden</c:if>
 														<c:if test="${not empty banrImageUrl}">src="${banrImageUrl}"</c:if>>
 												</dd>
