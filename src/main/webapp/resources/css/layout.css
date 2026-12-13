@@ -193,8 +193,10 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 .post_table.data_table:not(.entry_editor .entry_table) > :is(thead, tbody, tfoot) > tr { height: 39px; }
 .post_table.data_table:not(.entry_editor .entry_table) > :is(thead, tbody, tfoot) > tr > :is(.table_header, .table_cell):has(.check_box, input[type="checkbox"]) { padding-block: 10px; }
 .table_cell._title { text-align: left; }
-.menu_tree .table_header { padding: 14px 8px; }
+.aprv_table .table_cell:has(.btn_action) { padding-block: 5px; }
+.aprv_table .btn_action { height: 28px; line-height: 26px; }
 
+.menu_tree .table_header { padding: 14px 8px; }
 .menu_tree .table_cell { border: none; }
 
 .entry_table .table_header { line-height: 10px; }
@@ -591,20 +593,31 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .tree_workspace { --navigation_width: 400px; --navigation_height: 525px; }
 .approval_workspace { --navigation_height: 475px; }
 
-.template_workspace { clear: both; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; width: 100%; padding-top: 16px; }
-.template_picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; background: #f3f6f8; border: 1px solid #d6d6d6; }
-.template_picker .select_wrap { position: relative; flex: 0 1 280px; min-width: 0; }
+.template_workspace { clear: both; display: grid; grid-template-columns: minmax(300px, 30%) minmax(0, 1fr); row-gap: 20px; width: 100%; padding-top: 8px; }
+.template_workspace #templateEditor:has(.template_fields), .template_workspace .template_fields { display: contents; }
+.template_workspace .template_fields > :not(.template_metadata) { grid-column: 1 / -1; min-width: 0; }
+.template_picker, .template_metadata { display: grid; gap: 10px; padding: 20px 20px 25px; background: #e8edf2; color: #354257; }
+.template_picker { grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding-right: 0; }
+.template_picker #templatePickerLabel { grid-area: 1 / 1; }
+.template_picker .select_wrap { position: relative; grid-column: 1 / -1; grid-row: 2; min-width: 0; }
 .template_picker .select_box { width: 100%; text-align: left; }
 .template_picker .select_ul { box-sizing: border-box; width: 100%; margin-inline: 0; padding: 0; }
 .template_picker .select_box[aria-expanded="true"] ~ .select_ul { display: block; }
 .template_picker .template_option { width: 100%; border: 0; background: #fff; color: inherit; font: inherit; text-align: left; }
-.template_picker .list_cnt.list_cnt_above { margin: 0; }
-.template_editor_heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 8px; }
-.template_fields dl.form_row { display: grid; gap: 5px; padding: 10px 0; }
-.template_fields :is(.form_label, .form_value) { display: block; width: 100%; height: auto; padding: 0; background: transparent; }
-.template_fields dl.form_row:not(:has(textarea)) > :is(.form_label, .form_value) { padding: 0; }
-.template_metadata { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 20px; }
-.template_metadata > .form_row { border-bottom: 0; }
+.template_picker .list_cnt.list_cnt_above { grid-area: 1 / 2; margin: 0; color: #52637a; }
+.template_editor_heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.template_editor_heading:not(:has(+ .template_workspace .template_fields)) button { visibility: hidden; }
+.template_metadata { padding-left: 10px; grid-template-columns: minmax(0, 1fr) auto; }
+.template_fields dl.form_row { display: grid; grid-template-rows: auto 37px; gap: 10px; border-bottom: 0; }
+.template_fields .template_metadata dl.form_row > :is(.form_label, .form_value) { display: block; width: 100%; height: auto; padding: 0; background: transparent; }
+.template_fields .template_metadata dl.form_row > .form_value { display: flex; align-items: center; padding: 0; }
+.template_picker #templatePickerLabel, .template_metadata .form_label { color: #64738d; font-size: 1.5rem; font-weight: 700; }
+.template_fields .radio_box { white-space: nowrap; }
+@media (max-width: 1100px) {
+    .template_workspace { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+    .template_picker { padding-right: 20px; }
+    .template_metadata { padding: 0 20px 25px; margin-bottom: 20px; }
+}
 @media (max-width: 540px) {
     .template_metadata { grid-template-columns: minmax(0, 1fr); }
 }

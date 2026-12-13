@@ -161,7 +161,10 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<h2 class="content_heading">양식 관리</h2>
+									<div class="template_editor_heading">
+										<h2 class="content_heading">양식 관리</h2>
+										<button type="button" class="btn_navy_thin btn_action action_compact" onclick="modProc(this.form);">수정</button>
+									</div>
 									<div class="template_workspace">
 										<div id="templateList">
 											<jsp:include page="/WEB-INF/views/intr/temp/intr_temp_list_1011.jsp" />

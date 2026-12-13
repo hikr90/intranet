@@ -143,7 +143,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="brdCont">내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y"><c:out value="${defaultInfo.brdCont}" /></textarea>
+                                                <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y">${defaultInfo.brdCont}</textarea>
 											</dd>
 										</dl>
                                         <dl class="post_info form_row">

@@ -113,7 +113,9 @@
 													<tr>
 														<td class="table_cell">${list.listCnt - list.num + 1}</td>
 														<td class="_title table_cell cell_ellipsis">
-															<a class="show_view a_title" onclick="popCall('${list.logId}');"><c:out value="${list.logMsg}" /></a>
+															<a class="show_view a_title" onclick="popCall('${list.logId}');">
+																${list.logMsg}
+															</a>
 														</td>
 														<td class="table_cell">${list.requestUri}</td>
 														<td class="table_cell">${list.ipAddress}</td>

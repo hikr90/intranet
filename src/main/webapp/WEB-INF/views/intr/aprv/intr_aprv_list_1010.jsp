@@ -48,9 +48,9 @@
 									
                                     <h2 class="content_heading">기안 작성</h2>
 									<div class="srch_wrap">
-										<!-- 제목 -->
+										<!-- 양식명 -->
 										<div class="srch_area">
-											<label class="srch_label">제목</label>
+											<label class="srch_label">양식명</label>
 											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
 										
                                             <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
@@ -59,48 +59,46 @@
 									</div>
 									
 									<div class="post_table_wrap scroll_wrap">
-										<table class="post_table data_table">
-											<caption>결재내역 목록 조회</caption>
+										<table class="post_table data_table aprv_table">
+											<caption>기안 양식 목록 조회</caption>
 											<colgroup>
-												<col class="w5per">
+												<col class="w8per">
 												<col class="auto">
+												<col class="w12per">
 											</colgroup>
 											<thead>
 												<tr>
-                                                    <th class="table_header" scope="col">순번</th>
-                                                    <th class="table_header" scope="col">양식명</th>
+													<th class="table_header" scope="col">순번</th>
+													<th class="table_header" scope="col">양식명</th>
+													<th class="table_header" scope="col">기안 작성</th>
 												</tr>
 											</thead>
 											<tbody>
-		                                    	<c:forEach var="list" items="${defaultList}"> 
+												<c:forEach var="list" items="${defaultList}">
 													<tr>
-                                                        <td class="table_cell">${list.num}</td>
-                                                        <td class="_title table_cell">
-															<a class="show_view a_title" onclick="detCall('${list.tempCd}','${list.temptypeCd}', '${list.regUrl}');">${list.tempNm}</a>
+														<td class="table_cell">
+															${list.num}
 														</td>
-			                                        </tr>
-		                                        </c:forEach>
-		                                        
-		                                        <!-- 글이 없는 경우 -->
-		                                        <c:if test="${empty defaultList}">
-		                                            <tr>
-                                                        <td class="table_cell" align="center" colspan="2">
-		                                              	      등록된 글이 없습니다.
-		                                                </td>
-		                                            </tr>
-		                                        </c:if>
+														<td class="_title table_cell">
+															${list.tempNm}
+														</td>
+														<td class="table_cell">
+															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${list.tempCd}','${list.temptypeCd}', '${list.regUrl}');">
+														</td>
+													</tr>
+												</c:forEach>
+
+												<!-- 양식이 없는 경우 -->
+												<c:if test="${empty defaultList}">
+													<tr>
+														<td class="table_cell" colspan="3">
+															등록된 양식이 없습니다.
+														</td>
+													</tr>
+												</c:if>
 											</tbody>
 										</table>
 									</div>
-									
-									<c:if test="${not empty defaultList}">
-										<div class="paging_area">
-											<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
-											<ul class="paging">
-												<li class="">${pageMenu}</li>
-											</ul>
-										</div><!-- End paging_wrap -->
-									</c:if>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
 						</div><!-- End sub_content -->
