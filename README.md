@@ -189,7 +189,7 @@ Intranet/
 
 전자결재
   APRV_MAST (기안마스터), APRV_LINE_MAST (결재선마스터), APRV_LINE_DETL (결재선상세), APRV_HIST (결재이력)
-  APRV_REL_LEAV (휴가신청), APRV_REL_EXP (가지급결의), APRV_REL_ITEM (물품반출입), APRV_REL_CORP (법인카드정산)
+  APRV_REL_LEAV (휴가신청), APRV_REL_EXP (가지급결의), APRV_REL_ITEM (물품반입), APRV_REL_CORP (법인카드정산)
 
 파일
   FILE_INFO (첨부파일 관리 - 연/월 디렉토리 분기)

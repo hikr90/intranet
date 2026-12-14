@@ -12,14 +12,12 @@
 	}
 
 	// 양식 선택
-	function detCall(tempCd, temptypeCd, menuUrl){
+	function detCall(tempCd){
 		//
 		try {
 			//
 			$("#tempCd").val(tempCd);
-        	$("#temptypeCd").val(temptypeCd);
-			//
-			formSubmit(menuUrl);
+			formSubmit("intrAprvInqy1020.do");
 			
 		} catch (error) {
 	        console.error("[Error] 양식 선택 : ", error.message);
@@ -43,7 +41,7 @@
 						<div id="sub_content">
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="temptypeCd" name="temptypeCd" value="">
+									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 									<input type="hidden" id="tempCd" name="tempCd" value="">
 									
                                     <h2 class="content_heading">기안 작성</h2>
@@ -83,7 +81,7 @@
 															${list.tempNm}
 														</td>
 														<td class="table_cell">
-															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${list.tempCd}','${list.temptypeCd}', '${list.regUrl}');">
+															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${list.tempCd}');">
 														</td>
 													</tr>
 												</c:forEach>

@@ -6,13 +6,11 @@
 
 <script type="text/javascript">
 	// 양식 선택
-	function detCall(temptypeCd, detUrl, aprvId){
+	function detCall(aprvId){
 		try {
 				//	
 				$("#aprvId").val(aprvId);
-				$("#temptypeCd").val(temptypeCd);
-				//
-				formSubmit(detUrl);
+				formSubmit("intrAprvInqy2020.do");
 				
 		} catch (error) {
 	        console.error("[Error] 양식 선택 : ", error.message);
@@ -49,7 +47,6 @@
 									<input type="hidden" id="aprvId" name="aprvId" value="">
 									<input type="hidden" id="page" name="page" value="${param.page}">
 									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
-									<input type="hidden" id="temptypeCd" name="temptypeCd" value="">
 									
                                     <h2 class="content_heading">결재 조회</h2>
 									<div class="srch_wrap">
@@ -138,7 +135,7 @@
 															<c:if test="${list.fileYn eq 'Y'}">
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
 															</c:if>
-															<a class="show_view a_title" onclick="detCall('${list.temptypeCd}', '${list.detUrl}', '${list.aprvId}');">
+															<a class="show_view a_title" onclick="detCall('${list.aprvId}');">
 																<c:if test="${list.isNew eq 'Y'}">
 																	<span class="new_badge">[신규]</span>
 																</c:if>

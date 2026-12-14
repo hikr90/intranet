@@ -7,6 +7,9 @@
 
 <head>
 <script src="${pageContext.request.contextPath }/resources/js/editor_script.js"></script>
+<script type="application/json" id="lineList">
+	${lineList}
+</script>
 <script type="text/javascript">
 	$(document).ready(function() {
 		// 에디터
@@ -55,45 +58,48 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
+								<input type="hidden" id="aprvId" name="aprvId" value="${defaultInfo.aprvId}">
 								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="tempCd" name="tempCd" value="${param.tempCd}">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${param.temptypeCd}">
-								<input type="hidden" id="returnUrl" name="returnUrl" value="${param.returnUrl}">
+								<input type="hidden" id="tempCd" name="tempCd" value="${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}">
+								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 										
 								<div class="post_wrap aprv">
-                                    <h2 class="content_heading">물품반출입 신청서</h2>
+                                    <h2 class="content_heading">물품반입 신청서</h2>
                                     <div class="post_view form_panel">
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">
 												<label for="aprvTitle">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="aprvTitle" title="기안명" name="aprvTitle" isRequired="Y">
+                                                <input class="form_input" type="text" id="aprvTitle" value="${defaultInfo.aprvTitle}" title="기안명" name="aprvTitle" isRequired="Y">
 											</dd>
                                             <dt class="form_label">
 												<label for="projPnm">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <div class="aprv_picker">
-                                                    <input type="text" id="projPnm" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
+                                                    <input type="text" id="projPnm" value="${defaultInfo.projTitle}" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
                                                     <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
                                                 </div>
-												<input type="hidden" id="projPcd" name="projId" value="">
+												<input type="hidden" id="projPcd" name="projId" value="${defaultInfo.projId}">
 											</dd>
 										</dl>
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">반출입 일자 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
-                                                <input type="text" class="srch_cdt_date srchSdt form_input" id="reqDt" name="reqDt" title="반출입 일자" value="" readonly="readonly" isRequired="Y" />
+                                                <fmt:parseDate value="${defaultInfo.reqDt}" pattern="yyyyMMdd" var="reqDtDate" />
+                                                <fmt:formatDate value="${reqDtDate}" pattern="yyyy-MM-dd" var="reqDt" />
+                                                <input type="text" class="srch_cdt_date srchSdt form_input" id="reqDt" name="reqDt" title="반출입 일자" value="${reqDt}" readonly="readonly" isRequired="Y" />
 											</dd>
                                             <dt class="form_label">반출 구분 <span class="required_mark">*</span></dt>
                                             <dd class="form_value form_pair form_select">
 									        	<div class="select_wrap">
-													<div id="reqList" class="sList select_box choice_value">${reqList[1].codeNm}</div>
-													<input type="hidden" id="reqtypeCd" name="reqtypeCd" value="${reqList[1].codeCd}">
-													<input type="hidden" id="reqtypeNm" name="reqtypeNm" value="${reqList[1].codeNm}">
+													<div id="reqList" class="sList select_box choice_value">${empty defaultInfo.aprvId ? reqList[1].codeNm : defaultInfo.reqtypeNm}</div>
+													<input type="hidden" id="reqtypeCd" name="reqtypeCd" value="${empty defaultInfo.aprvId ? reqList[1].codeCd : defaultInfo.reqtypeCd}">
+													<input type="hidden" id="reqtypeNm" name="reqtypeNm" value="${empty defaultInfo.aprvId ? reqList[1].codeNm : defaultInfo.reqtypeNm}">
 											
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${reqList}">
@@ -115,7 +121,7 @@
                                             <dt class="form_label"><label for="editor">기안 내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
                                                 <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="${empVO.orgNm}" empNm="${empVO.empNm}" rankNm="${empVO.rankNm}" title="기안내용" isRequired="Y">
-                                                    ${tempInfo.tempCont}
+                                                    <c:out value="${empty defaultInfo.aprvId ? tempInfo.tempCont : defaultInfo.aprvCont}" />
                                                 </textarea>
                                             </dd>
                                         </dl>
@@ -143,6 +149,7 @@
 									</div><!-- End post_write -->
 									
                                     <div class="btn_right btn_wrap">
+                                        <button type="button" class="btn_gray_thin btn_action action_compact float_left" onclick="tempProc();">임시저장</button>
                                         <button type="button" class="btn_blue_thin btn_action action_compact" onclick="lineReg();">기안하기</button>
                                         <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
                                     </div>

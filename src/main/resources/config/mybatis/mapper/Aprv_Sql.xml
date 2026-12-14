@@ -4,13 +4,6 @@
 	<select id="aprvInqyDao1010" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		<bind name="referenceTypeCd" value="@com.intr.utils.Const@TYPE_0030" />
 		/* aprvInqyDao1010 : 전자결재 목록 조회 */
-		WITH HIST AS (
-			SELECT 
-				APRV_ID, LISTAGG(APRV_IDX, '|') WITHIN GROUP (ORDER BY APRV_IDX) AS APRV_IDX 
-			FROM APRV_HIST AH
-			WHERE AH.APRVTYPE_CD = #{referenceTypeCd, jdbcType=VARCHAR} -- 참조
-			GROUP BY APRV_ID, APRV_IDX
-		)
 		SELECT
 				SUB_DATA.*
 			,   CASE WHEN SUB_DATA.FILE_CNT <![CDATA[>]]> 0
@@ -23,8 +16,6 @@
 						,	A.APRV_TITLE
 						,	A.TEMP_CD
 						,	T.TEMP_NM
-						, 	T.REG_URL
-						, 	T.DET_URL
 						,	A.APRVSTEP_CD
 						, 	C_STEP.CODE_NM AS APRVSTEP_NM
 						,	A.CURR_APRV_SNO
@@ -47,11 +38,9 @@
       							AND USE_YN = 'Y'
       					) AS FILE_CNT
 					FROM APRV_MAST A
-					INNER JOIN APRV_HIST AH
+					LEFT OUTER JOIN APRV_HIST AH
 						ON AH.APRV_ID = A.APRV_ID
 						AND AH.APRV_SNO = A.CURR_APRV_SNO
-					LEFT OUTER JOIN HIST H
-						ON A.APRV_ID = H.APRV_ID
 					LEFT OUTER JOIN EMP_INFO E
 						ON E.EMP_IDX = A.REG_IDX
 					LEFT OUTER JOIN ORG O
@@ -65,7 +54,15 @@
 			        LEFT OUTER JOIN CODE C_STEP
 						ON C_STEP.CODE_CD = A.APRVSTEP_CD
 					WHERE 1=1
-						AND (A.REG_IDX = #{empIdx, jdbcType=VARCHAR} OR INSTR(H.APRV_IDX, #{empIdx, jdbcType=VARCHAR}) &gt; 0 OR AH.APRV_IDX = #{empIdx, jdbcType=VARCHAR}) 
+						AND (A.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+							OR AH.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
+							OR EXISTS (
+								SELECT 1 FROM APRV_HIST H
+								WHERE H.APRV_ID = A.APRV_ID
+									AND H.APRVTYPE_CD = #{referenceTypeCd, jdbcType=VARCHAR}
+									AND H.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
+							)
+						)
 						<if test="srchNm != null and srchNm != ''">
 			           		AND REGEXP_REPLACE(LOWER(A.APRV_TITLE),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 			           	</if>
@@ -140,7 +137,7 @@
 					,	AC.CARD_NO
 					,	ROW_NUMBER() OVER(ORDER BY AM.APRV_ID ASC) AS ROW_NUM
 				FROM APRV_MAST AM
-				INNER JOIN APRV_HIST AH
+				LEFT OUTER JOIN APRV_HIST AH
 					ON AH.APRV_ID = AM.APRV_ID
 					AND AH.APRV_SNO = AM.CURR_APRV_SNO
 				LEFT OUTER JOIN EMP_INFO E
@@ -362,42 +359,64 @@
 	</select>
 
 	<insert id="aprvProcDao1010" parameterType="java.util.HashMap">
-		/* aprvProcDao1010 : 결재 마스터 등록 (APRV_MAST) */
-		<selectKey keyProperty="aprvId" resultType="java.lang.String" order="BEFORE">
-			SELECT 'APRV_' || LPAD(NVL(MAX(TO_NUMBER(REPLACE(APRV_ID, 'APRV_', ''))), 0) + 1, 4, '0') FROM APRV_MAST
+		/* aprvProcDao1010 : 결재 마스터 등록 및 수정 (APRV_MAST) */
+		<selectKey keyProperty="saveAprvId" resultType="java.lang.String" order="BEFORE">
+			<choose>
+				<when test="aprvId != null and aprvId != ''">
+					SELECT #{aprvId, jdbcType=VARCHAR} FROM DUAL
+				</when>
+				<otherwise>
+					SELECT 'APRV_' || LPAD(NVL(MAX(TO_NUMBER(REPLACE(APRV_ID, 'APRV_', ''))), 0) + 1, 4, '0') FROM APRV_MAST
+				</otherwise>
+			</choose>
 		</selectKey>
-		INSERT INTO APRV_MAST
-		(
-				APRV_ID
-			,	APRV_TITLE
-			,	APRV_CONT
-			,	PROJ_ID
-			,	TEMP_CD
-			,	APRVSTEP_CD
-			,	CURR_APRV_SNO
-			,	FILE_ID
-			,	REG_IDX
-			,	REG_DT
-			,	USE_YN
-			,	DISP_ORDER
-			,	REMARK
-		)
-		VALUES
-		(
-				#{aprvId, jdbcType=VARCHAR}
-			,	#{aprvTitle, jdbcType=VARCHAR}
-			,	#{aprvCont, jdbcType=CLOB}
-			,	#{projId, jdbcType=VARCHAR}
-			,	#{tempCd, jdbcType=VARCHAR}
-			,	'STEP_0010'
-			,	'0001'
-			,	#{fileId, jdbcType=VARCHAR}
-			,	#{regIdx, jdbcType=VARCHAR}
-			,	SYSDATE
-			,	'Y'
-			,	(SELECT NVL(MAX(DISP_ORDER), 0) + 1 FROM APRV_MAST)
-			,	NULL
-		)
+		MERGE INTO APRV_MAST AM
+		USING (
+			SELECT #{aprvId, jdbcType=VARCHAR} AS APRV_ID
+			FROM DUAL
+		) B
+		ON (AM.APRV_ID = B.APRV_ID AND AM.REG_IDX = #{regIdx, jdbcType=VARCHAR})
+		WHEN MATCHED THEN
+			UPDATE SET AM.APRV_TITLE = #{aprvTitle, jdbcType=VARCHAR}
+				,	AM.APRV_CONT = #{aprvCont, jdbcType=CLOB}
+				,	AM.PROJ_ID = #{projId, jdbcType=VARCHAR}
+				,	AM.FILE_ID = #{fileId, jdbcType=VARCHAR}
+				,	AM.APRVSTEP_CD = #{stepCd, jdbcType=VARCHAR}
+				,	AM.MOD_IDX = #{modIdx, jdbcType=VARCHAR}
+				,	AM.MOD_DT = SYSDATE
+		WHEN NOT MATCHED THEN
+			INSERT
+			(
+					APRV_ID
+				,	APRV_TITLE
+				,	APRV_CONT
+				,	PROJ_ID
+				,	TEMP_CD
+				,	APRVSTEP_CD
+				,	CURR_APRV_SNO
+				,	FILE_ID
+				,	REG_IDX
+				,	REG_DT
+				,	USE_YN
+				,	DISP_ORDER
+				,	REMARK
+			)
+			VALUES
+			(
+					#{saveAprvId, jdbcType=VARCHAR}
+				,	#{aprvTitle, jdbcType=VARCHAR}
+				,	#{aprvCont, jdbcType=CLOB}
+				,	#{projId, jdbcType=VARCHAR}
+				,	#{tempCd, jdbcType=VARCHAR}
+				,	#{stepCd, jdbcType=VARCHAR}
+				,	'0001'
+				,	#{fileId, jdbcType=VARCHAR}
+				,	#{regIdx, jdbcType=VARCHAR}
+				,	SYSDATE
+				,	'Y'
+				,	(SELECT NVL(MAX(DISP_ORDER), 0) + 1 FROM APRV_MAST)
+				,	NULL
+			)
 	</insert>
 	
 	<insert id="aprvProcDao1020" parameterType="java.util.HashMap">
@@ -459,59 +478,85 @@
 	</update>
 	
 	<insert id="aprvProcDao1040" parameterType="java.util.HashMap">
-		/* aprvProcDao1040 : 휴가 신청서 등록 (APRV_REL_LEAV) */
-		INSERT INTO APRV_REL_LEAV
-		(
-				APRV_ID
-			,	LEAVTYPE_CD
-			,	LEAV_IDX
-			,	LEAV_SDT
-			,	LEAV_EDT
-			,	LEAV_DAYS
-			,	LEAV_RSN
-			,	SUBST_IDX
-			,	REMARK
-		)
-		VALUES
-		(
-				#{aprvId, jdbcType=VARCHAR}
-			,	#{leavtypeCd, jdbcType=VARCHAR}
-			,	#{empIdx, jdbcType=VARCHAR}
-			,	TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-			,	TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-			,	(TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') - TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')) + 1
-			,	#{leavRsn, jdbcType=VARCHAR}
-			,	#{substIdx, jdbcType=VARCHAR}
-			,	NULL
-		)
+		/* aprvProcDao1040 : 휴가 신청서 등록 및 수정 (APRV_REL_LEAV) */
+		MERGE INTO APRV_REL_LEAV AL
+		USING (
+			SELECT #{aprvId, jdbcType=VARCHAR} AS APRV_ID
+			FROM DUAL
+		) B
+		ON (AL.APRV_ID = B.APRV_ID)
+		WHEN MATCHED THEN
+			UPDATE SET AL.LEAVTYPE_CD = #{leavtypeCd, jdbcType=VARCHAR}
+				,	AL.LEAV_SDT = TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	AL.LEAV_EDT = TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	AL.LEAV_DAYS = (TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') - TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')) + 1
+				,	AL.LEAV_RSN = #{leavRsn, jdbcType=VARCHAR}
+				,	AL.SUBST_IDX = #{substIdx, jdbcType=VARCHAR}
+		WHEN NOT MATCHED THEN
+			INSERT
+			(
+					APRV_ID
+				,	LEAVTYPE_CD
+				,	LEAV_IDX
+				,	LEAV_SDT
+				,	LEAV_EDT
+				,	LEAV_DAYS
+				,	LEAV_RSN
+				,	SUBST_IDX
+				,	REMARK
+			)
+			VALUES
+			(
+					B.APRV_ID
+				,	#{leavtypeCd, jdbcType=VARCHAR}
+				,	#{empIdx, jdbcType=VARCHAR}
+				,	TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	(TO_DATE(#{leavEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') - TO_DATE(#{leavSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')) + 1
+				,	#{leavRsn, jdbcType=VARCHAR}
+				,	#{substIdx, jdbcType=VARCHAR}
+				,	NULL
+			)
 	</insert>
 	
 	<insert id="aprvProcDao1050" parameterType="java.util.HashMap">
-		/* aprvProcDao1050 : 지출결의서 등록 (APRV_REL_EXP) */
-		INSERT INTO APRV_REL_EXP
-		(
-				APRV_ID
-			,	METHOD_CD
-			,	PREPAY_IDX
-			,	PREPAY_DT
-			,	PREPAY_AMT
-			,	PREPAY_RSN
-			,	REMARK
-		)
-		VALUES
-		(
-				#{aprvId, jdbcType=VARCHAR}
-			,	#{methodCd, jdbcType=VARCHAR}
-			,	#{empIdx, jdbcType=VARCHAR}
-			,	TO_DATE(#{prepayDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-			,	#{prepayAmt, jdbcType=NUMERIC}
-			,	#{prepayRsn, jdbcType=VARCHAR}
-			,	NULL
-		)
+		/* aprvProcDao1050 : 지출결의서 등록 및 수정 (APRV_REL_EXP) */
+		MERGE INTO APRV_REL_EXP AE
+		USING (
+			SELECT #{aprvId, jdbcType=VARCHAR} AS APRV_ID
+			FROM DUAL
+		) B
+		ON (AE.APRV_ID = B.APRV_ID)
+		WHEN MATCHED THEN
+			UPDATE SET AE.METHOD_CD = #{methodCd, jdbcType=VARCHAR}
+				,	AE.PREPAY_DT = TO_DATE(#{prepayDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	AE.PREPAY_AMT = #{prepayAmt, jdbcType=NUMERIC}
+				,	AE.PREPAY_RSN = #{prepayRsn, jdbcType=VARCHAR}
+		WHEN NOT MATCHED THEN
+			INSERT
+			(
+					APRV_ID
+				,	METHOD_CD
+				,	PREPAY_IDX
+				,	PREPAY_DT
+				,	PREPAY_AMT
+				,	PREPAY_RSN
+				,	REMARK
+			)
+			VALUES
+			(
+					B.APRV_ID
+				,	#{methodCd, jdbcType=VARCHAR}
+				,	#{empIdx, jdbcType=VARCHAR}
+				,	TO_DATE(#{prepayDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				,	#{prepayAmt, jdbcType=NUMERIC}
+				,	#{prepayRsn, jdbcType=VARCHAR}
+				,	NULL
+			)
 	</insert>
 	
 	<insert id="aprvProcDao1060" parameterType="java.util.HashMap">
-		/* aprvProcDao1060 : 물품반출입 신청서 등록 (APRV_REL_ITEM) */
+		/* aprvProcDao1060 : 물품반입 신청서 등록 (APRV_REL_ITEM) */
 		INSERT INTO APRV_REL_ITEM
 		(
 				APRV_ID
@@ -568,6 +613,18 @@
 		)
 	</insert>
 	
+	<delete id="aprvProcDao1080" parameterType="java.util.HashMap">
+		/* aprvProcDao1080 : 물품반입 내역 삭제 (APRV_REL_ITEM) */
+		DELETE FROM APRV_REL_ITEM
+		WHERE APRV_ID = #{aprvId, jdbcType=VARCHAR}
+	</delete>
+
+	<delete id="aprvProcDao1090" parameterType="java.util.HashMap">
+		/* aprvProcDao1090 : 법인카드 정산내역 삭제 (APRV_REL_CORP) */
+		DELETE FROM APRV_REL_CORP
+		WHERE APRV_ID = #{aprvId, jdbcType=VARCHAR}
+	</delete>
+
 	<update id="aprvProcDao2010" parameterType="java.util.HashMap">
 		/* aprvProcDao2010 : 결재 단계 수정 */
 		UPDATE APRV_MAST

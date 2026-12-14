@@ -8,8 +8,6 @@
 	        ,   T.TEMP_NM
 	        ,	T.TEMPTYPE_CD
 	        ,	T.USE_YN
-	        , 	T.REG_URL
-			, 	T.DET_URL
 	        ,   T.DISP_ORDER
 	        ,   T.REMARK
 	        ,	'1' AS LV

@@ -79,23 +79,7 @@ function lineReg(){
 	//
 	try {
 		// 유효성 검증
-		if(!requiredProc()){return;};
-
-		// 물품 등록 검증
-		if($('#temptypeCd').val() == 'ITEM'){
-			if(Array.isArray(itemlineList) && itemlineList.length === 0){
-				alert("물품이 등록되지 않았습니다.");
-				return;
-			}
-		}
-			
-		// 정산 내역 검증
-		if($('#temptypeCd').val() == 'CORP'){
-			if(Array.isArray(corplineList) && corplineList.length === 0){
-				alert("정산내역이 등록되지 않았습니다.");
-				return;
-			}				
-		}
+		if(!aprvRequired()){return;};
 		//
 		var obj = new Object();
 

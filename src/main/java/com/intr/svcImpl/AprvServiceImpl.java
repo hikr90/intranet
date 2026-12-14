@@ -138,7 +138,7 @@ public class AprvServiceImpl implements AprvService {
 	}
 	
 	// 결재 상세 조회
-	public void aprvInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception {
+	public HashMap<String, Object> aprvInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		HashMap<String, Object> defaultInfo = null;
@@ -159,8 +159,21 @@ public class AprvServiceImpl implements AprvService {
 			//--------------------------------------------------------------------------------------------
 			// 결재 상태 조회
 			//--------------------------------------------------------------------------------------------
-			defaultInfo = aprvDao.aprvInqyDao2010(paramMap);
-			model.addAttribute("aprvInfo", defaultInfo);
+			if(Const.STEP_0050.equals(defaultInfo.get("aprvstepCd"))) {
+				String temptypeCd = (String)defaultInfo.get("temptypeCd");
+
+				// 임시저장 (물품 및 정산내역) 조회
+				if(Const.TEMP_ITEM.equalsIgnoreCase(temptypeCd) || Const.TEMP_CORP.equalsIgnoreCase(temptypeCd)) {
+					defaultList = Const.TEMP_ITEM.equalsIgnoreCase(temptypeCd) ? aprvDao.aprvInqyDao1040(paramMap) : aprvDao.aprvInqyDao1050(paramMap);
+					JsonMapper objMapper = JsonMapper.builder().build();
+					model.addAttribute("lineList", objMapper.writeValueAsString(defaultList).replace("<", "\\u003c"));
+				}
+				
+			} else {
+				// 결재 정보 조회
+				HashMap<String, Object> aprvInfo = aprvDao.aprvInqyDao2010(paramMap);
+				model.addAttribute("aprvInfo", aprvInfo);
+			}
 			
 			//--------------------------------------------------------------------------------------------
 			// 공통코드 (휴가 타입) 조회
@@ -181,6 +194,8 @@ public class AprvServiceImpl implements AprvService {
 			//
 			throw e;
 		}
+		//
+		return defaultInfo;
 	}
 
 	// 결재선 관리 조회
@@ -255,8 +270,23 @@ public class AprvServiceImpl implements AprvService {
 		String defaultStr = "";
 		String resStr = "YES";
 		String fileId = "";
+		String aprvId = utilService.nvlProc((String)paramMap.get("aprvId"));
+		String stepCd = "Y".equals(paramMap.get("tempYn")) ? Const.STEP_0050 : Const.STEP_0010;
+		paramMap.put("stepCd", stepCd);
 		//
 		try {
+			//--------------------------------------------------------------------------------------------
+			// 기안 상태 및 임시저장 정보 조회
+			//--------------------------------------------------------------------------------------------
+			if(!aprvId.isEmpty()) {
+				// 본인 임시저장 건 조회
+				HashMap<String, Object> defaultInfo = aprvDao.aprvInqyDao1020(paramMap);
+				//
+				paramMap.put("fileId", defaultInfo.get("fileId"));
+				paramMap.put("tempCd", defaultInfo.get("tempCd"));
+				paramMap.put("temptypeCd", defaultInfo.get("temptypeCd"));
+			}
+
 			//--------------------------------------------------------------------------------------------
 			// 파일 등록
 			//--------------------------------------------------------------------------------------------
@@ -293,9 +323,13 @@ public class AprvServiceImpl implements AprvService {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 결재 마스터 등록 (APRV_MAST)
+			// 결재 마스터 등록 및 수정 (APRV_MAST)
 			//--------------------------------------------------------------------------------------------
 			aprvDao.aprvProcDao1010(paramMap);
+			paramMap.put("aprvId", paramMap.remove("saveAprvId"));
+
+			// 임시저장은 결재선 등록 제외
+			if(Const.STEP_0050.equals(paramMap.get("stepCd"))) return;
 			
 			//--------------------------------------------------------------------------------------------
 			// 결재 이력 등록 (APRV_HIST)
@@ -339,19 +373,20 @@ public class AprvServiceImpl implements AprvService {
 			//--------------------------------------------------------------------------------------------
 			// 양식 유형 처리
 			//--------------------------------------------------------------------------------------------
-			if(temptypeCd.equals(Const.TEMP_LEAV)) {
-				// 휴가 신청서 등록 (APRV_REL_LEAV)
+			if(Const.TEMP_LEAV.equalsIgnoreCase(temptypeCd)) {
+				// 휴가 신청서 등록 및 수정 (APRV_REL_LEAV)
 				aprvDao.aprvProcDao1040(paramMap);
 			}
 			
-			else if(temptypeCd.equals(Const.TEMP_EXP)) {
-				// 지출결의서 등록 (APRV_REL_EXP)
+			else if(Const.TEMP_EXP.equalsIgnoreCase(temptypeCd)) {
+				// 지출결의서 등록 및 수정 (APRV_REL_EXP)
 				paramMap.put("prepayAmt", utilService.nvlProc((String)paramMap.get("prepayAmt")).replaceAll("[^0-9]", ""));
 				aprvDao.aprvProcDao1050(paramMap);
 			}
 
-			else if(temptypeCd.equals(Const.TEMP_ITEM)) {
-				// 물품반출입 신청서 등록 (APRV_REL_ITEM)
+			else if(Const.TEMP_ITEM.equalsIgnoreCase(temptypeCd)) {
+				// 물품반입 신청서 등록 (APRV_REL_ITEM)
+				aprvDao.aprvProcDao1080(paramMap);
 				jStr = (String)paramMap.get("itemlineList");
 				jParser = new JSONParser();
 				jArray = (JSONArray)jParser.parse(jStr);
@@ -364,9 +399,9 @@ public class AprvServiceImpl implements AprvService {
 					tempMap.put("aprvId", 	(String)paramMap.get("aprvId"));
 					tempMap.put("reqtypeCd", 	utilService.nvlProc((String)paramMap.get("reqtypeCd")));
 					tempMap.put("reqDt", 			utilService.nvlProc((String)paramMap.get("reqDt")));
-					tempMap.put("empIdx", 		utilService.nvlProc((String)jObj.get("empIdx")));
-					tempMap.put("reqRsn", 			utilService.nvlProc((String)jObj.get("reqRsn")));
-					tempMap.put("mgtNo", 			utilService.nvlProc((String)jObj.get("mgtNo")));
+					tempMap.put("empIdx", 		utilService.nvlProc((String)paramMap.get("empIdx")));
+					tempMap.put("reqRsn", 		utilService.nvlProc((String)jObj.get("reqRsn")));
+					tempMap.put("mgtNo", 		utilService.nvlProc((String)jObj.get("mgtNo")));
 					tempMap.put("itemNm", 		utilService.nvlProc((String)jObj.get("itemNm")));
 					tempMap.put("itemCnt", 		utilService.nvlProc((String)jObj.get("itemCnt")));
 					//
@@ -374,8 +409,9 @@ public class AprvServiceImpl implements AprvService {
 				}
 			}
 			
-			else if(temptypeCd.equals(Const.TEMP_CORP)) {
+			else if(Const.TEMP_CORP.equalsIgnoreCase(temptypeCd)) {
 				// 법인카드 정산서 등록 (APRV_REL_CORP)
+				aprvDao.aprvProcDao1090(paramMap);
 				jStr = (String)paramMap.get("corplineList");
 				jParser = new JSONParser();
 				jArray = (JSONArray)jParser.parse(jStr);

@@ -216,9 +216,13 @@
 					</if>
 			</when>
 			<when test="pageUrl.contains('Aprv')">
+				<bind name="referenceTypeCd" value="@com.intr.utils.Const@TYPE_0030" />
 				SELECT 
 					COUNT(A.APRV_ID) AS LIST_CNT 
 				FROM APRV_MAST A
+				LEFT OUTER JOIN APRV_HIST AH
+					ON AH.APRV_ID = A.APRV_ID
+					AND AH.APRV_SNO = A.CURR_APRV_SNO
 				LEFT OUTER JOIN EMP_INFO E
 					ON E.EMP_IDX = A.REG_IDX
 				LEFT OUTER JOIN ORG O
@@ -232,6 +236,16 @@
 		        LEFT OUTER JOIN CODE C_STEP
 					ON C_STEP.CODE_CD = A.APRVSTEP_CD
 				WHERE 1=1
+					AND (A.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+						OR AH.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
+						OR EXISTS (
+							SELECT 1
+							FROM APRV_HIST H
+							WHERE H.APRV_ID = A.APRV_ID
+								AND H.APRVTYPE_CD = #{referenceTypeCd, jdbcType=VARCHAR}
+								AND H.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
+						)
+					)
 					<if test="srchNm != null and srchNm != ''">
 			        	AND REGEXP_REPLACE(LOWER(A.APRV_TITLE),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 					</if>
@@ -241,6 +255,12 @@
 		           	<if test="srchEdt != null and srchEdt !=''">
 		           		AND A.REG_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 		           	</if>
+					<if test="srchIdx != null and srchIdx != ''">
+						AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchIdx, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+					</if>
+					<if test="srchTempCd != null and srchTempCd != ''">
+						AND T.TEMP_CD = #{srchTempCd, jdbcType=VARCHAR}
+					</if>
 					<if test="srchStepCd != null and srchStepCd != ''">
 			        	AND A.APRVSTEP_CD = #{srchStepCd, jdbcType=VARCHAR}
 					</if>

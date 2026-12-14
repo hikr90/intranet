@@ -10,8 +10,8 @@ public interface AprvService {
 	void aprvInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception;		// 기안 목록
 	HashMap<String, Object> aprvInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception;	// 기안 등록 양식
 	//
-	void aprvInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재 목록
-	void aprvInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재 상세
+	void aprvInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception;											// 결재 목록
+	HashMap<String, Object> aprvInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재 상세
 	//
 	void aprvInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재선 관리
 	void aprvInqyService3020(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재선 등록

@@ -51,20 +51,11 @@ function editorInit() {
 		var empNm = obj.attr("empNm");
 		var form = $(".aprv");
 
-		// 부서, 성명, 직급
-		editorField("orgNm", obj.attr("orgNm"));
-		editorField("empNm", empNm);
-		editorField("rankNm", obj.attr("rankNm"));
-
-		// 작성일 및 서명자
-		editorField("aprvDt", editorDate(getDateStamp(new Date())));
-		editorField("signNm", "성명 : " + empNm + "　(인)");
-
 		// 사유, 금액, 카드 정보
 		form.find("#leavRsn, #prepayRsn, #prepayAmt, #cardNm, #cardNo, .srch_cdt_date").on("input change apply.daterangepicker", function(){
 			editorInput(this);
 		}).each(function(){
-			editorInput(this);
+			if(!$("#aprvId").val()) editorInput(this);
 		});
 
 		// 휴가 유형, 지급 방법, 반출입 구분
@@ -72,9 +63,18 @@ function editorInit() {
 			var input = $(this).closest(".select_wrap").find("input[name$='Nm']");
 			editorField(input.attr("id"), input.val());
 		});
-		form.find(".select_wrap input[name$='Nm']").each(function(){
-			editorField($(this).attr("id"), $(this).val());
-		});
+		// 신규 기안 기본값
+		if(!$("#aprvId").val()){
+			editorField("orgNm", obj.attr("orgNm"));
+			editorField("empNm", empNm);
+			editorField("rankNm", obj.attr("rankNm"));
+			editorField("aprvDt", editorDate(getDateStamp(new Date())));
+			editorField("signNm", "성명 : " + empNm + "　(인)");
+
+			form.find(".select_wrap input[name$='Nm']").each(function(){
+				editorField($(this).attr("id"), $(this).val());
+			});
+		}
 
 		// 대직자 선택
 		$("#empArea").on("click", ".popup_footer button[onclick^=popConfirm]", function(){

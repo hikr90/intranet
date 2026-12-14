@@ -55,102 +55,53 @@ public class AprvController {
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_1010;
 	}
 	
-	// 기안 작성 조회 (LEAV)
+	// 기안 작성 조회
 	@RequestMapping("/intrAprvInqy1020.do")
 	public String intrAprvInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 작성 조회 (LEAV)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService1020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 작성 조회 (LEAV) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_1010;
-	}
-	
-	// 기안 작성 조회 (EXP)
-	@RequestMapping("/intrAprvInqy1021.do")
-	public String intrAprvInqy1021(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		String viewName = "";
+		HashMap<String, Object> defaultInfo = null;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 메뉴 조회
 			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
-			
+
 			//--------------------------------------------------------------------------------------------
-			// 기안 작성 조회 (EXP)
+			// 기안 작성 조회
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService1020(model, paramMap);
-			
+			defaultInfo = aprvService.aprvInqyService1020(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 양식별 화면 선택
+			//--------------------------------------------------------------------------------------------
+			String temptypeCd = (String)defaultInfo.get("temptypeCd");
+			//
+			switch(temptypeCd) {
+				case Const.TEMP_LEAV:
+					viewName = Const.INTR_APRV_DETL_1010;
+					break;
+				case Const.TEMP_EXP:
+					viewName = Const.INTR_APRV_DETL_1011;
+					break;
+				case Const.TEMP_ITEM:
+					viewName = Const.INTR_APRV_DETL_1012;
+					break;
+				case Const.TEMP_CORP:
+					viewName = Const.INTR_APRV_DETL_1013;
+					break;
+			}
+
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 기안 작성 조회 (EXP) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 기안 작성 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_1011;
+		return Const.VIEW_PATH_APRV + viewName;
 	}
-	
-	// 기안 작성 조회 (ITEM)
-	@RequestMapping("/intrAprvInqy1022.do")
-	public String intrAprvInqy1022(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 작성 상세 조회 (ITEM)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService1020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 작성 조회 (ITEM) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_1012;
-	}
-	
-	// 기안 작성 조회 (CORP)
-	@RequestMapping("/intrAprvInqy1023.do")
-	public String intrAprvInqy1023(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 작성 상세 조회 (CORP)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService1020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 작성 조회 (CORP) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_1013;
-	}
-	
+
 	// 결재 목록 조회
 	@RequestMapping("/intrAprvInqy2010.do")
 	public String intrAprvInqy2010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
@@ -175,102 +126,54 @@ public class AprvController {
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_2010;
 	}
 	
-	// 기안 상세 조회 (LEAV)
+	// 기안 상세 조회
 	@RequestMapping("/intrAprvInqy2020.do")
 	public String intrAprvInqy2020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 상세 조회 (LEAV)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService2020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 상세 (LEAV) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_2010;
-	}
-	
-	// 기안 상세 조회 (EXP)
-	@RequestMapping("/intrAprvInqy2021.do")
-	public String intrAprvInqy2021(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		String viewName = "";
+		HashMap<String, Object> defaultInfo = null;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 메뉴 조회
 			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 기안 상세 조회
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = aprvService.aprvInqyService2020(model, paramMap);
 			
 			//--------------------------------------------------------------------------------------------
-			// 기안 상세 조회 (EXP)
+			// 양식별 화면 선택
 			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService2020(model, paramMap);
-			
+			String temptypeCd = (String)defaultInfo.get("temptypeCd");
+			boolean tempYn = Const.STEP_0050.equals(defaultInfo.get("aprvstepCd"));
+			//
+			switch(temptypeCd) {
+				case Const.TEMP_LEAV:
+					viewName = tempYn ? Const.INTR_APRV_DETL_1010 : Const.INTR_APRV_DETL_2010;
+					break;
+				case Const.TEMP_EXP:
+					viewName = tempYn ? Const.INTR_APRV_DETL_1011 : Const.INTR_APRV_DETL_2011;
+					break;
+				case Const.TEMP_ITEM:
+					viewName = tempYn ? Const.INTR_APRV_DETL_1012 : Const.INTR_APRV_DETL_2012;
+					break;
+				case Const.TEMP_CORP:
+					viewName = tempYn ? Const.INTR_APRV_DETL_1013 : Const.INTR_APRV_DETL_2013;
+					break;
+			}
+
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 기안 상세 (EXP) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 기안 상세 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_2011;
+		return Const.VIEW_PATH_APRV + viewName;
 	}
-	
-	// 기안 상세 조회 (ITEM)
-	@RequestMapping("/intrAprvInqy2022.do")
-	public String intrAprvInqy2022(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 상세 조회 (ITEM)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService2020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 상세 (ITEM) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_2012;
-	}
-	
-	// 기안 상세 조회 (CORP)
-	@RequestMapping("/intrAprvInqy2024.do")
-	public String intrAprvInqy2024(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-			
-			//--------------------------------------------------------------------------------------------
-			// 기안 상세 조회 (CORP)
-			//--------------------------------------------------------------------------------------------
-			aprvService.aprvInqyService2020(model, paramMap);
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 기안 상세 (CORP) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return Const.VIEW_PATH_APRV + Const.INTR_APRV_DETL_2013;
-	}
-	
+
 	// 결재선 관리 조회
 	@RequestMapping("/intrAprvInqy3010.do")
 	public String intrAprvInqy3010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {

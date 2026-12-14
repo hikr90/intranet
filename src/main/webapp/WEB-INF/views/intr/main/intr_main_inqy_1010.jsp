@@ -190,7 +190,7 @@
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${aprvList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&temptypeCd=${list.temptypeCd}&returnUrl=${list.returnUrl}&pageUrl=Aprv">
+                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&pageUrl=Aprv">
 														<c:if test="${list.isNew eq 'Y'}">
 															<span class="new_badge">[신규]</span>
 														</c:if>

@@ -101,7 +101,7 @@ public class AprvDao {
 		return defaultList;
 	}
 	
-	// 결재 마스터 등록 (APRV_MAST)
+	// 결재 마스터 등록 및 수정 (APRV_MAST)
 	public int aprvProcDao1010(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
@@ -125,7 +125,7 @@ public class AprvDao {
 		return resInt;
 	}
 	
-	// 휴가 신청서 등록 (APRV_REL_LEAV)
+	// 휴가 신청서 등록 및 수정 (APRV_REL_LEAV)
 	public int aprvProcDao1040(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
@@ -133,7 +133,7 @@ public class AprvDao {
 		return resInt;
 	}
 	
-	// 지출결의서 등록 (APRV_REL_EXP)
+	// 지출결의서 등록 및 수정 (APRV_REL_EXP)
 	public int aprvProcDao1050(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
@@ -141,7 +141,7 @@ public class AprvDao {
 		return resInt;
 	}
 	
-	// 물품반출입 신청서 등록 (APRV_REL_ITEM)
+	// 물품반입 신청서 등록 (APRV_REL_ITEM)
 	public int aprvProcDao1060(HashMap<String, Object> paramMap) {
 		//
 		int resInt = 0;
@@ -157,6 +157,22 @@ public class AprvDao {
 		return resInt;
 	}
 	
+	// 물품반입 내역 삭제 (APRV_REL_ITEM)
+	public int aprvProcDao1080(HashMap<String, Object> paramMap) {
+		//
+		int resInt = 0;
+		resInt = sqlsession.delete("aprv.aprvProcDao1080", paramMap);
+		return resInt;
+	}
+
+	// 법인카드 정산내역 삭제 (APRV_REL_CORP)
+	public int aprvProcDao1090(HashMap<String, Object> paramMap) {
+		//
+		int resInt = 0;
+		resInt = sqlsession.delete("aprv.aprvProcDao1090", paramMap);
+		return resInt;
+	}
+
 	// 결재 단계 수정
 	public int aprvProcDao2010(HashMap<String, Object> paramMap) {
 		//

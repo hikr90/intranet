@@ -62,8 +62,8 @@
 								<input type="hidden" id="currAprvSno" name="currAprvSno" value="${defaultInfo.currAprvSno}">
 								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="tempCd" name="tempCd" value="${param.tempCd}">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${param.temptypeCd}">
+								<input type="hidden" id="tempCd" name="tempCd" value="${defaultInfo.tempCd}">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${defaultInfo.temptypeCd}">
 								<input type="hidden" id="returnUrl" name="returnUrl" value="${param.returnUrl}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">

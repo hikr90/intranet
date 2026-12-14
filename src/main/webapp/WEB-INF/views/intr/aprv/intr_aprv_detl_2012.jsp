@@ -71,8 +71,8 @@
 								<input type="hidden" id="currAprvSno" name="currAprvSno" value="${defaultInfo.currAprvSno}">
 								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="tempCd" name="tempCd" value="${param.tempCd}">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${param.temptypeCd}">
+								<input type="hidden" id="tempCd" name="tempCd" value="${defaultInfo.tempCd}">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${defaultInfo.temptypeCd}">
 								<input type="hidden" id="returnUrl" name="returnUrl" value="${param.returnUrl}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
@@ -80,7 +80,7 @@
 								<input type="hidden" id="srchStepCd" name="srchStepCd" value="${param.srchStepCd}">								
 										
 								<div class="post_wrap">
-                                    <h2 class="content_heading document_heading">물품반출입 신청서
+                                    <h2 class="content_heading document_heading">물품반입 신청서
                                             <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
 		                        	</h2>
                                     <div class="post_view form_panel">

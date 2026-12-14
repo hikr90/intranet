@@ -11,6 +11,7 @@ public class Const {
 	public static final String STEP_0020 		= "STEP_0020"; 				// 결재완료
 	public static final String STEP_0030 		= "STEP_0030"; 				// 결재반송
 	public static final String STEP_0040 		= "STEP_0040"; 				// 결재취소
+	public static final String STEP_0050 		= "STEP_0050"; 				// 임시저장
 	
 	public static final String TYPE_0010 		= "TYPE_0010"; 				// 기안
 	public static final String TYPE_0020 		= "TYPE_0020"; 				// 결재
@@ -35,7 +36,7 @@ public class Const {
 	
 	public static final String TEMP_LEAV 		= "Leav"; 						// 휴가 신청서
 	public static final String TEMP_EXP 		= "Exp"; 							// 지출결의서
-	public static final String TEMP_ITEM 		= "Item"; 							// 물품반출입 신청서
+	public static final String TEMP_ITEM 		= "Item"; 							// 물품반입 신청서
 	public static final String TEMP_CORP 		= "Corp"; 						// 법인카드 정산서
 	
 	//--------------------------------------------------------------------------------------------
@@ -222,13 +223,13 @@ public class Const {
 	public static final String INTR_APRV_LIST_1010 = "intr_aprv_list_1010.jsp"; 				// 기안 작성 목록
 	public static final String INTR_APRV_DETL_1010 = "intr_aprv_detl_1010.jsp"	;			// 기안 작성 상세 (휴가 신청서)
 	public static final String INTR_APRV_DETL_1011 = "intr_aprv_detl_1011.jsp"	;			// 기안 작성 상세 (지출결의서)
-	public static final String INTR_APRV_DETL_1012 = "intr_aprv_detl_1012.jsp"	;			// 기안 작성 상세 (물품반출입 신청서)
+	public static final String INTR_APRV_DETL_1012 = "intr_aprv_detl_1012.jsp"	;			// 기안 작성 상세 (물품반입 신청서)
 	public static final String INTR_APRV_DETL_1013 = "intr_aprv_detl_1013.jsp"	;			// 기안 작성 상세 (법인카드 정산서)
 	
 	public static final String INTR_APRV_LIST_2010 = "intr_aprv_list_2010.jsp"; 				// 결재 조회
 	public static final String INTR_APRV_DETL_2010 = "intr_aprv_detl_2010.jsp"	;		// 결재 상세 (휴가 신청서)
 	public static final String INTR_APRV_DETL_2011 = "intr_aprv_detl_2011.jsp"	;			// 결재 상세 (지출결의서)
-	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;		// 결재 상세 (물품반출입 신청서)
+	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;		// 결재 상세 (물품반입 신청서)
 	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;		// 결재 상세 (법인카드 정산서)
 
 	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";				// 결재선 관리

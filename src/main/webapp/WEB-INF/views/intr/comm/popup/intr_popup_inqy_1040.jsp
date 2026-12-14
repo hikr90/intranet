@@ -8,17 +8,46 @@
 <!-- 결재선 관리 -->
 <script>
 	$(document).ready(function(){
-		// 전역 변수
-		if (typeof aprvlineList === 'undefined') {
-		    window.aprvlineList = [];
-		    window.itemlineList = [];
-		    window.corplineList = [];
-		} else {
-			aprvlineList = [];
-			itemlineList = [];
-			corplineList = [];
+		// 임시저장 물품 및 정산내역 복원
+		var lineList = $("#lineList").text().trim();
+		if(lineList && $("#temptypeCd").val().toUpperCase() == "ITEM"){
+			itemlineList = JSON.parse(lineList);
+			$.each(itemlineList, function(idx, item){
+				item.itemCnt = String(item.itemCnt);
+			});
 		}
-	})
+		if(lineList && $("#temptypeCd").val().toUpperCase() == "CORP"){
+			var total = 0;
+			corplineList = JSON.parse(lineList);
+			$.each(corplineList, function(idx, item){
+				total += Number(item.useAmt);
+				item.useAmt = "₩" + Number(item.useAmt).toLocaleString();
+			});
+			$("#total").val("₩" + total.toLocaleString());
+		}
+	});
+
+	// 기안 및 임시저장 필수값 확인
+	function aprvRequired(){
+		$("#editor").val(CKEDITOR.instances.editor.getData());
+		if(!requiredProc()){return false;};
+
+		if($("#temptypeCd").val().toUpperCase() == "ITEM" && itemlineList.length === 0){
+			alert("<spring:message code="APRV.ITEM.NONE"/>");
+			return false;
+		}
+		if($("#temptypeCd").val().toUpperCase() == "CORP" && corplineList.length === 0){
+			alert("<spring:message code="APRV.CORP.NONE"/>");
+			return false;
+		}
+		return true;
+	}
+
+	// 임시저장
+	function tempProc(){
+		if(!aprvRequired()){return;};
+		tempSave("Y", []);
+	}
 	
 	// 탭 선택 처리
 	function tabCall(element){
@@ -48,11 +77,10 @@
 	// 기안 등록 
 	function aprvProc(){
 		// 변수 지정
-		var aprvLine = "";		// 결재선
+		var aprvlineList = [];		// 결재선
 		var aprvCnt = 0;		// 결재자 수
 		var aprvYn = true;		// 유효성 플래그
 		var tabCd = $('.active').attr('tabCd');	// 결재선 선택 탭
-		var temptypeCd = $('#temptypeCd').val();		// 템플릿 양식
 		// 
 		try {
 			// 결재선 검증
@@ -85,10 +113,6 @@
 
 			// 등록
 			if(confirm("기안하시겠습니까?")){
-				// 에디터 내용 저장
-				var getData = CKEDITOR.instances.editor.getData();
-				$("#editor").val(getData);
-
 				// 선택 탭 결재선 저장
 				$("#" + tabCd + " .setListTr").each(function(idx){
 					// 결재선 등록
@@ -100,34 +124,49 @@
 		    	        'aprvtypeCd': aprvtypeCd
 		    	    });
 				});
-				
-				// 데이터 삽입
-				$('#aprvlineList').val(JSON.stringify(aprvlineList));
-				$('#itemlineList').val(JSON.stringify(itemlineList));
-				$('#corplineList').val(JSON.stringify(corplineList));
-
-				// 파라미터 생성
-				var fileList = setFormData();
-				
-	   			$.ajax({
-					url:"intrAprvProc1010.do?pageUrl=Aprv",
-					processData : false,
-					contentType : false,
-					data: fileList,
-					type : 'post',
-	   				success : function(data){
-	   					//
-	   					alert("<spring:message code="APRV.PROC.SUCCESS"/>");
-	   					listCall();
-	   				},
-	   				error : function(res, status, error){
-	   					alert("<spring:message code="PROC.ERROR"/>");
-	   				}
-	   			});
+				//
+				tempSave("N", aprvlineList);
 			}
 			
 		} catch (error) {
 	        console.error("[Error] 기안 등록 : ", error.message);
+		}
+	}
+
+	// 기안 및 임시저장
+	function tempSave(tempYn, aprvlineList){
+		try {
+			// 데이터 삽입
+			$('#aprvlineList').val(JSON.stringify(aprvlineList));
+			$('#itemlineList').val(JSON.stringify($("#temptypeCd").val().toUpperCase() == "ITEM" ? itemlineList : []));
+			$('#corplineList').val(JSON.stringify($("#temptypeCd").val().toUpperCase() == "CORP" ? corplineList : []));
+
+			// 파라미터 생성
+			var fileList = setFormData();
+			fileList.set("tempYn", tempYn);
+			//
+			$.ajax({
+				url:"intrAprvProc1010.do?pageUrl=Aprv",
+				processData : false,
+				contentType : false,
+				data: fileList,
+				type : 'post',
+				success : function(data){
+					if(tempYn == "Y"){
+						alert("<spring:message code="APRV.TEMP.SUCCESS"/>");
+					} else {
+						alert("<spring:message code="APRV.PROC.SUCCESS"/>");
+					}
+					
+					// 기안, 결재목록 이동
+					formSubmit($("#pageUrl").val());
+				},
+				error : function(res, status, error){
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
+		} catch (error) {
+			console.error("[Error] 기안 및 임시저장 : ", error.message);
 		}
 	}
 </script>
