@@ -236,4 +236,12 @@ public class AprvDao {
 		resInt = sqlsession.delete("aprv.aprvProcDao2080", paramMap);
 		return resInt;
 	}
+	
+	// 결재 기본 정보 삭제 (APRV_MAST)
+	public int aprvProcDao2090(HashMap<String, Object> paramMap) {
+		//
+		int resInt = 0;
+		resInt = sqlsession.delete("aprv.aprvProcDao2090", paramMap);
+		return resInt;
+	}
 }

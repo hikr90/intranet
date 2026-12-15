@@ -18,6 +18,7 @@ public interface AprvService {
 	void aprvInqyService3030(Model model, HashMap<String, Object> paramMap) throws Exception;		// 결재선 상세
 	//
 	String aprvProcService1010(Model model, HashMap<String, Object> paramMap, MultipartHttpServletRequest request) throws Exception; 	// 기안 등록
+	String aprvProcService1020(Model model, HashMap<String, Object> paramMap) throws Exception;	// 결재 삭제 처리
 	void aprvProcService2010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 기본 정보 처리
 	void aprvProcService2020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 양식 유형 처리
 	String aprvProcService3010(Model model, HashMap<String, Object> paramMap) throws Exception; 	// 결재 처리

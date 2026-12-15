@@ -14,7 +14,7 @@
 		<div id="opinCon" class="post_con inline_flex"></div>
 	</div>
 	<footer class="popup_footer">
-		<input type="button" class="btn_blue_thin btn_action action_compact" value="확인" onclick="opinConf('opin');">
+		<input type="button" class="btn_blue_thin btn_action action_compact" value="확인" onclick="aprvOpinProc('opin');">
 		<input type="button" class="btn_outline btn_action action_compact" value="취소" onclick="popClose('opin');">
 	</footer>
 </div>

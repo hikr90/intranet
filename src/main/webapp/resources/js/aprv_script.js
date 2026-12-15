@@ -75,7 +75,7 @@ function empCall(){
 }
 
 // 결재선 등록 팝업
-function lineReg(){
+function lineRegCall(){
 	//
 	try {
 		// 유효성 검증
@@ -116,7 +116,7 @@ function lineCall(aprvId){
 }
 
 // 물품 등록 팝업
-function itemReg(){
+function itemRegCall(){
 	try {
 		//
 		var obj = new Object();
@@ -153,7 +153,7 @@ function itemCall(aprvId){
 }
 
 // 정산내역 등록 팝업
-function corpReg(){
+function corpRegCall(){
 	try {
 		//
 		var obj = new Object();
@@ -209,7 +209,7 @@ function opinCall(method){
 }
 
 // 결재의견 처리
-function opinConf(area) {
+function aprvOpinProc(area) {
 	//	
 	try {
 		// 유효성 검증
@@ -255,7 +255,7 @@ function opinConf(area) {
 }
 
 // 결재 취소
-function cnlProc(rslttypeCd) {
+function aprvCnlProc(rslttypeCd) {
 	try {
 		//
 		if(confirm("결재를 취소하시겠습니까?")) {
@@ -265,5 +265,36 @@ function cnlProc(rslttypeCd) {
 		
 	} catch (error) {
         console.error("[Error] 결재 취소 : ", error.message);
+	}
+}
+
+// 결재 문서 삭제
+function aprvDelProc() {
+	try {
+		//
+		if(confirm("결재 문서를 삭제하시겠습니까?")) {
+			$.ajax({
+				type: "post",
+				url: "intrAprvProc1030.do",
+				data: {
+					"aprvId": $("#aprvId").val()
+				},
+				success : function(data){
+					//
+					var json = eval(data);
+					if(json[0].res=="YES"){
+						alert("작업이 완료되었습니다.");
+						location.href="intrAprvInqy2010.do?menuUrl=intrAprvInqy2010.do";
+					} else {
+						alert("작업이 실패하였습니다.");
+					}
+				},
+				error : function(res, status, error){
+					alert("관리자에게 문의해주세요.");
+				}
+			});
+		}
+	} catch (error) {
+		console.error("[Error] 결재 문서 삭제 : ", error.message);
 	}
 }

@@ -151,14 +151,12 @@
                                     <div class="btn_right btn_wrap">
 										<div class="float_left">
 											<c:if test="${not empty fileList and fileList ne '' and fileList.size() > 1}">
-                                                <button type="button" class="btn_navy_thin btn_action action_compact" onclick="zipProc();">전체 다운로드</button>
+                                                <button type="button" class="btn_navy_thin btn_action action_compact mr5" onclick="zipProc();">전체 다운로드</button>
 											</c:if>
 										</div>
 										
 										 <!-- 결재 단계 -->
-										<div class="float_right">
-											<c:import url="/WEB-INF/views/intr/comm/btn/intr_btn_inqy_1010.jsp"></c:import>	
-										</div>
+										<c:import url="/WEB-INF/views/intr/comm/btn/intr_btn_inqy_1010.jsp"></c:import>
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

@@ -624,7 +624,7 @@
 		DELETE FROM APRV_REL_CORP
 		WHERE APRV_ID = #{aprvId, jdbcType=VARCHAR}
 	</delete>
-
+	
 	<update id="aprvProcDao2010" parameterType="java.util.HashMap">
 		/* aprvProcDao2010 : 결재 단계 수정 */
 		UPDATE APRV_MAST
@@ -725,5 +725,11 @@
 		/* aprvProcDao2080 : 결재선 상세 (APRV_LINE_DETL) 삭제 */
 		DELETE FROM APRVLINE_DETL
 			WHERE APRVLINE_ID = #{aprvlineId, jdbcType=VARCHAR}
+	</delete>
+	
+	<delete id="aprvProcDao2090" parameterType="java.util.HashMap">
+		/* aprvProcDao2090 : 결재 기본 정보 삭제 (APRV_MAST) */
+		DELETE FROM APRV_MAST
+		WHERE APRV_ID = #{aprvId, jdbcType=VARCHAR}
 	</delete>
 </mapper>

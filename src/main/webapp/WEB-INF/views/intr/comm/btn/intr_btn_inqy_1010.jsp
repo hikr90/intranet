@@ -9,12 +9,17 @@
 -->
 <input type="hidden" id="rslttypeCd" name="rslttypeCd" value="">
 
+<!-- 결재 문서 삭제 -->
+<c:if test="${defaultInfo.regIdx eq empVO.empIdx and defaultInfo.aprvstepCd eq Const.STEP_0040}">
+    <button type="button" class="btn_outline btn_action action_compact" onclick="aprvDelProc();">삭제</button>
+</c:if>
+
 <!-- 결재 취소
 		- 첫번째 결재에 해당하는 RSLTTYPE_CD의 값이 비어있는 경우
 		- 기안자와 접속 유저가 같은 경우
 -->
 <c:if test="${empty aprvInfo.rslttypeCd and aprvInfo.regIdx eq empVO.empIdx}">
-    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="cnlProc('${Const.RSLT_0030}');">결재 취소</button>
+    <button type="button" class="btn_navy_thin btn_action action_compact" onclick="aprvCnlProc('${Const.RSLT_0030}');">결재 취소</button>
 </c:if>
 
 <!-- 결재 승인 & 반송

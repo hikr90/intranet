@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartHttpServletRequest;
@@ -305,6 +306,28 @@ public class AprvController {
 		return defaultStr;
 	}
 	
+	// 결재 삭제 처리
+	@RequestMapping(value="/intrAprvProc1030.do", method=RequestMethod.POST)
+	@ResponseBody
+	public String intrAprvProc1030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		String defaultStr = "";
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 결재 삭제 처리
+			//--------------------------------------------------------------------------------------------
+			defaultStr = aprvService.aprvProcService1020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 결재 삭제 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return defaultStr;
+	}
+
 	// 결재선 저장 처리
 	@RequestMapping("/intrAprvProc2010.do")
 	@ResponseBody

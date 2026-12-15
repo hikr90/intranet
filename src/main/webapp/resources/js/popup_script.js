@@ -57,7 +57,7 @@ function ajaxPopup(obj){
 	  			$('body').css('overflow', 'hidden');
 			},
 			error : function(res, status, error){
-				alert("요청하신 작업을 실패하였습니다.\n관리자에게 문의해주세요.");
+				alert("관리자에게 문의해주세요.");
 			}
 		});
 		

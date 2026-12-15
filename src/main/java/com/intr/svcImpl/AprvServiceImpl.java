@@ -107,6 +107,8 @@ public class AprvServiceImpl implements AprvService {
 	public void aprvInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
+		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		paramMap.put("empIdx", loginInfo.getEmpIdx());
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
@@ -316,6 +318,50 @@ public class AprvServiceImpl implements AprvService {
 		return defaultStr;
 	}
 	
+	// 결재 삭제 처리
+	public String aprvProcService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		String defaultStr = "";
+		String resStr = "NO";
+		int resInt = 0;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 삭제 대상 조회
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = aprvDao.aprvInqyDao1020(paramMap);
+			
+			// 임시저장, 결재 취소 시 삭제 처리
+			if(Const.STEP_0040.equals(defaultInfo.get("aprvstepCd")) || Const.STEP_0050.equals(defaultInfo.get("aprvstepCd"))) {
+				// 결재 기본 정보 삭제
+				resInt = aprvDao.aprvProcDao2090(defaultInfo);
+
+				// 파일 DB 삭제
+				String fileId = (String)defaultInfo.get("fileId");
+				if(fileId!=null && !fileId.isEmpty()) {
+					HashMap<String, Object> fileMap = new HashMap<String, Object>();
+					fileMap.put("fileId", fileId);
+					fileDao.fileProcDao1030(fileMap);
+				}
+			}
+
+			//--------------------------------------------------------------------------------------------
+			// 결과 반환
+			//--------------------------------------------------------------------------------------------
+			if(resInt>0) {
+				resStr = "YES";
+			}
+			defaultStr = String.format("[{'res':'%s'}]", resStr);
+
+		} catch (Exception e) {
+			//
+			throw e;
+		}
+		//
+		return defaultStr;
+	}
+
 	// 결재 마스터, 이력 등록
 	public void aprvProcService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
