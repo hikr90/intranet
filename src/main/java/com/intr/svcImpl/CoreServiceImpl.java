@@ -76,14 +76,14 @@ public class CoreServiceImpl implements CoreService{
 			//--------------------------------------------------------------------------------------------
 			empInfo = (EmpVO)session.getAttribute("empVO");
 			if(empInfo!=null) {
-				paramMap.put("idxSet", empInfo.getEmpIdx());
+				paramMap.put("loginIdx", empInfo.getEmpIdx());
 			}
 			
 			//--------------------------------------------------------------------------------------------
 			// 상단 메뉴 조회
 			//--------------------------------------------------------------------------------------------
 			tempMap = new HashMap<String, Object>();
-			tempMap.put("idxSet", utilService.nvlProc((String)paramMap.get("idxSet")));
+			tempMap.put("loginIdx", utilService.nvlProc((String)paramMap.get("loginIdx")));
 			tempMap.put("menuType", utilService.nvlProc((String)paramMap.get("menuType")));
 			//
 			defaultList = coreDao.coreInqyDao1010(tempMap);

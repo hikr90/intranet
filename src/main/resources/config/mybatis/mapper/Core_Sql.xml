@@ -13,7 +13,7 @@
 										DISTINCT MA.MENU_CD
 								FROM ROLE A
 								INNER JOIN EMP_INFO E
-									ON E.EMP_IDX = #{idxSet, jdbcType=VARCHAR}
+									ON E.EMP_IDX = #{loginIdx, jdbcType=VARCHAR}
 									AND A.USE_YN = 'Y'
                                 INNER JOIN EMP_ROLE EA
                                     ON EA.EMP_IDX = E.EMP_IDX
