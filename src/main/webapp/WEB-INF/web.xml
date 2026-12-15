@@ -57,4 +57,29 @@
         <extension>mjs</extension>
         <mime-type>text/javascript</mime-type>
     </mime-mapping>
+
+	<error-page>
+		<error-code>400</error-code>
+		<location>/WEB-INF/views/intr/comm/error/intr_error_inqy_1010.jsp</location>
+	</error-page>
+
+	<error-page>
+		<error-code>403</error-code>
+		<location>/WEB-INF/views/intr/comm/error/intr_error_inqy_1010.jsp</location>
+	</error-page>
+
+	<error-page>
+		<error-code>404</error-code>
+		<location>/WEB-INF/views/intr/comm/error/intr_error_inqy_1010.jsp</location>
+	</error-page>
+
+	<error-page>
+		<error-code>500</error-code>
+		<location>/WEB-INF/views/intr/comm/error/intr_error_inqy_1010.jsp</location>
+	</error-page>
+
+	<error-page>
+		<error-code>503</error-code>
+		<location>/WEB-INF/views/intr/comm/error/intr_error_inqy_1010.jsp</location>
+	</error-page>
 </web-app>
