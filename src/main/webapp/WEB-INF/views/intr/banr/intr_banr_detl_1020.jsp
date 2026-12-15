@@ -130,7 +130,7 @@
 						<div id="sub_content">
 							<div class="form_area">
 								<input type="hidden" name="page" value="${param.page}">
-								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 								<input type="hidden" name="srchSdt" value="${param.srchSdt}">
 								<input type="hidden" name="srchEdt" value="${param.srchEdt}">
 								<input type="hidden" name="srchNm" value="${param.srchNm}">

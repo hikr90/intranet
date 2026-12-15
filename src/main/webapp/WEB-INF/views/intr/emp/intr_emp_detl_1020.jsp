@@ -104,7 +104,7 @@
 		     				
 		     				if(json[0].res=='YES'){
 	   							alert("<spring:message code="PROC.SUCCESS"/>");
-		   						location.href = "intrEmpInqy1010.do?pageUrl=Emp";
+								location.href = "intrEmpInqy1010.do?menuUrl=intrEmpInqy1010.do";
 		   						
 		     				} else {
 		     					alert("<spring:message code="PROC.FAIL"/>");
@@ -147,7 +147,7 @@
 								<div class="post_wrap">
 									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
 									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
 									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
 									<input type="hidden" id="filetypeCd" name="filetypeCd" value="EMP">

@@ -205,7 +205,7 @@ public class UtilServiceImpl implements UtilService{
 	public String setPageUrl(HashMap<String, Object> paramMap) throws Exception {
 		//
 	    StringBuilder sb = new StringBuilder();
-	    sb.append(paramMap.get("pageUrl")).append("?");
+	    sb.append(paramMap.get("menuUrl")).append("?");
 	    //
 	    for(String key : paramMap.keySet()) {
 	        // 페이징 계산값 제외

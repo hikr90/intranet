@@ -161,14 +161,14 @@
                                         <h3 class="dashboard_heading">
 											<img src='resources/images/icon/icon_question.png' width="20" height="20"/>
 											프로젝트 관리
-                                        </h3><a href="intrProjInqy1010.do?pageUrl=Proj" class="dashboard_heading_action">전체보기</a>
+                                        </h3><a href="intrProjInqy1010.do?menuUrl=intrProjInqy1010.do" class="dashboard_heading_action">전체보기</a>
 									</div>
 									
 									<div class="area_content">
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${projList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrProjInqy1030.do?projId=${list.projId}&pageUrl=Proj">${list.projTitle}</a>
+                                                    <a class="dashboard_link" href="intrProjInqy1030.do?projId=${list.projId}&menuUrl=intrProjInqy1010.do">${list.projTitle}</a>
 													<span class="dashboard_date">${list.orgNm} ${list.ownerNm}</span>
 												</li>
 											</c:forEach>

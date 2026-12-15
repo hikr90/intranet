@@ -321,7 +321,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 											
                                     <h2 class="content_heading">업무일지
 										<span class="float_right">

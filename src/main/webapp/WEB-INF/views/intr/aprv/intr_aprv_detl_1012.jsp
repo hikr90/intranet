@@ -63,7 +63,7 @@
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
 								<input type="hidden" id="tempCd" name="tempCd" value="${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}">
 								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}">
-								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 										
 								<div class="post_wrap aprv">

@@ -161,8 +161,8 @@
 								    <div class="tab_container">
 									    <div class="tab_wrapper">
 										    <ul class="tab_list">
-												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?pageUrl=${param.pageUrl}">담당업무 조회</a></li>
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&pageUrl=${param.pageUrl}" aria-current="page">담당업무 등록</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=${param.menuUrl}">담당업무 조회</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&menuUrl=${param.menuUrl}" aria-current="page">담당업무 등록</a></li>
 										    </ul>
 									    </div>
 								    </div>

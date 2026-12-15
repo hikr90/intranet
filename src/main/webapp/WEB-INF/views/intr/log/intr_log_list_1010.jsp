@@ -58,7 +58,7 @@
 								<div class="form_area">
 									<div class="post_wrap">
 										<input type="hidden" id="page" name="page" value="${param.page}">
-										<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+										<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 			
                                         <h2 class="content_heading">로그 관리</h2>
 										<div class="srch_wrap">

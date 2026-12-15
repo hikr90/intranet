@@ -41,7 +41,7 @@
 						<div id="sub_content">
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 									<input type="hidden" id="tempCd" name="tempCd" value="">
 									
                                     <h2 class="content_heading">기안 작성</h2>

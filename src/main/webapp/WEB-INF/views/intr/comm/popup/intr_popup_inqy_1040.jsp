@@ -78,7 +78,7 @@
 	function aprvProc(){
 		// 변수 지정
 		var aprvlineList = [];		// 결재선
-		var aprvCnt = 0;		// 결재자 수
+		var aprvCnt = 0;			// 결재자 수
 		var aprvYn = true;		// 유효성 플래그
 		var tabCd = $('.active').attr('tabCd');	// 결재선 선택 탭
 		// 
@@ -146,7 +146,7 @@
 			fileList.set("tempYn", tempYn);
 			//
 			$.ajax({
-				url:"intrAprvProc1010.do?pageUrl=Aprv",
+				url:"intrAprvProc1010.do",
 				processData : false,
 				contentType : false,
 				data: fileList,
@@ -159,7 +159,7 @@
 					}
 					
 					// 기안, 결재목록 이동
-					formSubmit($("#pageUrl").val());
+					formSubmit($("#menuUrl").val());
 				},
 				error : function(res, status, error){
 					alert("<spring:message code="PROC.ERROR"/>");

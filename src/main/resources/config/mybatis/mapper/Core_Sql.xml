@@ -91,7 +91,7 @@
 	<select id="coreInqyDao1030" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* coreInqyDao1030 : 목록 건수 조회 */
 		<choose>
-			<when test="pageUrl.contains('Board')">
+			<when test="menuUrl.contains('Board')">
 				SELECT 
 					COUNT(B.BRD_ID) AS LIST_CNT 
 				FROM BOARD B
@@ -115,7 +115,7 @@
 					    AND B.REG_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
 			</when>
-			<when test="pageUrl.contains('Banr')">
+			<when test="menuUrl.contains('Banr')">
 				SELECT
 					COUNT(B.BANR_ID) AS LIST_CNT
 				FROM BANR B
@@ -136,7 +136,7 @@
 					AND B.BANR_SDT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 				</if>
 			</when>
-			<when test="pageUrl.contains('Mtg')">
+			<when test="menuUrl.contains('Mtg')">
 				SELECT
 						COUNT(M.MTG_ID) AS LIST_CNT
 				FROM MEETING M
@@ -155,7 +155,7 @@
 						AND M.MTG_SDT &lt; TO_DATE(#{srchDt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
 			</when>
-			<when test="pageUrl.contains('Emp')">
+			<when test="menuUrl.contains('Emp')">
 				SELECT 
 						COUNT(E.EMP_IDX) AS LIST_CNT 
 				FROM EMP_INFO E
@@ -180,7 +180,7 @@
 						AND E.LEAV_DT IS NOT NULL
 					</if>
 			</when>
-			<when test="pageUrl.contains('Duty')">
+			<when test="menuUrl.contains('Duty')">
 				SELECT
 						COUNT(E.EMP_IDX) AS LIST_CNT
 				FROM EMP_INFO E
@@ -215,7 +215,7 @@
 						AND REGEXP_REPLACE(LOWER(R.RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{rankNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 					</if>
 			</when>
-			<when test="pageUrl.contains('Aprv')">
+			<when test="menuUrl.contains('Aprv')">
 				<bind name="referenceTypeCd" value="@com.intr.utils.Const@TYPE_0030" />
 				SELECT 
 					COUNT(A.APRV_ID) AS LIST_CNT 
@@ -265,7 +265,7 @@
 			        	AND A.APRVSTEP_CD = #{srchStepCd, jdbcType=VARCHAR}
 					</if>
 			</when>
-			<when test="pageUrl.contains('Proj')">
+			<when test="menuUrl.contains('Proj')">
 				SELECT
 					COUNT(P.PROJ_ID) AS LIST_CNT
 				FROM PROJECT P
@@ -294,7 +294,7 @@
 						AND P.STATUS_CD = #{srchStatCd, jdbcType=VARCHAR}
 					</if>
 			</when>
-			<when test="pageUrl.contains('Task')">
+			<when test="menuUrl.contains('Task')">
 				SELECT
 					COUNT(T.TASK_ID) AS LIST_CNT
 				FROM TASK T
@@ -315,7 +315,7 @@
 						AND T.TASK_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
 			</when>
-			<when test="pageUrl.contains('Log')">
+			<when test="menuUrl.contains('Log')">
 				SELECT 
 					COUNT(L.LOG_ID) AS LIST_CNT
 				FROM LOG L

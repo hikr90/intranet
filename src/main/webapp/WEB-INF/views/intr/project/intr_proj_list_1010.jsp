@@ -72,7 +72,7 @@
 	   					
 	   					if(json[0].res=="YES"){
 	   						alert("<spring:message code="PROC.SUCCESS"/>");
-	   	   					location.href="intrProjInqy1010.do?pageUrl=Proj";
+							location.href="intrProjInqy1010.do?menuUrl=intrProjInqy1010.do";
 	   	   					
 	   					} else {
 	   						alert("<spring:message code="PROC.ERROR"/>");
@@ -108,7 +108,7 @@
 								<div class="post_wrap">
 									<input type="hidden" id="projId" name="projId" value="">
 									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 									
                                     <h2 class="content_heading">프로젝트 관리
 										<span class="float_right">

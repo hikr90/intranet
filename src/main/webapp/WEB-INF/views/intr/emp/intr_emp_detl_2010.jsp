@@ -34,7 +34,7 @@
 							<div class="form_area">
 								<div class="post_wrap">
 									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 									<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
 									<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
 									<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">

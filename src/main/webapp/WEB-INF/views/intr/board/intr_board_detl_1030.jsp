@@ -47,7 +47,7 @@
 	   						if(json[0].res=='YES'){
 	   	   						//
 	   							alert("<spring:message code="PROC.SUCCESS"/>");
-		   						location.href = "intrBoardInqy1010.do?pageUrl=Board";
+								location.href = "intrBoardInqy1010.do?menuUrl=intrBoardInqy1010.do";
 		   						
 	   						}else if(json[0].res=='NO'){
 	   	   						//
@@ -90,7 +90,7 @@
 								<input type="hidden" id="empIdx" name="empIdx"  value="${empVO.empIdx}">
 								<input type="hidden" id="brdId" name="brdId" value="${defaultInfo.brdId}">
 								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
 								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
 								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">

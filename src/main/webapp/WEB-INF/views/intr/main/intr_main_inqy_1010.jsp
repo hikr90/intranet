@@ -146,14 +146,14 @@
                                         <h3 class="dashboard_heading">
 							    			<img src='resources/images/icon/icon_fcheck.png' width="20" height="20"/>
 							    			공지사항
-                                        </h3><a href="intrBoardInqy2010.do?pageUrl=Board" class="dashboard_heading_action">전체보기</a>
+                                        </h3><a href="intrBoardInqy2010.do?menuUrl=intrBoardInqy2010.do" class="dashboard_heading_action">전체보기</a>
 									</div>
 									
 									<div class="area_content">
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${boardList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrBoardInqy2020.do?brdId=${list.brdId}&pageUrl=Board">
+                                                    <a class="dashboard_link" href="intrBoardInqy2020.do?brdId=${list.brdId}&menuUrl=intrBoardInqy2010.do">
 														<c:if test="${list.isNew eq 'Y'}">
 															<span class="new_badge">[신규]</span>
 														</c:if>
@@ -183,14 +183,14 @@
                                         <h3 class="dashboard_heading">
 							    			<img src='resources/images/icon/icon_auth.png' width="20" height="20"/>
 							    			결재 조회
-                                        </h3><a href="intrAprvInqy2010.do?pageUrl=Aprv" class="dashboard_heading_action">전체보기</a>
+                                        </h3><a href="intrAprvInqy2010.do?menuUrl=intrAprvInqy2010.do" class="dashboard_heading_action">전체보기</a>
 									</div>
 
 									<div class="area_content">
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${aprvList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&pageUrl=Aprv">
+                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&menuUrl=intrAprvInqy2010.do">
 														<c:if test="${list.isNew eq 'Y'}">
 															<span class="new_badge">[신규]</span>
 														</c:if>

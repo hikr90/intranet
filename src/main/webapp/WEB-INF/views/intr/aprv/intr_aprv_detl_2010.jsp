@@ -64,7 +64,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 								<input type="hidden" id="aprvId" name="aprvId" value="${defaultInfo.aprvId}">
 								<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
 								<input type="hidden" name="zipTitle" value="${defaultInfo.aprvTitle}">

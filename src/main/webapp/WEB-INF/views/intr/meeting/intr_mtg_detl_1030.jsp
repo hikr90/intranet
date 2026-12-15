@@ -178,7 +178,7 @@
 							var json = eval(data);
 							if(json[0].res == 'YES'){
 								alert("<spring:message code="PROC.SUCCESS"/>");
-								location.href = "intrMtgInqy1010.do?pageUrl=Mtg";
+								location.href = "intrMtgInqy1010.do?menuUrl=intrMtgInqy1010.do";
 							}else if(json[0].res == 'NO'){
 								alert("<spring:message code="PROC.FAIL"/>");
 								return;
@@ -217,7 +217,7 @@
                         <div class="form_area">
 							<input type="hidden" id="mtgId" name="mtgId" value="${defaultInfo.mtgId}">
 							<input type="hidden" id="page" name="page" value="${param.page}">
-							<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 							<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
 							<input type="hidden" id="srchDt" name="srchDt" value="${param.srchDt}">
 							<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">

@@ -74,7 +74,7 @@ function goMenu(element) {
         "menuCd": menuCd,
         "menuPos": menuPos,
         "leadMenuCd": leadMenuCd,
-        "pageUrl": menuUrl,
+        "menuUrl": menuUrl,
         "empIdx": empIdx
     };
 

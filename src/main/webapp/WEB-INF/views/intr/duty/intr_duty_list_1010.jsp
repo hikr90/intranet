@@ -76,7 +76,7 @@
 						<div class="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
     
 								<div class="post_wrap">
 	                                <h2 class="content_heading" id="title">담당업무 조회</h2>
@@ -85,8 +85,8 @@
 								    <div class="tab_container">
 									    <div class="tab_wrapper">
 										    <ul class="tab_list">
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?pageUrl=${param.pageUrl}" aria-current="page">담당업무 조회</a></li>
-												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&pageUrl=${param.pageUrl}">담당업무 등록</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=${param.menuUrl}" aria-current="page">담당업무 조회</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&menuUrl=${param.menuUrl}">담당업무 등록</a></li>
 										    </ul>
 									    </div>
 								    </div>

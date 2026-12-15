@@ -72,7 +72,7 @@
 	   					if(json[0].res=="YES"){
 	   	   					//
 	   						alert("<spring:message code="PROC.SUCCESS"/>");
-	   	   					location.href="intrBoardInqy1010.do?pageUrl=Board";
+							location.href="intrBoardInqy1010.do?menuUrl=intrBoardInqy1010.do";
 	   	   					
 	   					} else {
 	   						//
@@ -110,7 +110,7 @@
 									<div class="post_wrap">
 										<input type="hidden" id="brdId" name="brdId" value="">
 										<input type="hidden" id="page" name="page" value="${param.page}">
-										<input type="hidden" id="pageUrl" name="pageUrl" value="${param.pageUrl}">
+										<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
 			
                                         <h2 class="content_heading">공지사항 관리
 											<span class="float_right">
