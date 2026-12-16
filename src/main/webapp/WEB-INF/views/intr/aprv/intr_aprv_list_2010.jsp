@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
@@ -63,13 +64,17 @@
 											<div class="srch_area">
 												<label class="srch_label">결재단계</label>
 												<div class="select_wrap">
-													<div id="workList" class="sList select_box choice_value">${empty param.srchStepNm ? '전체' : param.srchStepNm}</div>
+													<div id="workList" class="sList select_box choice_value">
+														${empty param.srchStepNm ? '전체' : param.srchStepNm}
+													</div>
 													<input type="hidden" name="srchStepCd" value="${param.srchStepCd}">
 													<input type="hidden" name="srchStepNm" value="${param.srchStepNm}">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${stepList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">
+																${list.codeNm}
+															</li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -79,13 +84,17 @@
 											<div class="srch_area">
 												<label class="srch_label">기안문 양식</label>
 												<div class="select_wrap">
-													<div id="tempList" class="sList select_box choice_value">${empty param.srchTempNm ? '전체' : param.srchTempNm}</div>
+													<div id="tempList" class="sList select_box choice_value">
+														${empty param.srchTempNm ? '전체' : param.srchTempNm}
+													</div>
 													<input type="hidden" name="srchTempCd" value="${param.srchTempCd}">
 													<input type="hidden" name="srchTempNm" value="${param.srchTempNm}">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${tempList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">
+																${list.codeNm}
+															</li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -105,19 +114,20 @@
 									</div>
 									
 									<div class="post_table_wrap">
+										<c:set var="aprvCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
 										<table class="post_table data_table">
 											<caption>결재내역 목록 조회</caption>
 											<colgroup>
 												<col class="w5per">
 												<col class="w15per">
-												<col class="w15per">
+												<col class="w10per">
 												<col class="auto">
 												<col class="w15per">
-												<col class="w15per">
+												<col class="w10per">
 											</colgroup>
 											<thead>
 												<tr>
-                                                    <th class="table_header" scope="col">순번</th>
+                                                    <th class="table_header" scope="col">번호</th>
                                                     <th class="table_header" scope="col">기안문 양식</th>
                                                     <th class="table_header" scope="col">결재단계</th>
                                                     <th class="table_header" scope="col">제목</th>
@@ -128,9 +138,15 @@
 											<tbody>
 		                                    	<c:forEach var="list" items="${defaultList}"> 
 													<tr>
-                                                        <td class="table_cell">${list.num}</td>
-                                                        <td class="table_cell">${list.tempNm}</td>
-                                                        <td class="table_cell">${list.aprvstepNm}</td>
+                                                        <td class="table_cell">
+                                                            ${list.listCnt - list.num + 1}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${list.tempNm}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${list.aprvstepNm}
+                                                        </td>
                                                         <td class="_title table_cell">
 															<c:if test="${list.fileYn eq 'Y'}">
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
@@ -142,7 +158,9 @@
 																${list.aprvTitle}
 															</a>
 														</td>
-                                                        <td class="table_cell">${list.orgNm} ${list.empNm} ${list.rankNm}</td>
+                                                        <td class="table_cell">
+                                                            ${list.orgNm} ${list.empNm} ${list.rankNm}
+                                                        </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.regDt}" var="parseDt" pattern="yyyyMMdd"/>
@@ -164,16 +182,16 @@
 		                                        </c:if>
 											</tbody>
 										</table>
+										<c:if test="${aprvCount gt Const.BLOCKLIST}">
+											<div class="paging_area">
+												<ul class="paging">
+													<li class="">
+														${pageMenu}
+													</li>
+												</ul>
+											</div><!-- End paging_wrap -->
+										</c:if>
 									</div>
-								
-									<c:if test="${not empty defaultList}">
-										<div class="paging_area">
-											<div class="list_cnt">총 건수 : ${defaultList[0].listCnt}건</div>
-											<ul class="paging">
-												<li class="">${pageMenu}</li>
-											</ul>
-										</div><!-- End paging_wrap -->
-									</c:if>	
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
 						</div><!-- End sub_content -->

@@ -16,8 +16,8 @@
 	</div>
 	<footer class="popup_footer">
 		<span class="float_left">
-			<button type="button" class="btn_navy_thin procBtn btn_action action_compact" onclick="setCorp('add');">추가</button>
-			<button type="button" class="btn_gray_thin procBtn btn_action action_compact" onclick="initCorp(this.form);">초기화</button>
+			<button type="button" class="btn_outline procBtn btn_action action_compact" onclick="setCorp('add');">추가</button>
+			<button type="button" class="btn_outline procBtn btn_action action_compact" onclick="initCorp(this.form);">초기화</button>
 		</span>
 
 		<button type="button" class="btn_blue_thin procBtn btn_action action_compact" onclick="corpProc('corp');">저장</button>

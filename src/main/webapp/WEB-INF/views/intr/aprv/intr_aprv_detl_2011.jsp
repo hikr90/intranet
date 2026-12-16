@@ -7,11 +7,6 @@
 
 <head>
 <script type="text/javascript">
-	$(document).ready(function() {
-		// 에디터
-		CKEDITOR.replace('editor',{height: 710});
-	});
-
 	// 목록으로
 	function listCall() {
 		try {
@@ -70,69 +65,71 @@
 								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
 								<input type="hidden" id="srchStepCd" name="srchStepCd" value="${param.srchStepCd}">								
 										
-								<div class="post_wrap">
+                                <div class="post_wrap aprv aprv_detail">
                                     <h2 class="content_heading document_heading">지출결의서
-                                            <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
-		                        	</h2>
+                                        <span class="aprv_step ${defaultInfo.aprvstepCd}">
+                                            ${defaultInfo.aprvstepNm}
+                                        </span>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                        <button type="button" class="btn_outline btn_action action_compact mr5" onclick="lineCall('${defaultInfo.aprvId}');">결재선 조회</button>
+                                    </h2>
                                     <div class="post_view form_panel">
-                                        <dl class="form_row">
-                                            <dt class="form_label">
-												<label for="post-title">기안명</label>
-											</dt>
+                                        <dl class="form_row aprv_pair">
+                                            <dt class="form_label">기안명</dt>
                                             <dd class="form_value">
-												${defaultInfo.aprvTitle}
-											</dd>
-										</dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label">
-												<label for="post-title">프로젝트명</label>
-											</dt>
+                                                ${defaultInfo.aprvTitle}
+                                            </dd>
+                                            <dt class="form_label">프로젝트명</dt>
                                             <dd class="form_value">
-												${defaultInfo.projTitle}
-											</dd>
-                                            <dt class="form_label">
-												<label for="post-title">결재 단계</label>
-											</dt>
+                                                ${defaultInfo.projTitle}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row aprv_pair">
+                                            <dt class="form_label">기안자</dt>
                                             <dd class="form_value">
-												${defaultInfo.aprvstepNm}
-											</dd>
-										</dl>
-                                        <dl class="form_row">
-                                            <dt class="form_label">결재선</dt>
+                                                ${defaultInfo.orgNm} ${defaultInfo.empNm} ${defaultInfo.rankNm}
+                                            </dd>
+                                            <dt class="form_label">기안일자</dt>
                                             <dd class="form_value">
-                                                <input type="button" class="btn_gray vertical_top mb5 btn_action" value="조회" onclick="lineCall('${defaultInfo.aprvId}');">
-											</dd>
-											
-                                            <dt class="form_label">지급 방법</dt>
-                                            <dd class="form_value form_pair">
-									        	${defaultInfo.methodNm}
-									    	</dd>
-										</dl>
-                                        <dl class="form_row">
+                                                <span class="date">
+                                                    <fmt:parseDate value="${defaultInfo.regDt}" var="parseDt" pattern="yyyyMMdd"/>
+                                                    <fmt:formatDate value="${parseDt}" pattern="yyyy-MM-dd"/>
+                                                </span>
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row aprv_pair">
                                             <dt class="form_label">지급 일자</dt>
                                             <dd class="form_value">
-												<fmt:parseDate value="${defaultInfo.prepayDt}" var="parseDt" pattern="yyyyMMdd"/>
-												<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-												${fomatDt}
-											</dd>
-											
+                                                <span class="date">
+                                                    <fmt:parseDate value="${defaultInfo.prepayDt}" var="parseDt" pattern="yyyyMMdd"/>
+                                                    <fmt:formatDate value="${parseDt}" pattern="yyyy-MM-dd"/>
+                                                </span>
+                                            </dd>
+                                            <dt class="form_label">지급 방법</dt>
+                                            <dd class="form_value">
+                                                ${defaultInfo.methodNm}
+                                            </dd>
+                                        </dl>
+                                        <dl class="form_row">
                                             <dt class="form_label">청구 금액</dt>
                                             <dd class="form_value">
-												₩<fmt:formatNumber value="${defaultInfo.prepayAmt}" pattern="#,##0"/>
-											</dd>
-								        </dl>
+                                                ₩<fmt:formatNumber value="${defaultInfo.prepayAmt}" pattern="#,##0"/>
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">사유</dt>
                                             <dd class="form_value">
-												${defaultInfo.prepayRsn}
-											</dd>
-								        </dl>
+                                                ${defaultInfo.prepayRsn}
+                                            </dd>
+                                        </dl>
                                         <dl class="form_row">
-                                            <dt class="form_label"><label for="post_text">기안내용</label></dt>
-                                            <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="editor" name="aprvCont" title="기안내용">${defaultInfo.aprvCont}</textarea>
-											</dd>
-										</dl>
+                                            <dt class="form_label">기안 내용</dt>
+                                            <dd class="post_text form_value form_content editor_content">
+                                                <div class="editor_body">
+                                                    ${defaultInfo.aprvCont}
+                                                </div>
+                                            </dd>
+                                        </dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">첨부파일</dt>
                                             <dd class="post_file form_value form_attachments">

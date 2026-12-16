@@ -11,7 +11,7 @@
 
 <!-- 결재 문서 삭제 -->
 <c:if test="${defaultInfo.regIdx eq empVO.empIdx and defaultInfo.aprvstepCd eq Const.STEP_0040}">
-    <button type="button" class="btn_outline btn_action action_compact" onclick="aprvDelProc();">삭제</button>
+    <button type="button" class="btn_gray_thin btn_action action_compact" onclick="aprvDelProc();">삭제</button>
 </c:if>
 
 <!-- 결재 취소

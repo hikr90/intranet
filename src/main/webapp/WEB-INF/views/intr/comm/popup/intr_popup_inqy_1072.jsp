@@ -5,31 +5,53 @@
 <%@ taglib prefix="spring" 	uri="http://www.springframework.org/tags" %>
 
 <!-- 정산내역 조회 -->
-<div class="post_table_wrap scroll_wrap">
-	<table class="post_table data_table entry_table">
-		<caption>정산내역 등록 목록</caption>
-		<colgroup>
-			<col class="w25per">
-			<col class="w20per">
-			<col class="wAutoper">
-		</colgroup>
-		<thead>
-			<tr>
-                <th class="table_header" scope="col">사용 일자</th>
-                <th class="table_header" scope="col">사용처</th>
-                <th class="table_header" scope="col">사용 금액</th>
-                <th class="table_header" scope="col">용도</th>
-			</tr>
-		</thead>
-		<tbody>
-			 <c:forEach var="list" items="${corpList}" varStatus="status"> 
+<div class="entry_editor entry_view">
+	<div class="post_table_wrap scroll_wrap">
+		<table class="post_table data_table entry_table">
+			<caption>정산 내역 조회</caption>
+			<colgroup>
+				<col class="entry_date_col">
+				<col class="w25per">
+				<col class="w20per">
+				<col>
+			</colgroup>
+			<thead>
 				<tr>
-                    <td class='table_cell'>${list.useDt}</td>
-                     <td class="table_cell">${list.useLoc}</td>
-                     <td class="table_cell">₩<fmt:formatNumber value="${list.useAmt}" pattern="#,##0"/></td>
-                     <td class="table_cell">${list.useRsn}</td>
-			    </tr>
-			</c:forEach>
-		</tbody>
-	</table>
+					<th class="table_header" scope="col">사용 일자</th>
+					<th class="table_header" scope="col">사용처</th>
+					<th class="table_header" scope="col">사용 금액</th>
+					<th class="table_header" scope="col">용도</th>
+				</tr>
+			</thead>
+			<tbody>
+				<c:set var="total" value="${0}"/>
+				<c:forEach var="list" items="${corpList}">
+					<c:set var="total" value="${total + list.useAmt}"/>
+					<tr>
+						<td class="table_cell">
+							${list.useDt}
+						</td>
+						<td class="table_cell">
+							${list.useLoc}
+						</td>
+						<td class="table_cell align_right">
+							₩<fmt:formatNumber value="${list.useAmt}" pattern="#,##0"/>
+						</td>
+						<td class="table_cell align_left">
+							${list.useRsn}
+						</td>
+					</tr>
+				</c:forEach>
+			</tbody>
+			<tfoot>
+				<tr>
+					<th class="table_total_label table_cell" scope="row" colspan="2">합계</th>
+					<td class="table_total_label table_cell align_right">
+						₩<fmt:formatNumber value="${total}" pattern="#,##0"/>
+					</td>
+					<td class="table_total_label table_cell"></td>
+				</tr>
+			</tfoot>
+		</table>
+	</div>
 </div>

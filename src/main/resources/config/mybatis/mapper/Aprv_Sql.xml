@@ -29,7 +29,7 @@
 								THEN 'Y'
 								ELSE 'N'
 							END AS IS_NEW
-						,	ROW_NUMBER() OVER(ORDER BY A.APRV_ID DESC) AS NUM
+						,	ROW_NUMBER() OVER(ORDER BY A.REG_DT DESC, A.APRV_ID DESC) AS NUM
 						,   COUNT(A.APRV_ID) OVER() AS LIST_CNT
 						,	(SELECT 
       							COUNT(FILE_ID) 
@@ -82,11 +82,11 @@
 				        	AND T.TEMP_CD = #{srchTempCd, jdbcType=VARCHAR}
 						</if>
 			) SUB_DATA
-			WHERE 1=1 
- 			<if test="(sIdx != null and sIdx !='') and (eIdx != null and eIdx !='')">
- 				AND SUB_DATA.NUM BETWEEN #{sIdx, jdbcType=VARCHAR} AND #{eIdx, jdbcType=VARCHAR}
-        	</if>
-        ORDER BY SUB_DATA.NUM DESC
+		WHERE 1=1
+			<if test="(sIdx != null and sIdx != '') and (eIdx != null and eIdx != '')">
+				AND SUB_DATA.NUM BETWEEN #{sIdx, jdbcType=VARCHAR} AND #{eIdx, jdbcType=VARCHAR}
+			</if>
+		ORDER BY SUB_DATA.NUM ASC
 	</select>
 	
 	<select id="aprvInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
@@ -135,6 +135,7 @@
 					, 	C_REQ.CODE_NM AS REQTYPE_NM
 					,	AC.CARD_NM
 					,	AC.CARD_NO
+					,	(SELECT SUM(USE_AMT) FROM APRV_REL_CORP WHERE APRV_ID = AM.APRV_ID) AS TOTAL
 					,	ROW_NUMBER() OVER(ORDER BY AM.APRV_ID ASC) AS ROW_NUM
 				FROM APRV_MAST AM
 				LEFT OUTER JOIN APRV_HIST AH

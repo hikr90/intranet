@@ -490,11 +490,11 @@ public class AprvServiceImpl implements AprvService {
 	public String aprvProcService3010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		HashMap<String, Object> tempMap = null;
-		String aprvId = utilService.nvlProc((String)paramMap.get("aprvId"));			// 결재 아이디
+		String aprvId = utilService.nvlProc((String)paramMap.get("aprvId"));								// 결재 아이디
 		String currAprvSno = utilService.nvlProc((String)paramMap.get("currAprvSno"));		// 현재 결재 일련번호
 		String rslttypeCd = utilService.nvlProc((String)paramMap.get("rslttypeCd"));				// 결재 처리 타입
-		String rsltNote = utilService.nvlProc((String)paramMap.get("rsltNote"));					// 결재 의견
-		String aprvPwd = utilService.nvlProc((String)paramMap.get("aprvPwd"));					// 입력한 비밀번호
+		String rsltNote = utilService.nvlProc((String)paramMap.get("rsltNote"));							// 결재 의견
+		String aprvPwd = utilService.nvlProc((String)paramMap.get("aprvPwd"));						// 입력한 비밀번호
 
 		// 유저 조회
 		EmpVO emp = (EmpVO)session.getAttribute("empVO");
