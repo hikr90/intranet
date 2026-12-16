@@ -88,9 +88,11 @@
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">내용</dt>
-                                            <dd class="post_text form_value form_content notice_content">
-												<div class="notice_body">${defaultInfo.brdCont}</div>
-											</dd>
+                                            <dd class="post_text form_value form_content editor_content">
+                                                <div class="editor_body">
+                                                    ${defaultInfo.brdCont}
+                                                </div>
+                                            </dd>
 										</dl>
                                         <dl class="post_file form_row">
                                             <dt class="form_label">첨부파일</dt>

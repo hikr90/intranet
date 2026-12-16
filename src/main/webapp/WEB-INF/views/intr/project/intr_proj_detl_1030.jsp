@@ -5,6 +5,10 @@
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
 <script type="text/javascript">
+	$(function() {
+		CKEDITOR.replace("projCont", { height: 320 });
+	});
+
 	// 담당자 선택
 	function popCall(){
 		try {
@@ -37,6 +41,7 @@
 	// 수정 처리
 	function modProc(f){
 		try {
+			if (CKEDITOR.instances.projCont) CKEDITOR.instances.projCont.updateElement();
 			// 유효성 검증
 			if(!requiredProc()){return;};
 			//
@@ -197,7 +202,7 @@
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="post_text">개요/설명 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
-                                            <textarea class="form_textarea" id="projCont" title="개요/설명" name="projCont" isRequired="Y">${defaultInfo.projCont}</textarea>
+                                            <textarea class="form_textarea" id="projCont" title="개요/설명" name="projCont" isRequired="Y"><c:out value="${defaultInfo.projCont}" /></textarea>
 										</dd>
 									</dl>
 								</div><!-- End post_write -->

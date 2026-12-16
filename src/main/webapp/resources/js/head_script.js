@@ -67,6 +67,7 @@ function goMenu(element) {
 
     // 동적 폼 생성 및 전송
     var form = document.createElement("form");
+    form.style.display = "none";
     form.setAttribute("method", "post");
     form.setAttribute("action", menuUrl);
 

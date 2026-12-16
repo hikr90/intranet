@@ -90,9 +90,11 @@
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
-                                            <dd class="post_text form_value form_content">
-												<pre>${defaultInfo.projCont}</pre>
-											</dd>
+                                            <dd class="post_text form_value form_content editor_content">
+                                                <div class="editor_body">
+                                                    ${defaultInfo.projCont}
+                                                </div>
+                                            </dd>
 										</dl>
 									</div><!-- End post_view -->
 		

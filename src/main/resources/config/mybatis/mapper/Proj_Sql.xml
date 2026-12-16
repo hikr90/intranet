@@ -140,7 +140,7 @@
 		(
 				(SELECT 'PROJ_' || LPAD(NVL(MAX(TO_NUMBER(REPLACE(PROJ_ID, 'PROJ_', ''))), 0) + 1, 4, '0') FROM PROJECT)
 			,	#{projTitle, jdbcType=VARCHAR}
-			,	#{projCont, jdbcType=VARCHAR}
+			,	#{projCont, jdbcType=CLOB}
 			,	TO_DATE(#{projSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 			,	TO_DATE(#{projEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 			,	#{projtypeCd, jdbcType=VARCHAR}
@@ -168,7 +168,7 @@
 		/* projProcDao1030 : 프로젝트 수정 처리 */
 		UPDATE PROJECT
 			SET PROJ_TITLE = #{projTitle, jdbcType=VARCHAR}
-				, 	PROJ_CONT = #{projCont, jdbcType=VARCHAR}
+				, 	PROJ_CONT = #{projCont, jdbcType=CLOB}
 				, 	PROJTYPE_CD = #{projtypeCd, jdbcType=VARCHAR}
 				, 	CLIENT_NM = #{clientNm, jdbcType=VARCHAR}
 				, 	STATUS_CD = #{statusCd, jdbcType=VARCHAR}

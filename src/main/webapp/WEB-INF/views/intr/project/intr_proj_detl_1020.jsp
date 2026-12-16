@@ -6,6 +6,10 @@
 
 <head>
 	<script type="text/javascript">
+		$(function() {
+			CKEDITOR.replace("projCont", { height: 320 });
+		});
+
 		// 담당자 선택
 		function popCall(){
 			try {
@@ -27,6 +31,7 @@
 		// 프로젝트 등록 처리
 		function regProc(f){
 			try {
+				if (CKEDITOR.instances.projCont) CKEDITOR.instances.projCont.updateElement();
 	  			// 유효성 검증
 				if(!requiredProc()){return;};
 				//
