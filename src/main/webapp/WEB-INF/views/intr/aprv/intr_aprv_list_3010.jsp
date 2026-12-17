@@ -268,7 +268,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="aprvlineId" name="aprvlineId" value="">
-								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
 							
 								<div class="post_wrap">
                                     <h2 class="content_heading">결재선 관리
@@ -281,7 +281,7 @@
 											<!-- 제목 -->
 											<div class="srch_area">
 												<label class="srch_label">제목</label>		
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 											
                                                 <input type="button" id="srchLine" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                 <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -304,25 +304,25 @@
 												<h3 class="role_list_heading role_selection_heading">사용자 목록</h3>
 													<ul class="role_employee_tree">
 														<c:forEach var="list" items="${empList}" varStatus="status">
-															<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
+															<li class="role_employee_item" level="<c:out value='${list.lv}' />" style="--employee-level: <c:out value='${list.lv}' />">
 																<c:choose>
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">
 																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
-																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="${list.empIdx}" empNm="${list.empNm}" orgNm="${list.orgNm}" rankNm="${list.rankNm}">
-																			${list.empNm}
+																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="<c:out value='${list.empIdx}' />" empNm="<c:out value='${list.empNm}' />" orgNm="<c:out value='${list.orgNm}' />" rankNm="<c:out value='${list.rankNm}' />">
+																			<c:out value="${list.empNm}" />
 																		</label>
 																	</c:when>
 																	<c:when test="${empList[status.index + 1].lv gt list.lv}">
 																		<button type="button" class="role_employee_department" aria-expanded="true">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			${list.orgNm}
+																			<c:out value="${list.orgNm}" />
 																		</button>
 																	</c:when>
 																	<c:otherwise>
 																		<span class="role_employee_department">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			${list.orgNm}
+																			<c:out value="${list.orgNm}" />
 																		</span>
 																	</c:otherwise>
 																</c:choose>

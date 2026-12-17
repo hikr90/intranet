@@ -75,8 +75,8 @@
 					<div class="content">
 						<div class="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
     
 								<div class="post_wrap">
 	                                <h2 class="content_heading" id="title">담당업무 조회</h2>
@@ -85,8 +85,8 @@
 								    <div class="tab_container">
 									    <div class="tab_wrapper">
 										    <ul class="tab_list">
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=${param.menuUrl}" aria-current="page">담당업무 조회</a></li>
-												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&menuUrl=${param.menuUrl}">담당업무 등록</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=<c:out value='${param.menuUrl}' />" aria-current="page">담당업무 조회</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=<c:out value='${empVO.empIdx}' />&menuUrl=<c:out value='${param.menuUrl}' />">담당업무 등록</a></li>
 										    </ul>
 									    </div>
 								    </div>
@@ -98,19 +98,19 @@
 												<!-- 부서 -->
 												<div class="srch_area">
 													<label class="srch_label" for="orgNm">부서</label>
-													<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="${param.orgNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="<c:out value='${param.orgNm}' />" onkeydown="enterListCall(this.form);">
 												</div>
 	
 												<!-- 직급 -->
 												<div class="srch_area">
 													<label class="srch_label" for="rankNm">직급</label>
-													<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="${param.rankNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="<c:out value='${param.rankNm}' />" onkeydown="enterListCall(this.form);">
 												</div>
 												
 												<!-- 업무명 -->
 												<div class="srch_area duty_search_name">
 													<label class="srch_label" for="srchNm">업무명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 												</div>
 												<div class="duty_search_actions">
 													<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
@@ -148,11 +148,11 @@
                                                                 <button type="button" class="duty_toggle" aria-expanded="false" aria-controls="dutyDetail${status.index}" aria-label="업무 상세 펼치기" onclick="toggleCall(this);" hidden></button>
                                                                 <span class="duty_toggle_empty">-</span>
                                                             </td>
-                                                            <td class="table_cell">${list.empInfo}</td>
-                                                            <td class="table_cell">${list.mobNo}</td>
-                                                            <td class="table_cell duty_title">${list.dutyTitle}</td>
-                                                            <td class="table_cell duty_detail"><div id="dutyDetail${status.index}" class="duty_detail_text">${list.dutyCont}</div></td>
-                                                            <td class="table_cell">${list.tpicInfo}</td>
+                                                            <td class="table_cell"><c:out value="${list.empInfo}" /></td>
+                                                            <td class="table_cell"><c:out value="${list.mobNo}" /></td>
+                                                            <td class="table_cell duty_title"><c:out value="${list.dutyTitle}" /></td>
+                                                            <td class="table_cell duty_detail"><div id="dutyDetail${status.index}" class="duty_detail_text"><c:out value="${list.dutyCont}" /></div></td>
+                                                            <td class="table_cell"><c:out value="${list.tpicInfo}" /></td>
 				                                        </tr>
 			                                        </c:forEach>
 			                                        
@@ -170,7 +170,7 @@
 											<c:if test="${dutyCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
 													<ul class="paging">
-														<li class="">${pageMenu}</li>
+														<li class=""><c:out value="${pageMenu}" /></li>
 													</ul>
 												</div><!-- End paging_wrap -->
 											</c:if>

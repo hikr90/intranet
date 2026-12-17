@@ -123,7 +123,7 @@
 	        	(SELECT 'BRD_' || LPAD(NVL(MAX(REPLACE(BRD_ID,'BRD_')),0) + 1,4,0) AS BRD_ID FROM BOARD)
 	        ,	#{empIdx, jdbcType=VARCHAR}
 	        ,	#{brdTitle, jdbcType=VARCHAR}
-	        ,	#{brdCont, jdbcType=CLOB}
+	        ,	#{brdCont, jdbcType=CLOB, typeHandler=editor}
 	        ,	0
 	        ,	#{fileId, jdbcType=VARCHAR}
 	        ,	#{pinYn, jdbcType=VARCHAR}
@@ -164,7 +164,7 @@
 		/* boardProcDao1040 : 공지사항 수정 처리 */
 		UPDATE BOARD
 	    	SET BRD_TITLE = #{brdTitle, jdbcType=VARCHAR}
-	        	, 	BRD_CONT = #{brdCont, jdbcType=CLOB}
+				, 	BRD_CONT = #{brdCont, jdbcType=CLOB, typeHandler=editor}
 	        	, 	FILE_ID = #{fileId, jdbcType=VARCHAR}
 	         	, 	PIN_YN = #{pinYn, jdbcType=VARCHAR}
 	        	, 	USE_YN = #{useYn, jdbcType=VARCHAR}

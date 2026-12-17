@@ -27,16 +27,16 @@
 				<c:forEach var="list" items="${itemList}">
 					<tr>
 						<td class="table_cell">
-							${list.mgtNo}
+							<c:out value="${list.mgtNo}" />
 						</td>
 						<td class="table_cell">
-							${list.itemNm}
+							<c:out value="${list.itemNm}" />
 						</td>
 						<td class="table_cell">
-							${list.itemCnt}
+							<c:out value="${list.itemCnt}" />
 						</td>
 						<td class="table_cell align_left">
-							${list.reqRsn}
+							<c:out value="${list.reqRsn}" />
 						</td>
 					</tr>
 				</c:forEach>

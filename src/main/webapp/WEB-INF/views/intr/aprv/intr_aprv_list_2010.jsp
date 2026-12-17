@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
@@ -46,8 +47,8 @@
 							<div class="form_area">
 								<div class="post_wrap">
 									<input type="hidden" id="aprvId" name="aprvId" value="">
-									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 									
                                     <h2 class="content_heading">결재 조회</h2>
 									<div class="srch_wrap">
@@ -55,9 +56,9 @@
 											<!-- 기안일자 -->
 											<div class="srch_area">
 												<label class="srch_label">기안일자</label>
-												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${param.srchSdt}" placeholder="연도-월-일" readonly="readonly" />
+												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly" />
 												~
-												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${param.srchEdt}" placeholder="연도-월-일" readonly="readonly"/>
+												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
 											</div>
 											
 											<!-- 결재 단계 -->
@@ -65,15 +66,15 @@
 												<label class="srch_label">결재단계</label>
 												<div class="select_wrap">
 													<div id="workList" class="sList select_box choice_value">
-														${empty param.srchStepNm ? '전체' : param.srchStepNm}
+														<c:out value="${empty param.srchStepNm ? '전체' : param.srchStepNm}" />
 													</div>
-													<input type="hidden" name="srchStepCd" value="${param.srchStepCd}">
-													<input type="hidden" name="srchStepNm" value="${param.srchStepNm}">
+													<input type="hidden" name="srchStepCd" value="<c:out value='${param.srchStepCd}' />">
+													<input type="hidden" name="srchStepNm" value="<c:out value='${param.srchStepNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${stepList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">
-																${list.codeNm}
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />">
+																<c:out value="${list.codeNm}" />
 															</li>
 														</c:forEach>
 													</ul>
@@ -85,15 +86,15 @@
 												<label class="srch_label">기안문 양식</label>
 												<div class="select_wrap">
 													<div id="tempList" class="sList select_box choice_value">
-														${empty param.srchTempNm ? '전체' : param.srchTempNm}
+														<c:out value="${empty param.srchTempNm ? '전체' : param.srchTempNm}" />
 													</div>
-													<input type="hidden" name="srchTempCd" value="${param.srchTempCd}">
-													<input type="hidden" name="srchTempNm" value="${param.srchTempNm}">
+													<input type="hidden" name="srchTempCd" value="<c:out value='${param.srchTempCd}' />">
+													<input type="hidden" name="srchTempNm" value="<c:out value='${param.srchTempNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${tempList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">
-																${list.codeNm}
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />">
+																<c:out value="${list.codeNm}" />
 															</li>
 														</c:forEach>
 													</ul>
@@ -104,7 +105,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">제목</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -139,34 +140,34 @@
 		                                    	<c:forEach var="list" items="${defaultList}"> 
 													<tr>
                                                         <td class="table_cell">
-                                                            ${list.listCnt - list.num + 1}
+                                                            <c:out value="${list.listCnt - list.num + 1}" />
                                                         </td>
                                                         <td class="table_cell">
-                                                            ${list.tempNm}
+                                                            <c:out value="${list.tempNm}" />
                                                         </td>
                                                         <td class="table_cell">
-                                                            ${list.aprvstepNm}
+                                                            <c:out value="${list.aprvstepNm}" />
                                                         </td>
                                                         <td class="_title table_cell">
 															<c:if test="${list.fileYn eq 'Y'}">
 																<img alt="첨부파일 있음" src='resources/images/icon/icon_attach.png' width="15" height="15" />
 															</c:if>
-															<a class="show_view a_title" onclick="detCall('${list.aprvId}');">
+															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.aprvId)}');">
 																<c:if test="${list.isNew eq 'Y'}">
 																	<span class="new_badge">[신규]</span>
 																</c:if>
-																${list.aprvTitle}
+																<c:out value="${list.aprvTitle}" />
 															</a>
 														</td>
                                                         <td class="table_cell">
-                                                            ${list.orgNm} ${list.empNm} ${list.rankNm}
+                                                            <c:out value="${list.orgNm}" /> <c:out value="${list.empNm}" /> <c:out value="${list.rankNm}" />
                                                         </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.regDt}" var="parseDt" pattern="yyyyMMdd"/>
 																<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
 																
-																${formatDt}
+																<c:out value="${formatDt}" />
 															</span>
 														</td>
 			                                        </tr>
@@ -186,7 +187,7 @@
 											<div class="paging_area">
 												<ul class="paging">
 													<li class="">
-														${pageMenu}
+														<c:out value="${pageMenu}" />
 													</li>
 												</ul>
 											</div><!-- End paging_wrap -->

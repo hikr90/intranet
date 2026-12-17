@@ -129,11 +129,11 @@
 					<div class="content">
 						<div id="sub_content">
 							<div class="form_area">
-								<input type="hidden" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" name="srchSdt" value="${param.srchSdt}">
-								<input type="hidden" name="srchEdt" value="${param.srchEdt}">
-								<input type="hidden" name="srchNm" value="${param.srchNm}">
+								<input type="hidden" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+								<input type="hidden" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" name="srchNm" value="<c:out value='${param.srchNm}' />">
 								<input type="hidden" name="filetypeCd" value="BANR">
 								<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
 								
@@ -150,7 +150,7 @@
 												</div>
 											</dd>
 											<dt class="form_label">등록자</dt>
-											<dd class="form_value">${empVO.empNm}</dd>
+											<dd class="form_value"><c:out value="${empVO.empNm}" /></dd>
 										</dl>
 										<dl class="post_info form_row">
 											<dt class="form_label"><label for="banrNm">배너명</label> <span class="required_mark">*</span></dt>

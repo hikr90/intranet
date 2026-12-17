@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -52,8 +53,8 @@
 		    <c:forEach var="list" items="${typeList}" varStatus="status">
 		    	<c:if test="${status.index > 1}">
 			      {
-			        name: '${list.codeNm}',
-			        code: '${list.codeCd}'
+			        name: '${Encode.forJavaScript(list.codeNm)}',
+			        code: '${Encode.forJavaScript(list.codeCd)}'
 			      }<c:if test="${!status.last}">,</c:if>
 		      	</c:if>
 		    </c:forEach>
@@ -154,25 +155,25 @@
 			<h4 class="role_list_heading">사용자 목록</h4>
 			<ul class="role_employee_tree popup_employee_tree">
 				<c:forEach var="list" items="${empList}" varStatus="status">
-					<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
+					<li class="role_employee_item" level="<c:out value='${list.lv}' />" style="--employee-level: <c:out value='${list.lv}' />">
 						<c:choose>
 							<c:when test="${list.isleaf eq 'Y'}">
 								<label class="role_employee_row">
 									<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
-									<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${list.empIdx}" orgNm="${list.orgNm}" empNm="${list.empNm}" rankNm="${list.rankNm}">
-									${list.empNm}
+									<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="<c:out value='${list.empIdx}' />" orgNm="<c:out value='${list.orgNm}' />" empNm="<c:out value='${list.empNm}' />" rankNm="<c:out value='${list.rankNm}' />">
+									<c:out value="${list.empNm}" />
 								</label>
 							</c:when>
 							<c:when test="${empList[status.index + 1].lv gt list.lv}">
 								<button type="button" class="role_employee_department" aria-expanded="true">
 									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-									${list.orgNm}
+									<c:out value="${list.orgNm}" />
 								</button>
 							</c:when>
 							<c:otherwise>
 								<span class="role_employee_department">
 									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-									${list.orgNm}
+									<c:out value="${list.orgNm}" />
 								</span>
 							</c:otherwise>
 						</c:choose>
@@ -208,17 +209,17 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="${empVO.empIdx}">
+						<tr class="setListTr" empIdx="<c:out value='${empVO.empIdx}' />">
                             <td class="table_cell approval_order">1</td>
                             <td class="table_cell approval_person">
-								<strong>${empVO.empNm} ${empVO.rankNm}</strong>
-								<span>${empVO.orgNm}</span>
+								<strong><c:out value="${empVO.empNm}" /> <c:out value="${empVO.rankNm}" /></strong>
+								<span><c:out value="${empVO.orgNm}" /></span>
 							</td>
                             <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${empVO.empIdx}">
-								<input type="hidden" id="empNm" name="empNm" value="${empVO.empNm}">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empNm" name="empNm" value="<c:out value='${empVO.empNm}' />">
 							</td>
                             <td class="table_cell"></td>
 						</tr>
@@ -237,8 +238,8 @@
 				<ul class="ul_1">
 					<c:forEach var="list" items="${defaultList}">
 						<li class="role_card_item">
-							<a class="a_btn role_card approval_saved_link" id="${list.aprvlineId}" href="javascript:void(0);" onclick="detCall(this.id);">
-								<strong class="role_card_name">${list.aprvlineNm}</strong>
+							<a class="a_btn role_card approval_saved_link" id="<c:out value='${list.aprvlineId}' />" href="javascript:void(0);" onclick="detCall(this.id);">
+								<strong class="role_card_name"><c:out value="${list.aprvlineNm}" /></strong>
 							</a>
 						</li>
 					</c:forEach>

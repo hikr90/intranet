@@ -154,7 +154,7 @@
 											<!-- 제목 -->
 											<div class="srch_area">
 												<label class="srch_label">제목</label>		
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 											
                                                 <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                 <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -195,12 +195,12 @@
 																<tr class="${list.lv eq 1 ? 'role_menu_parent' : 'role_menu_child'}">
                                                                     <td class="table_cell">
 								                                       <span class="check_box">
-                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="${list.menuCd}" menuNm="${list.menuNm}" menutypeCd="${list.menutypeCd}" parentMenu="${list.upprMenuCd}" menuLv="${list.lv}">
+                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="<c:out value='${list.menuCd}' />" menuNm="<c:out value='${list.menuNm}' />" menutypeCd="<c:out value='${list.menutypeCd}' />" parentMenu="<c:out value='${list.upprMenuCd}' />" menuLv="<c:out value='${list.lv}' />">
                                                                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label>
 																		</span>
 																	</td>
                                                                     <td class="table_cell role_menu_name">
-                                                                        ${list.menuNm}
+                                                                        <c:out value="${list.menuNm}" />
 																	</td>
 																</tr>
 								                                </c:forEach>

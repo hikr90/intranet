@@ -4,7 +4,7 @@
 <div class="side_wrap">
     <c:if test="${not empty sidebarRoot}">
         <nav id="sideArea" aria-labelledby="sidebarHeading">
-            <h2 id="sidebarHeading" class="sidebar_heading">${sidebarRoot.menuNm}</h2>
+            <h2 id="sidebarHeading" class="sidebar_heading"><c:out value="${sidebarRoot.menuNm}" /></h2>
             <c:if test="${not empty sidebarChildren[sidebarRoot.menuCd]}">
                 <ul class="sidebar_items">
                     <c:forEach var="menu1" items="${sidebarChildren[sidebarRoot.menuCd]}">
@@ -12,13 +12,13 @@
                             <c:choose>
                                 <c:when test="${not empty sidebarChildren[menu1.menuCd]}">
                                     <details ${sidebarOpen.contains(menu1.menuCd) ? 'open' : ''}>
-                                        <summary class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}">${menu1.menuNm}</summary>
+                                        <summary class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}"><c:out value="${menu1.menuNm}" /></summary>
                                         <c:if test="${not empty menu1.menuUrl}">
                                             <button type="button" class="sidebar_entry sidebar_parent_link"
                                                     aria-current="${setMenu eq menu1.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                    menuUrl="${menu1.menuUrl}" menuCd="${menu1.menuCd}"
-                                                    leadMenuCd="${menu1.leadMenuCd}" menuPos="left"
-                                                    empIdx="${empVO.empIdx}">${menu1.menuNm} 열기</button>
+                                                    menuUrl="<c:out value='${menu1.menuUrl}' />" menuCd="<c:out value='${menu1.menuCd}' />"
+                                                    leadMenuCd="<c:out value='${menu1.leadMenuCd}' />" menuPos="left"
+                                                    empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${menu1.menuNm}" /> 열기</button>
                                         </c:if>
                                         <ul class="sidebar_items">
                                             <c:forEach var="menu2" items="${sidebarChildren[menu1.menuCd]}">
@@ -26,13 +26,13 @@
                                                     <c:choose>
                                                         <c:when test="${not empty sidebarChildren[menu2.menuCd]}">
                                                             <details ${sidebarOpen.contains(menu2.menuCd) ? 'open' : ''}>
-                                                                <summary class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}">${menu2.menuNm}</summary>
+                                                                <summary class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}"><c:out value="${menu2.menuNm}" /></summary>
                                                                 <c:if test="${not empty menu2.menuUrl}">
                                                                     <button type="button" class="sidebar_entry sidebar_parent_link"
                                                                             aria-current="${setMenu eq menu2.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                            menuUrl="${menu2.menuUrl}" menuCd="${menu2.menuCd}"
-                                                                            leadMenuCd="${menu2.leadMenuCd}" menuPos="left"
-                                                                            empIdx="${empVO.empIdx}">${menu2.menuNm} 열기</button>
+                                                                            menuUrl="<c:out value='${menu2.menuUrl}' />" menuCd="<c:out value='${menu2.menuCd}' />"
+                                                                            leadMenuCd="<c:out value='${menu2.leadMenuCd}' />" menuPos="left"
+                                                                            empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${menu2.menuNm}" /> 열기</button>
                                                                 </c:if>
                                                                 <ul class="sidebar_items">
                                                                     <c:forEach var="menu3" items="${sidebarChildren[menu2.menuCd]}">
@@ -41,12 +41,12 @@
                                                                                 <c:when test="${not empty menu3.menuUrl}">
                                                                                     <button type="button" class="sidebar_entry ${setMenu eq menu3.menuCd ? 'sidebar_current' : ''}"
                                                                                             aria-current="${setMenu eq menu3.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                                            menuUrl="${menu3.menuUrl}" menuCd="${menu3.menuCd}"
-                                                                                            leadMenuCd="${menu3.leadMenuCd}" menuPos="left"
-                                                                                            empIdx="${empVO.empIdx}">${menu3.menuNm}</button>
+                                                                                            menuUrl="<c:out value='${menu3.menuUrl}' />" menuCd="<c:out value='${menu3.menuCd}' />"
+                                                                                            leadMenuCd="<c:out value='${menu3.leadMenuCd}' />" menuPos="left"
+                                                                                            empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${menu3.menuNm}" /></button>
                                                                                 </c:when>
                                                                                 <c:otherwise>
-                                                                                    <span class="sidebar_entry">${menu3.menuNm}</span>
+                                                                                    <span class="sidebar_entry"><c:out value="${menu3.menuNm}" /></span>
                                                                                 </c:otherwise>
                                                                             </c:choose>
                                                                         </li>
@@ -57,12 +57,12 @@
                                                         <c:when test="${not empty menu2.menuUrl}">
                                                             <button type="button" class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}"
                                                                     aria-current="${setMenu eq menu2.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                    menuUrl="${menu2.menuUrl}" menuCd="${menu2.menuCd}"
-                                                                    leadMenuCd="${menu2.leadMenuCd}" menuPos="left"
-                                                                    empIdx="${empVO.empIdx}">${menu2.menuNm}</button>
+                                                                    menuUrl="<c:out value='${menu2.menuUrl}' />" menuCd="<c:out value='${menu2.menuCd}' />"
+                                                                    leadMenuCd="<c:out value='${menu2.leadMenuCd}' />" menuPos="left"
+                                                                    empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${menu2.menuNm}" /></button>
                                                         </c:when>
                                                         <c:otherwise>
-                                                            <span class="sidebar_entry">${menu2.menuNm}</span>
+                                                            <span class="sidebar_entry"><c:out value="${menu2.menuNm}" /></span>
                                                         </c:otherwise>
                                                     </c:choose>
                                                 </li>
@@ -73,12 +73,12 @@
                                 <c:when test="${not empty menu1.menuUrl}">
                                     <button type="button" class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}"
                                             aria-current="${setMenu eq menu1.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                            menuUrl="${menu1.menuUrl}" menuCd="${menu1.menuCd}"
-                                            leadMenuCd="${menu1.leadMenuCd}" menuPos="left"
-                                            empIdx="${empVO.empIdx}">${menu1.menuNm}</button>
+                                            menuUrl="<c:out value='${menu1.menuUrl}' />" menuCd="<c:out value='${menu1.menuCd}' />"
+                                            leadMenuCd="<c:out value='${menu1.leadMenuCd}' />" menuPos="left"
+                                            empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${menu1.menuNm}" /></button>
                                 </c:when>
                                 <c:otherwise>
-                                    <span class="sidebar_entry">${menu1.menuNm}</span>
+                                    <span class="sidebar_entry"><c:out value="${menu1.menuNm}" /></span>
                                 </c:otherwise>
                             </c:choose>
                         </li>

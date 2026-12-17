@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
@@ -53,7 +54,7 @@
 						'dutyId':$("#dutyId").val(),
 						'dutyTitle':$("#dutyTitle").val(),
 						'dutyCont':$("#dutyCont").val(),
-						'empIdx':'${empVO.empIdx}',
+						'empIdx':'${Encode.forJavaScript(empVO.empIdx)}',
 						'tpicIdx':$("#empPcd").val()
 					},
 					dataType : 'text',
@@ -99,7 +100,7 @@
 			    	url : "intrDutyProc1020.do",
 					data : {
 						'dutyId':$("#dutyId").val(),
-						'empIdx':'${empVO.empIdx}'
+						'empIdx':'${Encode.forJavaScript(empVO.empIdx)}'
 					},
 					dataType : 'text',
 					success : function(data){
@@ -151,8 +152,8 @@
 					<div class="content">
 						<div class="sub_content">
 							<div class="form_area">
-								<input type="hidden" id="dutyId" value="${defaultInfo.dutyId}">
-								<input type="hidden" id="empPcd" value="${defaultInfo.tpicIdx}">
+								<input type="hidden" id="dutyId" value="<c:out value='${defaultInfo.dutyId}' />">
+								<input type="hidden" id="empPcd" value="<c:out value='${defaultInfo.tpicIdx}' />">
 							
 								<div class="post_wrap">
 									<h2 class="content_heading">담당업무 등록</h2>
@@ -161,8 +162,8 @@
 								    <div class="tab_container">
 									    <div class="tab_wrapper">
 										    <ul class="tab_list">
-												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=${param.menuUrl}">담당업무 조회</a></li>
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=${empVO.empIdx}&menuUrl=${param.menuUrl}" aria-current="page">담당업무 등록</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=<c:out value='${param.menuUrl}' />">담당업무 조회</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=<c:out value='${empVO.empIdx}' />&menuUrl=<c:out value='${param.menuUrl}' />" aria-current="page">담당업무 등록</a></li>
 										    </ul>
 									    </div>
 								    </div>
@@ -176,13 +177,13 @@
 									        <dl class="form_row">
 									            <dt class="form_label"><label for="dutyTitle">업무 제목 <span class="required_mark">*</span></label></dt>
 									            <dd class="form_value">
-									                <input class="form_input" type="text" id="dutyTitle" title="업무 제목" name="dutyTitle" value="${defaultInfo.dutyTitle}">
+									                <input class="form_input" type="text" id="dutyTitle" title="업무 제목" name="dutyTitle" value="<c:out value='${defaultInfo.dutyTitle}' />">
 												</dd>
 									        </dl>
 									        <dl class="form_row">
 									            <dt class="form_label"><label for="empPnm">대직자</label></dt>
 									            <dd class="form_value duty_deputy">
-									                <input type="text" id="empPnm" class="form_input" title="대직자" value="${defaultInfo.tpicNm}" disabled="disabled">
+									                <input type="text" id="empPnm" class="form_input" title="대직자" value="<c:out value='${defaultInfo.tpicNm}' />" disabled="disabled">
 									                <input type="button" class="btn_blue btn_action action_compact" value="선택" onclick="popCall();">
 									                <input type="button" class="btn_outline btn_action action_compact" value="초기화" onclick="initTpicCall();">
 												</dd>
@@ -190,7 +191,7 @@
 									        <dl class="form_row">
 									            <dt class="form_label"><label for="dutyCont">업무 내용 <span class="required_mark">*</span></label></dt>
 									            <dd class="post_text form_value form_content">
-									                <textarea class="post_text form_textarea" id="dutyCont" title="업무 내용">${defaultInfo.dutyCont}</textarea>
+									                <textarea class="post_text form_textarea" id="dutyCont" title="업무 내용"><c:out value="${defaultInfo.dutyCont}" /></textarea>
 												</dd>
 											</dl>
 										</div><!-- End post_view -->

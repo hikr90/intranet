@@ -29,16 +29,16 @@
 					<c:set var="total" value="${total + list.useAmt}"/>
 					<tr>
 						<td class="table_cell">
-							${list.useDt}
+							<c:out value="${list.useDt}" />
 						</td>
 						<td class="table_cell">
-							${list.useLoc}
+							<c:out value="${list.useLoc}" />
 						</td>
 						<td class="table_cell align_right">
 							₩<fmt:formatNumber value="${list.useAmt}" pattern="#,##0"/>
 						</td>
 						<td class="table_cell align_left">
-							${list.useRsn}
+							<c:out value="${list.useRsn}" />
 						</td>
 					</tr>
 				</c:forEach>

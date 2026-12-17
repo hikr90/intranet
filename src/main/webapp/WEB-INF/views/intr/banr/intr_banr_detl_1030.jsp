@@ -141,12 +141,12 @@
 					<div class="content">
 						<div id="sub_content">
 							<div class="form_area">
-								<input type="hidden" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" name="srchSdt" value="${param.srchSdt}">
-								<input type="hidden" name="srchEdt" value="${param.srchEdt}">
-								<input type="hidden" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" name="banrId" value="${defaultInfo.banrId}">
+								<input type="hidden" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+								<input type="hidden" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" name="banrId" value="<c:out value='${defaultInfo.banrId}' />">
 								<input type="hidden" name="filetypeCd" value="BANR">
 								<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
 								
@@ -159,34 +159,34 @@
 											<dt class="form_label">첨부 파일 <span class="required_mark">*</span></dt>
 											<dd class="form_value">
 												<div class="file_box form_upload banr_upload">
-													<input type="text" id="fileNm" class="form_input" title="첨부 파일" placeholder="이미지 파일은 jpg, jpeg, png 확장자만 지원됩니다." readonly value="${defaultInfo.fileNm}" isRequired="Y">
+													<input type="text" id="fileNm" class="form_input" title="첨부 파일" placeholder="이미지 파일은 jpg, jpeg, png 확장자만 지원됩니다." readonly value="<c:out value='${defaultInfo.fileNm}' />" isRequired="Y">
 													<input class="upload_input" type="file" id="fileUpd" aria-label="첨부 파일 업로드" accept=".jpg,.jpeg,.png" onchange="previewBanner(this);">
 													<label for="fileUpd" class="upload_label btn_action btn_outline">업로드</label>
 												</div>
 											</dd>
 											<dt class="form_label">등록자</dt>
-											<dd class="form_value">${defaultInfo.empNm}</dd>
+											<dd class="form_value"><c:out value="${defaultInfo.empNm}" /></dd>
 										</dl>
 										<dl class="post_info form_row">
 											<dt class="form_label"><label for="banrNm">배너명</label> <span class="required_mark">*</span></dt>
 											<dd class="form_value">
-												<input type="text" id="banrNm" name="banrNm" class="form_input" title="배너명" value="${defaultInfo.banrNm}" isRequired="Y">
+												<input type="text" id="banrNm" name="banrNm" class="form_input" title="배너명" value="<c:out value='${defaultInfo.banrNm}' />" isRequired="Y">
 											</dd>
 											<dt class="form_label">게시일자 <span class="required_mark">*</span></dt>
 											<dd class="form_value">
 												<fmt:parseDate value="${defaultInfo.banrSdt}" var="banrStart" pattern="yyyyMMdd"/>
 												<fmt:formatDate value="${banrStart}" var="banrStartText" pattern="yyyy-MM-dd"/>
-												<input type="text" class="srch_cdt_date srchSdt form_input" id="srchSdt" name="banrSdt" value="${banrStartText}" title="게시일자 (시작)" readonly isRequired="Y">
+												<input type="text" class="srch_cdt_date srchSdt form_input" id="srchSdt" name="banrSdt" value="<c:out value='${banrStartText}' />" title="게시일자 (시작)" readonly isRequired="Y">
 												~
 												<fmt:parseDate value="${defaultInfo.banrEdt}" var="banrEnd" pattern="yyyyMMdd"/>
 												<fmt:formatDate value="${banrEnd}" var="banrEndText" pattern="yyyy-MM-dd"/>
-												<input type="text" class="srch_cdt_date srchEdt form_input" id="srchEdt" name="banrEdt" value="${banrEndText}" title="게시일자 (종료)" readonly isRequired="Y">
+												<input type="text" class="srch_cdt_date srchEdt form_input" id="srchEdt" name="banrEdt" value="<c:out value='${banrEndText}' />" title="게시일자 (종료)" readonly isRequired="Y">
 											</dd>
 										</dl>
 										<dl class="post_info form_row">
 											<dt class="form_label"><label for="banrUrl">링크 URL</label></dt>
 											<dd class="form_value">
-												<input type="text" id="banrUrl" name="banrUrl" class="form_input" value="${defaultInfo.banrUrl}" placeholder="https://www.example.com">
+												<input type="text" id="banrUrl" name="banrUrl" class="form_input" value="<c:out value='${defaultInfo.banrUrl}' />" placeholder="https://www.example.com">
 											</dd>
 											<dt class="form_label">사용여부</dt>
 											<dd class="form_value form_pair">
@@ -210,9 +210,9 @@
 															<c:param name="fileId" value="${defaultInfo.fileId}"/>
 														</c:url>
 													</c:if>
-													<img id="banrImg" class="banr_preview_image" alt="배너 이미지" savedSrc="${banrImageUrl}"
+													<img id="banrImg" class="banr_preview_image" alt="배너 이미지" savedSrc="<c:out value='${banrImageUrl}' />"
 														<c:if test="${empty banrImageUrl}">hidden</c:if>
-														<c:if test="${not empty banrImageUrl}">src="${banrImageUrl}"</c:if>>
+														<c:if test="${not empty banrImageUrl}">src="<c:out value='${banrImageUrl}' />"</c:if>>
 												</dd>
 										</dl>
 									</div>

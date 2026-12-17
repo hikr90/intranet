@@ -33,12 +33,12 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-									<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-									<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
-									<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
-									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
+									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+									<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+									<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+									<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+									<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${param.empIdx}' />">
 		
                                     <h2 class="content_heading document_heading">사원 상세
                                         <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
@@ -50,7 +50,7 @@
                                                 <div class="employee_photo employee_photo_detail">
                                                     <c:choose>
                                                         <c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                                            <img id="empImg" class="emp_img" width="180" height="200" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                                            <img id="empImg" class="emp_img" width="180" height="200" src="intrEmpInqy1099.do?fileId=<c:out value='${defaultInfo.fileId}' />" alt="프로필 사진">
                                                         </c:when>
                                                         <c:otherwise>
                                                             <img id="empImg" class="emp_img" width="180" height="200" src="resources/images/icon/icon_profile.png" alt="">
@@ -63,7 +63,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label>사원명</label></dt>
                                             <dd class="form_value form_pair">
-	                                            ${defaultInfo.empNm}
+	                                            <c:out value="${defaultInfo.empNm}" />
 	                                        </dd>
 	                                        
                                             <dt class="form_label"><label>성별</label></dt>
@@ -77,34 +77,34 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label>부서</label></dt>
                                             <dd class="form_value form_pair">
-												${defaultInfo.orgNm}
+												<c:out value="${defaultInfo.orgNm}" />
 	                                        </dd>
 	                                        
                                             <dt class="form_label"><label>직급</label></dt>
                                             <dd class="form_value form_pair">
-												${defaultInfo.rankNm}
+												<c:out value="${defaultInfo.rankNm}" />
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">연락처</dt>
                                             <dd class="form_value form_pair">
-                                                ${defaultInfo.mobNo}
+                                                <c:out value="${defaultInfo.mobNo}" />
                                             </dd>
                                             <dt class="form_label">이메일</dt>
                                             <dd class="form_value form_pair">
-                                                ${defaultInfo.email}
+                                                <c:out value="${defaultInfo.email}" />
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>주소</label></dt>
                                             <dd class="form_value form_pair">
-	                                        	${defaultInfo.addr}
+	                                            <c:out value="${defaultInfo.addr}" />
 	                                        </dd>
 	                                    </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label>아이디</label></dt>
                                             <dd class="form_value form_pair">
-	                                        	${defaultInfo.empId}
+	                                            <c:out value="${defaultInfo.empId}" />
 	                                        </dd>
                                         </dl>
 									</div>

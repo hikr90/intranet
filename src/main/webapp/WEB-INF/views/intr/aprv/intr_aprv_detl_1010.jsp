@@ -56,12 +56,12 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="aprvId" name="aprvId" value="${defaultInfo.aprvId}">
-								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
-								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="tempCd" name="tempCd" value="${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+								<input type="hidden" id="aprvId" name="aprvId" value="<c:out value='${defaultInfo.aprvId}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" id="tempCd" name="tempCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}' />">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 										
 								<div class="post_wrap aprv">
@@ -72,31 +72,31 @@
 												<label for="aprvTitle">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="aprvTitle" value="${defaultInfo.aprvTitle}" title="기안명" name="aprvTitle" isRequired="Y">
+                                                <input class="form_input" type="text" id="aprvTitle" value="<c:out value='${defaultInfo.aprvTitle}' />" title="기안명" name="aprvTitle" isRequired="Y">
 											</dd>
                                             <dt class="form_label">
 												<label for="projPnm">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <div class="aprv_picker">
-                                                    <input type="text" id="projPnm" value="${defaultInfo.projTitle}" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
+                                                    <input type="text" id="projPnm" value="<c:out value='${defaultInfo.projTitle}' />" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
                                                     <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
                                                 </div>
-												<input type="hidden" id="projPcd" name="projId" value="${defaultInfo.projId}">
+												<input type="hidden" id="projPcd" name="projId" value="<c:out value='${defaultInfo.projId}' />">
 											</dd>
 										</dl>
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">휴가 유형 <span class="required_mark">*</span></dt>
                                             <dd class="form_value form_pair form_select">
 									        	<div class="select_wrap">
-													<div id="leavList" class="sList select_box choice_value">${empty defaultInfo.aprvId ? leavList[1].codeNm : defaultInfo.leavtypeNm}</div>
-													<input type="hidden" id="leavtypeCd" name="leavtypeCd" value="${empty defaultInfo.aprvId ? leavList[1].codeCd : defaultInfo.leavtypeCd}">
-													<input type="hidden" id="leavtypeNm" name="leavtypeNm" value="${empty defaultInfo.aprvId ? leavList[1].codeNm : defaultInfo.leavtypeNm}">
+													<div id="leavList" class="sList select_box choice_value"><c:out value="${empty defaultInfo.aprvId ? leavList[1].codeNm : defaultInfo.leavtypeNm}" /></div>
+													<input type="hidden" id="leavtypeCd" name="leavtypeCd" value="<c:out value='${empty defaultInfo.aprvId ? leavList[1].codeCd : defaultInfo.leavtypeCd}' />">
+													<input type="hidden" id="leavtypeNm" name="leavtypeNm" value="<c:out value='${empty defaultInfo.aprvId ? leavList[1].codeNm : defaultInfo.leavtypeNm}' />">
 											
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${leavList}">
 															<c:if test="${list.codeCd != null and list.codeCd != ''}">
-																<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+																<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 															</c:if>
 														</c:forEach>
 													</ul>
@@ -105,10 +105,10 @@
                                             <dt class="form_label">대직자</dt>
                                             <dd class="form_value">
                                                 <div class="aprv_picker">
-                                                    <input type="text" id="empPnm" class="form_input" title="대직자" value="${defaultInfo.substNm}" readonly="readonly">
+                                                    <input type="text" id="empPnm" class="form_input" title="대직자" value="<c:out value='${defaultInfo.substNm}' />" readonly="readonly">
                                                     <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="empCall();">
                                                 </div>
-                                                <input type="hidden" id="empPcd" name="substIdx" value="${defaultInfo.substIdx}">
+                                                <input type="hidden" id="empPcd" name="substIdx" value="<c:out value='${defaultInfo.substIdx}' />">
 											</dd>
 										</dl>
                                         <dl class="form_row">
@@ -116,23 +116,23 @@
                                             <dd class="form_value">
                                                 <fmt:parseDate value="${defaultInfo.leavSdt}" pattern="yyyyMMdd" var="leavSdtDate" />
                                                 <fmt:formatDate value="${leavSdtDate}" pattern="yyyy-MM-dd" var="leavSdt" />
-                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavSdt" name="leavSdt" title="휴가기간 (시작)" value="${leavSdt}" readonly="readonly" isRequired="Y" />
+                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavSdt" name="leavSdt" title="휴가기간 (시작)" value="<c:out value='${leavSdt}' />" readonly="readonly" isRequired="Y" />
 													~
                                                 <fmt:parseDate value="${defaultInfo.leavEdt}" pattern="yyyyMMdd" var="leavEdtDate" />
                                                 <fmt:formatDate value="${leavEdtDate}" pattern="yyyy-MM-dd" var="leavEdt" />
-                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavEdt" name="leavEdt" title="휴가기간 (종료)" value="${leavEdt}" readonly="readonly" isRequired="Y" />
+                                                <input type="text" class="srch_cdt_date srchDt form_input" id="leavEdt" name="leavEdt" title="휴가기간 (종료)" value="<c:out value='${leavEdt}' />" readonly="readonly" isRequired="Y" />
 											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">사유 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="leavRsn" value="${defaultInfo.leavRsn}" title="사유" name="leavRsn" isRequired="Y">
+                                                <input class="form_input" type="text" id="leavRsn" value="<c:out value='${defaultInfo.leavRsn}' />" title="사유" name="leavRsn" isRequired="Y">
 											</dd>
 								        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="editor">기안 내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="${empVO.orgNm}" empNm="${empVO.empNm}" rankNm="${empVO.rankNm}" title="기안내용" isRequired="Y">
+                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="<c:out value='${empVO.orgNm}' />" empNm="<c:out value='${empVO.empNm}' />" rankNm="<c:out value='${empVO.rankNm}' />" title="기안내용" isRequired="Y">
                                                     <c:out value="${empty defaultInfo.aprvId ? tempInfo.tempCont : defaultInfo.aprvCont}" />
                                                 </textarea>
                                             </dd>

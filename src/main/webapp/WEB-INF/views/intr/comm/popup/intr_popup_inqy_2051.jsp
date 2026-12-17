@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -7,7 +8,7 @@
 <!-- API 조회 -->
 <script>
 	$(document).ready(function(){
-		let jStr = '${jObj}';
+		let jStr = '${Encode.forJavaScript(jObj)}';
  		let jParse = JSON.parse(jStr);
 		let jPretty = JSON.stringify(jParse, null, 2);
 		

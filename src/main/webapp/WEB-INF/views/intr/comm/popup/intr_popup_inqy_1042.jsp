@@ -23,17 +23,17 @@
 			<c:forEach var="list" items="${lineList}">
 				<li class="approval_history_item">
 					<button type="button" class="approval_history_entry" aria-pressed="false" onclick="viewNote(this);">
-						<span>${list.num}</span>
+						<span><c:out value="${list.num}" /></span>
 						<span>
-							<span class="approval_history_name">${list.empNm} ${list.rankNm}</span>
-							<span class="approval_history_meta">${list.orgNm} · ${list.aprvtypeNm}</span>
+							<span class="approval_history_name"><c:out value="${list.empNm}" /> <c:out value="${list.rankNm}" /></span>
+							<span class="approval_history_meta"><c:out value="${list.orgNm}" /> · <c:out value="${list.aprvtypeNm}" /></span>
 						</span>
 						<span class="approval_history_result">
-							${list.rslttypeNm}
-							<span class="approval_history_meta">${list.rsltDt}</span>
+							<c:out value="${list.rslttypeNm}" />
+							<span class="approval_history_meta"><c:out value="${list.rsltDt}" /></span>
 						</span>
 					</button>
-					<span class="approval_note_text" hidden>${list.rsltNote}</span>
+					<span class="approval_note_text" hidden><c:out value="${list.rsltNote}" /></span>
 				</li>
 			</c:forEach>
 			<c:if test="${empty lineList}">

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -127,26 +128,26 @@
                                             <input type="button" class="btn_blue_thin btn_action action_compact" value="비밀번호 변경" onclick="popCall();">
 										</span>
 		                            </h2>
-		                            <input type="hidden" name="empIdx" value="${defaultInfo.empIdx}">
-		                            <input type="hidden" name="empId" value="${defaultInfo.empId}">
-		                            <input type="hidden" name="setOrgCd" value="${defaultInfo.orgCd}">
-		                            <input type="hidden" name="setRankCd" value="${defaultInfo.rankCd}">
-		                            <input type="hidden" name="isMale" value="${defaultInfo.isMale}">
+		                            <input type="hidden" name="empIdx" value="<c:out value='${defaultInfo.empIdx}' />">
+		                            <input type="hidden" name="empId" value="<c:out value='${defaultInfo.empId}' />">
+		                            <input type="hidden" name="setOrgCd" value="<c:out value='${defaultInfo.orgCd}' />">
+		                            <input type="hidden" name="setRankCd" value="<c:out value='${defaultInfo.rankCd}' />">
+		                            <input type="hidden" name="isMale" value="<c:out value='${defaultInfo.isMale}' />">
 		                            
                                     <div class="mypage_profile">
                                         <c:choose>
                                             <c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                                <img id="empImg" src="intrEmpInqy1099.do?fileId=${defaultInfo.fileId}" alt="프로필 사진">
+                                                <img id="empImg" src="intrEmpInqy1099.do?fileId=<c:out value='${defaultInfo.fileId}' />" alt="프로필 사진">
                                             </c:when>
                                             <c:otherwise>
                                                 <img id="empImg" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
                                             </c:otherwise>
                                         </c:choose>
                                         <div>
-                                            <h3>${defaultInfo.empNm}</h3>
-                                            <p>${defaultInfo.orgNm} · ${defaultInfo.rankNm}</p>
+                                            <h3><c:out value="${defaultInfo.empNm}" /></h3>
+                                            <p><c:out value="${defaultInfo.orgNm}" /> · <c:out value="${defaultInfo.rankNm}" /></p>
                                             <dl class="mypage_profile_meta">
-                                                <div><dt>아이디</dt><dd>${defaultInfo.empId}</dd></div>
+                                                <div><dt>아이디</dt><dd><c:out value="${defaultInfo.empId}" /></dd></div>
                                                 <div><dt>성별</dt><dd>${defaultInfo.isMale eq 'Y' ? '남자' : '여자'}</dd></div>
                                                 <div><dt>권한</dt><dd>${empVO.roleYn eq 'Y' ? '관리자' : '사용자'}</dd></div>
                                             </dl>
@@ -158,22 +159,22 @@
                                         <div class="mypage_contact_fields">
                                             <label class="mypage_field" for="mobNo">
                                                 <span>연락처</span>
-                                                <input class="form_input" type="text" id="mobNo" name="mobNo" maxlength="13" value="${defaultInfo.mobNo}" onkeyup="mobProc(this);">
+                                                <input class="form_input" type="text" id="mobNo" name="mobNo" maxlength="13" value="<c:out value='${defaultInfo.mobNo}' />" onkeyup="mobProc(this);">
                                             </label>
                                             <label class="mypage_field" for="email">
                                                 <span>메일 주소</span>
-                                                <input class="form_input" type="text" id="email" name="email" value="${defaultInfo.email}">
+                                                <input class="form_input" type="text" id="email" name="email" value="<c:out value='${defaultInfo.email}' />">
                                             </label>
                                             <div class="mypage_field mypage_field_wide">
                                                 <label for="addr">주소</label>
                                                 <div class="mypage_address">
-                                                    <input class="form_input" type="text" id="addr" name="addr" value="${defaultInfo.addr}" readonly>
+                                                    <input class="form_input" type="text" id="addr" name="addr" value="<c:out value='${defaultInfo.addr}' />" readonly>
                                                     <button type="button" class="btn_blue btn_action action_compact" onclick="addrProc();">주소 검색</button>
                                                 </div>
                                             </div>
                                             <label class="mypage_field mypage_field_wide" for="addrInfo">
                                                 <span>상세 주소</span>
-                                                <input class="form_input" type="text" id="addrInfo" name="addrInfo" value="${defaultInfo.addrInfo}">
+                                                <input class="form_input" type="text" id="addrInfo" name="addrInfo" value="<c:out value='${defaultInfo.addrInfo}' />">
                                             </label>
                                         </div>
                                     </section>
@@ -181,7 +182,7 @@
 
                                     <div class="btn_right btn_wrap">
                                         <button type="button" class="btn_navy_thin btn_action action_compact" onclick="updProc(this.form);">수정완료</button>
-                                        <button type="button" id="cancel" class="btn_outline btn_action action_compact" onclick="location.href='${menuType eq '0' ? 'intrMainInqy1020.do' : 'intrMainInqy1030.do'}'">취소</button>
+                                        <button type="button" id="cancel" class="btn_outline btn_action action_compact" onclick="location.href='${Encode.forJavaScript(menuType eq '0' ? 'intrMainInqy1020.do' : 'intrMainInqy1030.do')}'">취소</button>
 		                            </div>
 		                    	</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

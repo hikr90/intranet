@@ -7,7 +7,7 @@
 		<a class="header_brand" href="${sessionScope.menuType eq '1' ? 'intrMainInqy1030.do' : 'intrMainInqy1020.do'}"><img src="resources/images/icon/icon_logo.png" width="24" height="24" alt="">INTR SYSTEM</a>
 		<div class="header_wrap">
 			<div class="header_state">
-				<a class="header_account" href="intrMainInqy1040.do?menuType=${menuType}&empIdx=${empVO.empIdx}">My Page</a>
+				<a class="header_account" href="intrMainInqy1040.do?menuType=<c:out value='${menuType}' />&empIdx=<c:out value='${empVO.empIdx}' />">My Page</a>
 				<button type="button" class="header_action" onclick="orgCall();">조직도</button>
 				<button type="button" class="header_action" onclick="logoutProc();">로그아웃</button>
 			</div>
@@ -19,11 +19,11 @@
 						<c:if test="${list.lv eq 1}">
                             <li class="nav_item li_1">
                                 <a class="nav_link a_1" onclick="goMenu(this);"
-								   menuUrl="${list.menuUrl}"
+								   menuUrl="<c:out value='${list.menuUrl}' />"
 								   menuPos="top"
-								   menuCd="${list.menuCd}"
-								   leadMenuCd="${list.leadMenuCd}"
-								   empIdx="${empVO.empIdx}">${list.menuNm}
+								   menuCd="<c:out value='${list.menuCd}' />"
+								   leadMenuCd="<c:out value='${list.leadMenuCd}' />"
+								   empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${list.menuNm}" />
 								</a>
 							</li>
 						</c:if>

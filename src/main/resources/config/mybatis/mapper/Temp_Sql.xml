@@ -39,7 +39,7 @@
 		/* tempProcDao1010 : 기안문 양식 수정 처리 */
 		UPDATE TEMPLATE
 			SET		TEMP_NM = #{tempNm, jdbcType=VARCHAR}
-					, 	TEMP_CONT = #{tempCont, jdbcType=CLOB}
+					, 	TEMP_CONT = #{tempCont, jdbcType=CLOB, typeHandler=editor}
 					,	USE_YN = #{useYn, jdbcType=VARCHAR}
 		WHERE TEMP_CD = #{tempCd, jdbcType=VARCHAR}
 	</update>

@@ -145,11 +145,11 @@
 						<div id="sub_content">	
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="empIdx" name="empIdx" value="${param.empIdx}">
-									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${param.srchHireCd}">
-									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${param.srchHireNm}">
+									<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${param.empIdx}' />">
+									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+									<input type="hidden" id="srchHireCd" name="srchHireCd" value="<c:out value='${param.srchHireCd}' />">
+									<input type="hidden" id="srchHireNm" name="srchHireNm" value="<c:out value='${param.srchHireNm}' />">
 									<input type="hidden" id="filetypeCd" name="filetypeCd" value="EMP">
 		
                                     <h2 class="content_heading">사원 등록</h2>
@@ -185,8 +185,8 @@
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${orgList}">
 															<c:if test="${not empty list.orgCd}">
-																<li class="choice_item" setNm="${list.orgNm}" setCd="${list.orgCd}">
-																	${list.orgNm}
+																<li class="choice_item" setNm="<c:out value='${list.orgNm}' />" setCd="<c:out value='${list.orgCd}' />">
+																	<c:out value="${list.orgNm}" />
 																</li>
 															</c:if>
 														</c:forEach>
@@ -204,8 +204,8 @@
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${rankList}">
 															<c:if test="${not empty list.rankCd}">
-																<li class="choice_item" setNm="${list.rankNm}" setCd="${list.rankCd}">
-																	${list.rankNm}
+																<li class="choice_item" setNm="<c:out value='${list.rankNm}' />" setCd="<c:out value='${list.rankCd}' />">
+																	<c:out value="${list.rankNm}" />
 																</li>
 															</c:if>
 														</c:forEach>

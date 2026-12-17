@@ -16,11 +16,11 @@
 
 <!-- 개인 일정 상세 -->
 <div class="post_view mg0 form_panel calendar_entry_form">
-	<input type="hidden" id="tcalId" name="tcalId" value="${defaultInfo.tcalId}">
+	<input type="hidden" id="tcalId" name="tcalId" value="<c:out value='${defaultInfo.tcalId}' />">
 	<dl class="form_row">
 		<dt class="form_label">일정 제목</dt>
 		<dd class="form_value">
-			${defaultInfo.tcalTitle}
+			<c:out value="${defaultInfo.tcalTitle}" />
 		</dd>
 	</dl>
 	<dl class="post_info form_row">
@@ -31,7 +31,7 @@
 			<fmt:parseDate value="${defaultInfo.tcalEdt}" var="parseEdt" pattern="yyyyMMdd"/>
 			<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
 			<span class="date">
-				${formatSdt} ~ ${formatEdt}
+				<c:out value="${formatSdt}" /> ~ <c:out value="${formatEdt}" />
 			</span>
 		</dd>
 	</dl>
@@ -40,7 +40,7 @@
 		<dd class="form_value">
 			<c:forEach var="list" items="${scopList}">
 				<c:if test="${not empty list.codeCd and list.codeCd eq defaultInfo.scopeCd}">
-					${list.codeNm}
+					<c:out value="${list.codeNm}" />
 				</c:if>
 			</c:forEach>
 		</dd>
@@ -48,7 +48,7 @@
 	<dl class="form_row">
 		<dt class="form_label">내용</dt>
 		<dd class="post_text form_value form_content">
-			<pre>${defaultInfo.tcalCont}</pre>
+			<pre><c:out value="${defaultInfo.tcalCont}" /></pre>
 		</dd>
 	</dl>
 </div><!-- End post_view -->

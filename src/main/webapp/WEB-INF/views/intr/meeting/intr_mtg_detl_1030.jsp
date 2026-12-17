@@ -215,12 +215,12 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="mtgId" name="mtgId" value="${defaultInfo.mtgId}">
-							<input type="hidden" id="page" name="page" value="${param.page}">
-							<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-							<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-							<input type="hidden" id="srchDt" name="srchDt" value="${param.srchDt}">
-							<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
+							<input type="hidden" id="mtgId" name="mtgId" value="<c:out value='${defaultInfo.mtgId}' />">
+							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+							<input type="hidden" id="srchDt" name="srchDt" value="<c:out value='${param.srchDt}' />">
+							<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
 							<input type="hidden" id="mtgStm" name="mtgStm" value="">
 							<input type="hidden" id="mtgEtm" name="mtgEtm" value="">
 								
@@ -232,23 +232,23 @@
 											<label for="post-title">회의명 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value">
-                                            <input class="form_input" type="text" id="mtgTitle" title="회의명" name="mtgTitle" value="${defaultInfo.mtgTitle}" isRequired="Y">
+                                            <input class="form_input" type="text" id="mtgTitle" title="회의명" name="mtgTitle" value="<c:out value='${defaultInfo.mtgTitle}' />" isRequired="Y">
 										</dd>
                                         <dt class="form_label">회의일자 <span class="required_mark">*</span></dt>
                                         <dd class="form_value">
-                                            <input type="text" class="srch_cdt_date srchSdt form_input" id="mtgDt" name="mtgDt" title="회의일자" value="${fn:substring(defaultInfo.mtgSdt, 0, 10)}" readonly="readonly" isRequired="Y" />
+                                            <input type="text" class="srch_cdt_date srchSdt form_input" id="mtgDt" name="mtgDt" title="회의일자" value="<c:out value='${fn:substring(defaultInfo.mtgSdt, 0, 10)}' />" readonly="readonly" isRequired="Y" />
 										</dd>
                                         <dt class="form_label">회의장소 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair">
                                         	<div class="select_wrap">
-												<div id="locList" class="sList select_box choice_value">${empty defaultInfo.mtgLocNm ? '' : defaultInfo.mtgLocNm}</div>
-												<input type="hidden" id="mtgLoc" name="mtgLoc" value="${defaultInfo.mtgLoc}">
-												<input type="hidden" id="mtgLocNm" name="mtgLocNm" value="${defaultInfo.mtgLocNm}">
+												<div id="locList" class="sList select_box choice_value"><c:out value="${empty defaultInfo.mtgLocNm ? '' : defaultInfo.mtgLocNm}" /></div>
+												<input type="hidden" id="mtgLoc" name="mtgLoc" value="<c:out value='${defaultInfo.mtgLoc}' />">
+												<input type="hidden" id="mtgLocNm" name="mtgLocNm" value="<c:out value='${defaultInfo.mtgLocNm}' />">
 											
 												<ul class="sUl select_ul scroll_wrap choice_options">
 													<c:forEach var="list" items="${locList}">
 														<c:if test="${list.codeCd != null and list.codeCd != ''}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:if>
 													</c:forEach>
 												</ul>
@@ -278,7 +278,7 @@
 												    </c:forEach>
 												
 												    <%-- 결과에 따라 클래스 부여 --%>
-												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" time="${currTimeStr}"> ${hStr}:${mStr}</a>
+												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" time="<c:out value='${currTimeStr}' />"> <c:out value="${hStr}" />:<c:out value="${mStr}" /></a>
 												</c:forEach>
 											</div>
 										</dd>
@@ -286,7 +286,7 @@
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="post_text">회의 개요 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
-                                            <textarea class="form_textarea" id="projCont" title="회의 개요" name="mtgCont" isRequired="Y">${defaultInfo.mtgCont}</textarea>
+                                            <textarea class="form_textarea" id="projCont" title="회의 개요" name="mtgCont" isRequired="Y"><c:out value="${defaultInfo.mtgCont}" /></textarea>
 										</dd>
 									</dl>
 								</div><!-- End post_write -->

@@ -81,12 +81,12 @@
 												<div class="user_banner_slide">
 													<c:choose>
 														<c:when test="${not empty list.banrUrl}">
-															<a class="user_banner_link" url="${list.banrUrl}" target="_blank" rel="noopener">
-																<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
+															<a class="user_banner_link" url="<c:out value='${list.banrUrl}' />" target="_blank" rel="noopener">
+																<img src="intrBanrInqy1099.do?fileId=<c:out value='${list.fileId}' />" alt="<c:out value='${list.banrNm}' />">
 															</a>
 														</c:when>
 														<c:otherwise>
-															<img src="intrBanrInqy1099.do?fileId=${list.fileId}" alt="${list.banrNm}">
+															<img src="intrBanrInqy1099.do?fileId=<c:out value='${list.fileId}' />" alt="<c:out value='${list.banrNm}' />">
 														</c:otherwise>
 													</c:choose>
 												</div>
@@ -101,7 +101,7 @@
 									<c:if test="${empty banrList or banrList.size() gt 1}">
 										<div class="user_banner_nav">
 											<button type="button" step="-1" <c:if test="${empty banrList}">disabled</c:if>>이전</button>
-											<span class="user_banner_count" aria-live="polite">1 / ${empty banrList ? 1 : banrList.size()}</span>
+											<span class="user_banner_count" aria-live="polite">1 / <c:out value="${empty banrList ? 1 : banrList.size()}" /></span>
 											<button type="button" step="1" <c:if test="${empty banrList}">disabled</c:if>>다음</button>
 										</div>
 									</c:if>
@@ -114,17 +114,17 @@
 									<div class="user_profile_identity">
 										<c:choose>
 											<c:when test="${empInfo.profileYn eq 'Y'}">
-												<img class="user_profile_photo" src="intrEmpInqy1099.do?fileId=${empInfo.fileId}" alt="프로필 사진">
+												<img class="user_profile_photo" src="intrEmpInqy1099.do?fileId=<c:out value='${empInfo.fileId}' />" alt="프로필 사진">
 											</c:when>
 											<c:otherwise>
 												<img class="user_profile_photo" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
 											</c:otherwise>
 										</c:choose>
-										<h2>${empVO.empNm}</h2>
+										<h2><c:out value="${empVO.empNm}" /></h2>
 									</div>
 									<dl class="user_profile_info">
-										<div><dt>부서</dt><dd>${empVO.orgNm}<c:if test="${not empty empVO.rankNm}"> · ${empVO.rankNm}</c:if></dd></div>
-										<div><dt>담당업무</dt><dd>${not empty empInfo.dutyTitle ? empInfo.dutyTitle : '등록된 담당업무가 없습니다.'}</dd></div>
+										<div><dt>부서</dt><dd><c:out value="${empVO.orgNm}" /><c:if test="${not empty empVO.rankNm}"> · <c:out value="${empVO.rankNm}" /></c:if></dd></div>
+										<div><dt>담당업무</dt><dd><c:out value="${not empty empInfo.dutyTitle ? empInfo.dutyTitle : '등록된 담당업무가 없습니다.'}" /></dd></div>
 									</dl>
 								</section>
 							</div>
@@ -153,16 +153,16 @@
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${boardList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrBoardInqy2020.do?brdId=${list.brdId}&menuUrl=intrBoardInqy2010.do">
+                                                    <a class="dashboard_link" href="intrBoardInqy2020.do?brdId=<c:out value='${list.brdId}' />&menuUrl=intrBoardInqy2010.do">
 														<c:if test="${list.isNew eq 'Y'}">
 															<span class="new_badge">[신규]</span>
 														</c:if>
-														${list.brdTitle}
+														<c:out value="${list.brdTitle}" />
 													</a>
 													<span class="date dashboard_date">
 														<fmt:parseDate value="${list.regDt}" var="parseDt" pattern="yyyyMMdd"/>
 														<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-														${formatDt} 
+														<c:out value="${formatDt}" />
 													</span>
 												</li>
 											</c:forEach>
@@ -190,16 +190,16 @@
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${aprvList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=${list.aprvId}&menuUrl=intrAprvInqy2010.do">
+                                                    <a class="dashboard_link" href="intrAprvInqy2020.do?aprvId=<c:out value='${list.aprvId}' />&menuUrl=intrAprvInqy2010.do">
 														<c:if test="${list.isNew eq 'Y'}">
 															<span class="new_badge">[신규]</span>
 														</c:if>
-														${list.aprvTitle}
+														<c:out value="${list.aprvTitle}" />
 													</a>
 													<span class="date dashboard_date">
 														<fmt:parseDate value="${list.regDt}" var="parseDt" pattern="yyyyMMdd"/>
 														<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-														${formatDt} 
+														<c:out value="${formatDt}" />
 													</span>
 												</li>
 											</c:forEach>

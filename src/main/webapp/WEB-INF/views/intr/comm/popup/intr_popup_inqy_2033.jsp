@@ -24,9 +24,9 @@
 	<dl class="form_row">
 		<dt class="form_label">일정 제목</dt>
 		<dd class="form_value">
-			<input type="hidden" id="tcalId" name="tcalId" value="${defaultInfo.tcalId}">
+			<input type="hidden" id="tcalId" name="tcalId" value="<c:out value='${defaultInfo.tcalId}' />">
 			<input type="text" id="tcalTitle" name="tcalTitle" class="form_input" title="일정 제목" maxlength="100" isRequired="Y"
-				value="${defaultInfo.tcalTitle}" ${editYn ? '' : 'readonly'}>
+				value="<c:out value='${defaultInfo.tcalTitle}' />" ${editYn ? '' : 'readonly'}>
 		</dd>
 	</dl>
 	<dl class="post_info form_row">
@@ -34,11 +34,11 @@
 		<dd class="form_value">
 			<fmt:parseDate value="${defaultInfo.tcalSdt}" var="parseSdt" pattern="yyyyMMdd"/>
 			<fmt:formatDate value="${parseSdt}" var="formatSdt" pattern="yyyy-MM-dd"/>
-			<input type="text" id="tcalSdt" name="tcalSdt" class="${editYn ? 'srch_cdt_date srchSdt ' : ''}form_input" title="시작일" value="${formatSdt}" readonly isRequired="Y">
+			<input type="text" id="tcalSdt" name="tcalSdt" class="${editYn ? 'srch_cdt_date srchSdt ' : ''}form_input" title="시작일" value="<c:out value='${formatSdt}' />" readonly isRequired="Y">
 			~
 			<fmt:parseDate value="${defaultInfo.tcalEdt}" var="parseEdt" pattern="yyyyMMdd"/>
 			<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
-			<input type="text" id="tcalEdt" name="tcalEdt" class="${editYn ? 'srch_cdt_date srchEdt ' : ''}form_input" title="종료일" value="${formatEdt}" readonly isRequired="Y">
+			<input type="text" id="tcalEdt" name="tcalEdt" class="${editYn ? 'srch_cdt_date srchEdt ' : ''}form_input" title="종료일" value="<c:out value='${formatEdt}' />" readonly isRequired="Y">
 		</dd>
 	</dl>
 	<dl class="form_row">
@@ -48,9 +48,9 @@
 				<c:forEach var="list" items="${scopList}" varStatus="status">
 					<c:if test="${not empty list.codeCd}">
 						<span class="radio-area">
-							<input type="radio" id="tcalScope${status.index}" name="scopeCd" class="radio_input" value="${list.codeCd}" ${list.codeCd eq defaultInfo.scopeCd ? 'checked' : ''} ${editYn ? '' : 'disabled'}>
+							<input type="radio" id="tcalScope${status.index}" name="scopeCd" class="radio_input" value="<c:out value='${list.codeCd}' />" ${list.codeCd eq defaultInfo.scopeCd ? 'checked' : ''} ${editYn ? '' : 'disabled'}>
 							<label class="${status.last ? '' : 'radio_label_lead '}radio_label" for="tcalScope${status.index}">
-								${list.codeNm}
+								<c:out value="${list.codeNm}" />
 								<span class="radio_mark"></span>
 							</label>
 						</span>
@@ -62,7 +62,7 @@
 	<dl class="form_row">
 		<dt class="form_label">내용</dt>
 		<dd class="post_text form_value form_content">
-			<textarea id="tcalCont" name="tcalCont" class="form_textarea" title="내용" maxlength="1000" isRequired="Y" ${editYn ? '' : 'readonly'}>${defaultInfo.tcalCont}</textarea>
+			<textarea id="tcalCont" name="tcalCont" class="form_textarea" title="내용" maxlength="1000" isRequired="Y" ${editYn ? '' : 'readonly'}><c:out value="${defaultInfo.tcalCont}" /></textarea>
 		</dd>
 	</dl>
 </div><!-- End post_view -->

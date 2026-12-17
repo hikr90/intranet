@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -108,8 +109,8 @@
 								<div class="form_area">
 									<div class="post_wrap">
 										<input type="hidden" id="banrId" name="banrId" value="">
-										<input type="hidden" id="page" name="page" value="${param.page}">
-										<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+										<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+										<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 
                                         <h2 class="content_heading">배너 관리
 											<span class="float_right">
@@ -123,16 +124,16 @@
 												<!-- 게시일자 -->
 												<div class="srch_area">
 													<label class="srch_label" for="srchSdt">게시일자</label>
-													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${param.srchSdt}" title="게시 시작일" placeholder="연도-월-일" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" title="게시 시작일" placeholder="연도-월-일" readonly="readonly" />
 													~
-													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${param.srchEdt}" title="게시 종료일" placeholder="연도-월-일" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" title="게시 종료일" placeholder="연도-월-일" readonly="readonly" />
 												</div>
 
 												<!-- 배너명 -->
 												<div class="float_right">
 													<div class="srch_area">
 														<label class="srch_label" for="srchNm">배너명</label>
-														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 
                                                         <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                         <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -175,18 +176,18 @@
 														<tr>
                                                             <td class="table_cell">
 																<span class="check_box">
-                                                                    <input type="checkbox" name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="${list.banrId}" aria-label="${list.banrNm} 선택">
+                                                                    <input type="checkbox" name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="<c:out value='${list.banrId}' />" aria-label="<c:out value='${list.banrNm}' /> 선택">
                                                                     <label class="checkbox_label" for="deleteIdx${status.index}"><span class="checkbox_mark"></span></label>
 																</span>
 															</td>
-                                                            <td class="table_cell">${list.listCnt - list.num + 1}</td>
+                                                            <td class="table_cell"><c:out value="${list.listCnt - list.num + 1}" /></td>
                                                             <td class="_title table_cell">
-																<a class="show_view a_title" onclick="detCall('${list.banrId}');">${list.banrNm}</a>
+																<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.banrId)}');"><c:out value="${list.banrNm}" /></a>
 															</td>
-                                                            <td class="table_cell"><span class="date">${list.banrSdt}</span></td>
-                                                            <td class="table_cell"><span class="date">${list.banrEdt}</span></td>
-                                                            <td class="table_cell">${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}</td>
-                                                            <td class="table_cell">${list.empNm}</td>
+                                                            <td class="table_cell"><span class="date"><c:out value="${list.banrSdt}" /></span></td>
+                                                            <td class="table_cell"><span class="date"><c:out value="${list.banrEdt}" /></span></td>
+                                                            <td class="table_cell"><c:out value="${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}" /></td>
+                                                            <td class="table_cell"><c:out value="${list.empNm}" /></td>
 														</tr>
 													</c:forEach>
 
@@ -202,7 +203,7 @@
 											<c:if test="${banrCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
 													<ul class="paging">
-														<li class="">${pageMenu}</li>
+														<li class=""><c:out value="${pageMenu}" /></li>
 													</ul>
 												</div><!-- End paging_wrap -->
 											</c:if>

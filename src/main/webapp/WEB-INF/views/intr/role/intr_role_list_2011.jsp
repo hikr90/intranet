@@ -169,12 +169,12 @@
 					<tr class="${list.lv eq 1 ? 'role_menu_parent' : 'role_menu_child'}">
                         <td class="table_cell">
 							<span class="check_box"> 
-                            <input type="checkbox" class="checkbox_input check_box" id="roleMenuCd" value="${list.menuCd}">
+                            <input type="checkbox" class="checkbox_input check_box" id="roleMenuCd" value="<c:out value='${list.menuCd}' />">
                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label></span>
-							<input type="hidden" name="roleMenuCd" value="${list.menuCd}">
+							<input type="hidden" name="roleMenuCd" value="<c:out value='${list.menuCd}' />">
 						</td>
                         <td class="table_cell role_menu_name">
-                            ${list.menuNm}
+                            <c:out value="${list.menuNm}" />
 						</td>
 					</tr>
 				</c:forEach>

@@ -379,7 +379,7 @@
 		ON (AM.APRV_ID = B.APRV_ID AND AM.REG_IDX = #{regIdx, jdbcType=VARCHAR})
 		WHEN MATCHED THEN
 			UPDATE SET AM.APRV_TITLE = #{aprvTitle, jdbcType=VARCHAR}
-				,	AM.APRV_CONT = #{aprvCont, jdbcType=CLOB}
+				,	AM.APRV_CONT = #{aprvCont, jdbcType=CLOB, typeHandler=editor}
 				,	AM.PROJ_ID = #{projId, jdbcType=VARCHAR}
 				,	AM.FILE_ID = #{fileId, jdbcType=VARCHAR}
 				,	AM.APRVSTEP_CD = #{stepCd, jdbcType=VARCHAR}
@@ -406,7 +406,7 @@
 			(
 					#{saveAprvId, jdbcType=VARCHAR}
 				,	#{aprvTitle, jdbcType=VARCHAR}
-				,	#{aprvCont, jdbcType=CLOB}
+				,	#{aprvCont, jdbcType=CLOB, typeHandler=editor}
 				,	#{projId, jdbcType=VARCHAR}
 				,	#{tempCd, jdbcType=VARCHAR}
 				,	#{stepCd, jdbcType=VARCHAR}

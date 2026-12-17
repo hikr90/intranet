@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -81,13 +82,13 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="${empVO.empIdx}">
-								<input type="hidden" id="mtgId" name="mtgId" value="${defaultInfo.mtgId}">
-								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}"> 
-								<input type="hidden" id="srchDt" name="srchDt" value="${param.srchDt}">
-								<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
+								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="mtgId" name="mtgId" value="<c:out value='${defaultInfo.mtgId}' />">
+								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" id="srchDt" name="srchDt" value="<c:out value='${param.srchDt}' />">
+								<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading">회의 상세
@@ -98,19 +99,19 @@
                                     <div class="post_view form_panel form_document">
                                         <dl class="form_row">
                                             <dt class="form_label">회의명</dt>
-                                            <dd class="form_value">${defaultInfo.mtgTitle}</dd>
+                                            <dd class="form_value"><c:out value="${defaultInfo.mtgTitle}" /></dd>
                                             <dt class="form_label">회의일자</dt>
                                             <dd class="form_value">
 												<span class="date">
 													<fmt:parseDate value="${defaultInfo.mtgSdt}" var="parseDt" pattern="yyyy-MM-dd HH:mm:ss"/>
 													<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-													${fomatDt} 
+													<c:out value="${fomatDt}" />
 												</span>	
 											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">회의장소</dt>
-                                            <dd class="form_value">${defaultInfo.mtgLocNm}</dd>
+                                            <dd class="form_value"><c:out value="${defaultInfo.mtgLocNm}" /></dd>
 											
                                             <dt class="form_label">회의시간</dt>
                                             <dd class="form_value">
@@ -119,13 +120,13 @@
 
 												<fmt:parseDate value="${defaultInfo.mtgEdt}" var="parseEtm" pattern="yyyy-MM-dd HH:mm:ss"/>
 												<fmt:formatDate value="${parseEtm}" var="formatEtm" pattern="HH:mm"/>
-												${formatStm} ~ ${formatEtm}
+												<c:out value="${formatStm}" /> ~ <c:out value="${formatEtm}" />
 											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
                                             <dd class="post_text form_value form_content">
-												<pre>${defaultInfo.mtgCont}</pre>
+												<pre><c:out value="${defaultInfo.mtgCont}" /></pre>
 											</dd>
 										</dl>
 									</div><!-- End post_view -->
@@ -134,7 +135,7 @@
 										<div class="float_right">
 											<c:if test="${empVO.empIdx eq defaultInfo.regIdx}">
                                                 <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall();">수정</button>
-                                                <button type="button" class="btn_gray_thin btn_action action_compact" onclick="delProc('${defaultInfo.mtgId}');">삭제</button>
+                                                <button type="button" class="btn_gray_thin btn_action action_compact" onclick="delProc('${Encode.forJavaScript(defaultInfo.mtgId)}');">삭제</button>
 											</c:if>
 										</div>
 									</div>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
@@ -35,7 +36,7 @@
 									<div class="area_content admin_chart_content">
 										<canvas id="myChart" width="900" height="300"></canvas>
 										<script>
-										var json = ${orgList};
+										var json = JSON.parse('${Encode.forJavaScript(orgList)}');
 										var labels = json.map(d => d.orgNm);
 										var values = json.map(d => d.orgCnt);
 										//
@@ -95,20 +96,20 @@
 													<c:set var="ownerCount" value="${roleEnd - roleStart + 1}"/>
 													<li class="admin_role_group">
 														<div class="admin_role_heading">
-															<strong>${role.roleNm}</strong>
-															<span>총 ${ownerCount}명</span>
+															<strong><c:out value="${role.roleNm}" /></strong>
+															<span>총 <c:out value="${ownerCount}" />명</span>
 														</div>
 														<div class="admin_role_owners">
 															<c:forEach var="owner" items="${roleList}" begin="${roleStart}" end="${ownerCount gt 3 ? roleStart + 2 : roleEnd}" varStatus="status">
-																<c:if test="${not status.first}"> · </c:if>${owner.empNm}
+																<c:if test="${not status.first}"> · </c:if><c:out value="${owner.empNm}" />
 															</c:forEach>
 														</div>
 														<c:if test="${ownerCount gt 3}">
 															<details class="admin_role_more">
-																<summary>외 ${ownerCount - 3}명</summary>
+																<summary>외 <c:out value="${ownerCount - 3}" />명</summary>
 																<div class="admin_role_owners">
 																	<c:forEach var="owner" items="${roleList}" begin="${roleStart + 3}" end="${roleEnd}" varStatus="status">
-																		<c:if test="${not status.first}"> · </c:if>${owner.empNm}
+																		<c:if test="${not status.first}"> · </c:if><c:out value="${owner.empNm}" />
 																	</c:forEach>
 																</div>
 															</details>
@@ -147,9 +148,9 @@
 									
 									<div class="area_content">
 										<dl class="admin_staff_metrics">
-											<div><dt>신규</dt><dd><strong>${fn:substringBefore(empList[0].newCnt, '명')}</strong><small>명</small></dd></div>
-											<div><dt>퇴사</dt><dd><strong>${fn:substringBefore(empList[0].leavCnt, '명')}</strong><small>명</small></dd></div>
-											<div><dt>재직</dt><dd><strong>${fn:substringBefore(empList[0].empCnt, '명')}</strong><small>명</small></dd></div>
+											<div><dt>신규</dt><dd><strong><c:out value="${fn:substringBefore(empList[0].newCnt, '명')}" /></strong><small>명</small></dd></div>
+											<div><dt>퇴사</dt><dd><strong><c:out value="${fn:substringBefore(empList[0].leavCnt, '명')}" /></strong><small>명</small></dd></div>
+											<div><dt>재직</dt><dd><strong><c:out value="${fn:substringBefore(empList[0].empCnt, '명')}" /></strong><small>명</small></dd></div>
 										</dl>
 									</div>
 								</div>
@@ -168,8 +169,8 @@
                                         <ul class="dashboard_feed">
 											<c:forEach var="list" items="${projList}" begin="0" end="2">
                                                 <li class="pl20 dashboard_item">
-                                                    <a class="dashboard_link" href="intrProjInqy1030.do?projId=${list.projId}&menuUrl=intrProjInqy1010.do">${list.projTitle}</a>
-													<span class="dashboard_date">${list.orgNm} ${list.ownerNm}</span>
+                                                    <a class="dashboard_link" href="intrProjInqy1030.do?projId=<c:out value='${list.projId}' />&menuUrl=intrProjInqy1010.do"><c:out value="${list.projTitle}" /></a>
+													<span class="dashboard_date"><c:out value="${list.orgNm}" /> <c:out value="${list.ownerNm}" /></span>
 												</li>
 											</c:forEach>
 											

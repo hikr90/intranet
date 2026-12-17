@@ -247,13 +247,13 @@
 											<div class="srch_area">
 												<label class="srch_label">일정 구분</label>
 												<div class="select_wrap">
-													<div id="calList" class="sList select_box choice_value">${empty param.srchCalNm ? '전체' : param.srchCalNm}</div>
-													<input type="hidden" name="srchCalCd" value="${param.srchCalCd}">
-													<input type="hidden" name="srchCalNm" value="${param.srchCalNm}">
+													<div id="calList" class="sList select_box choice_value"><c:out value="${empty param.srchCalNm ? '전체' : param.srchCalNm}" /></div>
+													<input type="hidden" name="srchCalCd" value="<c:out value='${param.srchCalCd}' />">
+													<input type="hidden" name="srchCalNm" value="<c:out value='${param.srchCalNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${calList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -263,13 +263,13 @@
 											<div class="srch_area">
 												<label class="srch_label">공개 범위</label>
 												<div class="select_wrap">
-													<div id="scopList" class="sList select_box choice_value">${empty param.srchScopNm ? '전체' : param.srchScopNm}</div>
-													<input type="hidden" name="srchScopCd" value="${param.srchScopCd}">
-													<input type="hidden" name="srchScopNm" value="${param.srchScopNm}">
+													<div id="scopList" class="sList select_box choice_value"><c:out value="${empty param.srchScopNm ? '전체' : param.srchScopNm}" /></div>
+													<input type="hidden" name="srchScopCd" value="<c:out value='${param.srchScopCd}' />">
+													<input type="hidden" name="srchScopNm" value="<c:out value='${param.srchScopNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${scopList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -279,7 +279,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 													
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">

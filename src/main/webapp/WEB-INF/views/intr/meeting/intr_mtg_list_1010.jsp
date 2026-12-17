@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -6,7 +7,7 @@
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
 <script type="text/javascript">
-	var defaultList = JSON.parse('${defaultList}');
+	var defaultList = JSON.parse('${Encode.forJavaScript(defaultList)}');
 	document.addEventListener('DOMContentLoaded', function() {
 		//
 		var calendar = document.getElementById('calendar');
@@ -91,13 +92,13 @@
 											<div class="srch_area">
 												<label class="srch_label">회의실 종류</label>
 												<div class="select_wrap">
-													<div id="locList" class="sList select_box choice_value">${empty param.srchLocNm ? '전체' : param.srchLocNm}</div>
-													<input type="hidden" name="srchLocCd" value="${param.srchLocCd}">
-													<input type="hidden" name="srchLocNm" value="${param.srchLocNm}">
+													<div id="locList" class="sList select_box choice_value"><c:out value="${empty param.srchLocNm ? '전체' : param.srchLocNm}" /></div>
+													<input type="hidden" name="srchLocCd" value="<c:out value='${param.srchLocCd}' />">
+													<input type="hidden" name="srchLocNm" value="<c:out value='${param.srchLocNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${locList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -107,7 +108,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">제목</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">

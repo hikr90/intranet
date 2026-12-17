@@ -116,11 +116,11 @@
 									<c:forEach var="role" items="${defaultList}" varStatus="status">
 										<c:if test="${status.last or role.roleCd ne defaultList[status.index + 1].roleCd}">
 											<li class="login_demo_role">
-												<h4>${role.roleNm}</h4>
+												<h4><c:out value="${role.roleNm}" /></h4>
 												<div class="login_demo_owners">
 													<c:forEach var="owner" items="${defaultList}">
 														<c:if test="${role.roleCd eq owner.roleCd}">
-															<button type="button" class="login_demo_owner" empId="${owner.empId}" empPwd="${owner.decpwd}" onclick="setInfo($(this).attr('empId'), $(this).attr('empPwd'));">${owner.empNm}</button>
+															<button type="button" class="login_demo_owner" empId="<c:out value='${owner.empId}' />" empPwd="<c:out value='${owner.decpwd}' />" onclick="setInfo($(this).attr('empId'), $(this).attr('empPwd'));"><c:out value="${owner.empNm}" /></button>
 														</c:if>
 													</c:forEach>
 												</div>

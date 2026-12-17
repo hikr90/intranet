@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -11,7 +12,7 @@
 			var str = "";
 			var arrLine = [
 				<c:forEach var="type" items="${aprvtypeList}" varStatus="status">
-					{ name: '${type.aprvtypeNm}', code: '${type.aprvtypeCd}' }<c:if test="${!status.last}">,</c:if>
+					{ name: '${Encode.forJavaScript(type.aprvtypeNm)}', code: '${Encode.forJavaScript(type.aprvtypeCd)}' }<c:if test="${!status.last}">,</c:if>
 				</c:forEach>
 			];
 			
@@ -69,13 +70,13 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="${empVO.empIdx}">
+						<tr class="setListTr" empIdx="<c:out value='${empVO.empIdx}' />">
 							<td class="table_cell approval_step"></td>
-	                        <td class="table_cell">${empVO.orgNm}</td>
-	                        <td class="table_cell">${empVO.empNm} ${empVO.rankNm}</td>
+	                        <td class="table_cell"><c:out value="${empVO.orgNm}" /></td>
+	                        <td class="table_cell"><c:out value="${empVO.empNm}" /> <c:out value="${empVO.rankNm}" /></td>
 	                        <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${empVO.empIdx}">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${empVO.empIdx}' />">
 							</td>
 	                        <td class="table_cell"></td>
 						</tr>

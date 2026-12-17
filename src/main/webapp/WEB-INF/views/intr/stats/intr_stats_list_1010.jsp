@@ -41,13 +41,13 @@
 											<div class="srch_area">
 												<label class="srch_label">연도</label>
 												<div class="select_wrap">
-													<div id="yearList" class="sList select_box choice_value">${empty param.srchYearNm ? yearList[0].codeNm : param.srchYearNm}</div>
-													<input type="hidden" name="srchYearCd" value="${param.srchYearCd}">
-													<input type="hidden" name="srchYearNm" value="${param.srchYearNm}">
+													<div id="yearList" class="sList select_box choice_value"><c:out value="${empty param.srchYearNm ? yearList[0].codeNm : param.srchYearNm}" /></div>
+													<input type="hidden" name="srchYearCd" value="<c:out value='${param.srchYearCd}' />">
+													<input type="hidden" name="srchYearNm" value="<c:out value='${param.srchYearNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${yearList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -57,13 +57,13 @@
 											<div class="srch_area">
 												<label class="srch_label">재직여부</label>
 												<div class="select_wrap">
-													<div id="hireList" class="sList select_box choice_value">${empty param.srchHireNm ? '전체' : param.srchHireNm}</div>
-													<input type="hidden" name="srchHireCd" value="${param.srchHireCd}">
-													<input type="hidden" name="srchHireNm" value="${param.srchHireNm}">
+													<div id="hireList" class="sList select_box choice_value"><c:out value="${empty param.srchHireNm ? '전체' : param.srchHireNm}" /></div>
+													<input type="hidden" name="srchHireCd" value="<c:out value='${param.srchHireCd}' />">
+													<input type="hidden" name="srchHireNm" value="<c:out value='${param.srchHireNm}' />">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${hireList}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:forEach>
 													</ul>
 												</div>
@@ -72,7 +72,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">부서명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -81,7 +81,7 @@
 		                                </div>
 									</div>
 									<div class="statistics_list_meta">
-										<div class="list_cnt list_cnt_above">총 <span class="bold">${fn:length(orgList)}</span>건</div>
+										<div class="list_cnt list_cnt_above">총 <span class="bold"><c:out value="${fn:length(orgList)}" /></span>건</div>
 										<span id="statisticsUnit" class="statistics_unit">
 											<c:choose>
 												<c:when test="${param.srchHireNm eq 'Y'}">입사 · 명</c:when>
@@ -105,18 +105,18 @@
 										        <tr>
                                                     <th class="table_header" scope="col">부서</th>
 										            <c:forEach var="ym" items="${ymList}">
-                                                        <th class="table_header" scope="col">${ym.yearNm}</th>
+                                                        <th class="table_header" scope="col"><c:out value="${ym.yearNm}" /></th>
 										            </c:forEach>
                                                     <th class="table_header" scope="col">부서 합계</th>
 										        </tr>
 										    </thead>
 										    <tbody>
 										        <c:if test="${empty orgList}">
-										            <tr><td class="table_cell" colspan="${fn:length(ymList) + 2}">검색 결과가 없습니다.</td></tr>
+										            <tr><td class="table_cell" colspan="<c:out value='${fn:length(ymList) + 2}' />">검색 결과가 없습니다.</td></tr>
 										        </c:if>
 										        <c:forEach var="org" items="${orgList}">
 										            <tr>
-                                                        <td class="table_cell">${org.orgNm}</td>
+                                                        <td class="table_cell"><c:out value="${org.orgNm}" /></td>
 										                
 										                <c:forEach var="ym" items="${ymList}">
 										                    <%-- 통계(01 ~ 12) --%>
@@ -125,9 +125,9 @@
 										                    
                                                             <td class="table_cell">
 										                    	<c:choose>
-										                    		<c:when test="${param.srchHireNm eq 'Y'}">${not empty data ? data.hireTotal : 0}</c:when>
-										                    		<c:when test="${param.srchHireNm eq 'N'}">${not empty data ? data.leavTotal : 0}</c:when>
-										                    		<c:otherwise>${not empty data ? data.hireTotal : 0} / ${not empty data ? data.leavTotal : 0}</c:otherwise>
+										                            <c:when test="${param.srchHireNm eq 'Y'}"><c:out value="${not empty data ? data.hireTotal : 0}" /></c:when>
+										                            <c:when test="${param.srchHireNm eq 'N'}"><c:out value="${not empty data ? data.leavTotal : 0}" /></c:when>
+										                            <c:otherwise><c:out value="${not empty data ? data.hireTotal : 0}" /> / <c:out value="${not empty data ? data.leavTotal : 0}" /></c:otherwise>
 										                    	</c:choose>
 										                    </td>
 										                </c:forEach>
@@ -138,9 +138,9 @@
 
                                                         <td class="bold table_cell">
 										              		<c:choose>
-										                    	<c:when test="${param.srchHireNm eq 'Y'}">${not empty rowData ? rowData.hireTotal : 0}</c:when>
-										                    	<c:when test="${param.srchHireNm eq 'N'}">${not empty rowData ? rowData.leavTotal : 0}</c:when>
-										                    	<c:otherwise>${not empty rowData ? rowData.hireTotal : 0} / ${not empty rowData ? rowData.leavTotal : 0}</c:otherwise>
+										                        <c:when test="${param.srchHireNm eq 'Y'}"><c:out value="${not empty rowData ? rowData.hireTotal : 0}" /></c:when>
+										                        <c:when test="${param.srchHireNm eq 'N'}"><c:out value="${not empty rowData ? rowData.leavTotal : 0}" /></c:when>
+										                        <c:otherwise><c:out value="${not empty rowData ? rowData.hireTotal : 0}" /> / <c:out value="${not empty rowData ? rowData.leavTotal : 0}" /></c:otherwise>
 										                    </c:choose>
 										                </td>
 										            </tr>
@@ -157,9 +157,9 @@
 										                
                                                         <td class="bold table_cell">
 										                	<c:choose>
-										                    	<c:when test="${param.srchHireNm eq 'Y'}">${not empty colData ? colData.hireTotal : 0}</c:when>
-										                    	<c:when test="${param.srchHireNm eq 'N'}">${not empty colData ? colData.leavTotal : 0}</c:when>
-										                    	<c:otherwise>${not empty colData ? colData.hireTotal : 0} / ${not empty colData ? colData.leavTotal : 0}</c:otherwise>
+										                        <c:when test="${param.srchHireNm eq 'Y'}"><c:out value="${not empty colData ? colData.hireTotal : 0}" /></c:when>
+										                        <c:when test="${param.srchHireNm eq 'N'}"><c:out value="${not empty colData ? colData.leavTotal : 0}" /></c:when>
+										                        <c:otherwise><c:out value="${not empty colData ? colData.hireTotal : 0}" /> / <c:out value="${not empty colData ? colData.leavTotal : 0}" /></c:otherwise>
 										                    </c:choose>
 										                </td>
 										            </c:forEach>
@@ -170,9 +170,9 @@
 										            
                                                     <td class="bold table_cell">
 										            	<c:choose>
-									                    	<c:when test="${param.srchHireNm eq 'Y'}">${not empty grandData ? grandData.hireTotal : 0}</c:when>
-									                    	<c:when test="${param.srchHireNm eq 'N'}">${not empty grandData ? grandData.leavTotal : 0}</c:when>
-									                    	<c:otherwise>${not empty grandData ? grandData.hireTotal : 0} / ${not empty grandData ? grandData.leavTotal : 0}</c:otherwise>
+									                        <c:when test="${param.srchHireNm eq 'Y'}"><c:out value="${not empty grandData ? grandData.hireTotal : 0}" /></c:when>
+									                        <c:when test="${param.srchHireNm eq 'N'}"><c:out value="${not empty grandData ? grandData.leavTotal : 0}" /></c:when>
+									                        <c:otherwise><c:out value="${not empty grandData ? grandData.hireTotal : 0}" /> / <c:out value="${not empty grandData ? grandData.leavTotal : 0}" /></c:otherwise>
 									                    </c:choose>
 										            </td>
 										        </tr>

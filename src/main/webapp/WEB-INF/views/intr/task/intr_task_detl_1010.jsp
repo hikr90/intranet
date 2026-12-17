@@ -34,13 +34,13 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="${empVO.empIdx}">
-								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
-								<input type="hidden" id="orgCd" name="orgCd" value="${param.orgCd}">
+								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" id="orgCd" name="orgCd" value="<c:out value='${param.orgCd}' />">
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading">업무일지 상세
@@ -54,31 +54,31 @@
                                                     <dl class="form_row">
                                                         <dt class="form_label">업무 제목</dt>
                                                         <dd class="form_value">
-															${list.taskTitle}
+															<c:out value="${list.taskTitle}" />
 														</dd>
                                                         <dt class="form_label">등록 일자</dt>
                                                         <dd class="form_value">
 															<fmt:parseDate value="${list.taskDt}" var="parseDt" pattern="yyyyMMdd"/>
 															<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-															${fomatDt}
+															<c:out value="${fomatDt}" />
 														</dd>
 													</dl>
                                                     <dl class="post_info form_row">
                                                         <dt class="form_label">업무 시간</dt>
                                                         <dd class="form_value">
-															${list.taskHh}시간 ${list.taskMm}분
+															<c:out value="${list.taskHh}" />시간 <c:out value="${list.taskMm}" />분
 														</dd>
                                                         <dt class="form_label">등록자</dt>
-                                                        <dd class="form_value">${list.orgNm} ${list.empNm}</dd>
+                                                        <dd class="form_value"><c:out value="${list.orgNm}" /> <c:out value="${list.empNm}" /></dd>
 													</dl>
 													<dl class="form_row">
 														<dt class="form_label">프로젝트</dt>
-														<dd class="form_value">${list.projTitle}</dd>
+														<dd class="form_value"><c:out value="${list.projTitle}" /></dd>
 													</dl>
                                                     <dl class="form_row">
                                                         <dt class="form_label">업무 내용</dt>
                                                         <dd class="post_text form_value form_content form_content_short">
-															${list.taskCont}
+															<c:out value="${list.taskCont}" />
 														</dd>
 													</dl>
 												</div><!-- End post_view -->

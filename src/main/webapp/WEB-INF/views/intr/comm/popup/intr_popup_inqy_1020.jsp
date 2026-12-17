@@ -214,12 +214,13 @@
 			// 아이디 조회
 			var html = `
 				<div style="height:197px; background-color:#f3f6f8; margin:15px; display:flex; justify-content:center; align-items:center;">
-					<span style="color:#000000; font-size:20px;">귀하의 아이디는 <span style="color:#214b97; font-weight:bold;">\${findId}</span>입니다.</span>
+					<span style="color:#000000; font-size:20px;">귀하의 아이디는 <span style="color:#214b97; font-weight:bold;" id="findResultId"></span>입니다.</span>
 				</div>
 			`;
 			
 			// 데이터 출력
 			$("#findCon").html(html);
+			$("#findResultId").text(findId);
 			
 			// 버튼 제어
 			$("#findBtn").addClass('hide');
@@ -235,7 +236,7 @@
 			//
 			var html = `
 				<div id="chagePwd" class="chagePwd">
-					<input type="hidden" id="chngPwdId" name="chngPwdId" value="` + findId + `">
+					<input type="hidden" id="chngPwdId" name="chngPwdId" value="">
                     <div class="form_panel">
                         <dl class="form_row">
                             <dt class="form_label">
@@ -259,6 +260,7 @@
 			`;
 			//  데이터 출력
 			$("#findCon").html(html);
+			$("#chngPwdId").val(findId);
 			
 			// 버튼 제어
 			$("#findBtn").addClass('hide');

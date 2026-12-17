@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -10,7 +11,7 @@
 			var str = "";
 			var arrLine = [
 				<c:forEach var="type" items="${aprvtypeList}" varStatus="status">
-					{ name: '${type.aprvtypeNm}', code: '${type.aprvtypeCd}' }<c:if test="${!status.last}">,</c:if>
+					{ name: '${Encode.forJavaScript(type.aprvtypeNm)}', code: '${Encode.forJavaScript(type.aprvtypeCd)}' }<c:if test="${!status.last}">,</c:if>
 				</c:forEach>
 			];
 			
@@ -68,7 +69,7 @@
 <div class="approval_document role_list_panel">
 	<div class="role_list_heading approval_editor">
 		<label for="aprvlineNm">결재선 제목</label>
-		<input type="text" id="aprvlineNm" class="approval_title form_input" placeholder="결재선 제목을 입력하세요" value="${aprvlineList[0].aprvlineNm}">
+		<input type="text" id="aprvlineNm" class="approval_title form_input" placeholder="결재선 제목을 입력하세요" value="<c:out value='${aprvlineList[0].aprvlineNm}' />">
 	</div>
 
 	<!-- 결재선 목록 -->
@@ -98,20 +99,20 @@
 						<c:forEach var="list" items="${aprvlineList}" varStatus="status">
 							<tr class="setListTr">
 								<td class="table_cell approval_step"></td>
-	                            <td class="table_cell">${list.orgNm}</td>
-	                            <td class="table_cell">${list.aprvNm} ${list.rankNm}</td>
+	                            <td class="table_cell"><c:out value="${list.orgNm}" /></td>
+	                            <td class="table_cell"><c:out value="${list.aprvNm}" /> <c:out value="${list.rankNm}" /></td>
 	                            <td class="table_cell table_select_cell">
-									<input type="hidden" name="aprvIdx" value="${list.aprvIdx}">
+									<input type="hidden" name="aprvIdx" value="<c:out value='${list.aprvIdx}' />">
 									<c:choose>
 										<c:when test="${status.first}">
-											<input type="hidden" name="aprvtypeCd" value="${list.aprvtypeCd}">
-											${list.aprvtypeNm}
+											<input type="hidden" name="aprvtypeCd" value="<c:out value='${list.aprvtypeCd}' />">
+											<c:out value="${list.aprvtypeNm}" />
 										</c:when>
 										<c:otherwise>
 											<select class="approval_type" name="aprvtypeCd" aria-label="결재유형">
 												<c:forEach var="type" items="${aprvtypeList}">
-													<option value="${type.aprvtypeCd}" ${type.aprvtypeCd eq list.aprvtypeCd ? 'selected' : ''}>
-														${type.aprvtypeNm}
+													<option value="<c:out value='${type.aprvtypeCd}' />" ${type.aprvtypeCd eq list.aprvtypeCd ? 'selected' : ''}>
+														<c:out value="${type.aprvtypeNm}" />
 													</option>
 												</c:forEach>
 											</select>
@@ -132,8 +133,8 @@
 	</div>
 	
 	<div class="approval_actions form_actions">
-		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="delProc('${aprvlineList[0].aprvlineId}');">결재선 삭제</button>
-		<button type="button" class="btn_blue_thin btn_action action_compact" onclick="initCall('${aprvlineList[0].aprvlineId}');">새로고침</button>
-		<button type="button" class="btn_navy_thin btn_action action_compact" onclick="saveProc('${aprvlineList[0].aprvlineId}');">저장</button>
+		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="delProc('${Encode.forJavaScript(aprvlineList[0].aprvlineId)}');">결재선 삭제</button>
+		<button type="button" class="btn_blue_thin btn_action action_compact" onclick="initCall('${Encode.forJavaScript(aprvlineList[0].aprvlineId)}');">새로고침</button>
+		<button type="button" class="btn_navy_thin btn_action action_compact" onclick="saveProc('${Encode.forJavaScript(aprvlineList[0].aprvlineId)}');">저장</button>
 	</div>
 </div><!-- End approval_document -->

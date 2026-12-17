@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
@@ -46,8 +47,8 @@
 						<div class="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="page" name="page" value="${param.page}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 									<input type="hidden" id="empIdx" name="empIdx" value="">
 								
                                     <h2 class="content_heading">사원 조회</h2>
@@ -56,16 +57,16 @@
 											<!-- 입사일자 -->
 											<div class="srch_area">
 												<label class="srch_label">입사일자</label>
-												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${param.srchSdt}" placeholder="연도-월-일" readonly="readonly" />
+												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly" />
 												~
-												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${param.srchEdt}" placeholder="연도-월-일" readonly="readonly"/>
+												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
 											</div>
 											
 											<!-- 사원명 -->
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -99,28 +100,28 @@
 											<c:forEach var="list" items="${defaultList}" varStatus="status">
 													<tr>
                                                         <td class="table_cell">
-                                                            ${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}
+                                                            <c:out value="${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}" />
                                                         </td>
                                                         <td class="table_cell">
-															<a class="show_view a_title" onclick="detCall('${list.empIdx}');">
-																${list.empNm}
+															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.empIdx)}');">
+																<c:out value="${list.empNm}" />
 															</a>
 														</td>
                                                         <td class="table_cell">
-                                                            ${list.orgNm}
+                                                            <c:out value="${list.orgNm}" />
                                                         </td>
                                                         <td class="table_cell">
-                                                            ${list.rankNm}
+                                                            <c:out value="${list.rankNm}" />
                                                         </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.hireDt}" var="parseDt" pattern="yyyyMMdd"/>
 																<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-																${fomatDt}
+																<c:out value="${fomatDt}" />
 															</span>
 														</td>
                                                         <td class="table_cell">
-                                                            ${list.mobNo}
+                                                            <c:out value="${list.mobNo}" />
                                                         </td>
 			                                        </tr>
 		                                        </c:forEach>
@@ -139,11 +140,11 @@
 								
 								<c:if test="${not empty defaultList}">
 									<div class="paging_area">
-										<div class="list_cnt">총 건수 : ${empCount}건</div>
+										<div class="list_cnt">총 건수 : <c:out value="${empCount}" />건</div>
 										<c:if test="${empCount gt Const.BLOCKLIST}">
 											<ul class="paging">
 												<li class="">
-												${pageMenu}
+												<c:out value="${pageMenu}" />
 											</li>
 											</ul>
 										</c:if>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>  
@@ -41,7 +42,7 @@
 						<div id="sub_content">
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 									<input type="hidden" id="tempCd" name="tempCd" value="">
 									
                                     <h2 class="content_heading">기안 작성</h2>
@@ -49,7 +50,7 @@
 										<!-- 양식명 -->
 										<div class="srch_area">
 											<label class="srch_label">양식명</label>
-											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
 										
                                             <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                             <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -75,13 +76,13 @@
 												<c:forEach var="list" items="${defaultList}">
 													<tr>
 														<td class="table_cell">
-															${list.num}
+															<c:out value="${list.num}" />
 														</td>
 														<td class="_title table_cell">
-															${list.tempNm}
+															<c:out value="${list.tempNm}" />
 														</td>
 														<td class="table_cell">
-															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${list.tempCd}');">
+															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${Encode.forJavaScript(list.tempCd)}');">
 														</td>
 													</tr>
 												</c:forEach>

@@ -24,9 +24,9 @@
 		<dt class="form_label">일정 기간</dt>
 		<dd class="form_value">
 			
-			<input type="text" id="tcalSdt" name="tcalSdt" class="srch_cdt_date srchSdt form_input" title="시작일" value="${calDate}" readonly isRequired="Y">
+			<input type="text" id="tcalSdt" name="tcalSdt" class="srch_cdt_date srchSdt form_input" title="시작일" value="<c:out value='${calDate}' />" readonly isRequired="Y">
 			~			
-			<input type="text" id="tcalEdt" name="tcalEdt" class="srch_cdt_date srchEdt form_input" title="종료일" value="${calDate}" readonly isRequired="Y">
+			<input type="text" id="tcalEdt" name="tcalEdt" class="srch_cdt_date srchEdt form_input" title="종료일" value="<c:out value='${calDate}' />" readonly isRequired="Y">
 		</dd>
 	</dl>
 	<dl class="form_row">
@@ -36,9 +36,9 @@
 				<c:forEach var="list" items="${scopList}" varStatus="status">
 					<c:if test="${not empty list.codeCd}">
 						<span class="radio-area">
-							<input type="radio" id="tcalScope${status.index}" name="scopeCd" class="radio_input" value="${list.codeCd}" ${list.codeCd eq defaultScopeCd ? 'checked' : ''}>
+							<input type="radio" id="tcalScope${status.index}" name="scopeCd" class="radio_input" value="<c:out value='${list.codeCd}' />" ${list.codeCd eq defaultScopeCd ? 'checked' : ''}>
 							<label class="${status.last ? '' : 'radio_label_lead '}radio_label" for="tcalScope${status.index}">
-								${list.codeNm}
+								<c:out value="${list.codeNm}" />
 								<span class="radio_mark"></span>
 							</label>
 						</span>

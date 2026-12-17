@@ -216,11 +216,11 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="page" name="page" value="${param.page}">
-							<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-							<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-							<input type="hidden" id="srchDt" name="srchDt" value="${param.srchDt}">
-							<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
+							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+							<input type="hidden" id="srchDt" name="srchDt" value="<c:out value='${param.srchDt}' />">
+							<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
 							<input type="hidden" id="mtgStm" name="mtgStm" value="">
 							<input type="hidden" id="mtgEtm" name="mtgEtm" value="">
 								
@@ -243,14 +243,14 @@
 										</dt>
                                         <dd class="form_value form_pair">
                                         	<div class="select_wrap">
-												<div id="locList" class="sList select_box choice_value">${locList[1].codeNm}</div>
-												<input type="hidden" id="mtgLoc" name="mtgLoc" value="${locList[1].codeCd}">
-												<input type="hidden" id="mtgLocNm" name="mtgLocNm" value="${locList[1].codeNm}">
+												<div id="locList" class="sList select_box choice_value"><c:out value="${locList[1].codeNm}" /></div>
+												<input type="hidden" id="mtgLoc" name="mtgLoc" value="<c:out value='${locList[1].codeCd}' />">
+												<input type="hidden" id="mtgLocNm" name="mtgLocNm" value="<c:out value='${locList[1].codeNm}' />">
 											
 												<ul class="sUl select_ul scroll_wrap choice_options">
 													<c:forEach var="list" items="${locList}">
 														<c:if test="${list.codeCd != null and list.codeCd != ''}">
-															<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">${list.codeNm}</li>
+															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
 														</c:if>
 													</c:forEach>
 												</ul>
@@ -280,7 +280,7 @@
 												    </c:forEach>
 												
 												    <%-- 결과에 따라 클래스 부여 --%>
-												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" time="${currTimeStr}"> ${hStr}:${mStr}</a>
+												    <a href="javascript:void(0);" class="mtg_btn ${isBooked ? 'booked' : ''}" time="<c:out value='${currTimeStr}' />"> <c:out value="${hStr}" />:<c:out value="${mStr}" /></a>
 												</c:forEach>
 											</div>
 										</dd>

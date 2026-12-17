@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -12,7 +13,7 @@
 	//
 	$(document).ready(function() {
 		// 오늘 지정
-		var srchDt = "${param.srchDt}";
+		var srchDt = "${Encode.forJavaScript(empty param.srchDt ? '' : param.srchDt)}";
 		if(srchDt=="") $("#srchDt").val(today);
 		
 		// 데이터 조회
@@ -75,7 +76,7 @@
                                         <input type="text" class="w20per taskMm form_input" title="업무(분)" placeholder="MM" oninput="numProc(this);" isRequired="Y">
 									</dd>
                                     <dt class="form_label">등록자</dt>
-                                    <dd class="form_value">` + "${empVO.orgNm}" + " " + "${empVO.empNm}" + `</dd>
+                                    <dd class="form_value task_writer"></dd>
 								</dl>
 								<dl class="form_row">
 									<dt class="form_label">프로젝트 <span class="required_mark">*</span></dt>
@@ -97,6 +98,7 @@
 			}			
 			//
 			$("#taskWrap").append(html);
+			$("#taskWrap .task_writer").last().text("${Encode.forJavaScript(empVO.orgNm)} ${Encode.forJavaScript(empVO.empNm)}");
 			
 		} catch (error) {
 	        console.error("[Error] 목록 추가 : ", error.message);
@@ -321,7 +323,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 											
                                     <h2 class="content_heading">업무일지
 										<span class="float_right">
@@ -332,7 +334,7 @@
 									<div class="srch_wrap">
 										<div class="srch_area">
 											<label class="srch_label">작성일자</label>
-											<input type="text" class="srch_cdt_date srchDt" id="srchDt" name="srchDt" value="${param.srchDt}" placeholder="연도-월-일" readonly="readonly" />
+											<input type="text" class="srch_cdt_date srchDt" id="srchDt" name="srchDt" value="<c:out value='${param.srchDt}' />" placeholder="연도-월-일" readonly="readonly" />
                                             <input type="button" id="srchBtn" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
 										</div>
 										
@@ -354,36 +356,36 @@
                                                     <dl class="form_row">
                                                         <dt class="form_label">업무 제목 <span class="required_mark">*</span></dt>
                                                         <dd class="form_value">
-                                                            <input type="text" class="taskTitle form_input" title="업무 제목" value="${list.taskTitle}" isRequired="Y">
+                                                            <input type="text" class="taskTitle form_input" title="업무 제목" value="<c:out value='${list.taskTitle}' />" isRequired="Y">
 														</dd>
                                                         <dt class="form_label">등록 일자</dt>
                                                         <dd class="form_value">
 															<fmt:parseDate value="${list.taskDt}" var="parseDt" pattern="yyyyMMdd"/>
 															<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-															${fomatDt}
+															<c:out value="${fomatDt}" />
 														</dd>
 													</dl>
                                                     <dl class="post_info form_row">
                                                         <dt class="form_label">업무 시간 <span class="required_mark">*</span></dt>
                                                         <dd class="form_value">
-                                                            <input type="text" class="w20per taskHh form_input" title="업무(시간)" value="${list.taskHh}" placeholder="HH" oninput="numProc(this);" isRequired="Y">
-                                                            <input type="text" class="w20per taskMm form_input" title="업무(분)" value="${list.taskMm}" placeholder="MM" oninput="numProc(this);" isRequired="Y">
+                                                            <input type="text" class="w20per taskHh form_input" title="업무(시간)" value="<c:out value='${list.taskHh}' />" placeholder="HH" oninput="numProc(this);" isRequired="Y">
+                                                            <input type="text" class="w20per taskMm form_input" title="업무(분)" value="<c:out value='${list.taskMm}' />" placeholder="MM" oninput="numProc(this);" isRequired="Y">
 														</dd>
                                                         <dt class="form_label">등록자</dt>
-                                                        <dd class="form_value">${empVO.orgNm} ${empVO.empNm}</dd>
+                                                        <dd class="form_value"><c:out value="${empVO.orgNm}" /> <c:out value="${empVO.empNm}" /></dd>
 													</dl>
 													<dl class="form_row">
 														<dt class="form_label">프로젝트 <span class="required_mark">*</span></dt>
 														<dd class="form_value form_picker">
 															<input type="button" class="btn_blue btn_action" value="선택" onclick="taskProjCall(this);">
-															<input type="hidden" class="projId" value="${list.projId}">
-															<input type="text" class="projTitle form_input" title="프로젝트" value="${list.projTitle}" readonly="readonly" isRequired="Y">
+															<input type="hidden" class="projId" value="<c:out value='${list.projId}' />">
+															<input type="text" class="projTitle form_input" title="프로젝트" value="<c:out value='${list.projTitle}' />" readonly="readonly" isRequired="Y">
 														</dd>
 													</dl>
                                                     <dl class="form_row">
                                                         <dt class="form_label">업무 내용 <span class="required_mark">*</span></dt>
                                                         <dd class="post_text form_value form_content form_content_short">
-                                                            <textarea class="taskCont form_textarea" title="업무 내용" isRequired="Y">${list.taskCont}</textarea>
+                                                            <textarea class="taskCont form_textarea" title="업무 내용" isRequired="Y"><c:out value="${list.taskCont}" /></textarea>
 														</dd>
 													</dl>
 												</div><!-- End post_view -->

@@ -45,17 +45,17 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="projId" name="projId" value="${defaultInfo.projId}">
-								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
-								<input type="hidden" id="srchStatNm" name="srchStatNm" value="${param.srchStatNm}">
-								<input type="hidden" id="srchStatCd" name="srchStatCd" value="${param.srchStatCd}">					
-								<input type="hidden" name="srchPrjtCd" value="${param.srchPrjtCd}">
-								<input type="hidden" name="srchPrjtNm" value="${param.srchPrjtNm}">
-								<input type="hidden" id="srchIdx" name="srchIdx" value="${param.srchIdx}">
+								<input type="hidden" id="projId" name="projId" value="<c:out value='${defaultInfo.projId}' />">
+								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" id="srchStatNm" name="srchStatNm" value="<c:out value='${param.srchStatNm}' />">
+								<input type="hidden" id="srchStatCd" name="srchStatCd" value="<c:out value='${param.srchStatCd}' />">
+								<input type="hidden" name="srchPrjtCd" value="<c:out value='${param.srchPrjtCd}' />">
+								<input type="hidden" name="srchPrjtNm" value="<c:out value='${param.srchPrjtNm}' />">
+								<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading document_heading">프로젝트 상세
@@ -64,35 +64,35 @@
                                     <div class="post_view form_panel form_document">
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
-                                            <dd class="form_value">${defaultInfo.projTitle}</dd>
+                                            <dd class="form_value"><c:out value="${defaultInfo.projTitle}" /></dd>
                                             <dt class="form_label">담당자</dt>
-                                            <dd class="form_value">${defaultInfo.orgNm} ${defaultInfo.ownerNm} ${defaultInfo.rankNm}</dd>
+                                            <dd class="form_value"><c:out value="${defaultInfo.orgNm}" /> <c:out value="${defaultInfo.ownerNm}" /> <c:out value="${defaultInfo.rankNm}" /></dd>
 										</dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">프로젝트 유형</dt>
                                             <dd class="form_value form_pair">
-                                                ${defaultInfo.projtypeNm}
+                                                <c:out value="${defaultInfo.projtypeNm}" />
                                             </dd>
 											<dt class="form_label">계약기간</dt>
 												<dd class="form_value">
 													<span class="date">
-														${defaultInfo.projSdt} ~ ${defaultInfo.projEdt}
+														<c:out value="${defaultInfo.projSdt}" /> ~ <c:out value="${defaultInfo.projEdt}" />
 													</span>
 											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">진행상태</dt>
-                                            <dd class="form_value">${defaultInfo.statusNm}</dd>
+                                            <dd class="form_value"><c:out value="${defaultInfo.statusNm}" /></dd>
                                             <dt class="form_label">발주처</dt>
                                             <dd class="form_value form_pair">
-                                                ${defaultInfo.clientNm}
+                                                <c:out value="${defaultInfo.clientNm}" />
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
                                             <dd class="post_text form_value form_content editor_content">
                                                 <div class="editor_body">
-                                                    ${defaultInfo.projCont}
+                                                    <c:out value="${defaultInfo.projCont}" />
                                                 </div>
                                             </dd>
 										</dl>

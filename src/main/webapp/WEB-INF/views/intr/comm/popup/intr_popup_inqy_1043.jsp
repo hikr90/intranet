@@ -26,13 +26,13 @@
 					<tr class="setListTr">
                         <td class="table_cell approval_order">${status.count}</td>
                         <td class="table_cell approval_person">
-							<strong>${list.aprvNm} ${list.rankNm}"</strong>
-							<span>${list.orgNm}</span>
+							<strong><c:out value="${list.aprvNm}" /> <c:out value="${list.rankNm}" />"</strong>
+							<span><c:out value="${list.orgNm}" /></span>
 						</td>
                         <td class="pd0 table_cell">
-							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${list.aprvtypeCd}">
-							<input type="hidden" id="aprvIdx" name="aprvIdx" value="${list.aprvIdx}">
-							${list.aprvtypeNm}
+							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="<c:out value='${list.aprvtypeCd}' />">
+							<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${list.aprvIdx}' />">
+							<c:out value="${list.aprvtypeNm}" />
 						</td>
 					</tr>
 				</c:forEach>

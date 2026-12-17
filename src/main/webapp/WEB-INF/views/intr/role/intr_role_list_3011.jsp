@@ -182,13 +182,13 @@
 					<tr>
                         <td class="table_cell">
 							<span class="check_box"> 
-                            <input type="checkbox" class="checkbox_input check_box" id="roleEmpIdx" value="${list.empIdx}">
+                            <input type="checkbox" class="checkbox_input check_box" id="roleEmpIdx" value="<c:out value='${list.empIdx}' />">
                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label></span>
-							<input type="hidden" name="roleEmpIdx" value="${list.empIdx}">
+							<input type="hidden" name="roleEmpIdx" value="<c:out value='${list.empIdx}' />">
 						</td>
                         <td class="table_cell role_member_summary">
-							<strong>${list.empNm}</strong>
-							<span>${list.orgNm}</span>
+							<strong><c:out value="${list.empNm}" /></strong>
+							<span><c:out value="${list.orgNm}" /></span>
 						</td>
 					</tr>
 				</c:forEach>

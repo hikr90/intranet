@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -60,45 +61,45 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="page" name="page" value="${param.page}">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
-								<input type="hidden" id="aprvId" name="aprvId" value="${defaultInfo.aprvId}">
-								<input type="hidden" id="fileId" name="fileId" value="${defaultInfo.fileId}">
-								<input type="hidden" name="zipTitle" value="${defaultInfo.aprvTitle}">
-								<input type="hidden" id="currAprvSno" name="currAprvSno" value="${defaultInfo.currAprvSno}">
-								<input type="hidden" id="empIdx" name="empIdx" value="${empVO.empIdx}">
-								<input type="hidden" id="srchNm" name="srchNm" value="${param.srchNm}">
-								<input type="hidden" id="tempCd" name="tempCd" value="${defaultInfo.tempCd}">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${defaultInfo.temptypeCd}">
-								<input type="hidden" id="returnUrl" name="returnUrl" value="${param.returnUrl}">
+								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" id="aprvId" name="aprvId" value="<c:out value='${defaultInfo.aprvId}' />">
+								<input type="hidden" id="fileId" name="fileId" value="<c:out value='${defaultInfo.fileId}' />">
+								<input type="hidden" name="zipTitle" value="<c:out value='${defaultInfo.aprvTitle}' />">
+								<input type="hidden" id="currAprvSno" name="currAprvSno" value="<c:out value='${defaultInfo.currAprvSno}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" id="tempCd" name="tempCd" value="<c:out value='${defaultInfo.tempCd}' />">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="<c:out value='${defaultInfo.temptypeCd}' />">
+								<input type="hidden" id="returnUrl" name="returnUrl" value="<c:out value='${param.returnUrl}' />">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="${param.srchSdt}">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="${param.srchEdt}">
-								<input type="hidden" id="srchStepCd" name="srchStepCd" value="${param.srchStepCd}">								
+								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" id="srchStepCd" name="srchStepCd" value="<c:out value='${param.srchStepCd}' />">
 										
                                 <div class="post_wrap aprv aprv_detail">
                                     <h2 class="content_heading document_heading">법인카드 정산서
-                                        <span class="aprv_step ${defaultInfo.aprvstepCd}">
-                                            ${defaultInfo.aprvstepNm}
+                                        <span class="aprv_step <c:out value='${defaultInfo.aprvstepCd}' />">
+                                            <c:out value="${defaultInfo.aprvstepNm}" />
                                         </span>
                                         <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
-                                        <button type="button" class="btn_outline btn_action action_compact mr5" onclick="lineCall('${defaultInfo.aprvId}');">결재선 조회</button>
+                                        <button type="button" class="btn_outline btn_action action_compact mr5" onclick="lineCall('${Encode.forJavaScript(defaultInfo.aprvId)}');">결재선 조회</button>
                                     </h2>
                                     <div class="post_view form_panel">
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">기안명</dt>
                                             <dd class="form_value">
-                                                ${defaultInfo.aprvTitle}
+                                                <c:out value="${defaultInfo.aprvTitle}" />
                                             </dd>
                                             <dt class="form_label">프로젝트명</dt>
                                             <dd class="form_value">
-                                                ${defaultInfo.projTitle}
+                                                <c:out value="${defaultInfo.projTitle}" />
                                             </dd>
                                         </dl>
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">기안자</dt>
                                             <dd class="form_value">
-                                                ${defaultInfo.orgNm} ${defaultInfo.empNm} ${defaultInfo.rankNm}
+                                                <c:out value="${defaultInfo.orgNm}" /> <c:out value="${defaultInfo.empNm}" /> <c:out value="${defaultInfo.rankNm}" />
                                             </dd>
                                             <dt class="form_label">기안일자</dt>
                                             <dd class="form_value">
@@ -111,7 +112,7 @@
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">정산 내역</dt>
                                             <dd class="form_value">
-                                                <input type="button" class="btn_blue vertical_top btn_action" value="조회" onclick="corpCall('${defaultInfo.aprvId}');">
+                                                <input type="button" class="btn_blue vertical_top btn_action" value="조회" onclick="corpCall('${Encode.forJavaScript(defaultInfo.aprvId)}');">
                                             </dd>
                                             <dt class="form_label">총 정산금액</dt>
                                             <dd class="form_value">
@@ -121,11 +122,11 @@
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">카드 회사명</dt>
                                             <dd class="form_value">
-                                                ${defaultInfo.cardNm}
+                                                <c:out value="${defaultInfo.cardNm}" />
                                             </dd>
                                             <dt class="form_label">카드 번호</dt>
                                             <dd class="form_value">
-                                                ${defaultInfo.cardNo}
+                                                <c:out value="${defaultInfo.cardNo}" />
                                             </dd>
                                         </dl>
                                         <dl class="form_row">

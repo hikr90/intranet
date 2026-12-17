@@ -12,7 +12,7 @@
 			<label for="post-title">권한명</label>
 		</dt>
         <dd class="form_value">
-			${defaultInfo.roleNm} 
+			<c:out value="${defaultInfo.roleNm}" />
 		</dd>
 	</dl>
     <dl class="form_row">
@@ -20,7 +20,7 @@
 			권한 설명
 		</dt>
 		<dd class="form_value">
-			${defaultInfo.roleDesc}
+			<c:out value="${defaultInfo.roleDesc}" />
 		</dd>
 	</dl>
     <dl class="form_row">
@@ -37,7 +37,7 @@
 			<label for="post-title">비고</label>
 		</dt>
         <dd class="form_value">
-			<div class="role_remark_display">${defaultInfo.remark}</div>
+			<div class="role_remark_display"><c:out value="${defaultInfo.remark}" /></div>
 		</dd>
 	</dl>
 	</div>

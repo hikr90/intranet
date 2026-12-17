@@ -6,9 +6,9 @@
 	<ul class="ul_1">
 		<c:forEach var="list" items="${defaultList}">
 			<li class="role_card_item">
-				<a class="a_btn role_card" id="${list.aprvlineId}" href="#" onclick="detCall(this.id); return false;">
+				<a class="a_btn role_card" id="<c:out value='${list.aprvlineId}' />" href="#" onclick="detCall(this.id); return false;">
 					<strong class="role_card_name">
-						${list.aprvlineNm}
+						<c:out value="${list.aprvlineNm}" />
 					</strong>
 				</a>
 			</li>

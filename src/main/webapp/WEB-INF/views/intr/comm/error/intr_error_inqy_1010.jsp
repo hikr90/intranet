@@ -18,7 +18,7 @@
 <body>
 	<main class="error_wrap">
 		<div class="error_code">
-			${errorCode}
+			<c:out value="${errorCode}" />
 		</div>
 		<h1><fmt:message key="ERROR.${errorCode}.TITLE" bundle="${messages}" /></h1>
 		<p><fmt:message key="ERROR.${errorCode}.MESSAGE" bundle="${messages}" /></p>
