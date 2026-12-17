@@ -41,7 +41,13 @@ public class Interceptor implements HandlerInterceptor {
 		
 		if (loginInfo == null) {
             session.setAttribute("alertMsg", "세션 정보가 존재하지 않습니다.");
-            response.sendRedirect(request.getContextPath() + "/intrMainInqy1010.do");
+
+            // AJAX 요청
+            if ("XMLHttpRequest".equals(request.getHeader("X-Requested-With"))) {
+                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            } else {
+                response.sendRedirect(request.getContextPath() + "/intrMainInqy1010.do");
+            }
             return false;
         }
 		

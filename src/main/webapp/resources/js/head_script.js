@@ -1,5 +1,23 @@
+// AJAX 세션 체크
+$.ajaxPrefilter(function(options) {
+	var error = options.error;
+
+	options.error = function(xhr, status, thrown) {
+		// 세션 만료
+		if (xhr.status == 401) {
+			location.replace("intrMainInqy1010.do");
+			return;
+		}
+
+		// 기존 오류 처리
+		if (error) {
+			error.apply(this, arguments);
+		}
+	};
+});
+
+// 셀렉트 박스
 $(function(){
-	// -- 셀렉트 박스 -----------------------------------------------------------------------
 	// 전체 선택
 	$("body").on("click", ".sList", function (e) {
 		//
@@ -46,7 +64,7 @@ $(function(){
 		$(this).addClass("hover").siblings().removeClass("hover");
 	});
 	
-	// -- 전체 선택 -----------------------------------------------------------------------
+	// 전체 선택
 	$(".everyChk").on("click", function(e){
 		if($(this).is(":checked")) {
 			$("input[name=checkBox]").prop("checked", true);
