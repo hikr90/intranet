@@ -12,10 +12,10 @@
 		// 배너 미리보기
 		function previewBanner(f) {
 			// 이미지 확장자 검증
-			var file = f.files[0];
+			var file = $(f).prop("files")[0];
 			if (file && !/\.(jpe?g|png)$/i.test(file.name)) {
 				alert("<spring:message code="BANR.FILE.EXT"/>");
-				f.value = "";
+				$(f).val("");
 				file = null;
 			}
 
@@ -24,18 +24,18 @@
 			banrPreviewUrl = file ? URL.createObjectURL(file) : null;
 
 			// 미리보기 이미지 갱신
-			var image = document.getElementById("banrImg");
-			var source = banrPreviewUrl || $(image).attr("savedSrc");
+			var image = $("#banrImg");
+			var source = banrPreviewUrl || image.attr("savedSrc");
 			if (source) {
-				image.src = source;
+				image.attr("src", source);
 			} else {
-				image.removeAttribute("src");
+				image.removeAttr("src");
 			}
-			image.hidden = !source;
+			image.prop("hidden", !source);
 
 			// 파일명 표시
-			var filename = document.getElementById("fileNm");
-			filename.value = file ? file.name : filename.defaultValue;
+			var filename = $("#fileNm");
+			filename.val(file ? file.name : filename.prop("defaultValue"));
 			$("#isUploadImg").val(file ? "Y" : "");
 		}
 

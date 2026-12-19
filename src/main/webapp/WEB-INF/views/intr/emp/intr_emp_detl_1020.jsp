@@ -239,7 +239,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label>아이디 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value form_pair">
-                                                <input class="form_input" type="text" title="아이디" name="empId" id="empId" oninput="this.value=this.value.replace(/[^a-zA-Z0-9]/g,'')" isRequired="Y">
+                                                <input class="form_input" type="text" title="아이디" name="empId" id="empId" oninput="$(this).val($(this).val().replace(/[^a-zA-Z0-9]/g,''))" isRequired="Y">
                                                 <input type="button" class="btn_blue btn_action" value="중복 확인" onclick="chqEmpId(this.form)">
                                             </dd>
 	                                        

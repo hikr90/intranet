@@ -16,7 +16,7 @@
 		});
 		// 셀렉트박스 항목 선택
 		picker.on("click", ".template_option", function() {
-			detCall(this.value);
+			detCall($(this).val());
 			$("#templateChoice").trigger("focus");
 		});
 		// 셀렉트박스 외부 선택
@@ -74,7 +74,7 @@
 			//
 			var options = $("#templateOptions .template_option");
 			var selected = options.filter(function() {
-				return this.value === tempCd;
+				return $(this).val() === tempCd;
 			}).first();
 			//
 			if (!selected.length) selected = options.first();

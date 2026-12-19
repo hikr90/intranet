@@ -24,7 +24,7 @@
 		var menus = panel.find("tbody input[type=checkbox]");
 		var selected = menus.filter(":checked").length;
 		menus.each(function() {
-			$(this).closest("tr").toggleClass("list_bg", this.checked);
+			$(this).closest("tr").toggleClass("list_bg", $(this).prop("checked"));
 		});
 		//
 		panel.find(".role_selection_heading input").prop({checked: selected > 0 && selected === menus.length, indeterminate: selected > 0 && selected < menus.length});
@@ -33,7 +33,7 @@
 	// 메뉴 전체 선택·해제
 	$(document).on("change", "#menuArea .role_selection_heading input", function() {
 		var panel = $(this).closest(".role_members");
-		panel.find("tbody input[type=checkbox]").prop("checked", this.checked);
+		panel.find("tbody input[type=checkbox]").prop("checked", $(this).prop("checked"));
 		syncMenu(panel);
 	});
 	
@@ -43,18 +43,18 @@
 		if ($(this).closest(".role_menu_parent").length) {
 			var parentByMenu = Object.create(null);
 			$("#menuInfo input[name=menuCd]").each(function() {
-				parentByMenu[this.value] = $(this).attr("parentMenu");
+				parentByMenu[$(this).val()] = $(this).attr("parentMenu");
 			});
 			//
-			var menuCode = this.value;
-			var checked = this.checked;
+			var menuCode = $(this).val();
+			var checked = $(this).prop("checked");
 			panel.find("tbody input[type=checkbox]").each(function() {
-				var parentCode = parentByMenu[this.value];
+				var parentCode = parentByMenu[$(this).val()];
 				while (parentCode && parentCode !== menuCode) {
 					parentCode = parentByMenu[parentCode];
 				}
 				if (parentCode === menuCode) {
-					this.checked = checked;
+					$(this).prop("checked", checked);
 				}
 			});
 		}

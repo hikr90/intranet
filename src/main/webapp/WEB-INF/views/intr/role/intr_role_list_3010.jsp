@@ -39,7 +39,7 @@
 		var users = panel.find("input.empIdx, input[id=roleEmpIdx]");
 		var selected = users.filter(":checked").length;
 		users.each(function() {
-			$(this).closest(".role_employee_row, tr").toggleClass("list_bg", this.checked);
+			$(this).closest(".role_employee_row, tr").toggleClass("list_bg", $(this).prop("checked"));
 		});
 		//
 		panel.find(".role_selection_heading input").prop({checked: selected > 0 && selected === users.length, indeterminate: selected > 0 && selected < users.length});					
@@ -47,7 +47,7 @@
 
 	$(document).on("change", "#empArea .role_selection_heading input", function() {
 		var panel = $(this).closest("#empInfo, .role_members");
-		panel.find("input.empIdx, input[id=roleEmpIdx]").prop("checked", this.checked);
+		panel.find("input.empIdx, input[id=roleEmpIdx]").prop("checked", $(this).prop("checked"));
 		//
 		syncRole(panel);
 	});
