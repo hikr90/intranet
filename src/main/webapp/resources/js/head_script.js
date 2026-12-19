@@ -210,7 +210,7 @@ function delArea(area) {
 function mobProc(num) {
     try {
         // 숫자가 아닌 문자 제거 + 최대 11자리
-        var input = num.value.replace(/[^0-9]/g, '').substr(0, 11);
+        var input = $(num).val().replace(/[^0-9]/g, '').substr(0, 11);
         var output = "";
 
         if (input.length <= 3) {
@@ -231,7 +231,7 @@ function mobProc(num) {
                    + input.substr(7);
         }
 
-        num.value = output;
+        $(num).val(output);
 
     } catch (error) {
         console.error("[Error] 연락처 자동 입력 : ", error.message);
@@ -289,12 +289,12 @@ function addrProc() {
 function amtProc(amt) {
     try {
         // 숫자만 남기고, 값 포맷팅을 위한 변수 선언
-        var value = amt.value.replace(/[^0-9]/g, ""); 				// 숫자만 남김
+        var value = $(amt).val().replace(/[^0-9]/g, ""); 				// 숫자만 남김
         var numValue = Number(value);
         var format = numValue.toLocaleString("ko-KR"); 	// 쉼표 추가
         
         // 입력 필드에 통화 형식 지정 (빈 값이면 빈 문자열)
-        amt.value = value ? "₩" + format : "";
+        $(amt).val(value ? "₩" + format : "");
         
         // 한글 처리
         var amtNm = "";
@@ -333,7 +333,7 @@ function amtProc(amt) {
 function cardProc(tag){
 	try {
         // 숫자와 '*' 외의 모든 문자를 제거하고 최대 16자리까지만 사용
-        var raw = tag.value.replace(/[^0-9*]/g, '');
+        var raw = $(tag).val().replace(/[^0-9*]/g, '');
         var limitedRaw = raw.substr(0, 16);
         
         // 마스킹 처리 (두 번째 그룹 4자리, 세 번째 그룹 4자리를 '*'로 대체)
@@ -357,7 +357,7 @@ function cardProc(tag){
         var formatted = masked.replace(/([0-9*]{4})(?=[0-9*])/g, '$1-');
 
         // 입력 필드에 최종 값 지정
-        tag.value = formatted;
+        $(tag).val(formatted);
         
     } catch(error) {
         console.error("[Error] 카드 번호 입력 : ", error.message);
@@ -367,7 +367,7 @@ function cardProc(tag){
 // 숫자 입력
 function numProc(num){
 	try {
-		num.value = num.value.replace(/[^0-9]/g, '');
+		$(num).val($(num).val().replace(/[^0-9]/g, ''));
 	} catch (error) {
         console.error("[Error] 숫자 입력 : ", error.message);
 	}

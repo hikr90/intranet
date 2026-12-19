@@ -12,7 +12,7 @@ $(function() {
 		if (!list.length) return;
 		
 		// 파일 목록 생성
-		Array.from(this.files).forEach(function(file) {
+		Array.from($(this).prop("files")).forEach(function(file) {
 			var index = tempList.push(file) - 1;
 			var fileName = file.name.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 			//				
@@ -25,12 +25,12 @@ $(function() {
 		});
 		//
 		list.append(html);
-		this.value = "";
+		$(this).val("");
 	});
 
 	// 단일 파일 저장
 	$("#fileUpd:not([multiple])").on("change", function() {
-		tempList = Array.from(this.files);
+		tempList = Array.from($(this).prop("files"));
 	});
 
 	// 파일 삭제 처리
@@ -56,7 +56,7 @@ $(function() {
 	$("#profBtn").change(function(e) {
 		//
 		if(this){
-			var thisFiles = this.files; 
+			var thisFiles = $(this).prop("files");
 			var isUploadImg = $(this).val();
 			var isFileYn = /(\.png|\.jpg|\.jpeg)$/i;
 			tempList = [];
