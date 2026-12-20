@@ -16,8 +16,8 @@
    	   			//
    	   			obj["menuUrl"] = "intrPopupInqy1021.do";
    	   			obj["areaType"] = "find";
-   	   			obj["width"] = "650"
-   	   			obj["height"] = "365";
+				obj["width"] = "650";
+				obj["height"] = "365";
    	   			//		
    	   			ajaxPopup(obj);
    				
@@ -27,10 +27,10 @@
    		}
    		
    		// 로그인
-   		function loginProc(f){
+   		function loginProc() {
    			try {
-				var empId = $(f.elements.empId);
-				var empPwd = $(f.elements.empPwd);
+				var empId = $("#empId");
+				var empPwd = $("#empPwd");
 				
 				// 아이디, 비밀번호 값 검증
 				if ($.trim(empId.val()) == "") {
@@ -95,7 +95,7 @@
 	</div>
 
 	<!-- 로그인 화면 -->
-	<form id="form" method="post" onsubmit="loginProc(this); return false;">
+	<form id="form" method="post" onsubmit="loginProc(); return false;">
 		<div class="body">
 			<div class="login_wrap">
 				<div class="login_area">

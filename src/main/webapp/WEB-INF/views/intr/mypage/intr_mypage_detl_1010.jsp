@@ -87,23 +87,6 @@
 		}
 	}
 	
-	// 비밀번호 변경 검증
-	function checkPwd(newPwdConfElement){
-		try {
-			//
-			var newPwd = $("#newPwd").val();	// 변경 비밀번호
-			var newPwdConf = newPwdConfElement.value;	// 변경 비밀번호 확인
-			//
-			if (newPwd == newPwdConf) {
-		        $("#checkPwd").text("");
-		    } else if(newPwd != newPwdConf) {
-		        $("#checkPwd").text("비밀번호가 불일치합니다.");
-		    }
-			
-		} catch (error) {
-	        console.error("[Error] 비밀번호 변경 검증 : ", error.message);
-		}
-	}
 </script>
 <body id="main">
 <!-- 비밀번호 변경 -->

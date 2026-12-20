@@ -107,7 +107,7 @@ public class Interceptor implements HandlerInterceptor {
 	        || requestURI.equals("/intrMainProc1010.do")
 	        || requestURI.equals("/intrPopupInqy1021.do")
 	        || requestURI.equals("/intrPopupInqy1022.do")
-	        || requestURI.equals("/sendMail.do")
+	        || requestURI.equals("/intrMailProc1010.do")
 	        || requestURI.equals("/intrPopupInqy1023.do")
 	        || requestURI.equals("/intrEmpProc1050.do")
 	        || requestURI.startsWith("/resources/")

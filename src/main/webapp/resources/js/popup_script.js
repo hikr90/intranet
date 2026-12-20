@@ -66,9 +66,6 @@ function ajaxPopup(obj){
 	}
 }
 
-//
-var mailChkYn = false; 	// 인증 여부 체크
-
 // 정보 찾기 팝업
 function chgPopup(menuUrl){
 	try {
@@ -78,12 +75,6 @@ function chgPopup(menuUrl){
 			url:	menuUrl,
 			dataType:	"text" ,
 			success : function(data){
-				//
-				mailChkYn = false;
-				//
-				$("#joinCode").val("");
-				$("#findId").val("");
-				$("#findPwd").val("");
 				$("#findCon").html(data);
 			},
 			error : function(res, status, error){

@@ -4,6 +4,8 @@ import java.util.HashMap;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+import com.intr.vo.EmpVO;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -347,6 +349,38 @@ public class EmpServiceImpl implements EmpService {
 		int resInt = 0;
 		//
 		try {
+			//
+			HttpSession session = request.getSession();
+			EmpVO emp = (EmpVO)session.getAttribute("empVO");
+			
+			// 메일 인증
+			if (paramMap.containsKey("resetKey")) {
+				synchronized (session) {
+					// 인증 정보 조회
+					@SuppressWarnings("unchecked")
+					HashMap<String, Object> authMap = (HashMap<String, Object>)session.getAttribute("recovery");
+					// 
+					if (authMap == null 																		// 인증정보 없음
+						|| (Boolean)authMap.get("findId") 																	// 아이디 찾기 인증
+						|| authMap.get("code") != null 															// 인증번호 검증되지 않음
+						|| !authMap.get("key").equals(paramMap.get("resetKey")) 			// 발급한 인증키와 일치하지않음
+						|| System.currentTimeMillis() >= (Long)authMap.get("expiresAt")) {		// 인증시간 만료
+						resStr = "EXPIRED";
+						return String.format("[{'res':'%s'}]", resStr);
+					}
+					paramMap.put("chngPwdId", authMap.get("empId"));
+					session.removeAttribute("recovery");
+				}
+				
+			} else if (emp != null) {
+				// 마이페이지
+				paramMap.put("chngPwdId", emp.getEmpId());
+				
+			} else {
+				// 인증, 마이페이지가 아닌 경우
+				return String.format("[{'res':'%s'}]", resStr);
+			}
+
 			// --------------------------------------------------------------------------------------------
 			// 암호화 처리
 			// --------------------------------------------------------------------------------------------

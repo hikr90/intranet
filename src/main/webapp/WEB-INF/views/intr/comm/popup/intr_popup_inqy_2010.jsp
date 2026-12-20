@@ -57,22 +57,22 @@
 	}
 	
 	// 비밀번호 체크
-	function checkPwd(newPwdConfElement){
+	$(document).on("input", "#pwdArea #newPwd, #pwdArea #newPwdConf", function checkPwd() {
 		try {
 			//
-			var newPwd = $("#newPwd").val();	// 신규 비밀번호
-			var newPwdConf = newPwdConfElement.value;	// 확인 비밀번호
+			var newPwd = $("#newPwd").val();						// 신규 비밀번호
+			var newPwdConf = $("#newPwdConf").val();		// 확인 비밀번호
 			//
 			if (newPwd == newPwdConf) {
-		        $("#checkPwd").text("");
-		    } else if(newPwd != newPwdConf) {
-		        $("#checkPwd").text("비밀번호가 불일치합니다.");
-		    }
-			
+				$("#checkPwd").text("");
+				
+			} else {
+				$("#checkPwd").text("비밀번호가 불일치합니다.");
+			}
 		} catch (error) {
 	        console.error("[Error] 비밀번호 체크 : ", error.message);
 		}
-	}
+	});
 </script>
 
 <form id="popForm">

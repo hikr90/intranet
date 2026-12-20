@@ -3,6 +3,9 @@ package com.intr.ctr;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.UUID;
+
+import jakarta.servlet.http.HttpSession;
 
 import org.json.simple.JSONObject;
 import org.slf4j.Logger;
@@ -11,6 +14,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
@@ -114,31 +118,63 @@ public class PopupController {
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1022;
 	}
 	
-	// 사원 정보 조회
-	@RequestMapping("/intrPopupInqy1023.do")
+	// 계정 찾기 인증번호 확인
+	@RequestMapping(value="/intrPopupInqy1023.do", method=RequestMethod.POST)
 	@ResponseBody
-	public String intrPopupInqy1023(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	public String intrPopupInqy1023(HttpSession session, Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
-		HashMap<String, Object> defaultInfo = null;
 		String defaultStr = "";
+		String resStr = "NO";
 		//
 		try {
-			// 사원 아이디 저장
-			defaultInfo = empDao.empInqyDao1020(paramMap);
-			
-			if(defaultInfo != null) {
-				defaultStr = String.format("[{'findId':'%s', 'findEmail':'%s'}]", (String)defaultInfo.get("empId"), (String)defaultInfo.get("email"));		
+			synchronized (session) {
+				// 인증 정보 조회
+				@SuppressWarnings("unchecked")
+				HashMap<String, Object> authMap = (HashMap<String, Object>)session.getAttribute("recovery");
+				//
+				if (authMap == null																						// 인증정보 없음
+					|| !authMap.get("key").equals(paramMap.get("key"))							// 발급한 인증키와 불일치
+					|| authMap.get("code") == null																	// 이미 사용한 인증번호
+					|| System.currentTimeMillis() >= (Long)authMap.get("expiresAt")) {	// 인증시간 만료
+					resStr = "EXPIRED";
+					return String.format("[{'res':'%s'}]", resStr);
+				}
+
+				// 인증번호 확인
+				if (!authMap.get("code").equals(paramMap.get("inputCode"))) {
+					return String.format("[{'res':'%s'}]", resStr);
+				}
+
+				// --------------------------------------------------------------------------------------------
+				// 인증 결과 처리
+				// --------------------------------------------------------------------------------------------
+				resStr = "YES";
+				if ((Boolean)authMap.get("findId")) {
+					// 아이디 찾기
+					String findId = JSONObject.escape((String)authMap.get("empId")).replace("'", "\\u0027");
+					session.removeAttribute("recovery");
+					defaultStr = String.format("[{'res':'%s','findId':'%s'}]", resStr, findId);
+					
+				} else {
+					// 인증 결과와 비밀번호 변경 요청을 연결하는 일회성 키 발급
+					String key = UUID.randomUUID().toString();
+					authMap.put("key", key);
+					authMap.remove("code");
+					authMap.put("expiresAt", System.currentTimeMillis() + 300000L);
+					//
+					session.setAttribute("recovery", authMap);
+					defaultStr = String.format("[{'res':'%s','resetKey':'%s'}]", resStr, key);
+				}
 			}
-			
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 팝업(아이디 찾기) 사원 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 계정 찾기 인증번호 확인 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
-		//
+
 		return defaultStr;
 	}
-	
+
 	// 프로젝트 조회
 	@RequestMapping("/intrPopupInqy1030.do")
 	public String intrPopupInqy1030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {

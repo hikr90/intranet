@@ -539,12 +539,31 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .popup_recovery_tabs a.list_bg { border-color: #214b97; background: #214b97; color: #fff; }
 .popup_recovery_form { margin: 14px 0 0; }
 .popup_recovery_form .form_label, .popup_recovery_form .form_value { height: auto; padding: 7px 9px; vertical-align: middle; }
-.popup_recovery_form .form_label { width: 110px; }
+.popup_recovery_form .form_label { width: 130px; white-space: nowrap; }
 .popup_recovery_form .form_value { width: auto; }
 .popup_recovery_form .form_input { margin: 0; }
 .recovery_auth_controls { display: flex; align-items: center; gap: 6px; }
 .recovery_auth_controls .form_input { flex: 1; min-width: 0; }
 .popup_recovery_form .recovery_auth_action { flex: 0 0 84px; }
+#findArea { inset: 0 !important; margin: auto; max-width: calc(100vw - 24px); height: fit-content !important; }
+#findArea .pop_area { display: flex; flex-direction: column; box-sizing: border-box; height: 365px; max-height: 94vh; overflow: auto; }
+#findArea .pop_area:has(#changePwd:not(.hide), #findResult:not(.hide)) { height: auto; }
+#findArea #changePwd { margin-top: 0; }
+#findArea .popup_footer { margin-top: auto; }
+.popup_recovery_tabs.busy { pointer-events: none; }
+.popup_recovery_tabs a { cursor: pointer; }
+.popup_recovery_form input[type="email"] { text-indent: 10px; font-size: 1.5rem; }
+.popup_recovery_form .form_input:disabled, .popup_recovery_form .form_input[readonly] { background: #f6f6f6; }
+#findArea input[type="button"]:disabled { opacity: .5; cursor: default; }
+.recovery_code { position: relative; flex: 1; min-width: 0; }
+.recovery_code:has(time:not(:empty)) #inputCode { padding-right: 62px; }
+#inputCode::placeholder { color: #727272; }
+#authTime { position: absolute; top: 50%; right: 10px; transform: translateY(-50%); font: bold 15px Arial; color: #214b97; }
+#findArea [role="status"] { margin: 8px 0 0; line-height: 18px; color: #214b97; font-size: 1.4rem; }
+#findArea [role="status"]:empty { display: none; }
+#findArea #authTime.urgent, #findArea #authMsg.urgent, #findArea #checkPwd { color: #bc3333; }
+#findResult { margin: 0; padding: 24px; text-align: center; font-size: 1.5rem; }
+#findResultId { color: #214b97; }
 .popup_password_form { margin: 0; }
 .popup_password_message:not(:empty) { display: block; margin-top: 5px; }
 .popup_response { width: 100%; box-sizing: border-box; border: 1px solid #d6d6d6; }

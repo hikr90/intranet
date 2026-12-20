@@ -16,7 +16,7 @@
 				<label for="newPwdConf">비밀번호 확인</label>
 			</dt>
             <dd class="form_value">
-                <input class="form_input" type="password" title="비밀번호 확인" id="newPwdConf" name="newPwdConf" oninput="checkPwd(this);">
+                <input class="form_input" type="password" title="비밀번호 확인" id="newPwdConf" name="newPwdConf">
 				<span id="checkPwd" class="popup_password_message c_ff0000"></span>
 			</dd>
 		</dl>

@@ -1,7 +1,14 @@
 package com.intr.svcImpl;
 
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
-import java.util.Random;
+import java.security.SecureRandom;
+import java.util.Map;
+import java.util.UUID;
+
+import org.json.simple.JSONObject;
+import jakarta.servlet.http.HttpSession;
 
 import jakarta.mail.internet.MimeMessage;
 import jakarta.servlet.http.HttpServletRequest;
@@ -13,10 +20,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 
-import com.intr.dao.CoreDao;
 import com.intr.dao.EmpDao;
-import com.intr.dao.QueryDao;
-import com.intr.dao.UtilDao;
 import com.intr.svc.MailService;
 
 @Service
@@ -27,104 +31,77 @@ public class MailServiceImpl implements MailService {
 	HttpServletRequest request;
 	
 	@Autowired
-	UtilDao utilDao;
-
-	@Autowired
-	CoreDao coreDao;
-	
-	@Autowired
 	EmpDao empDao;
-	
+
 	@Autowired
-	QueryDao queryDao;
-	
-    @Autowired
-    JavaMailSenderImpl javaMailSender;
-    
+	JavaMailSenderImpl javaMailSender;
+
+	private final SecureRandom random = new SecureRandom();
+
 	// 메일 전송
-    public String sendMail(Model model, HashMap<String, Object> paramMap) throws Exception {
-    	//
-    	String joinCode = "";
-    	HashMap<String, Object> defaultInfo = empDao.empInqyDao1020(paramMap);
-
-    	if (defaultInfo != null) {
-    		//--------------------------------------------------------------------------------------------
-			// 인증코드 생성
+	public String sendMail(Model model, HashMap<String, Object> paramMap) throws Exception {
+		//
+		HttpSession session = request.getSession();
+		boolean findId = paramMap.containsKey("findNm");
+		String key = "";
+		long expiresAt;
+		//
+		HashMap<String, Object> defaultInfo = empDao.empInqyDao1020(paramMap);
+		if (defaultInfo != null) {
+			// 인증번호 생성
+			String joinCode = String.valueOf(random.nextInt(900000) + 100000);
+	
 			//--------------------------------------------------------------------------------------------
-    		joinCode = String.valueOf(new Random().nextInt(10000) + 100000);
-
-    		//--------------------------------------------------------------------------------------------
 			// 제목 및 내용
 			//--------------------------------------------------------------------------------------------
-    		String subject = "[인트라넷] 정보 찾기 인증코드 발급 안내";
-    		StringBuilder sb = new StringBuilder();
-    		sb.append("[INTR] 정보 찾기 인증코드 발급 안내\n");
-    		sb.append("인증 코드는 ").append(joinCode).append("입니다.\n");
-    		sb.append("\n");
-    		sb.append("인증 코드를 입력해주세요.");
-
-    		//--------------------------------------------------------------------------------------------
+			String subject = "[인트라넷] 계정 찾기 인증번호 안내";
+			String path = "/resources/html/verification_code.html";
+			String html = "";
+			
+			try (InputStream is = request.getServletContext().getResourceAsStream(path)) {
+				html = new String(is.readAllBytes(), StandardCharsets.UTF_8);
+				html = html.replace("{joinCode}", joinCode);
+			}
+	
+			//--------------------------------------------------------------------------------------------
 			// 발신자, 수신자
 			//--------------------------------------------------------------------------------------------
-    		defaultInfo = empDao.empInqyDao1030();
-    		String sender = String.valueOf(defaultInfo.get("email"));
-    		String receiver = String.valueOf(paramMap.get("findEmail"));
-
-    		//--------------------------------------------------------------------------------------------
+			String sender = javaMailSender.getUsername();
+			String receiver = (String)defaultInfo.get("email");
+	
+			//--------------------------------------------------------------------------------------------
 			// 메일 구성
 			//--------------------------------------------------------------------------------------------
-    		MimeMessage message = javaMailSender.createMimeMessage();
-    		MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-    		helper.setSubject(subject);
-			helper.setText(sb.toString(), buildHtmlBody(joinCode));
-    		helper.setFrom(sender);
-    		helper.setTo(receiver);
-
-    		//--------------------------------------------------------------------------------------------
+			MimeMessage message = javaMailSender.createMimeMessage();
+			MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+			helper.setSubject(subject);
+			helper.setText(html, true);
+			helper.setFrom(sender);
+			helper.setTo(receiver);
+	
+			//--------------------------------------------------------------------------------------------
 			// 메일 전송
 			//--------------------------------------------------------------------------------------------
-    		javaMailSender.send(message);
-    	}
-
-    	return String.format("[{'joinCode':'%s'}]", joinCode);
-    }
-
-    // 인증 메일 HTML 본문 생성
-	private String buildHtmlBody(String joinCode) {
-		return """
-			<table role="presentation" width="100%" cellspacing="0" cellpadding="0"
-			       style="background:#f2f5f9; padding:24px 12px; color:#253247;
-			              font-family:'Malgun Gothic',Arial,sans-serif">
-			  <tr>
-			    <td align="center">
-			      <table role="presentation" width="100%" cellspacing="0" cellpadding="0"
-			             style="max-width:520px; background:#fff; border:1px solid #d6d6d6;
-			                    border-top:3px solid #214b97; text-align:left">
-			        <tr>
-			          <td style="padding:20px 24px; border-bottom:1px solid #d6d6d6;
-			                     color:#214b97; font-size:15px; font-weight:bold">
-			            INTR EMP SYSTEM
-			          </td>
-			        </tr>
-			        <tr>
-			          <td style="padding:24px">
-			            <h1 style="margin:0 0 10px; font-size:22px; line-height:1.4">
-			              정보 찾기 인증코드
-			            </h1>
-			            <p style="margin:0 0 18px; font-size:14px; line-height:1.6">
-			              정보 찾기 화면에 아래 인증코드를 입력해주세요.
-			            </p>
-			            <div style="padding:16px 12px; background:#edf2fb; border:1px solid #d6d6d6;
-			                        text-align:center; color:#214b97; font-size:30px; line-height:1.3;
-			                        font-weight:bold; letter-spacing:4px">
-			              {joinCode}
-			            </div>
-			          </td>
-			        </tr>
-			      </table>
-			    </td>
-			  </tr>
-			</table>
-			""".replace("{joinCode}", joinCode);
+			javaMailSender.send(message);
+	
+			// 발송 성공 시 기존 인증정보 교체
+			key = UUID.randomUUID().toString();
+			expiresAt = System.currentTimeMillis() + 300000L;
+			//
+			HashMap<String, Object> authMap = new HashMap<String, Object>();
+			authMap.put("key", key);
+			authMap.put("empId", defaultInfo.get("empId"));
+			authMap.put("findId", findId);
+			authMap.put("code", joinCode);
+			authMap.put("expiresAt", expiresAt);
+			//
+			synchronized (session) {
+				session.setAttribute("recovery", authMap);
+			}
+			
+		} else {
+			return "{}";
+		}
+		return JSONObject.toJSONString(Map.of("key", key, "expiresAt", expiresAt, "serverTime", System.currentTimeMillis()));
 	}
 }
