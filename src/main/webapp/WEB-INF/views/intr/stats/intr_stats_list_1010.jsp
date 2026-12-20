@@ -81,7 +81,6 @@
 		                                </div>
 									</div>
 									<div class="statistics_list_meta">
-										<div class="list_cnt list_cnt_above">총 <span class="bold"><c:out value="${fn:length(orgList)}" /></span>건</div>
 										<span id="statisticsUnit" class="statistics_unit">
 											<c:choose>
 												<c:when test="${param.srchHireNm eq 'Y'}">입사 · 명</c:when>

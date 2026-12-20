@@ -435,7 +435,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .meeting_empty { margin-right: 15px; line-height: 30px; }
 
 /* ========================================== Statistics ========================================== */
-.statistics_list_meta { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
+.statistics_list_meta { text-align: right; margin-bottom: 6px; }
 .statistics_unit { color: #53647c; font-size: 1.3rem; }
 
 .employee_statistics { max-height: clamp(200px, calc(100vh - 420px), 550px); overflow: auto; }
@@ -649,7 +649,6 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .template_picker .select_ul { box-sizing: border-box; width: 100%; margin-inline: 0; padding: 0; }
 .template_picker .select_box[aria-expanded="true"] ~ .select_ul { display: block; }
 .template_picker .template_option { width: 100%; border: 0; background: #fff; color: inherit; font: inherit; text-align: left; }
-.template_picker .list_cnt.list_cnt_above { grid-area: 1 / 2; margin: 0; color: #52637a; }
 .template_editor_heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .template_editor_heading:not(:has(+ .template_workspace .template_fields)) button { visibility: hidden; }
 .template_metadata { padding-left: 10px; grid-template-columns: minmax(0, 1fr) auto; }
@@ -724,7 +723,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_card.list_bg .role_card_name { color: #214b97; }
 .role_card_name, .role_card_description { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .role_card_status { color: #555; font-size: 1.2rem; }
-.role_card_status_enabled { color: #214b97; }
+.status_enabled { color: #214b97; }
 .role_card_description { margin-top: 5px; color: #555; font-size: 1.3rem; }
 .approval_workspace .tree_navigation { display: flex; flex-direction: column; box-sizing: border-box; }
 .approval_workspace .role_list_heading { flex-shrink: 0; }
@@ -758,6 +757,8 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_detail_panel .form_row:last-child > .form_value { align-content: stretch; min-height: 0; padding-block: 10px; }
 .role_detail_panel .form_textarea { display: block; height: 100%; line-height: 1.5; }
 .role_detail_actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: var(--role_action_gap); }
+.role_detail_panel.insa_detail { height: var(--role_panel_height); }
+.insa_detail .role_remark_display { white-space: pre-line; }
 
 .icon_folder { background: url("../images/icon/icon_folder.png"); background-size: cover; width: 18px; height: 18px; display: inline-block; vertical-align: middle; }
 .tree .icon_list { background: url("../images/icon/icon_file.png"); background-size: cover; width: 15px; height: 15px; display: inline-block; vertical-align: middle; }
@@ -828,9 +829,6 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
 /* ========================================== Content ========================================== */
-.list_cnt { margin-top: 10px; text-align: left; }
-.list_cnt.list_cnt_above { margin: 0 0 6px; }
-.list_cnt_above .bold { color: #444; font-weight: 700; }
 
 /* 담당업무 */
 .srch_wrap .duty_search { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }

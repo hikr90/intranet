@@ -1,12 +1,63 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
-<mapper namespace="insa"> 
+<mapper namespace="insa">
 	<select id="insaInqyDao1010" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* insaInqyDao1010 : 부서 목록 조회 */
 		SELECT
 					ORG_CD
 				,	ORG_NM
-				,	UPPR_ORG_CD
+				,	ORG_DESC
+				,	USE_YN
+		FROM ORG
+		WHERE 1=1
+			<if test="srchNm != null and srchNm != ''">
+				AND REGEXP_REPLACE(LOWER(ORG_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+			</if>
+		ORDER BY DISP_ORDER ASC, ORG_CD ASC
+	</select>
+
+	<select id="insaInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* insaInqyDao1020 : 부서 상세 조회 */
+		SELECT
+					ORG_NM
+				,	ORG_DESC
+				,	USE_YN
+				,	REMARK
+		FROM ORG
+		WHERE ORG_CD = #{orgCd, jdbcType=VARCHAR}
+	</select>
+
+	<select id="insaInqyDao2010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* insaInqyDao2010 : 직급 목록 조회 */
+		SELECT
+					RANK_CD
+				,	RANK_NM
+				,	RANK_DESC
+				,	USE_YN
+		FROM RANK
+		WHERE 1=1
+			<if test="srchNm != null and srchNm != ''">
+				AND REGEXP_REPLACE(LOWER(RANK_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
+			</if>
+		ORDER BY DISP_ORDER ASC, RANK_CD ASC
+	</select>
+
+	<select id="insaInqyDao2020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* insaInqyDao2020 : 직급 상세 조회 */
+		SELECT
+					RANK_NM
+				,	RANK_DESC
+				,	USE_YN
+				,	REMARK
+		FROM RANK
+		WHERE RANK_CD = #{rankCd, jdbcType=VARCHAR}
+	</select>
+
+	<select id="insaInqyDao3010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* insaInqyDao3010 : (공통) 부서 목록 조회 */
+		SELECT
+					ORG_CD
+				,	ORG_NM
 				,	USE_YN
 				,	DISP_ORDER
 				,	REMARK
@@ -17,9 +68,9 @@
 			</if>
 		ORDER BY DISP_ORDER ASC
 	</select>
-	
-	<select id="insaInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
-		/* insaInqyDao1020 : 직급 목록 조회 */
+
+	<select id="insaInqyDao3020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* insaInqyDao3020 : (공통) 직급 목록 조회 */
 		SELECT
 					RANK_CD
 				,	RANK_NM

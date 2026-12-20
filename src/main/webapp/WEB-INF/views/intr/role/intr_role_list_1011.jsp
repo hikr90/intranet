@@ -12,7 +12,7 @@
 							<span class="role_card_description"><c:out value="${list.roleDesc}" /></span>
 						</c:if>
 					</span>
-					<span class="role_card_status ${list.useYn eq 'Y' ? 'role_card_status_enabled' : ''}">${list.useYn eq 'Y' ? '사용' : '미사용'}</span>
+					<span class="role_card_status ${list.useYn eq 'Y' ? 'status_enabled' : ''}">${list.useYn eq 'Y' ? '사용' : '미사용'}</span>
 				</a>
 			</li>
 		</c:forEach>

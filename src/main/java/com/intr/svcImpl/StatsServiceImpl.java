@@ -81,7 +81,7 @@ public class StatsServiceImpl implements StatsService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = insaDao.insaInqyDao1010(paramMap);
+			defaultList = insaDao.insaInqyDao3010(paramMap);
 			model.addAttribute("orgList", defaultList);
 			
 		} catch (Exception e) {

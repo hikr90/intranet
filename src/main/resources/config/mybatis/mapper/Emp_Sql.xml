@@ -172,30 +172,21 @@
 					    ELSE 'Y'
 					END AS ISLEAF
 		FROM (
-				SELECT 
-							DATA.*
-					FROM (
-		                    	SELECT 
-		                	        		O.ORG_CD
-		                  				,   O.ORG_NM
-		                            	,   O.UPPR_ORG_CD
-	                                    ,   '' AS RANK_CD
-	                                    ,   '' AS RANK_NM		                            
-		                            	,   LEVEL AS LV
-	            				        ,   ''  AS EMP_IDX
-	         				            ,   ''  AS EMP_NM
-	                                    ,   0 AS ROW_NUM
-			                    FROM ORG O
-								WHERE O.USE_YN = 'Y'
-			                    	START WITH O.UPPR_ORG_CD IS NULL
-			                    	CONNECT BY PRIOR O.ORG_CD = O.UPPR_ORG_CD
-			                    	ORDER SIBLINGS BY O.ORG_CD
-		      			) DATA
+				SELECT
+							O.ORG_CD
+						,	O.ORG_NM
+						,	'' AS RANK_CD
+						,	'' AS RANK_NM
+						,	1 AS LV
+						,	'' AS EMP_IDX
+						,	'' AS EMP_NM
+						,	0 AS ROW_NUM
+					FROM ORG O
+					WHERE O.USE_YN = 'Y'
 			      UNION
-				  SELECT 
+				  SELECT
 				  			E.ORG_CD
 				        ,   O.ORG_NM
-				        ,   O.UPPR_ORG_CD
 				        ,   E.RANK_CD AS RANK_CD
                         ,   R.RANK_NM AS RANK_NM
 				        ,   2 AS LV

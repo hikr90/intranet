@@ -138,18 +138,15 @@
 										</table>
 									</div>
 								
-								<c:if test="${not empty defaultList}">
+								<c:if test="${empCount gt Const.BLOCKLIST}">
 									<div class="paging_area">
-										<div class="list_cnt">총 건수 : <c:out value="${empCount}" />건</div>
-										<c:if test="${empCount gt Const.BLOCKLIST}">
-											<ul class="paging">
-												<li class="">
+										<ul class="paging">
+											<li class="">
 												<c:out value="${pageMenu}" />
 											</li>
-											</ul>
-										</c:if>
+										</ul>
 									</div><!-- End paging_wrap -->
-								</c:if>	
+								</c:if>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
 						</div><!-- End sub_content -->

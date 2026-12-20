@@ -90,13 +90,13 @@ public class EmpServiceImpl implements EmpService {
 			// --------------------------------------------------------------------------------------------
 			// 부서 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = insaDao.insaInqyDao1010(paramMap);
+			defaultList = insaDao.insaInqyDao3010(paramMap);
 			model.addAttribute("orgList", defaultList);
 
 			// --------------------------------------------------------------------------------------------
 			// 직급 목록 조회
 			// --------------------------------------------------------------------------------------------
-			defaultList = insaDao.insaInqyDao1020(paramMap);
+			defaultList = insaDao.insaInqyDao3020(paramMap);
 			model.addAttribute("rankList", defaultList);
 
 		} catch (Exception e) {

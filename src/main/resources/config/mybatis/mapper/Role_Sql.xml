@@ -61,48 +61,32 @@
 
 	<select id="roleInqyDao3010" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* roleInqyDao3010 : 사용자 목록 조회 */
-		WITH INTR_MAIN AS 
-			(
-				SELECT 
-				        DATA.ORG_CD
-				    ,   DATA.ORG_NM
-				    ,	'' AS UPPR_ORG_CD
-				    ,   '' AS EMP_IDX
-			    	,   '' AS EMP_NM
-			    	,   LEVEL AS LV
-			    	,   'N' AS ISLEAF
-				FROM 
-					(
-						SELECT
-						        LD.ORG_CD
-						    ,   LD.ORG_NM
-						    ,   LD.UPPR_ORG_CD
-						    ,   UD.ORG_NM AS UPPR_ORG_NM
-					    	,   UD.DISP_ORDER
-						FROM ORG LD
-						LEFT OUTER JOIN ORG UD
-							ON LD.UPPR_ORG_CD = UD.ORG_CD
-							AND UD.USE_YN = 'Y'
-					) DATA
-					START WITH DATA.UPPR_ORG_CD IS NULL
-					CONNECT BY PRIOR DATA.ORG_CD = DATA.UPPR_ORG_CD
-					ORDER SIBLINGS BY DATA.ORG_CD
-				)
-				SELECT 
-					RESULT.* 
+		WITH INTR_MAIN AS (
+			SELECT
+						O.ORG_CD
+					,	O.ORG_NM
+					,	'' AS PARENT_CD
+					,	'' AS EMP_IDX
+					,	'' AS EMP_NM
+					,	1 AS LV
+					,	'N' AS ISLEAF
+			FROM ORG O
+		)
+				SELECT
+					RESULT.*
 				FROM (
-						SELECT 
+						SELECT
 								IM.*
 						FROM INTR_MAIN IM
 						UNION ALL
-						SELECT 
+						SELECT
 					        	INTR_SUB.*
 					        ,	'Y'
 						FROM (
-								SELECT 
+								SELECT
 								        '' AS ORG_CD
 								    ,   IM.ORG_NM
-								    ,	E.ORG_CD AS UPPR_ORG_CD
+								    ,	E.ORG_CD AS PARENT_CD
 								    ,   E.EMP_IDX
 								    ,   E.EMP_NM
 								    ,   IM.LV + 1  AS LV
@@ -117,8 +101,8 @@
 					WHERE RESULT.ISLEAF = 'Y'
 						AND REGEXP_REPLACE(LOWER(RESULT.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchPnm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 				</if>
-				START WITH RESULT.UPPR_ORG_CD IS NULL
-				CONNECT BY PRIOR RESULT.ORG_CD = RESULT.UPPR_ORG_CD
+				START WITH RESULT.PARENT_CD IS NULL
+				CONNECT BY PRIOR RESULT.ORG_CD = RESULT.PARENT_CD
 				ORDER SIBLINGS BY RESULT.ORG_NM ASC, RESULT.EMP_NM ASC
 	</select>
 

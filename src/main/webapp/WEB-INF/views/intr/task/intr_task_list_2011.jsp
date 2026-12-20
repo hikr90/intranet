@@ -75,9 +75,8 @@
 
 <c:if test="${not empty defaultList}">
 	<div class="paging_area">
-		<div class="list_cnt">총 건수 : <c:out value="${defaultList[0].listCnt}" />건</div>
-			<ul class="paging">
-				<li class=""><c:out value="${pageMenu}" /></li>
-			</ul>
+		<ul class="paging">
+			<li class=""><c:out value="${pageMenu}" /></li>
+		</ul>
 	</div><!-- End paging_wrap -->
 </c:if>
