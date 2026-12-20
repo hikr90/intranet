@@ -1,10 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
 <header class="site_header">
 	<div class="header_canvas">
-		<a class="header_brand" href="${sessionScope.menuType eq '1' ? 'intrMainInqy1030.do' : 'intrMainInqy1020.do'}"><img src="resources/images/icon/icon_logo.png" width="24" height="24" alt="">INTR SYSTEM</a>
+		<a class="header_brand" href="${sessionScope.menuType eq Const.MENU_ADMIN ? 'intrMainInqy1030.do' : 'intrMainInqy1020.do'}">
+			<img src="resources/images/icon/icon_logo.png" width="24" height="24" alt="">
+			INTR SYSTEM
+		</a>
 		<div class="header_wrap">
 			<div class="header_state">
 				<a class="header_account" href="intrMainInqy1040.do?menuType=<c:out value='${menuType}' />&empIdx=<c:out value='${empVO.empIdx}' />">My Page</a>
@@ -32,8 +36,12 @@
 			</nav>
 			<c:if test="${empVO.roleYn eq 'Y'}">
 				<div class="header_modes">
-					<button type="button" class="${sessionScope.menuType eq '1' ? '' : 'header_mode_active'}" aria-pressed="${sessionScope.menuType ne '1'}" onclick="userCall();">사용자</button>
-					<button type="button" class="${sessionScope.menuType eq '1' ? 'header_mode_active' : ''}" aria-pressed="${sessionScope.menuType eq '1'}" onclick="adminCall();">관리자</button>
+					<button type="button" class="${sessionScope.menuType eq Const.MENU_USER ? 'header_mode_active' : ''}" aria-pressed="${sessionScope.menuType eq Const.MENU_USER}" onclick="userCall();">
+						${Const.USER}
+					</button>
+					<button type="button" class="${sessionScope.menuType eq Const.MENU_ADMIN ? 'header_mode_active' : ''}" aria-pressed="${sessionScope.menuType eq Const.MENU_ADMIN}" onclick="adminCall();">
+						${Const.ADMIN}
+					</button>
 				</div>
 			</c:if>
 		</div>

@@ -4,8 +4,10 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	// 공통
 	//--------------------------------------------------------------------------------------------
-	public static final String USER 	= "0"; 				// 사용자
-	public static final String ADMIN 	= "1"; 			// 관리자
+	public static final String USER 	= "사용자";										// 사용자
+	public static final String ADMIN 	= "관리자";									// 관리자
+	public static final String MENU_USER 	= "0"; 									// 사용자 코드
+	public static final String MENU_ADMIN 	= "1"; 								// 관리자 코드
 	
 	public static final String STEP_0010 		= "STEP_0010"; 				// 결재진행중
 	public static final String STEP_0020 		= "STEP_0020"; 				// 결재완료
