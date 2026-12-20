@@ -774,7 +774,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 
 /* ========================================== Scroll ========================================== */
 .scroll_wrap { overflow: auto; }
-.scroll_wrap::-webkit-scrollbar { width: 8px; height: 5px; }
+.scroll_wrap::-webkit-scrollbar { width: 4px; height: 5px; background: transparent; }
 .scroll_wrap::-webkit-scrollbar-thumb { background-color: #214b97; border-radius: 10px; }
 
 
