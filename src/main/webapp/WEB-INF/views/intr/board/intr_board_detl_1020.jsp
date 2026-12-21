@@ -84,7 +84,7 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+							<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
 							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
 							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
@@ -134,9 +134,9 @@
                                     </dl>
                                     <dl class="form_row">
                                         <dt class="form_label">부서</dt>
-                                        <dd class="form_value"><c:out value="${empVO.orgNm}" /></dd>
+                                        <dd class="form_value"><c:out value="${loginInfo.orgNm}" /></dd>
                                         <dt class="form_label">작성자</dt>
-                                        <dd class="form_value"><c:out value="${empVO.empNm}" /> <c:out value="${empVO.rankNm}" /></dd>
+                                        <dd class="form_value"><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></dd>
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="brdCont">내용 <span class="required_mark">*</span></label></dt>

@@ -82,7 +82,7 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
 								<input type="hidden" id="mtgId" name="mtgId" value="<c:out value='${defaultInfo.mtgId}' />">
 								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
 								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
@@ -133,7 +133,7 @@
 		
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
-											<c:if test="${empVO.empIdx eq defaultInfo.regIdx}">
+											<c:if test="${loginInfo.empIdx eq defaultInfo.regIdx}">
                                                 <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall();">수정</button>
                                                 <button type="button" class="btn_gray_thin btn_action action_compact" onclick="delProc('${Encode.forJavaScript(defaultInfo.mtgId)}');">삭제</button>
 											</c:if>

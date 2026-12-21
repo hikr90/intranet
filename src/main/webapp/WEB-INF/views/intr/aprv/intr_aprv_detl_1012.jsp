@@ -60,7 +60,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="aprvId" name="aprvId" value="<c:out value='${defaultInfo.aprvId}' />">
-								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${loginInfo.empIdx}' />">
 								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
 								<input type="hidden" id="tempCd" name="tempCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}' />">
 								<input type="hidden" id="temptypeCd" name="temptypeCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}' />">
@@ -121,7 +121,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="editor">기안 내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="<c:out value='${empVO.orgNm}' />" empNm="<c:out value='${empVO.empNm}' />" rankNm="<c:out value='${empVO.rankNm}' />" title="기안내용" isRequired="Y">
+                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="<c:out value='${loginInfo.orgNm}' />" empNm="<c:out value='${loginInfo.empNm}' />" rankNm="<c:out value='${loginInfo.rankNm}' />" title="기안내용" isRequired="Y">
                                                     <c:out value="${empty defaultInfo.aprvId ? tempInfo.tempCont : defaultInfo.aprvCont}" />
                                                 </textarea>
                                             </dd>
@@ -151,7 +151,7 @@
 									
                                     <div class="btn_right btn_wrap">
                                         <button type="button" class="btn_gray_thin btn_action action_compact float_left" onclick="tempProc();">임시저장</button>
-                                        <c:if test="${defaultInfo.regIdx eq empVO.empIdx and defaultInfo.aprvstepCd eq Const.STEP_0050}">
+                                        <c:if test="${defaultInfo.regIdx eq loginInfo.empIdx and defaultInfo.aprvstepCd eq Const.STEP_0050}">
                                             <button type="button" class="btn_gray_thin btn_action action_compact float_left ml5" onclick="aprvDelProc();">삭제</button>
                                         </c:if>
                                         <button type="button" class="btn_blue_thin btn_action action_compact" onclick="lineRegCall();">기안하기</button>

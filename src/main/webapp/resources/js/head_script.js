@@ -168,7 +168,7 @@ function adminCall() {
 function logoutProc() {
 	try {
 		alert("로그아웃 되었습니다.");
-		location.href = "intrMainProc1020.do";
+		$("#logoutForm").trigger("submit");
 	
 	} catch (error) {
         console.error("[Error] 로그아웃 : ", error.message);

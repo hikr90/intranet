@@ -45,7 +45,7 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
 								<input type="hidden" id="brdId" name="brdId" value="<c:out value='${defaultInfo.brdId}' />">
 								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
 								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
@@ -110,7 +110,7 @@
 		
                                     <div class="btn_right btn_wrap">
 										<div class="float_right">
-											<c:if test="${defaultInfo.empIdx eq empVO.empIdx}">
+											<c:if test="${defaultInfo.empIdx eq loginInfo.empIdx}">
                                                 <button type="button" class="btn_navy_thin btn_action action_compact" onclick="modCall();">수정</button>
 											</c:if>
 										</div>

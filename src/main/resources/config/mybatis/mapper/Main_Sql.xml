@@ -1,24 +1,27 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="main">
-	<select id="mainInqyDao1010" resultType="emp" parameterType="java.util.HashMap"> 
+	<resultMap id="loginUser" type="userDetails">
+		<constructor>
+			<arg name="empId" column="EMP_ID" javaType="String"/>
+			<arg name="empPwd" column="EMP_PWD" javaType="String"/>
+			<arg name="empIdx" column="EMP_IDX" javaType="String"/>
+			<arg name="empNm" column="EMP_NM" javaType="String"/>
+			<arg name="orgNm" column="ORG_NM" javaType="String"/>
+			<arg name="rankNm" column="RANK_NM" javaType="String"/>
+			<arg name="roleYn" column="ROLE_YN" javaType="String"/>
+		</constructor>
+	</resultMap>
+
+	<select id="mainInqyDao1010" resultMap="loginUser" parameterType="java.util.HashMap">
 		/* mainInqyDao1010 : 로그인 사용자 조회 */
 		SELECT
-	        	E.EMP_IDX
-	        , 	E.ORG_CD
-	        , 	O.ORG_NM
-	        , 	E.RANK_CD
-	        , 	R.RANK_NM
-	        , 	E.EMP_NM
-	        , 	E.IS_MALE
-	        , 	E.MOB_NO
-	        , 	E.ADDR
-	        , 	E.ADDR_INFO
-	        , 	E.EMAIL
-	        , 	E.EMP_ID
+	             E.EMP_ID
 	        , 	E.EMP_PWD
-	        , 	TO_CHAR(E.HIRE_DT, 'YYYYMMDD') AS HIRE_DT
-	        , 	TO_CHAR(E.LEAV_DT, 'YYYYMMDD') AS LEAV_DT
+	        , 	E.EMP_IDX
+	        , 	E.EMP_NM
+	        , 	O.ORG_NM
+	        , 	R.RANK_NM
 	        , 	CASE WHEN EA.ROLE_CD IS NOT NULL
 	            	THEN 'Y'
 	            	ELSE 'N'

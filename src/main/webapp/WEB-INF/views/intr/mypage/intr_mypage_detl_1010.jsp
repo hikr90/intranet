@@ -130,9 +130,18 @@
                                             <h3><c:out value="${defaultInfo.empNm}" /></h3>
                                             <p><c:out value="${defaultInfo.orgNm}" /> · <c:out value="${defaultInfo.rankNm}" /></p>
                                             <dl class="mypage_profile_meta">
-                                                <div><dt>아이디</dt><dd><c:out value="${defaultInfo.empId}" /></dd></div>
-                                                <div><dt>성별</dt><dd>${defaultInfo.isMale eq 'Y' ? '남자' : '여자'}</dd></div>
-                                                <div><dt>권한</dt><dd>${empVO.roleYn eq 'Y' ? '관리자' : '사용자'}</dd></div>
+                                                <div>
+													<dt>아이디</dt>
+													<dd><c:out value="${defaultInfo.empId}" /></dd>
+												</div>
+                                                <div>
+													<dt>성별</dt>
+													<dd>${defaultInfo.isMale eq 'Y' ? '남자' : '여자'}</dd>
+												</div>
+                                                <div>
+													<dt>권한</dt>
+													<dd>${loginInfo.roleYn eq 'Y' ? '관리자' : '사용자'}</dd>
+												</div>
                                             </dl>
                                         </div>
                                     </div>

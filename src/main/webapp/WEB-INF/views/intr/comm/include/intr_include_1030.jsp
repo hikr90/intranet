@@ -5,17 +5,22 @@
 
 <header class="site_header">
 	<div class="header_canvas">
+		<!-- 로고 및 메인 화면 이동 -->
 		<a class="header_brand" href="${sessionScope.menuType eq Const.MENU_ADMIN ? 'intrMainInqy1030.do' : 'intrMainInqy1020.do'}">
 			<img src="resources/images/icon/icon_logo.png" width="24" height="24" alt="">
 			INTR SYSTEM
 		</a>
+		
+		<!-- 마이페이지, 조직도, 로그아웃 -->
 		<div class="header_wrap">
 			<div class="header_state">
-				<a class="header_account" href="intrMainInqy1040.do?menuType=<c:out value='${menuType}' />&empIdx=<c:out value='${empVO.empIdx}' />">My Page</a>
+				<a class="header_account" href="intrMainInqy1040.do?menuType=<c:out value='${menuType}' />&empIdx=<c:out value='${loginInfo.empIdx}' />">My Page</a>
 				<button type="button" class="header_action" onclick="orgCall();">조직도</button>
 				<button type="button" class="header_action" onclick="logoutProc();">로그아웃</button>
 			</div>
 		</div>
+		
+		<!-- 상단 메뉴 -->
 		<div class="menu_wrap">
 			<nav class="nav">
 				<ul class="ul_1">
@@ -27,14 +32,16 @@
 								   menuPos="top"
 								   menuCd="<c:out value='${list.menuCd}' />"
 								   leadMenuCd="<c:out value='${list.leadMenuCd}' />"
-								   empIdx="<c:out value='${empVO.empIdx}' />"><c:out value="${list.menuNm}" />
+								   empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${list.menuNm}" />
 								</a>
 							</li>
 						</c:if>
 					</c:forEach>
 				</ul>
 			</nav>
-			<c:if test="${empVO.roleYn eq 'Y'}">
+			
+			<!-- 관리자 권한이 있는 경우 사용자·관리자 화면 전환 -->
+			<c:if test="${loginInfo.roleYn eq 'Y'}">
 				<div class="header_modes">
 					<button type="button" class="${sessionScope.menuType eq Const.MENU_USER ? 'header_mode_active' : ''}" aria-pressed="${sessionScope.menuType eq Const.MENU_USER}" onclick="userCall();">
 						${Const.USER}

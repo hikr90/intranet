@@ -3,6 +3,9 @@
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
+<sec:authentication property="principal" var="loginInfo"/>
 
 <script>
 	// 결재선 생성
@@ -70,13 +73,13 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="<c:out value='${empVO.empIdx}' />">
+						<tr class="setListTr" empIdx="<c:out value='${loginInfo.empIdx}' />">
 							<td class="table_cell approval_step"></td>
-	                        <td class="table_cell"><c:out value="${empVO.orgNm}" /></td>
-	                        <td class="table_cell"><c:out value="${empVO.empNm}" /> <c:out value="${empVO.rankNm}" /></td>
+	                        <td class="table_cell"><c:out value="${loginInfo.orgNm}" /></td>
+	                        <td class="table_cell"><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></td>
 	                        <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${loginInfo.empIdx}' />">
 							</td>
 	                        <td class="table_cell"></td>
 						</tr>

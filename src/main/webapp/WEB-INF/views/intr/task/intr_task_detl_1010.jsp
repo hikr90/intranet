@@ -34,7 +34,7 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
 								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
 								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">

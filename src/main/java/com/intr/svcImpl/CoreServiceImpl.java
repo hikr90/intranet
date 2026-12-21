@@ -19,7 +19,8 @@ import com.intr.dao.CoreDao;
 import com.intr.dao.UtilDao;
 import com.intr.svc.CoreService;
 import com.intr.svc.UtilService;
-import com.intr.vo.EmpVO;
+import com.intr.security.CustomUserDetails;
+import com.intr.security.SecurityUtil;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -42,7 +43,7 @@ public class CoreServiceImpl implements CoreService{
 		//
 		HashMap<String, Object> tempMap = null;
 		List<HashMap<String, Object>> defaultList = null;
-		EmpVO empInfo = null;
+		CustomUserDetails empInfo = null;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
@@ -74,7 +75,7 @@ public class CoreServiceImpl implements CoreService{
 			//--------------------------------------------------------------------------------------------
 			// 로그인 정보 세션 조회
 			//--------------------------------------------------------------------------------------------
-			empInfo = (EmpVO)session.getAttribute("empVO");
+			empInfo = SecurityUtil.getLoginInfo();
 			if(empInfo!=null) {
 				paramMap.put("loginIdx", empInfo.getEmpIdx());
 			}
@@ -149,8 +150,6 @@ public class CoreServiceImpl implements CoreService{
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 메뉴 세션 저장
-			// 	- 0 : 사용자
-			//		- 1 : 관리자
 			//--------------------------------------------------------------------------------------------
 			HttpSession session = request.getSession();
 			session.setAttribute("menuType", menuType);

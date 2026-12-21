@@ -5,7 +5,8 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
-import com.intr.vo.EmpVO;
+import com.intr.security.CustomUserDetails;
+import com.intr.security.SecurityUtil;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -349,9 +350,9 @@ public class EmpServiceImpl implements EmpService {
 		int resInt = 0;
 		//
 		try {
-			//
+			// 세션 조회
 			HttpSession session = request.getSession();
-			EmpVO emp = (EmpVO)session.getAttribute("empVO");
+			CustomUserDetails emp = SecurityUtil.getLoginInfo();
 			
 			// 메일 인증
 			if (paramMap.containsKey("resetKey")) {

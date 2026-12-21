@@ -3,8 +3,6 @@ package com.intr.svcImpl;
 import java.util.HashMap;
 import java.util.List;
 
-import jakarta.servlet.http.HttpSession;
-
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -19,7 +17,8 @@ import com.intr.svc.EmpService;
 import com.intr.svc.MainService;
 import com.intr.svc.TaskService;
 import com.intr.svc.UtilService;
-import com.intr.vo.EmpVO;
+import com.intr.security.CustomUserDetails;
+import com.intr.security.SecurityUtil;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -40,14 +39,11 @@ public class TaskServiceImpl implements TaskService{
 	@Autowired
 	UtilDao utilDao;
 	
-	@Autowired
-	HttpSession session;
-
 	// 업무일지 작성
 	public void taskInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 		paramMap.put("empIdx", loginInfo.getEmpIdx());
 		//
 		try {
@@ -67,7 +63,7 @@ public class TaskServiceImpl implements TaskService{
 	public void taskInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 		paramMap.put("empIdx", loginInfo.getEmpIdx());
 		//
 		try {
@@ -128,7 +124,7 @@ public class TaskServiceImpl implements TaskService{
 	public String taskProcService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		HashMap<String, Object> tempMap = null;
-		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 		String empIdx = loginInfo.getEmpIdx();
 		String taskId = "";
 		String defaultStr = "";
@@ -190,7 +186,7 @@ public class TaskServiceImpl implements TaskService{
 	public String taskProcService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		HashMap<String, Object> tempMap = new HashMap<String, Object>();
-		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 		String defaultStr = "";
 		String resStr = "YES";
 		//

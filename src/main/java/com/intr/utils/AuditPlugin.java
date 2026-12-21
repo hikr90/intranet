@@ -13,9 +13,8 @@ import org.apache.ibatis.plugin.Signature;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
 
-import com.intr.vo.EmpVO;
-
-import jakarta.servlet.http.HttpSession;
+import com.intr.security.CustomUserDetails;
+import com.intr.security.SecurityUtil;
 
 @Intercepts({@Signature(type = Executor.class, method = "update", args = {MappedStatement.class, Object.class})})
 public class AuditPlugin implements Interceptor {
@@ -43,9 +42,8 @@ public class AuditPlugin implements Interceptor {
             return invocation.proceed();
         }
 
-        // 세션 조회
-        HttpSession session = attributes.getRequest().getSession(false);
-        EmpVO loginInfo = session == null ? null : (EmpVO) session.getAttribute("empVO");
+        // 로그인 직원 조회
+        CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 
         // 비로그인 작업은 별도 정책으로 처리
         if (loginInfo == null) {

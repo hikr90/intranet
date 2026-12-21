@@ -2,6 +2,9 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
+<sec:authentication property="principal" var="loginInfo"/>
     
 <!DOCTYPE html>
 <html>
@@ -52,13 +55,12 @@
     // 메시지가 존재하면
     if (alertMsg != null && !alertMsg.isEmpty()) {
 %>
-        <script>
-            // JavaScript alert 팝업으로 메시지를 표시
-            alert('<%= alertMsg %>'); 
-        </script>
+		<script>
+    		alert('<%= alertMsg %>'); 
+    	</script>
 <%
-        // 메시지를 한 번 사용했으니 세션에서 제거
-        session.removeAttribute("alertMsg");
+    	// 메시지를 한 번 사용했으니 세션에서 제거
+    	session.removeAttribute("alertMsg");
     }
 %>
 

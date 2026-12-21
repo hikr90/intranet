@@ -54,7 +54,7 @@
 						'dutyId':$("#dutyId").val(),
 						'dutyTitle':$("#dutyTitle").val(),
 						'dutyCont':$("#dutyCont").val(),
-						'empIdx':'${Encode.forJavaScript(empVO.empIdx)}',
+						'empIdx':'${Encode.forJavaScript(loginInfo.empIdx)}',
 						'tpicIdx':$("#empPcd").val()
 					},
 					dataType : 'text',
@@ -100,7 +100,7 @@
 			    	url : "intrDutyProc1020.do",
 					data : {
 						'dutyId':$("#dutyId").val(),
-						'empIdx':'${Encode.forJavaScript(empVO.empIdx)}'
+						'empIdx':'${Encode.forJavaScript(loginInfo.empIdx)}'
 					},
 					dataType : 'text',
 					success : function(data){
@@ -163,7 +163,7 @@
 									    <div class="tab_wrapper">
 										    <ul class="tab_list">
 												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1010.do?menuUrl=<c:out value='${param.menuUrl}' />">담당업무 조회</a></li>
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=<c:out value='${empVO.empIdx}' />&menuUrl=<c:out value='${param.menuUrl}' />" aria-current="page">담당업무 등록</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrDutyInqy1020.do?empIdx=<c:out value='${loginInfo.empIdx}' />&menuUrl=<c:out value='${param.menuUrl}' />" aria-current="page">담당업무 등록</a></li>
 										    </ul>
 									    </div>
 								    </div>

@@ -120,10 +120,10 @@
 												<img class="user_profile_photo" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
 											</c:otherwise>
 										</c:choose>
-										<h2><c:out value="${empVO.empNm}" /></h2>
+										<h2><c:out value="${loginInfo.empNm}" /></h2>
 									</div>
 									<dl class="user_profile_info">
-										<div><dt>부서</dt><dd><c:out value="${empVO.orgNm}" /><c:if test="${not empty empVO.rankNm}"> · <c:out value="${empVO.rankNm}" /></c:if></dd></div>
+										<div><dt>부서</dt><dd><c:out value="${loginInfo.orgNm}" /><c:if test="${not empty loginInfo.rankNm}"> · <c:out value="${loginInfo.rankNm}" /></c:if></dd></div>
 										<div><dt>담당업무</dt><dd><c:out value="${not empty empInfo.dutyTitle ? empInfo.dutyTitle : '등록된 담당업무가 없습니다.'}" /></dd></div>
 									</dl>
 								</section>
@@ -232,9 +232,9 @@
 			</article>
 		</div>
 	</div>
-	
-	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>
-</form>	
+</form>
+
+<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>
 </body>
 </html>
     

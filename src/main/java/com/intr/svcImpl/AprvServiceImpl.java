@@ -3,13 +3,12 @@ package com.intr.svcImpl;
 import java.util.HashMap;
 import java.util.List;
 
-import jakarta.servlet.http.HttpSession;
-
 import tools.jackson.databind.json.JsonMapper;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -24,7 +23,8 @@ import com.intr.svc.AprvService;
 import com.intr.svc.FileService;
 import com.intr.svc.UtilService;
 import com.intr.utils.Const;
-import com.intr.vo.EmpVO;
+import com.intr.security.CustomUserDetails;
+import com.intr.security.SecurityUtil;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
@@ -52,8 +52,8 @@ public class AprvServiceImpl implements AprvService {
 	FileDao fileDao;
 	
 	@Autowired
-	HttpSession session;
-	
+	PasswordEncoder pwdEncoder;
+
 	// 기안 목록 조회
 	public void aprvInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -107,7 +107,7 @@ public class AprvServiceImpl implements AprvService {
 	public void aprvInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
-		EmpVO loginInfo = (EmpVO) session.getAttribute("empVO");
+		CustomUserDetails loginInfo = SecurityUtil.getLoginInfo();
 		paramMap.put("empIdx", loginInfo.getEmpIdx());
 		//
 		try {
@@ -489,35 +489,42 @@ public class AprvServiceImpl implements AprvService {
 	// 결재 처리
 	public String aprvProcService3010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
-		HashMap<String, Object> tempMap = null;
+		HashMap<String, Object> aprvMap = null;
+		HashMap<String, Object> empMap = null;
+		//
 		String aprvId = utilService.nvlProc((String)paramMap.get("aprvId"));								// 결재 아이디
 		String currAprvSno = utilService.nvlProc((String)paramMap.get("currAprvSno"));		// 현재 결재 일련번호
 		String rslttypeCd = utilService.nvlProc((String)paramMap.get("rslttypeCd"));				// 결재 처리 타입
 		String rsltNote = utilService.nvlProc((String)paramMap.get("rsltNote"));							// 결재 의견
 		String aprvPwd = utilService.nvlProc((String)paramMap.get("aprvPwd"));						// 입력한 비밀번호
-
-		// 유저 조회
-		EmpVO emp = (EmpVO)session.getAttribute("empVO");
-		String empPwd = utilService.decryptProc(emp.getEmpPwd());		// 접속유저 복호화한 비밀번호
+		//
+		CustomUserDetails emp = SecurityUtil.getLoginInfo();
+		empMap = new HashMap<String, Object>();
+		empMap.put("empIdx", emp.getEmpIdx());
+		
+		//--------------------------------------------------------------------------------------------
+		// 사원 상세 조회
+		//--------------------------------------------------------------------------------------------
+		HashMap<String, Object> empInfo = empDao.empInqyDao1040(empMap);
 		//
 		String defaultStr = "";
 		String resStr = "YES";
 		//
 		try {
 			// 입력한 비밀번호가 같은 경우
-			if(aprvPwd.equals(empPwd)) {
+			if (pwdEncoder.matches(aprvPwd, (String)empInfo.get("empPwd"))) {
 				// 결재 승인
 				if(rslttypeCd.equals(Const.RSLT_0010)) {
 					//--------------------------------------------------------------------------------------------
 					// 다음 결재 조회
 					//--------------------------------------------------------------------------------------------
-					tempMap = aprvDao.aprvInqyDao2020(paramMap);
+					aprvMap = aprvDao.aprvInqyDao2020(paramMap);
 					
-					if(tempMap == null) {
-						tempMap = new HashMap<String, Object>();
-						tempMap.put("aprvId", aprvId);
-						tempMap.put("currAprvSno", currAprvSno);
-						tempMap.put("rslttypeCd", rslttypeCd);
+					if(aprvMap == null) {
+						aprvMap = new HashMap<String, Object>();
+						aprvMap.put("aprvId", aprvId);
+						aprvMap.put("currAprvSno", currAprvSno);
+						aprvMap.put("rslttypeCd", rslttypeCd);
 						
 						// APRVSTEP_CD 수정
 						paramMap.put("stepCd", Const.STEP_0020);		// 결재 완료
@@ -525,17 +532,17 @@ public class AprvServiceImpl implements AprvService {
 						
 					}  else {
 						// CURR_APRV_SNO 수정
-						aprvDao.aprvProcDao2030(tempMap);
+						aprvDao.aprvProcDao2030(aprvMap);
 					}
 					
 					// RSLT 수정
-					tempMap = new HashMap<String, Object>();
-					tempMap.put("aprvId", aprvId);
-					tempMap.put("currAprvSno", currAprvSno);
-					tempMap.put("rslttypeCd", rslttypeCd);
-					tempMap.put("rsltNote", rsltNote);
+					aprvMap = new HashMap<String, Object>();
+					aprvMap.put("aprvId", aprvId);
+					aprvMap.put("currAprvSno", currAprvSno);
+					aprvMap.put("rslttypeCd", rslttypeCd);
+					aprvMap.put("rsltNote", rsltNote);
 
-					aprvDao.aprvProcDao2020(tempMap);
+					aprvDao.aprvProcDao2020(aprvMap);
 					
 				} 
 				

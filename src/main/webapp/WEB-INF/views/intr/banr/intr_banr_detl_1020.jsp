@@ -150,7 +150,7 @@
 												</div>
 											</dd>
 											<dt class="form_label">등록자</dt>
-											<dd class="form_value"><c:out value="${empVO.empNm}" /></dd>
+											<dd class="form_value"><c:out value="${loginInfo.empNm}" /></dd>
 										</dl>
 										<dl class="post_info form_row">
 											<dt class="form_label"><label for="banrNm">배너명</label> <span class="required_mark">*</span></dt>

@@ -7,4 +7,9 @@
 			<p class="copy footer_copy">Copyrights (C) 2020 KOREA IT ACADEMY. ALL rights reserved.</p>
 		</div>
 	</div>
-</footer>    
+</footer>
+
+<!-- 로그아웃 -->
+<form id="logoutForm" method="post" action="${pageContext.request.contextPath}/intrMainProc1020.do" hidden>
+	<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+</form>

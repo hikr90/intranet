@@ -67,7 +67,7 @@
 								<input type="hidden" id="fileId" name="fileId" value="<c:out value='${defaultInfo.fileId}' />">
 								<input type="hidden" name="zipTitle" value="<c:out value='${defaultInfo.aprvTitle}' />">
 								<input type="hidden" id="currAprvSno" name="currAprvSno" value="<c:out value='${defaultInfo.currAprvSno}' />">
-								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${loginInfo.empIdx}' />">
 								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
 								<input type="hidden" id="tempCd" name="tempCd" value="<c:out value='${defaultInfo.tempCd}' />">
 								<input type="hidden" id="temptypeCd" name="temptypeCd" value="<c:out value='${defaultInfo.temptypeCd}' />">

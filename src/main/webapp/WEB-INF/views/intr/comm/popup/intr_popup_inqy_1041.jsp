@@ -3,6 +3,9 @@
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
+<sec:authentication property="principal" var="loginInfo"/>
 
 <!-- 결재선 트리 -->
 <script>
@@ -209,17 +212,17 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="<c:out value='${empVO.empIdx}' />">
+						<tr class="setListTr" empIdx="<c:out value='${loginInfo.empIdx}' />">
                             <td class="table_cell approval_order">1</td>
                             <td class="table_cell approval_person">
-								<strong><c:out value="${empVO.empNm}" /> <c:out value="${empVO.rankNm}" /></strong>
-								<span><c:out value="${empVO.orgNm}" /></span>
+								<strong><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></strong>
+								<span><c:out value="${loginInfo.orgNm}" /></span>
 							</td>
                             <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${empVO.empIdx}' />">
-								<input type="hidden" id="empNm" name="empNm" value="<c:out value='${empVO.empNm}' />">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${loginInfo.empIdx}' />">
+								<input type="hidden" id="empNm" name="empNm" value="<c:out value='${loginInfo.empNm}' />">
 							</td>
                             <td class="table_cell"></td>
 						</tr>

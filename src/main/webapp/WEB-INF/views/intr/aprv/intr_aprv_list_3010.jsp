@@ -268,7 +268,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="aprvlineId" name="aprvlineId" value="">
-								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${empVO.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${loginInfo.empIdx}' />">
 							
 								<div class="post_wrap">
                                     <h2 class="content_heading">결재선 관리

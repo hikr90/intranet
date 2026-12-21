@@ -98,7 +98,7 @@
 			}			
 			//
 			$("#taskWrap").append(html);
-			$("#taskWrap .task_writer").last().text("${Encode.forJavaScript(empVO.orgNm)} ${Encode.forJavaScript(empVO.empNm)}");
+			$("#taskWrap .task_writer").last().text("${Encode.forJavaScript(loginInfo.orgNm)} ${Encode.forJavaScript(loginInfo.empNm)}");
 			
 		} catch (error) {
 	        console.error("[Error] 목록 추가 : ", error.message);
@@ -372,7 +372,7 @@
                                                             <input type="text" class="w20per taskMm form_input" title="업무(분)" value="<c:out value='${list.taskMm}' />" placeholder="MM" oninput="numProc(this);" isRequired="Y">
 														</dd>
                                                         <dt class="form_label">등록자</dt>
-                                                        <dd class="form_value"><c:out value="${empVO.orgNm}" /> <c:out value="${empVO.empNm}" /></dd>
+                                                        <dd class="form_value"><c:out value="${loginInfo.orgNm}" /> <c:out value="${loginInfo.empNm}" /></dd>
 													</dl>
 													<dl class="form_row">
 														<dt class="form_label">프로젝트 <span class="required_mark">*</span></dt>

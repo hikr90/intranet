@@ -26,61 +26,25 @@
    			}
    		}
    		
-   		// 로그인
-   		function loginProc() {
-   			try {
-				var empId = $("#empId");
-				var empPwd = $("#empPwd");
-				
-				// 아이디, 비밀번호 값 검증
-				if ($.trim(empId.val()) == "") {
-					alert("<spring:message code="LOGIN.ID.NONE" javaScriptEscape="true"/>");
-					return;
-				}
-				if ($.trim(empPwd.val()) == "") {
-					alert("<spring:message code="LOGIN.PWD.NONE" javaScriptEscape="true"/>");
-					return;
-				}
+		// 로그인
+		function loginProc() {
+			if ($("#empId").val().trim() == "") {
+				alert("<spring:message code="LOGIN.ID.NONE" javaScriptEscape="true"/>");
+				return false;
+			}
+			if ($("#empPwd").val().trim() == "") {
+				alert("<spring:message code="LOGIN.PWD.NONE" javaScriptEscape="true"/>");
+				return false;
+			}
+			return requiredProc();
+		}
 
-   	   			// 유효성 검증
-   				if(!requiredProc()){return;};
-   				//   			
-   				var param = $("#form").serialize();
-   				
-   	   			$.ajax({
-   	   				type:	"post" , 
-   	   				url:	"intrMainProc1010.do",
-   	   				data:	param,
-   	   				dataType:	"text" ,
-   	   				success : function(data){
-   	   					//
-   	   					var json = eval(data);
-   	   					if(json[0].res=="NO_ID"){
-   	   						alert("<spring:message code="LOGIN.ID.FAIL"/>");
-   	   						
-   	   					} else if(json[0].res=="NO_PWD") {
-   	   						alert("<spring:message code="LOGIN.PWD.FAIL"/>");
-   	   						
-   	   					} else {
-   	   						location.href = "intrMainInqy1020.do";
-   	   					}
-   	   				},
-   	   				error : function(res, status, error){
-   	   					alert("<spring:message code="PROC.ERROR"/>");
-   	   				}
-   	   			});
-   	   			
-   			} catch (error) {
-   		        console.error("[Error] 로그인 : ", error.message);
-   			}
-   		}
-   		
    		// 로그인 정보 입력
    		function setInfo(empId, empPwd){
    			try {
    				//
-   	   			$("input[name=empId]").val(empId);
-   	   			$("input[name=empPwd]").val(empPwd);
+				$("#empId").val(empId);
+				$("#empPwd").val(empPwd);
    				
    			} catch (error) {
    		        console.error("[Error] 로그인 정보 입력 : ", error.message);
@@ -95,13 +59,14 @@
 	</div>
 
 	<!-- 로그인 화면 -->
-	<form id="form" method="post" onsubmit="loginProc(); return false;">
+	<form id="form" method="post" action="${pageContext.request.contextPath}/intrMainProc1010.do" onsubmit="return loginProc();">
+		<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 		<div class="body">
 			<div class="login_wrap">
 				<div class="login_area">
 					<h3 class="login_heading">LOGIN</h3>
-					<input class="login_input" type="text" placeholder="아이디" title="아이디" id="empId" name="empId" value="">
-					<input class="login_input" type="password" id="empPwd" name="empPwd" placeholder="비밀번호" title="비밀번호" value="">
+					<input class="login_input" type="text" placeholder="아이디" title="아이디" id="empId" name="username" value="">
+					<input class="login_input" type="password" id="empPwd" name="password" placeholder="비밀번호" title="비밀번호" value="">
 					<input type="submit" class="login_btn cursor" value="로그인">
                     <input type="button" class="btn_find" value="아이디/비밀번호 찾기" onclick="popCall();">
 				</div>

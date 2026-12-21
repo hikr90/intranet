@@ -9,7 +9,7 @@
 	</settings> 
 	
 	<typeAliases>
-		<typeAlias type="com.intr.vo.EmpVO" alias="emp"/>
+		<typeAlias type="com.intr.security.CustomUserDetails" alias="userDetails"/>
 		<typeAlias type="com.intr.utils.CamelHashMap" alias="CamelHashMap"/>
 		<typeAlias type="com.intr.utils.EditorTypeHandler" alias="editor"/>
 	</typeAliases>

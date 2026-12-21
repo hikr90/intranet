@@ -1,23 +1,21 @@
 package com.intr.ctr;
 
-
 import java.util.HashMap;
 import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
-import jakarta.servlet.http.HttpSession;
 
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.intr.dao.AprvDao;
 import com.intr.dao.BanrDao;
@@ -34,7 +32,7 @@ import com.intr.svc.EmpService;
 import com.intr.svc.MainService;
 import com.intr.svc.TempService;
 import com.intr.utils.Const;
-import com.intr.vo.EmpVO;
+import com.intr.security.CustomUserDetails;
 
 @Controller
 public class MainController {
@@ -82,9 +80,6 @@ public class MainController {
 	@Autowired
 	StatsDao statsDao;
 	
-	@Autowired
-	HttpSession session;
-	
 	// 
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 	
@@ -109,15 +104,14 @@ public class MainController {
 
 	// 사용자 메인 조회
 	@RequestMapping("/intrMainInqy1020.do")
-	public String intrMainInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap, HttpServletRequest request, HttpServletResponse response) throws Exception {
+	public String intrMainInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap, @AuthenticationPrincipal CustomUserDetails user) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		HashMap<String, Object> defaultInfo = null;
 		//
 		try {
 			// 사번 저장
-			EmpVO emp = (EmpVO)session.getAttribute("empVO");
-			paramMap.put("empIdx", emp.getEmpIdx());
+			paramMap.put("empIdx", user.getEmpIdx());
 			
 			//--------------------------------------------------------------------------------------------
 			// 메뉴 세션 저장
@@ -251,49 +245,5 @@ public class MainController {
 		}
 		//
 		return Const.VIEW_PATH_MYPAGE + Const.INTR_MYPAGE_INQY_1010;
-	}
-	
-	// 로그인 처리
-	@RequestMapping("/intrMainProc1010.do")
-	@ResponseBody
-	public String intrMainProc1010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		String defaultStr = "";
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 로그인 처리
-			//-------------------------------------------------------------------------------------------
-			defaultStr = mainService.mainProcService1010(model, paramMap);	
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 로그인 처리 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return defaultStr;
-	}
-	
-	// 로그아웃 처리
-	@RequestMapping("/intrMainProc1020.do")
-	public String intrMainProc1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 세션 제거
-			//--------------------------------------------------------------------------------------------
-			if(session.getAttribute("empVO")!=null) {
-				session.removeAttribute("empVO");
-			}
-			
-		} catch (Exception e) {
-			//
-			logger.debug("Exception : 로그아웃 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
-			throw e;
-		}
-		//
-		return "redirect:/";
-
 	}
 }

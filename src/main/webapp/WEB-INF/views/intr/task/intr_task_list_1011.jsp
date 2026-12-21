@@ -2,6 +2,9 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
+
+<sec:authentication property="principal" var="loginInfo"/>
 
 <c:forEach var="list" items="${defaultList}" varStatus="status"> 
 	<div class="taskArea">
@@ -29,7 +32,7 @@
                     <input type="text" class="w20per taskMm form_input" title="업무(분)" value="<c:out value='${list.taskMm}' />" placeholder="MM" oninput="numProc(this);" isRequired="Y">
 				</dd>
                 <dt class="form_label">등록자</dt>
-                <dd class="form_value"><c:out value="${empVO.orgNm}" /> <c:out value="${empVO.empNm}" /></dd>
+                <dd class="form_value"><c:out value="${loginInfo.orgNm}" /> <c:out value="${loginInfo.empNm}" /></dd>
 			</dl>
 			<dl class="form_row">
 				<dt class="form_label">프로젝트 <span class="required_mark">*</span></dt>

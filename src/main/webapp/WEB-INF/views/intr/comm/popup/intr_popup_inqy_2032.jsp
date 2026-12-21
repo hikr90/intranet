@@ -2,8 +2,11 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
+<%@ taglib prefix="sec" uri="http://www.springframework.org/security/tags" %>
 
-<c:set var="editYn" value="${not empty defaultInfo.regIdx and defaultInfo.regIdx eq sessionScope.empVO.empIdx}"/>
+<sec:authentication property="principal" var="loginInfo"/>
+
+<c:set var="editYn" value="${not empty defaultInfo.regIdx and defaultInfo.regIdx eq loginInfo.empIdx}"/>
 
 <script>
 	$(document).ready(function() {
