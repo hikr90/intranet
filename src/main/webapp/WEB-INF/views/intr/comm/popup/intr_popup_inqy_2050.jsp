@@ -10,6 +10,7 @@
 		<div id="qryCon" class="post_con"></div>
 	</div>
 	<footer class="popup_footer">
+		<button type="button" class="btn_blue_thin btn_action action_compact" onclick="copyUrl('#jObj');">복사</button>
 		<button type="button" class="btn_gray_thin btn_action action_compact" onclick="popClose('qry');">닫기</button>
 	</footer>
 </div>

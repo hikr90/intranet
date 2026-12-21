@@ -19,7 +19,6 @@
 <section class="popup_response">
 	<div class="popup_response_header">
 		<h4><label for="jObj">JSON 응답</label></h4>
-		<input type="button" class="btn_blue_thin btn_action action_compact" value="복사" onclick="copyUrl('#jObj');">
 	</div>
 	<textarea id="jObj" class="popup_json" readonly="readonly"></textarea>
 </section>
