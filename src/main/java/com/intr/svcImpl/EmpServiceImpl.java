@@ -361,10 +361,10 @@ public class EmpServiceImpl implements EmpService {
 					@SuppressWarnings("unchecked")
 					HashMap<String, Object> authMap = (HashMap<String, Object>)session.getAttribute("recovery");
 					// 
-					if (authMap == null 																		// 인증정보 없음
-						|| (Boolean)authMap.get("findId") 																	// 아이디 찾기 인증
-						|| authMap.get("code") != null 															// 인증번호 검증되지 않음
-						|| !authMap.get("key").equals(paramMap.get("resetKey")) 			// 발급한 인증키와 일치하지않음
+					if (authMap == null 																							// 인증정보 없음
+						|| (Boolean)authMap.get("findId") 																// 아이디 찾기 인증
+						|| authMap.get("code") != null 																		// 인증번호 검증되지 않음
+						|| !authMap.get("key").equals(paramMap.get("resetKey")) 						// 발급한 인증키와 일치하지않음
 						|| System.currentTimeMillis() >= (Long)authMap.get("expiresAt")) {		// 인증시간 만료
 						resStr = "EXPIRED";
 						return String.format("[{'res':'%s'}]", resStr);

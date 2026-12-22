@@ -24,26 +24,28 @@
 	// 접기·펼치기 표시
 	function initDutyDetails(){
 		$("#tabArea .duty_toggle").each(function(){
-			let detail = document.getElementById(this.getAttribute("aria-controls"));
-			detail.classList.remove("duty_detail_collapsed");
+			let button = $(this);
+			let detail = $("#" + button.attr("aria-controls"));
+			detail.removeClass("duty_detail_collapsed");
 			//
-			let lineHeight = parseFloat(window.getComputedStyle(detail).lineHeight);
-			let expandable = detail.scrollHeight > Math.ceil(lineHeight);
-			this.hidden = !expandable;
+			let lineHeight = parseFloat(detail.css("line-height"));
+			let expandable = detail.prop("scrollHeight") > Math.ceil(lineHeight);
+			button.prop("hidden", !expandable);
 			//
-			detail.classList.toggle("duty_detail_collapsed", expandable && this.getAttribute("aria-expanded") !== "true");
+			detail.toggleClass("duty_detail_collapsed", expandable && button.attr("aria-expanded") !== "true");
 		});
 	}
 
 	// 접기·펼치기 처리
-	function toggleCall(button){
-		let detail = document.getElementById(button.getAttribute("aria-controls"));
-		let expanded = button.getAttribute("aria-expanded") !== "true";
+	function toggleCall(element){
+		let button = $(element);
+		let detail = $("#" + button.attr("aria-controls"));
+		let expanded = button.attr("aria-expanded") !== "true";
 		//
-		button.setAttribute("aria-expanded", String(expanded));
-		button.setAttribute("aria-label", expanded ? "업무 상세 접기" : "업무 상세 펼치기");
+		button.attr("aria-expanded", String(expanded));
+		button.attr("aria-label", expanded ? "업무 상세 접기" : "업무 상세 펼치기");
 		//
-		detail.classList.toggle("duty_detail_collapsed", !expanded);
+		detail.toggleClass("duty_detail_collapsed", !expanded);
 	}
 
 

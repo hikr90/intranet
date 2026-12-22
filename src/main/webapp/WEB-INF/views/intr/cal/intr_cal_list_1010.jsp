@@ -10,10 +10,10 @@
 </script>
 
 <script>
-	var defaultList = JSON.parse(document.getElementById("calendarData").textContent);
+	var defaultList = JSON.parse($("#calendarData").text());
 	document.addEventListener('DOMContentLoaded', function() {
 		//
-		var calendar = document.getElementById('calendar');
+		var calendar = $("#calendar").get(0);
 		initCalendar(calendar, defaultList, {
 			// 날짜 선택 시
 			dateClick: function(info) {

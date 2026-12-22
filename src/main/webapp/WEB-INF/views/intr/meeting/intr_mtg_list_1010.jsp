@@ -10,7 +10,7 @@
 	var defaultList = JSON.parse('${Encode.forJavaScript(defaultList)}');
 	document.addEventListener('DOMContentLoaded', function() {
 		//
-		var calendar = document.getElementById('calendar');
+		var calendar = $("#calendar").get(0);
 	    var mtgCont = new FullCalendar.Calendar(calendar, {
 	    	//
 	        locale: 'en',  								// 언어

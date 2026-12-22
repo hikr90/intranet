@@ -40,7 +40,7 @@
 											var labels = json.map(d => d.orgNm);
 											var values = json.map(d => d.orgCnt);
 											//
-											var ctx = document.getElementById('myChart');
+											var ctx = $("#myChart").get(0);
 												new Chart(ctx, {
 												  type: 'line',
 												  data: {

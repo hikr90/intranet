@@ -101,10 +101,12 @@ function formatFileSize(size) {
 	var bytes = Number(size);
 	var units = ["B", "KB", "MB", "GB", "TB"];
 	var unit = 0;
+	//
 	while (bytes >= 1024 && unit < units.length - 1) {
 		bytes /= 1024;
 		unit++;
 	}
+	//
 	return Number(bytes.toFixed(1)) + " " + units[unit];
 }
 
@@ -115,7 +117,7 @@ function setFormData(){
 	//
 	try {
 		//
-		fileList = new FormData(document.getElementById("form"));
+		fileList = new FormData($("#form").get(0));
 		//
 		var isAttachment = $("#fileUpd[multiple]").length > 0;
 		tempList.filter(Boolean).forEach(function(file, index) {
