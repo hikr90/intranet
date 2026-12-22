@@ -1,5 +1,15 @@
-// AJAX 세션 체크
-$.ajaxPrefilter(function(options) {
+// AJAX 공통 처리
+$.ajaxPrefilter(function(options, originalOptions, jqXHR) {
+	// 변경 요청에 CSRF 토큰 전달
+	var method = options.type.toUpperCase();
+	if (!options.crossDomain && ["POST", "PUT", "PATCH", "DELETE"].includes(method)) {
+		var token = $("meta[name='_csrf']").attr("content");
+		var header = $("meta[name='_csrf_header']").attr("content");
+		//
+		jqXHR.setRequestHeader(header, token);
+	}
+
+	// 기존 오류 처리 저장
 	var error = options.error;
 
 	options.error = function(xhr, status, thrown) {
@@ -14,6 +24,21 @@ $.ajaxPrefilter(function(options) {
 			error.apply(this, arguments);
 		}
 	};
+});
+
+// 일반 POST 폼 CSRF 토큰 설정
+$(function(){
+	var form = $("#form");
+	var param = $("meta[name='_csrf_parameter']").attr("content");
+	//
+	if (form.prop("method") == "post" && !form.find("input[name='" + param + "']").length) {
+		var input = $("<input>");
+		input.attr("type", "hidden");
+		input.attr("name", param);
+		input.val($("meta[name='_csrf']").attr("content"));
+		//
+		form.append(input);
+	}
 });
 
 // 셀렉트 박스
@@ -97,6 +122,13 @@ function goMenu(element) {
         "empIdx": empIdx
     };
 
+    // 메뉴 이동 시 CSRF 토큰 전달
+    if (new URL(form.action).origin == window.location.origin) {
+        var param = $("meta[name='_csrf_parameter']").attr("content");
+        var token = $("meta[name='_csrf']").attr("content");
+        params[param] = token;
+    }
+	//
     for (var key in params) {
         if (params.hasOwnProperty(key)) {
             var hideField = document.createElement("input");
@@ -106,7 +138,7 @@ function goMenu(element) {
             form.appendChild(hideField);
         }
     }
-
+	//
     document.body.appendChild(form);
     form.submit();
 }
@@ -135,9 +167,9 @@ function initCall() {
 function formSubmit(menuUrl){
 	try {
 		//
-		var f = document.getElementById('form');
-		f.action = menuUrl;
-		f.submit();
+		var f = $('#form');
+		f.attr("action", menuUrl);
+		f.get(0).submit();
 	
 	} catch (error) {
         console.error("[Error] 폼 태그 동작 : ", error.message);
@@ -317,12 +349,8 @@ function amtProc(amt) {
             amtNm = "0원";
         }
 
-        // 화면 표시
-        var target = document.getElementById("amtNm");
-        if (target) {
-            // 괄호와 함께 한글 금액 표시
-            target.textContent = "(" + amtNm + ")";
-        }
+        // 한글 금액 표시
+        $("#amtNm").text(amtNm);
         
     } catch(error) {
         console.error("[Error] 금액 처리 : ", error.message);

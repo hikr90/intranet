@@ -14,8 +14,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.session.SessionRegistry;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.AccessDeniedHandlerImpl;
+import org.springframework.security.web.csrf.CsrfException;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
-import org.springframework.security.web.util.matcher.OrRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -26,9 +27,8 @@ public class SecurityConfig {
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http, SessionRegistry sessionRegistry, MessageSourceAccessor messageSourceAccessor) throws Exception {
-		// 로그인 및 로그아웃 POST 요청
+		// 로그아웃 POST 요청
 		var paths = PathPatternRequestMatcher.withDefaults();
-		var login = paths.matcher(HttpMethod.POST, LOGIN_URL);
 		var logout = paths.matcher(HttpMethod.POST, LOGOUT_URL);
 
 		//--------------------------------------------------------------------------------------------
@@ -46,11 +46,6 @@ public class SecurityConfig {
 
 			// 그 외 요청은 로그인 사용자만 허용
 			auth.anyRequest().authenticated();
-		});
-
-		// 로그인 및 로그아웃 요청 CSRF 검증
-		http.csrf(csrf -> {
-			csrf.requireCsrfProtectionMatcher(new OrRequestMatcher(login, logout));
 		});
 
 		//--------------------------------------------------------------------------------------------
@@ -97,6 +92,16 @@ public class SecurityConfig {
 		http.exceptionHandling(config -> {
 			config.authenticationEntryPoint((request, response, exception) -> {
 				handleUnauthenticated(request, response);
+			});
+
+			// 이전 세션이 만료된 경우에만 로그인 화면으로 이동
+			AccessDeniedHandlerImpl deniedHandler = new AccessDeniedHandlerImpl();
+			config.accessDeniedHandler((request, response, exception) -> {
+				if (exception instanceof CsrfException && request.getRequestedSessionId() != null && !request.isRequestedSessionIdValid()) {
+					handleUnauthenticated(request, response);
+				} else {
+					deniedHandler.handle(request, response, exception);
+				}
 			});
 		});
 

@@ -12,6 +12,7 @@
 	<meta content="text/html; charset=utf-8" http-equiv="Content-type">
 	<meta http-equiv="X-UA-Compatible" content="Chrome">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<sec:csrfMetaTags/>
 	<title>INTR EMP SYSTEM</title>
 	
 	<link rel="stylesheet" href="${pageContext.request.contextPath }/resources/font/font.css" media="all">
