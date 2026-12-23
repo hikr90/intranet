@@ -262,6 +262,9 @@ public class Const {
 	public static final String INTR_PROJ_DETL_1010 = "intr_proj_detl_1010.jsp"	;			// 프로젝트 상세
 	public static final String INTR_PROJ_DETL_1020 = "intr_proj_detl_1020.jsp"	;			// 프로젝트 등록
 	public static final String INTR_PROJ_DETL_1030 = "intr_proj_detl_1030.jsp";			// 프로젝트 수정
+
+	public static final String INTR_PROJ_LIST_2010 = "intr_proj_list_2010.jsp"; 				// 프로젝트 목록
+	public static final String INTR_PROJ_DETL_2010 = "intr_proj_detl_2010.jsp";			// 프로젝트 상세
 	
 	//--------------------------------------------------------------------------------------------
 	// 회의

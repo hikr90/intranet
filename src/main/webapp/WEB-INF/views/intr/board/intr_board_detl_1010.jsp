@@ -89,7 +89,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label">내용</dt>
                                             <dd class="post_text form_value form_content editor_content">
-                                                <div class="editor_body">
+                                                <div class="editor_body scroll_wrap">
                                                     ${defaultInfo.brdCont}
                                                 </div>
                                             </dd>

@@ -32,7 +32,7 @@
 
 /* ========================================== Body ========================================== */
 body#main, body#sub { display: flex; flex-direction: column; min-height: 100vh; height: auto; }
-body#main > form, body#sub > form { display: flex; flex-direction: column; flex: 1 0 auto; }
+body#main > form:not(:where(#logoutForm)), body#sub > form:not(:where(#logoutForm)) { display: flex; flex-direction: column; flex: 1 0 auto; }
 .site_header { flex-shrink: 0; }
 .body { flex: 1 0 auto; display: flex; justify-content: center; align-items: center; padding: 25px 0; box-sizing: border-box; background: url("../images/bg/bg_login.jpg") center center no-repeat; background-size: cover; }
 
@@ -272,8 +272,8 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 .form_row_leading .form_lead_value { width: var(--lead_width); }
 
 .form_document { --content_height: 310px; }
-.form_content.editor_content { height: auto; padding: 12px; }
-.editor_body { width: 100%; box-sizing: border-box; background: #fff; border: 1px solid #e5e5e5; padding: 28px 32px; line-height: 1.8; overflow-wrap: anywhere; }
+.form_content.editor_content { height: auto; padding: 0; }
+.editor_body { width: 100%; max-height: 500px; box-sizing: border-box; overflow: auto; background: #fff; border: none; padding: 28px 32px; line-height: 1.8; overflow-wrap: anywhere; }
 .editor_body :is(p, ul, ol, table, blockquote) { margin-bottom: .5em; }
 .editor_body :is(ul, ol) { padding-inline-start: 1.5em; }
 .editor_body ul > li { list-style: disc; }

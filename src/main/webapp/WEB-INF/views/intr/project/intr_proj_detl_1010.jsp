@@ -91,8 +91,8 @@
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
                                             <dd class="post_text form_value form_content editor_content">
-                                                <div class="editor_body">
-                                                    <c:out value="${defaultInfo.projCont}" />
+                                                <div class="editor_body scroll_wrap">
+                                                    ${defaultInfo.projCont}
                                                 </div>
                                             </dd>
 										</dl>

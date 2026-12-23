@@ -122,6 +122,54 @@ public class ProjController {
 		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_DETL_1030;
 	}
 	
+	// 프로젝트 목록 조회
+	@RequestMapping("/intrProjInqy2010.do")
+	public String intrProjInqy2010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 프로젝트 목록 조회
+			//--------------------------------------------------------------------------------------------
+			projService.projInqyService1010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 프로젝트 목록 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_LIST_2010;
+	}
+
+	// 프로젝트 상세 조회
+	@RequestMapping("/intrProjInqy2020.do")
+	public String intrProjInqy2020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 프로젝트 상세화면 조회
+			//--------------------------------------------------------------------------------------------
+			projService.projInqyService1030(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 프로젝트 상세 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_DETL_2010;
+	}
+
 	// 프로젝트 등록 처리
 	@RequestMapping("/intrProjProc1010.do")
 	@ResponseBody
