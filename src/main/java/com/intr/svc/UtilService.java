@@ -16,8 +16,4 @@ public interface UtilService {
 	
 	// 코드 조회
 	void getCodeList(Model model, String groupCd, String modelNm) throws Exception;
-	
-	// 암복호화
-	String encryptProc(String encryptedText) throws Exception;
-	String decryptProc(String encryptedText) throws Exception;
 }

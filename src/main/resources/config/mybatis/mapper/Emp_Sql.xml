@@ -19,7 +19,6 @@
                     ,   E.ADDR_INFO
                     ,   E.EMAIL
                     ,   E.EMP_ID
-                    ,   E.EMP_PWD
                     , 	TO_CHAR(E.HIRE_DT, 'YYYYMMDD') AS HIRE_DT
                     , 	TO_CHAR(E.LEAV_DT, 'YYYYMMDD') AS LEAV_DT
                     ,	ROW_NUMBER() OVER(ORDER BY E.HIRE_DT DESC, E.EMP_IDX DESC) AS NUM
@@ -71,7 +70,6 @@
 			,	ADDR_INFO
 			,	EMAIL
 			,	EMP_ID
-			,	EMP_PWD
 			, 	TO_CHAR(HIRE_DT, 'YYYYMMDD') AS HIRE_DT
 			, 	TO_CHAR(LEAV_DT, 'YYYYMMDD') AS LEAV_DT
 		FROM EMP_INFO
@@ -98,7 +96,6 @@
 			,	ADDR_INFO
 			,	EMAIL
 			,	EMP_ID
-			,	EMP_PWD
 			, 	TO_CHAR(HIRE_DT, 'YYYYMMDD') AS HIRE_DT
 			, 	TO_CHAR(LEAV_DT, 'YYYYMMDD') AS LEAV_DT
 		FROM EMP_INFO
@@ -156,7 +153,6 @@
 				,	ADDR_INFO
 				,	EMAIL
 				,	EMP_ID
-				,	EMP_PWD
 				, 	TO_CHAR(HIRE_DT, 'YYYYMMDD') AS HIRE_DT
 				, 	TO_CHAR(LEAV_DT, 'YYYYMMDD') AS LEAV_DT
 		FROM EMP_INFO

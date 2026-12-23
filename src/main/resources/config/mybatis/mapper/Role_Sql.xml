@@ -140,7 +140,6 @@
 					EA.ROLE_CD
 				, 	A.ROLE_NM
 				,	E.EMP_ID
-				,	E.EMP_PWD
 				,	E.EMP_NM
 		FROM EMP_INFO E
         INNER JOIN EMP_ROLE EA 

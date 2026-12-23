@@ -27,7 +27,11 @@
    		}
    		
 		// 로그인
-		function loginProc() {
+		function loginProc(button) {
+			if ($(button).attr("name") == "selectedEmpId") {
+				return setInfo();
+			}
+
 			if ($("#empId").val().trim() == "") {
 				alert("<spring:message code="LOGIN.ID.NONE" javaScriptEscape="true"/>");
 				return false;
@@ -39,17 +43,15 @@
 			return requiredProc();
 		}
 
-   		// 로그인 정보 입력
-   		function setInfo(empId, empPwd){
-   			try {
-   				//
-				$("#empId").val(empId);
-				$("#empPwd").val(empPwd);
-   				
-   			} catch (error) {
-   		        console.error("[Error] 로그인 정보 입력 : ", error.message);
-   			}
-   		}
+		// 직원 선택 시 직접 입력한 로그인 정보는 전송하지 않음
+		function setInfo() {
+			$("#form").one("formdata", function(event){
+				var data = event.originalEvent.formData;
+				data.delete("username");
+				data.delete("password");
+			});
+			return true;
+		}
 	</script>
 </head>
 <body id="sub">
@@ -59,7 +61,7 @@
 	</div>
 
 	<!-- 로그인 화면 -->
-	<form id="form" method="post" action="${pageContext.request.contextPath}/intrMainProc1010.do" onsubmit="return loginProc();">
+	<form id="form" method="post" action="${pageContext.request.contextPath}/intrMainProc1010.do" onsubmit="return loginProc(event.submitter);">
 		<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
 		<div class="body">
 			<div class="login_wrap">
@@ -76,7 +78,7 @@
 						<h3 class="role_list_heading">체험 계정</h3>
 						<c:choose>
 							<c:when test="${not empty defaultList}">
-								<p class="login_demo_hint">계정을 선택한 뒤 로그인하세요.</p>
+								<p class="login_demo_hint">계정을 선택하면 로그인됩니다.</p>
 								<ul class="login_demo_roles scroll_wrap">
 									<c:forEach var="role" items="${defaultList}" varStatus="status">
 										<c:if test="${status.last or role.roleCd ne defaultList[status.index + 1].roleCd}">
@@ -85,7 +87,7 @@
 												<div class="login_demo_owners">
 													<c:forEach var="owner" items="${defaultList}">
 														<c:if test="${role.roleCd eq owner.roleCd}">
-															<button type="button" class="login_demo_owner" empId="<c:out value='${owner.empId}' />" empPwd="<c:out value='${owner.decpwd}' />" onclick="setInfo($(this).attr('empId'), $(this).attr('empPwd'));"><c:out value="${owner.empNm}" /></button>
+															<button type="submit" class="login_demo_owner" name="selectedEmpId" value="<c:out value='${owner.empId}' />"><c:out value="${owner.empNm}" /></button>
 														</c:if>
 													</c:forEach>
 												</div>

@@ -9,6 +9,7 @@ import com.intr.security.CustomUserDetails;
 import com.intr.security.SecurityUtil;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -50,6 +51,9 @@ public class EmpServiceImpl implements EmpService {
 	
 	@Autowired
 	HttpServletRequest request;
+	
+	@Autowired
+	PasswordEncoder pwdEncoder;
 
 	// 사원 목록 조회
 	public void empInqyService1010(Model model, HashMap<String, Object> paramMap, boolean isEmployed) throws Exception {
@@ -182,9 +186,9 @@ public class EmpServiceImpl implements EmpService {
 		//
 		try {
 			// --------------------------------------------------------------------------------------------
-			// 비밀번호 암호화
+			// 비밀번호 해시 처리
 			// --------------------------------------------------------------------------------------------
-			paramMap.put("empPwd", utilService.encryptProc((String) paramMap.get("empPwd")));
+			paramMap.put("empPwd", pwdEncoder.encode((String) paramMap.get("empPwd")));
 			
 			// --------------------------------------------------------------------------------------------
 			// 파일 등록
@@ -232,10 +236,10 @@ public class EmpServiceImpl implements EmpService {
 			paramMap.put("fileId", defaultInfo.get("fileId"));
 			
 			// --------------------------------------------------------------------------------------------
-			// 비밀번호 암호화
+			// 비밀번호 해시 처리
 			// --------------------------------------------------------------------------------------------
 			if (!empPwd.isEmpty()) {
-				paramMap.put("empPwd", utilService.encryptProc((String) paramMap.get("empPwd")));
+				paramMap.put("empPwd", pwdEncoder.encode((String) paramMap.get("empPwd")));
 			}
 			
 			// --------------------------------------------------------------------------------------------
@@ -345,7 +349,7 @@ public class EmpServiceImpl implements EmpService {
 		//
 		String defaultStr = "";
 		String resStr = "NO";
-		String encryptedText = "";
+		String hashedPwd = "";
 		String newPwd = utilService.nvlProc((String) paramMap.get("newPwd"));
 		int resInt = 0;
 		//
@@ -383,10 +387,10 @@ public class EmpServiceImpl implements EmpService {
 			}
 
 			// --------------------------------------------------------------------------------------------
-			// 암호화 처리
+			// 비밀번호 해시 처리
 			// --------------------------------------------------------------------------------------------
-			encryptedText = utilService.encryptProc(newPwd);
-			paramMap.put("chngPwd", encryptedText);
+			hashedPwd = pwdEncoder.encode(newPwd);
+			paramMap.put("chngPwd", hashedPwd);
 
 			// --------------------------------------------------------------------------------------------
 			// 사원 수정

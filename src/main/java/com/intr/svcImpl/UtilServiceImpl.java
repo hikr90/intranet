@@ -3,8 +3,6 @@ package com.intr.svcImpl;
 import java.util.HashMap;
 import java.util.List;
 
-import javax.crypto.SecretKey;
-import javax.crypto.spec.IvParameterSpec;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +15,6 @@ import com.intr.dao.EmpDao;
 import com.intr.dao.QueryDao;
 import com.intr.dao.UtilDao;
 import com.intr.svc.UtilService;
-import com.intr.utils.AESCrypto;
 import com.intr.utils.Const;
 
 @Service
@@ -258,49 +255,5 @@ public class UtilServiceImpl implements UtilService{
 		}
 		//
 		return res;
-	}
-	
-	// 암호화
-	public String encryptProc(String plainText) throws Exception {
-		//
-		SecretKey key = null;
-		IvParameterSpec ivParameterSpec = null;
-		String specName = "";
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 암호화
-			//--------------------------------------------------------------------------------------------
-			key = AESCrypto.getKey();
-			ivParameterSpec = AESCrypto.getIv();
-			specName = "AES/CBC/PKCS5Padding";
-			
-		} catch (Exception e) {
-			throw e;
-		}
-		//
-		return AESCrypto.encrypt(specName, key, ivParameterSpec, plainText);
-	}
-	
-	// 복호화
-	public String decryptProc(String plainText) throws Exception {
-		//
-		SecretKey key = null;
-		IvParameterSpec ivParameterSpec = null;
-		String specName = "";
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 복호화
-			//--------------------------------------------------------------------------------------------
-			key = AESCrypto.getKey();
-			ivParameterSpec = AESCrypto.getIv();
-			specName = "AES/CBC/PKCS5Padding";
-			
-		} catch (Exception e) {
-			throw e;
-		}
-		//
-		return AESCrypto.decrypt(specName, key, ivParameterSpec, plainText);
 	}
 }
