@@ -8,7 +8,7 @@
 	<div class="mg0 form_panel">
 	    <dl class="form_row">
 	        <dt class="form_label">
-				<label for="post-title">권한명</label>
+				<label for="roleNm">권한명 <span class="required_mark">*</span></label>
 			</dt>
 	        <dd class="form_value">
 	            <input class="form_input" type="text" id="roleNm" title="권한명" name="roleNm" value="<c:out value='${defaultInfo.roleNm}' />" isRequired="Y">
@@ -17,7 +17,7 @@
 		</dl>
 	    <dl class="form_row">
 	        <dt class="form_label">
-				<label for="roleDesc">권한 설명</label>
+				<label for="roleDesc">권한 설명 <span class="required_mark">*</span></label>
 			</dt>
 			<dd class="form_value">
 				<input class="form_input" type="text" id="roleDesc" name="roleDesc" title="권한 설명" isRequired="Y" maxlength="50" value="<c:out value='${defaultInfo.roleDesc}' />">
