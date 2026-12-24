@@ -757,6 +757,25 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_detail_panel .form_row:last-child > .form_value { align-content: stretch; min-height: 0; padding-block: 10px; }
 .role_detail_panel .form_textarea { display: block; height: 100%; line-height: 1.5; }
 .role_detail_actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: var(--role_action_gap); }
+
+/* ========================================== Code ========================================== */
+.grp_code_workspace .role_detail_panel .grp_code_pair { grid-template-columns: repeat(2, 130px minmax(0, 1fr)); }
+.grp_code_workspace .grp_code_pair .form_input { min-width: 0; }
+.grp_code_workspace .grp_code_pair .btn_action { flex-shrink: 0; }
+.code_workspace { --role_panel_height: clamp(435px, calc(100vh - 465px), 540px); }
+.code_workspace .role_detail_panel > .form_panel { display: flex; flex-direction: column; }
+.code_workspace .role_detail_panel .form_row { flex: none; }
+:is(.grp_code_workspace, .code_workspace) .role_detail_panel .form_row:not(:last-child) > .form_label { align-content: center; }
+.code_workspace .role_detail_panel .form_row:last-child { flex: 1 0 98px; }
+.code_workspace #toggleAll { float: right; border: 0; background: transparent; color: #214b97; font-size: 1.2rem; cursor: pointer; }
+.code_workspace .code_group { background: #f3f6f8; font-weight: 700; }
+.code_workspace .code_group_item ~ .role_card_item .role_card { padding-left: 34px; }
+#grpCon .role_card_item:first-child { border-top: 0; }
+#grpCon .role_card_item:last-child { border-bottom: 0; }
+#grpCon .code_choice { display: flex; align-items: center; gap: 12px; padding: 10px 13px; cursor: pointer; }
+#grpCon .code_choice:hover { background: #f3f6f8; }
+#grpCon .role_card_summary { min-width: 0; }
+
 .role_detail_panel.insa_detail { height: var(--role_panel_height); }
 .insa_detail .role_remark_display { white-space: pre-line; }
 

@@ -54,7 +54,7 @@ table caption { display: block; overflow: hidden; position: absolute; top: 0; le
 
 textarea { height: auto; line-height: 1.5; text-indent: 0; padding: 15px; box-sizing: border-box; border: 1px solid #d7d7d7; color: #727272; }
 
-pre { font-family: 'NanumSquare'; font-size: 1.5rem; }
+pre { font-family: inherit; font-size: 1.5rem; }
 
 
 /* ========================================== Padding, Margin ========================================== */
@@ -247,7 +247,7 @@ pre { font-family: 'NanumSquare'; font-size: 1.5rem; }
 input[type="text"]::-webkit-input-placeholder, input[type="password"]::-webkit-input-placeholder { color: #fff; }
 input[type="text"]:-ms-input-placeholder, input[type="password"]:-ms-input-placeholder { color: #fff; }
 input[type="text"]::-ms-input-placeholder, input[type="password"]::-ms-input-placeholder { color: #fff; }
-input[type="text"], input[type="password"] { height: 35px; line-height: 35px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; font-size: 1.5rem; text-indent: 10px; font-family:'pass';}
+input[type="text"], input[type="password"] { height: 35px; line-height: 35px; box-sizing: border-box; vertical-align: middle; border: 1px solid #d7d7d7; color: #727272; font-size: 1.5rem; text-indent: 10px; }
 
 .check_box { width: 17px; height: 17px; display: inline-block; vertical-align: middle; z-index: 1; position: relative; }
 .checkbox_input { position: absolute; top: 0; left: 1px; margin: 0; width: 21px; height: 21px; opacity: 0; }
@@ -259,9 +259,9 @@ input[type="text"], input[type="password"] { height: 35px; line-height: 35px; bo
 .radio_box { position: relative; display: inline-block; vertical-align: middle; z-index: 1; }
 .radio_input { position: absolute; top: 3px; right: 1px; margin: 0; width: 12px; height: 12px; z-index: -1; opacity: 0; }
 .radio_label_lead { margin-right: 5px; }
-.radio_label { cursor: pointer; font-size: 1.5rem; font-weight: 700; }
+.radio_label { display: inline-flex; align-items: center; cursor: pointer; font-size: 1.5rem; font-weight: 700; }
 .radio_mark, input[type="radio"]:not(.radio_input) { vertical-align: middle; display: inline-block; width: 16px; height: 16px; border-radius: 50%; box-sizing: border-box; border: 1px solid #d7d7d7; background: #fff; }
-.radio_mark { margin: 0 0 0 10px; }
+.radio_mark { width: 15px; height: 15px; margin: 0 0 0 10px; }
 input[type="radio"]:not(.radio_input) { appearance: none; flex-shrink: 0; cursor: pointer; }
 .radio_input:checked + .radio_label .radio_mark, input[type="radio"]:not(.radio_input):checked { border-color: #214b97; background: #fff radial-gradient(circle, #214b97 3px, transparent 3.5px); }
 .radio_input:focus-visible + .radio_label .radio_mark, input[type="radio"]:not(.radio_input):focus-visible { outline: 2px solid #214b97; outline-offset: 2px; }

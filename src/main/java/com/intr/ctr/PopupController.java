@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import com.intr.dao.AprvDao;
 import com.intr.dao.CalDao;
+import com.intr.dao.CodeDao;
 import com.intr.dao.RoleDao;
 import com.intr.dao.EmpDao;
 import com.intr.dao.FileDao;
@@ -38,6 +39,9 @@ public class PopupController {
 	
 	@Autowired
 	RoleDao roleDao;
+
+	@Autowired
+	CodeDao codeDao;
 	
 	@Autowired
 	FileDao fileDao;
@@ -629,5 +633,27 @@ public class PopupController {
 		}
 		//
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2051;
+	}
+
+	// 그룹코드 목록 조회
+	@RequestMapping("/intrPopupInqy2061.do")
+	public String intrPopupInqy2061(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 그룹코드 목록 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = codeDao.codeInqyDao1010(paramMap);
+			model.addAttribute("defaultList", defaultList);
+
+		} catch (Exception e) {
+			//
+		logger.debug("Exception : 그룹코드 목록 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_2061;
 	}
 }

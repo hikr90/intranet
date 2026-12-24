@@ -73,6 +73,7 @@ public class Const {
 	public static final String VIEW_PATH_PROJ   = INTR_PATH + "/project/";     			// 프로젝트
 	public static final String VIEW_PATH_QUERY  = INTR_PATH + "/query/";       			// 쿼리
 	public static final String VIEW_PATH_ROLE   = INTR_PATH + "/role/";        				// 권한
+	public static final String VIEW_PATH_CODE   = INTR_PATH + "/code/";        			// 코드
 	public static final String VIEW_PATH_STATS  = INTR_PATH + "/stats/";       			// 통계
 	public static final String VIEW_PATH_TASK   = INTR_PATH + "/task/";        				// 업무
 	public static final String VIEW_PATH_TEMP   = INTR_PATH + "/temp/";        			// 기안문 양식
@@ -155,6 +156,9 @@ public class Const {
 	public static final String INTR_POPUP_INQY_2050 = "intr_popup_inqy_2050.jsp";		// API 팝업
 	public static final String INTR_POPUP_INQY_2051 = "intr_popup_inqy_2051.jsp";			// API 조회
 	
+	public static final String INTR_POPUP_INQY_2060 = "intr_popup_inqy_2060.jsp";		// 그룹코드 선택 팝업
+	public static final String INTR_POPUP_INQY_2061 = "intr_popup_inqy_2061.jsp";			// 그룹코드 목록 조회
+
 	//--------------------------------------------------------------------------------------------
 	// 공지사항
 	//--------------------------------------------------------------------------------------------
@@ -209,6 +213,23 @@ public class Const {
 	public static final String INTR_TEMP_DETL_1010 = "intr_temp_detl_1010.jsp";			// 기안문 양식 상세
 
 	//--------------------------------------------------------------------------------------------
+	// 코드
+	//--------------------------------------------------------------------------------------------
+	public static final String INTR_CODE_LIST_1010 = "intr_code_list_1010.jsp"; 				// 그룹코드 목록
+	public static final String INTR_CODE_LIST_1011 = "intr_code_list_1011.jsp"; 				// 그룹코드 목록 (AJAX)
+
+	public static final String INTR_CODE_DETL_1010 = "intr_code_detl_1010.jsp";			// 그룹코드 상세
+	public static final String INTR_CODE_DETL_1020 = "intr_code_detl_1020.jsp";			// 그룹코드 등록
+	public static final String INTR_CODE_DETL_1030 = "intr_code_detl_1030.jsp";			// 그룹코드 수정
+
+	public static final String INTR_CODE_LIST_2010 = "intr_code_list_2010.jsp"; 			// 코드 목록
+	public static final String INTR_CODE_LIST_2011 = "intr_code_list_2011.jsp"; 				// 코드 목록 (AJAX)
+
+	public static final String INTR_CODE_DETL_2010 = "intr_code_detl_2010.jsp";			// 코드 상세
+	public static final String INTR_CODE_DETL_2020 = "intr_code_detl_2020.jsp";		// 코드 등록
+	public static final String INTR_CODE_DETL_2030 = "intr_code_detl_2030.jsp";		// 코드 수정
+
+	//--------------------------------------------------------------------------------------------
 	// 권한
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_ROLE_LIST_1010 = "intr_role_list_1010.jsp"; 				// 권한 목록
@@ -247,13 +268,13 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	// 캘린더
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_CAL_LIST_1010 = "intr_cal_list_1010.jsp";				// 일정 관리
+	public static final String INTR_CAL_LIST_1010 = "intr_cal_list_1010.jsp";						// 일정 관리
 	
 	//--------------------------------------------------------------------------------------------
 	// 쿼리
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_QUERY_DETL_1010 = "intr_query_detl_1010.jsp";			// 쿼리 입력
-	public static final String INTR_QUERY_DETL_1011 = "intr_query_detl_1011.jsp";			// 쿼리 결과
+	public static final String INTR_QUERY_DETL_1010 = "intr_query_detl_1010.jsp";		// 쿼리 입력
+	public static final String INTR_QUERY_DETL_1011 = "intr_query_detl_1011.jsp";		// 쿼리 결과
 	
 	//--------------------------------------------------------------------------------------------
 	// 프로젝트
