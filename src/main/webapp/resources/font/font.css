@@ -6,8 +6,24 @@ mark,
 textarea,
 button,
 select {
-    font-family:'NanumSquare','Malgun Gothic',arial,dotum,tahoma,sans-serif;
+    font-family:'SUIT','NanumSquare','Malgun Gothic',arial,dotum,tahoma,sans-serif;
     font-size: 10px; font-weight: 400;
+}
+
+@font-face {
+    font-family: 'SUIT';
+    font-style: normal;
+    font-weight: 100 400;
+    font-display: swap;
+    src: url(./file/SUIT-Regular.woff2) format('woff2');
+}
+
+@font-face {
+    font-family: 'SUIT';
+    font-style: normal;
+    font-weight: 500 900;
+    font-display: swap;
+    src: url(./file/SUIT-Medium.woff2) format('woff2');
 }
 
 @font-face {
