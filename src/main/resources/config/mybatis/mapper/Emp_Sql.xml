@@ -142,20 +142,7 @@
 	
 	<select id="empInqyDao1050" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* empInqyDao1050 : 사원 아이디 중복 조회 */
-		SELECT
-					EMP_IDX
-				,	ORG_CD
-				,	RANK_CD
-				,	EMP_NM
-				,	IS_MALE
-				,	MOB_NO
-				,	ADDR
-				,	ADDR_INFO
-				,	EMAIL
-				,	EMP_ID
-				, 	TO_CHAR(HIRE_DT, 'YYYYMMDD') AS HIRE_DT
-				, 	TO_CHAR(LEAV_DT, 'YYYYMMDD') AS LEAV_DT
-		FROM EMP_INFO
+		SELECT EMP_IDX FROM EMP_INFO			
 		WHERE UPPER(EMP_ID) = UPPER(#{empId, jdbcType=VARCHAR})
 	</select>
 	
