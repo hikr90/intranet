@@ -184,8 +184,8 @@
 									            <dt class="form_label"><label for="empPnm">대직자</label></dt>
 									            <dd class="form_value duty_deputy">
 									                <input type="text" id="empPnm" class="form_input" title="대직자" value="<c:out value='${defaultInfo.tpicNm}' />" disabled="disabled">
-									                <input type="button" class="btn_blue btn_action action_compact" value="선택" onclick="popCall();">
-									                <input type="button" class="btn_outline btn_action action_compact" value="초기화" onclick="initTpicCall();">
+									                <input type="button" class="btn_blue btn_action" value="선택" onclick="popCall();">
+									                <input type="button" class="btn_outline btn_action" value="초기화" onclick="initTpicCall();">
 												</dd>
 											</dl>
 									        <dl class="form_row">

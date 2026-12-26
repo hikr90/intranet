@@ -309,6 +309,7 @@
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">
 																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
+																			<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
 																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="<c:out value='${list.empIdx}' />" empNm="<c:out value='${list.empNm}' />" orgNm="<c:out value='${list.orgNm}' />" rankNm="<c:out value='${list.rankNm}' />">
 																			<c:out value="${list.empNm}" />
 																		</label>

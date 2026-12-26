@@ -11,6 +11,7 @@
 			<c:choose>
 				<c:when test="${list.isleaf eq 'Y'}">
 					<a href="javascript:void(0);" class="pop_a_btn role_employee_row" empIdx="<c:out value='${list.empIdx}' />">
+						<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
 						<c:out value="${list.empNm}" />
 					</a>
 				</c:when>

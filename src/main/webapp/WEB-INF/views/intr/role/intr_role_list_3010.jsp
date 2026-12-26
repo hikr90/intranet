@@ -180,6 +180,7 @@
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">
 																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
+																			<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
 																			<span class="check_box">
 																				<input type="checkbox" id="empIdx${status.index}" class="checkbox_input empIdx" name="empIdx" value="<c:out value='${list.empIdx}' />" empNm="<c:out value='${list.empNm}' />" orgNm="<c:out value='${list.orgNm}' />">
 																				<span class="checkbox_label"><span class="checkbox_mark"></span></span>

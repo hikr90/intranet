@@ -690,6 +690,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .role_menu_parent .role_menu_name { font-weight: 700; }
 .role_menu_parent .role_menu_name::before { content: ""; display: inline-block; width: 18px; height: 18px; margin-inline-end: 6px; vertical-align: middle; background: url("../images/icon/icon_folder.png") center / contain no-repeat; }
 .role_members .data_table .role_menu_child .role_menu_name { padding-inline-start: 16px; }
+.role_menu_child .role_menu_name::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-inline-end: 6px; vertical-align: middle; background: url("../images/icon/icon_file.png") center / contain no-repeat; }
 .role_menu_child .table_cell > .check_box { inset-inline-start: 16px; }
 .role_member_add { flex: 0 0 95px; align-self: center; margin-inline: auto; }
 .role_workspace .tree_arrow { top: 0; align-self: center; }
