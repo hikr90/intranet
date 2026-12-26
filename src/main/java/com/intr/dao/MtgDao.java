@@ -29,30 +29,22 @@ public class MtgDao {
 		return defaultInfo;
 	}
 	
-	// 회의 중복 조회
+	// 회의실 예약 시간 조회
 	public List<HashMap<String, Object>> mtgInqyDao1030(HashMap<String, Object> paramMap) {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		defaultList = sqlsession.selectList("mtg.mtgInqyDao1030", paramMap);
 		return defaultList;
 	}
-	
-	// 캘린더 조회
-	public List<HashMap<String, Object>> mtgInqyDao2010(HashMap<String, Object> paramMap) {
+
+	// 회의 중복 조회
+	public HashMap<String, Object> mtgInqyDao1040(HashMap<String, Object> paramMap) {
 		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("mtg.mtgInqyDao2010", paramMap);
-		return defaultList;
+		HashMap<String, Object> defaultInfo = null;
+		defaultInfo = sqlsession.selectOne("mtg.mtgInqyDao1040", paramMap);
+		return defaultInfo;
 	}
 
-	// 캘린더 목록 조회
-	public List<HashMap<String, Object>> mtgInqyDao2020(HashMap<String, Object> paramMap) {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		defaultList = sqlsession.selectList("mtg.mtgInqyDao2020", paramMap);
-		return defaultList;
-	}
-	
 	// 회의 등록 처리
 	public int mtgProcDao1010(HashMap<String, Object> paramMap) {
 		//

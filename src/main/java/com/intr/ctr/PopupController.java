@@ -25,9 +25,9 @@ import com.intr.dao.RoleDao;
 import com.intr.dao.EmpDao;
 import com.intr.dao.FileDao;
 import com.intr.dao.LogDao;
-import com.intr.dao.MtgDao;
 import com.intr.dao.ProjDao;
 import com.intr.dao.QueryDao;
+import com.intr.svc.MtgService;
 import com.intr.svc.UtilService;
 import com.intr.utils.Const;
 
@@ -36,7 +36,10 @@ public class PopupController {
 	//
 	@Autowired
 	UtilService utilService;
-	
+
+	@Autowired
+	MtgService mtgService;
+
 	@Autowired
 	RoleDao roleDao;
 
@@ -54,10 +57,7 @@ public class PopupController {
 	
 	@Autowired
 	AprvDao aprvDao;
-	
-	@Autowired
-	MtgDao mtgDao;
-	
+		
 	@Autowired
 	QueryDao queryDao;
 	
@@ -391,32 +391,45 @@ public class PopupController {
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1081;
 	}
 	
-	// 회의 상세 팝업 조회
+	// 회의 등록 팝업 조회
 	@RequestMapping("/intrPopupInqy1091.do")
 	public String intrPopupInqy1091(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
-		HashMap<String, Object> defaultInfo = null;
-		List<HashMap<String, Object>> defaultList = null;
-		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 회의 상세 팝업 조회
+			// 공통코드 (회의실 종류) 조회
 			//--------------------------------------------------------------------------------------------
-			defaultInfo = mtgDao.mtgInqyDao1020(paramMap);
-			model.addAttribute("defaultInfo", defaultInfo);
-			
-			//--------------------------------------------------------------------------------------------
-			// 파일 정보
-			//--------------------------------------------------------------------------------------------
-			defaultList = fileDao.fileInqyDao1020((String)paramMap.get("fileId"));
-			model.addAttribute("fileList",defaultList);
-			
+			utilService.getCodeList(model, "Loc", "locList");
+
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 회의 상세 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 회의 등록 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 		}
 		//
 		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1091;
+	}
+
+	// 회의 수정 팝업 조회
+	@RequestMapping("/intrPopupInqy1093.do")
+	public String intrPopupInqy1093(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 회의 상세 조회
+			//--------------------------------------------------------------------------------------------
+			mtgService.mtgInqyService1020(model, paramMap);
+			
+			//--------------------------------------------------------------------------------------------
+			// 공통코드 (회의실 종류) 조회
+			//--------------------------------------------------------------------------------------------
+			utilService.getCodeList(model, "Loc", "locList");
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 회의 수정 팝업 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+		}
+		//
+		return Const.VIEW_PATH_POPUP + Const.INTR_POPUP_INQY_1093;
 	}
 	
 	// 비밀번호 변경 팝업 조회 (마이페이지)

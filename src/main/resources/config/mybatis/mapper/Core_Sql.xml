@@ -136,25 +136,6 @@
 					AND B.BANR_SDT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 				</if>
 			</when>
-			<when test="menuUrl.contains('Mtg')">
-				SELECT
-						COUNT(M.MTG_ID) AS LIST_CNT
-				FROM MEETING M
-				LEFT OUTER JOIN EMP_INFO E
-	            	ON M.REG_IDX = E.EMP_IDX
-				LEFT OUTER JOIN ORG O
-					ON O.ORG_CD = E.ORG_CD
-				LEFT OUTER JOIN RANK R
-					ON R.RANK_CD = E.RANK_CD
-				WHERE M.USE_YN = 'Y'
-		            <if test="srchNm != null and srchNm != ''">
-		            	AND REGEXP_REPLACE(LOWER(M.MTG_TITLE),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-		            </if>
-		            <if test="srchDt != null and srchDt != ''">
-						AND M.MTG_SDT &gt;= TO_DATE(#{srchDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-						AND M.MTG_SDT &lt; TO_DATE(#{srchDt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
-					</if>
-			</when>
 			<when test="menuUrl.contains('Emp')">
 				SELECT 
 						COUNT(E.EMP_IDX) AS LIST_CNT 

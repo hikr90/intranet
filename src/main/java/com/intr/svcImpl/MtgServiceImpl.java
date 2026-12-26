@@ -9,25 +9,14 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 
 import com.intr.dao.MtgDao;
-import com.intr.svc.CoreService;
 import com.intr.svc.MtgService;
-import com.intr.svc.UtilService;
-
-import org.json.simple.JSONArray;
 
 @Service
 @Transactional(rollbackFor = Exception.class)
 public class MtgServiceImpl implements MtgService{
-	//
-	@Autowired
-	CoreService coreService;
-
-	@Autowired
-	UtilService utilService;
-	
 	@Autowired
 	MtgDao mtgDao;
-	
+
 	// 회의 목록 조회
 	public void mtgInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -35,38 +24,19 @@ public class MtgServiceImpl implements MtgService{
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 메뉴 조회
-			//--------------------------------------------------------------------------------------------
-			coreService.coreInqyService1010(model, paramMap);
-
-			//--------------------------------------------------------------------------------------------
 			// 회의 목록 조회
 			//--------------------------------------------------------------------------------------------
 			defaultList = mtgDao.mtgInqyDao1010(paramMap);
-			model.addAttribute("defaultList", JSONArray.toJSONString(defaultList));
-			
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-	
-	// 회의 등록 조회
-	public void mtgInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 회의 등록 조회
-			//--------------------------------------------------------------------------------------------
-			
+			model.addAttribute("defaultList",defaultList);
+
 		} catch (Exception e) {
 			//
 			throw e;
 		}
 	}
 
-	// 회의 상세화면 조회
-	public void mtgInqyService1030(Model model, HashMap<String, Object> paramMap) throws Exception {
+	// 회의 상세 조회
+	public void mtgInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		HashMap<String, Object> defaultInfo = null;
 		//
@@ -82,92 +52,67 @@ public class MtgServiceImpl implements MtgService{
 			throw e;
 		}
 	}
-	
-	// 회의 중복 조회
-	public void mtgInqyService1091(Model model, HashMap<String, Object> paramMap) throws Exception {
+
+	// 회의실 예약 시간 조회
+	public List<HashMap<String, Object>> mtgInqyService1030(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
 		List<HashMap<String, Object>> defaultList = null;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 회의 중복 조회
+			// 회의실 예약 시간 조회
 			//--------------------------------------------------------------------------------------------
 			defaultList = mtgDao.mtgInqyDao1030(paramMap);
-			model.addAttribute("bookedList",defaultList);
-			
+
 		} catch (Exception e) {
 			//
 			throw e;
 		}
-	}
-	
-	// 캘린더 조회
-	public void mtgInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 캘린더 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = mtgDao.mtgInqyDao2010(paramMap);
-			model.addAttribute("calList", JSONArray.toJSONString(defaultList));
-			
-		} catch (Exception e) {
-			//
-			throw e;
-		}
-	}
-	
-	// 캘린더 목록 조회
-	public void mtgInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception {
-		//
-		List<HashMap<String, Object>> defaultList = null;
-		//
-		try {
-			//--------------------------------------------------------------------------------------------
-			// 캘린더 목록 조회
-			//--------------------------------------------------------------------------------------------
-			defaultList = mtgDao.mtgInqyDao2020(paramMap);
-			model.addAttribute("calInfo", defaultList);
-			
-		} catch (Exception e) {
-			//
-			throw e;
-		}
+		return defaultList;
 	}
 
-	
 	// 회의 등록 처리
 	public String mtgProcService1010(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
+		HashMap<String, Object> defaultInfo = null;
 		String defaultStr = "";
 		String resStr = "NO";
 		int resInt = 0;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 회의 등록 처리
+			// 회의 중복 조회
 			//--------------------------------------------------------------------------------------------
-			resInt = mtgDao.mtgProcDao1010(paramMap);
+			defaultInfo = mtgDao.mtgInqyDao1040(paramMap);
 			//
-			if(resInt>0) {
+			if (defaultInfo != null) {
+				resStr = "EXISTS";
+				
+			} else {
+				//--------------------------------------------------------------------------------------------
+				// 회의 등록 처리
+				//--------------------------------------------------------------------------------------------
+				resInt = mtgDao.mtgProcDao1010(paramMap);
+			}
+			//
+			if (resInt > 0) {
 				resStr = "YES";
 			}
-			
+
 			//--------------------------------------------------------------------------------------------
 			// 결과 반환
 			//--------------------------------------------------------------------------------------------
-			defaultStr = String.format("[{'res':'%s'}]", resStr);			
-			
+			defaultStr = String.format("[{'res':'%s'}]", resStr);
+
 		} catch (Exception e) {
 			//
 			throw e;
 		}
-		
+		//
 		return defaultStr;
 	}
-	
+
 	// 회의 삭제
 	public String mtgProcService1020(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -184,47 +129,58 @@ public class MtgServiceImpl implements MtgService{
 			//--------------------------------------------------------------------------------------------
 			// 결과 반환
 			//--------------------------------------------------------------------------------------------
-			if(resInt>0) {
+			if (resInt > 0) {
 				resStr = "YES";
 			}
 			//
 			defaultStr = String.format("[{'res':'%s'}]", resStr);
-			
+
 		} catch (Exception e) {
 			//
 			throw e;
 		}
-		
+		//
 		return defaultStr;
 	}
-	
+
 	// 회의 수정
 	public String mtgProcService1030(Model model, HashMap<String, Object> paramMap) throws Exception {
 		//
+		HashMap<String, Object> defaultInfo = null;
 		String defaultStr = "";
 		String resStr = "NO";
 		int resInt = 0;
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 회의 수정
+			// 회의 중복 조회
 			//--------------------------------------------------------------------------------------------
-			resInt = mtgDao.mtgProcDao1030(paramMap);
-			
+			defaultInfo = mtgDao.mtgInqyDao1040(paramMap);
+			//
+			if (defaultInfo != null) {
+				resStr = "EXISTS";
+				
+			} else {
+				//--------------------------------------------------------------------------------------------
+				// 회의 수정 처리
+				//--------------------------------------------------------------------------------------------
+				resInt = mtgDao.mtgProcDao1030(paramMap);
+			}
+
 			//--------------------------------------------------------------------------------------------
 			// 결과 반환
 			//--------------------------------------------------------------------------------------------
-			if(resInt>0) {
+			if (resInt > 0) {
 				resStr = "YES";
 			}
 			//
-			defaultStr = String.format("[{'res':'%s'}]", resStr);			
-			
+			defaultStr = String.format("[{'res':'%s'}]", resStr);
+
 		} catch (Exception e) {
 			//
 			throw e;
 		}
-		
+		//
 		return defaultStr;
 	}
 }

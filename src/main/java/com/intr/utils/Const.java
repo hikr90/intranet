@@ -136,7 +136,9 @@ public class Const {
 	public static final String INTR_POPUP_INQY_1081 = "intr_popup_inqy_1081.jsp";			// 휴가 조회
 
 	public static final String INTR_POPUP_INQY_1090 = "intr_popup_inqy_1090.jsp";			// 회의 팝업
-	public static final String INTR_POPUP_INQY_1091 = "intr_popup_inqy_1091.jsp";			// 회의 조회
+	public static final String INTR_POPUP_INQY_1091 = "intr_popup_inqy_1091.jsp";			// 회의 등록
+	public static final String INTR_POPUP_INQY_1092 = "intr_popup_inqy_1092.jsp";			// 회의 상세
+	public static final String INTR_POPUP_INQY_1093 = "intr_popup_inqy_1093.jsp";			// 회의 수정
 	
 	public static final String INTR_POPUP_INQY_2010 = "intr_popup_inqy_2010.jsp";			// 비밀번호 변경 팝업 (마이페이지)
 	public static final String INTR_POPUP_INQY_2011 = "intr_popup_inqy_2011.jsp";			// 비밀번호 변경 (마이페이지)
@@ -291,10 +293,6 @@ public class Const {
 	// 회의
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_MTG_LIST_1010 = "intr_mtg_list_1010.jsp"; 					// 회의 목록
-	public static final String INTR_MTG_DETL_1010 = "intr_mtg_detl_1010.jsp"	;			// 회의 상세
-	public static final String INTR_MTG_DETL_1020 = "intr_mtg_detl_1020.jsp"	;			// 회의 등록
-	public static final String INTR_MTG_DETL_1030 = "intr_mtg_detl_1030.jsp";				// 회의 수정
-	public static final String INTR_MTG_DETL_2010 = "intr_mtg_detl_2010.jsp"	;			// 캘린더 목록
 	
 	//--------------------------------------------------------------------------------------------
 	// 배너

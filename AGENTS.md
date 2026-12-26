@@ -29,6 +29,8 @@
 
 ## JSP와 화면
 
+- `.jspf` 파일을 생성하거나 include하지 않는다. 등록·수정 폼은 팝업을 포함해 각 화면의 JSP에 직접 작성한다.
+
 - 인트라넷 화면 스크립트는 jQuery를 기본으로 작성한다. 입력값은 `$("#newPwdConf").val()`처럼 읽고 쓰며, 체크 상태 등 DOM 속성은 `.prop()`으로 처리한다.
 - HTML 사용자 정의 속성에 `data-*`를 사용하지 않는다. 기존 `setNm`, `empIdx`처럼 camelCase 속성명을 사용하고 jQuery의 `.attr()`로 읽고 쓴다.
 - 기안 화면의 클래스명에는 `draft`를 사용하지 않는다. 기안 영역은 `aprv`, 하위 요소는 `aprv_pair`, `aprv_picker`처럼 `aprv_` 접두어를 사용한다.
