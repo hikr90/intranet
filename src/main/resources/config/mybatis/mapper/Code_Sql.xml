@@ -34,7 +34,7 @@
 		WHERE G.GRP_CD = #{grpCd, jdbcType=VARCHAR}
 	</select>
 	
-	<insert id="codeProcDao1010" parameterType="java.util.HashMap" useGeneratedKeys="false">
+	<insert id="codeProcDao1010" parameterType="java.util.HashMap">
 		/* codeProcDao1010 : 그룹코드 등록 처리 */
 		INSERT INTO GRP_CODE
 		(
@@ -127,7 +127,7 @@
 		WHERE UPPER(TRIM(GRP_KEY)) = UPPER(TRIM(#{grpKey, jdbcType=VARCHAR}))
 	</select>
 
-	<insert id="codeProcDao2010" parameterType="java.util.HashMap" useGeneratedKeys="false">
+	<insert id="codeProcDao2010" parameterType="java.util.HashMap">
 		/* codeProcDao2010 : 코드 등록 처리 */
 		INSERT INTO CODE
 		(

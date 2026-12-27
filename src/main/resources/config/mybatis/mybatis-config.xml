@@ -3,7 +3,7 @@
 <configuration>
 	<settings>
 		<setting name="cacheEnabled" value="false" />
-		<setting name="useGeneratedKeys" value="true" />
+		<setting name="useGeneratedKeys" value="false" />
 		<setting name="defaultExecutorType" value="REUSE" />
 		<setting name="mapUnderscoreToCamelCase" value="true"/>
 	</settings> 
@@ -44,5 +44,4 @@
 		<mapper resource="config/mybatis/mapper/Temp_Sql.xml" />
 		<mapper resource="config/mybatis/mapper/Util_Sql.xml" />
 	</mappers>
-	
 </configuration>

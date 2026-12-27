@@ -98,7 +98,7 @@
 		ORDER BY B.DISP_ORDER ASC, B.BANR_ID ASC
 	</select>
 
-	<insert id="banrProcDao1010" parameterType="java.util.HashMap" useGeneratedKeys="false">
+	<insert id="banrProcDao1010" parameterType="java.util.HashMap">
 		/* banrProcDao1010 : 배너 저장 (등록) 처리 */
 		INSERT INTO BANR
 		(
