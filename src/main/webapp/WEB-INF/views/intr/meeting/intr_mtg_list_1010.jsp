@@ -18,6 +18,7 @@
 		var srchDt = $("#srchDt").val();
 		var date = new Date(srchDt + "T00:00");
 		var picker = $("#mtgDate").data("daterangepicker");
+		//
 		picker.setStartDate(srchDt);
 		picker.setEndDate(srchDt);
 		$("#mtgDate").text(date.getFullYear() + "년 " + (date.getMonth() + 1) + "월 " + date.getDate() + "일 (" + "일월화수목금토"[date.getDay()] + ")");
