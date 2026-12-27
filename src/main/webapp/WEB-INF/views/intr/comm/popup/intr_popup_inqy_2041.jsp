@@ -40,15 +40,20 @@
 <!-- 조직도 상세 -->
 <div class="form_panel organization_details">
     <h4 class="role_list_heading">사용자 상세</h4>
-    <div class="organization_fields">
+    <div class="organization_fields scroll_wrap">
     <dl class="form_row">
-        <dt class="form_label"><label for="post-title">부서</label></dt>
-        <dd class="form_value"><span id="orgNm"></span></dd>
-	</dl>
-	
-    <dl class="form_row">
-        <dt class="form_label"><label for="post-title">직급</label></dt>
-        <dd class="form_value"><span id="rankNm"></span></dd>
+        <dt class="form_label">
+			부서
+		</dt>
+        <dd class="form_value">
+			<span id="orgNm"></span>
+		</dd>
+        <dt class="form_label">
+			직급
+		</dt>
+        <dd class="form_value">
+			<span id="rankNm"></span>
+		</dd>
 	</dl>
 	
         <dl class="form_row">
