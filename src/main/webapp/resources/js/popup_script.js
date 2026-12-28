@@ -125,3 +125,37 @@ function popClose(type){
         console.error("[Error] 팝업 종료 : ", error.message);
 	}
 }
+
+// 프로젝트 팝업
+function projCall(){
+	try {
+		//
+		var obj = new Object();
+		obj["menuUrl"] = "intrPopupInqy1030.do";
+		obj["areaType"] = "proj";
+		obj["width"] = "600"
+		obj["height"] = "370";
+		//		
+		ajaxPopup(obj);		
+		
+	} catch (error) {
+        console.error("[Error] 프로젝트 팝업 : ", error.message);
+	}
+}
+	
+// 담당자 팝업
+function empCall(){
+	try {
+		//
+		var obj = new Object();
+		obj["menuUrl"] = "intrPopupInqy1011.do";
+		obj["areaType"] = "emp";
+		obj["width"] = "550"
+		obj["height"] = "420";
+		//		
+		ajaxPopup(obj);
+
+	} catch (error) {
+	    console.error("[Error] 담당자 팝업 : ", error.message);
+	}
+}

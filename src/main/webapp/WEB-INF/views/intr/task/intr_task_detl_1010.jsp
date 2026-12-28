@@ -7,14 +7,14 @@
 
 <head>
 	<script type="text/javascript">
-		// 목록으로
+		// 목록 조회
 		function listCall() {
 			try {
 				//
-				formSubmit('intrTaskInqy2010.do');
+				formSubmit('intrTaskInqy1010.do');
 				
 			} catch (error) {
-		        console.error("[Error] 목록으로 : ", error.message);
+		        console.error("[Error] 목록 조회 : ", error.message);
 			}
 		}
 	</script>
@@ -43,7 +43,7 @@
 								<input type="hidden" id="orgCd" name="orgCd" value="<c:out value='${param.orgCd}' />">
 								
 								<div class="post_wrap">
-                                    <h2 class="content_heading">업무일지 상세
+                                    <h2 class="content_heading">일일 업무보고 상세
                                         <button type="button" class="btn_outline float_right btn_action action_compact" onclick="listCall();">목록으로</button>
 		                            </h2>
 									<div id="taskWrap">
@@ -52,13 +52,9 @@
 											<div class="taskArea">
                                                 <div class="post_view form_panel">
                                                     <dl class="form_row">
-                                                        <dt class="form_label">업무 제목</dt>
-                                                        <dd class="form_value">
-															<c:out value="${list.taskTitle}" />
-														</dd>
                                                         <dt class="form_label">등록 일자</dt>
                                                         <dd class="form_value">
-															<fmt:parseDate value="${list.taskDt}" var="parseDt" pattern="yyyyMMdd"/>
+															<fmt:parseDate value="${list.tdyDt}" var="parseDt" pattern="yyyyMMdd"/>
 															<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
 															<c:out value="${fomatDt}" />
 														</dd>
@@ -66,7 +62,7 @@
                                                     <dl class="post_info form_row">
                                                         <dt class="form_label">업무 시간</dt>
                                                         <dd class="form_value">
-															<c:out value="${list.taskHh}" />시간 <c:out value="${list.taskMm}" />분
+															<c:out value="${list.tdyHh}" />시간 <c:out value="${list.tdyMm}" />분
 														</dd>
                                                         <dt class="form_label">등록자</dt>
                                                         <dd class="form_value"><c:out value="${list.orgNm}" /> <c:out value="${list.empNm}" /></dd>
@@ -78,7 +74,7 @@
                                                     <dl class="form_row">
                                                         <dt class="form_label">업무 내용</dt>
                                                         <dd class="post_text form_value form_content form_content_short">
-															<c:out value="${list.taskCont}" />
+															<c:out value="${list.tdyWork}" />
 														</dd>
 													</dl>
 												</div><!-- End post_view -->

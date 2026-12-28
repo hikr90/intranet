@@ -164,151 +164,152 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	// 공지사항
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_BOARD_LIST_1010 = "intr_board_list_1010.jsp";				// 공지사항 목록
-	public static final String INTR_BOARD_DETL_1010 = "intr_board_detl_1010.jsp";			// 공지사항 상세
+	public static final String INTR_BOARD_LIST_1010 = "intr_board_list_1010.jsp";				// 공지사항 목록 (관리자)
+	public static final String INTR_BOARD_DETL_1010 = "intr_board_detl_1010.jsp";			// 공지사항 상세 
 	public static final String INTR_BOARD_DETL_1020 = "intr_board_detl_1020.jsp";			// 공지사항 등록
 	public static final String INTR_BOARD_DETL_1030 = "intr_board_detl_1030.jsp";			// 공지사항 수정
-	public static final String INTR_BOARD_LIST_2010 = "intr_board_list_2010.jsp";			// 공지사항 목록
+	public static final String INTR_BOARD_LIST_2010 = "intr_board_list_2010.jsp";			// 공지사항 목록 (사용자)
 	public static final String INTR_BOARD_DETL_2010 = "intr_board_detl_2010.jsp";			// 공지사항 상세
 	
 	//--------------------------------------------------------------------------------------------
 	// 업무일지
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_TASK_LIST_1010 = "intr_task_list_1010.jsp";				// 업무 작성
-	public static final String INTR_TASK_LIST_1011 = "intr_task_list_1011.jsp";					// 업무 작성 (AJAX)
-	public static final String INTR_TASK_LIST_2010 = "intr_task_list_2010.jsp";				// 업무 조회
-	public static final String INTR_TASK_LIST_2011 = "intr_task_list_2011.jsp";				// 업무 조회 (AJAX)
-	public static final String INTR_TASK_DETL_1010 = "intr_task_detl_1010.jsp";				// 업무 상세
+	public static final String INTR_TASK_LIST_1010 = "intr_task_list_1010.jsp";					// 업무 조회
+	public static final String INTR_TASK_LIST_1011 = "intr_task_list_1011.jsp";						// 업무 조회 (AJAX)
+	public static final String INTR_TASK_LIST_3010 = "intr_task_list_3010.jsp";					// 업무 보고
+	public static final String INTR_TASK_DETL_3010 = "intr_task_detl_3010.jsp";				// 업무 보고 상세
+	public static final String INTR_TASK_DETL_3011 = "intr_task_detl_3011.jsp";					// 업무 보고 등록
+	public static final String INTR_TASK_DETL_3012 = "intr_task_detl_3012.jsp";				// 업무 보고 수정
+	public static final String INTR_TASK_DETL_1010 = "intr_task_detl_1010.jsp";					// 업무 상세
 	
 	//--------------------------------------------------------------------------------------------
 	// 사원
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_EMP_LIST_1010 = "intr_emp_list_1010.jsp";					// 사원 목록 (사용자)
-	public static final String INTR_EMP_LIST_2010 = "intr_emp_list_2010.jsp";					// 사원 목록 (관리자)
-	public static final String INTR_EMP_DETL_1010 = "intr_emp_detl_1010.jsp";				// 사원 등록
-	public static final String INTR_EMP_DETL_1020 = "intr_emp_detl_1020.jsp";				// 사원 수정
-	public static final String INTR_EMP_DETL_1030 = "intr_emp_detl_1030.jsp";				// 사원 상세
-	public static final String INTR_EMP_DETL_2010 = "intr_emp_detl_2010.jsp";				// 사원 조회
+	public static final String INTR_EMP_LIST_1010 = "intr_emp_list_1010.jsp";						// 사원 목록 (사용자)
+	public static final String INTR_EMP_LIST_2010 = "intr_emp_list_2010.jsp";						// 사원 목록 (관리자)
+	public static final String INTR_EMP_DETL_1010 = "intr_emp_detl_1010.jsp";					// 사원 등록
+	public static final String INTR_EMP_DETL_1020 = "intr_emp_detl_1020.jsp";					// 사원 수정
+	public static final String INTR_EMP_DETL_1030 = "intr_emp_detl_1030.jsp";					// 사원 상세
+	public static final String INTR_EMP_DETL_2010 = "intr_emp_detl_2010.jsp";					// 사원 조회
 
 	//--------------------------------------------------------------------------------------------
 	// 인사 (부서·직급) 
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_INSA_LIST_1010 = "intr_insa_list_1010.jsp";					// 부서 목록
-	public static final String INTR_INSA_LIST_1011 = "intr_insa_list_1011.jsp";					// 부서 목록 (AJAX)
-	public static final String INTR_INSA_DETL_1010 = "intr_insa_detl_1010.jsp";				// 부서 상세
-	public static final String INTR_INSA_LIST_2010 = "intr_insa_list_2010.jsp";				// 직급 목록
-	public static final String INTR_INSA_LIST_2011 = "intr_insa_list_2011.jsp";					// 직급 목록 (AJAX)
-	public static final String INTR_INSA_DETL_2010 = "intr_insa_detl_2010.jsp";			// 직급 상세
+	public static final String INTR_INSA_LIST_1010 = "intr_insa_list_1010.jsp";						// 부서 목록
+	public static final String INTR_INSA_LIST_1011 = "intr_insa_list_1011.jsp";						// 부서 목록 (AJAX)
+	public static final String INTR_INSA_DETL_1010 = "intr_insa_detl_1010.jsp";					// 부서 상세
+	public static final String INTR_INSA_LIST_2010 = "intr_insa_list_2010.jsp";					// 직급 목록
+	public static final String INTR_INSA_LIST_2011 = "intr_insa_list_2011.jsp";						// 직급 목록 (AJAX)
+	public static final String INTR_INSA_DETL_2010 = "intr_insa_detl_2010.jsp";				// 직급 상세
 	
 	//--------------------------------------------------------------------------------------------
 	// 담당업무
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_DUTY_LIST_1010 = "intr_duty_list_1010.jsp";				// 담당업무 조회
-	public static final String INTR_DUTY_DETL_1010 = "intr_duty_detl_1010.jsp";			// 담당업무 등록
+	public static final String INTR_DUTY_LIST_1010 = "intr_duty_list_1010.jsp";					// 담당업무 조회
+	public static final String INTR_DUTY_DETL_1010 = "intr_duty_detl_1010.jsp";				// 담당업무 등록
 
 	//--------------------------------------------------------------------------------------------
 	// 기안문 양식
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_TEMP_LIST_1010 = "intr_temp_list_1010.jsp"; 				// 기안문 양식 목록
-	public static final String INTR_TEMP_LIST_1011 = "intr_temp_list_1011.jsp"; 				// 기안문 양식 목록 (AJAX)
-
-	public static final String INTR_TEMP_DETL_1010 = "intr_temp_detl_1010.jsp";			// 기안문 양식 상세
+	public static final String INTR_TEMP_LIST_1010 = "intr_temp_list_1010.jsp"; 					// 기안문 양식 목록
+	public static final String INTR_TEMP_LIST_1011 = "intr_temp_list_1011.jsp"; 					// 기안문 양식 목록 (AJAX)
+	public static final String INTR_TEMP_DETL_1010 = "intr_temp_detl_1010.jsp";				// 기안문 양식 상세
 
 	//--------------------------------------------------------------------------------------------
 	// 코드
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_CODE_LIST_1010 = "intr_code_list_1010.jsp"; 				// 그룹코드 목록
-	public static final String INTR_CODE_LIST_1011 = "intr_code_list_1011.jsp"; 				// 그룹코드 목록 (AJAX)
+	public static final String INTR_CODE_LIST_1010 = "intr_code_list_1010.jsp"; 					// 그룹코드 목록
+	public static final String INTR_CODE_LIST_1011 = "intr_code_list_1011.jsp"; 					// 그룹코드 목록 (AJAX)
 
-	public static final String INTR_CODE_DETL_1010 = "intr_code_detl_1010.jsp";			// 그룹코드 상세
-	public static final String INTR_CODE_DETL_1020 = "intr_code_detl_1020.jsp";			// 그룹코드 등록
-	public static final String INTR_CODE_DETL_1030 = "intr_code_detl_1030.jsp";			// 그룹코드 수정
+	public static final String INTR_CODE_DETL_1010 = "intr_code_detl_1010.jsp";				// 그룹코드 상세
+	public static final String INTR_CODE_DETL_1020 = "intr_code_detl_1020.jsp";				// 그룹코드 등록
+	public static final String INTR_CODE_DETL_1030 = "intr_code_detl_1030.jsp";				// 그룹코드 수정
 
-	public static final String INTR_CODE_LIST_2010 = "intr_code_list_2010.jsp"; 			// 코드 목록
-	public static final String INTR_CODE_LIST_2011 = "intr_code_list_2011.jsp"; 				// 코드 목록 (AJAX)
+	public static final String INTR_CODE_LIST_2010 = "intr_code_list_2010.jsp"; 				// 코드 목록
+	public static final String INTR_CODE_LIST_2011 = "intr_code_list_2011.jsp"; 					// 코드 목록 (AJAX)
 
-	public static final String INTR_CODE_DETL_2010 = "intr_code_detl_2010.jsp";			// 코드 상세
-	public static final String INTR_CODE_DETL_2020 = "intr_code_detl_2020.jsp";		// 코드 등록
-	public static final String INTR_CODE_DETL_2030 = "intr_code_detl_2030.jsp";		// 코드 수정
+	public static final String INTR_CODE_DETL_2010 = "intr_code_detl_2010.jsp";				// 코드 상세
+	public static final String INTR_CODE_DETL_2020 = "intr_code_detl_2020.jsp";			// 코드 등록
+	public static final String INTR_CODE_DETL_2030 = "intr_code_detl_2030.jsp";			// 코드 수정
 
 	//--------------------------------------------------------------------------------------------
 	// 권한
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_ROLE_LIST_1010 = "intr_role_list_1010.jsp"; 				// 권한 목록
-	public static final String INTR_ROLE_LIST_1011 = "intr_role_list_1011.jsp"; 					// 권한 목록 (AJAX)
+	public static final String INTR_ROLE_LIST_1010 = "intr_role_list_1010.jsp"; 					// 권한 목록
+	public static final String INTR_ROLE_LIST_1011 = "intr_role_list_1011.jsp"; 						// 권한 목록 (AJAX)
 
-	public static final String INTR_ROLE_DETL_1010 = "intr_role_detl_1010.jsp";				// 권한 상세
-	public static final String INTR_ROLE_DETL_1020 = "intr_role_detl_1020.jsp";			// 권한 등록
-	public static final String INTR_ROLE_DETL_1030 = "intr_role_detl_1030.jsp";			// 권한 수정
+	public static final String INTR_ROLE_DETL_1010 = "intr_role_detl_1010.jsp";					// 권한 상세
+	public static final String INTR_ROLE_DETL_1020 = "intr_role_detl_1020.jsp";				// 권한 등록
+	public static final String INTR_ROLE_DETL_1030 = "intr_role_detl_1030.jsp";				// 권한 수정
 
-	public static final String INTR_ROLE_LIST_2010 = "intr_role_list_2010.jsp"; 				// 권한 목록 (메뉴 권한)
-	public static final String INTR_ROLE_LIST_2011 = "intr_role_list_2011.jsp"; 				// 권한 목록
+	public static final String INTR_ROLE_LIST_2010 = "intr_role_list_2010.jsp"; 					// 권한 목록 (메뉴 권한)
+	public static final String INTR_ROLE_LIST_2011 = "intr_role_list_2011.jsp"; 					// 권한 목록
 	
-	public static final String INTR_ROLE_LIST_3010 = "intr_role_list_3010.jsp"; 				// 권한 목록 (사용자 권한)
-	public static final String INTR_ROLE_LIST_3011 = "intr_role_list_3011.jsp"; 				// 권한 목록
+	public static final String INTR_ROLE_LIST_3010 = "intr_role_list_3010.jsp"; 					// 권한 목록 (사용자 권한)
+	public static final String INTR_ROLE_LIST_3011 = "intr_role_list_3011.jsp"; 					// 권한 목록
 
 	//--------------------------------------------------------------------------------------------
 	// 결재
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_APRV_LIST_1010 = "intr_aprv_list_1010.jsp"; 				// 기안 작성 목록
-	public static final String INTR_APRV_DETL_1010 = "intr_aprv_detl_1010.jsp"	;			// 기안 작성 상세 (휴가 신청서)
-	public static final String INTR_APRV_DETL_1011 = "intr_aprv_detl_1011.jsp"	;			// 기안 작성 상세 (지출결의서)
-	public static final String INTR_APRV_DETL_1012 = "intr_aprv_detl_1012.jsp"	;			// 기안 작성 상세 (물품반입 신청서)
-	public static final String INTR_APRV_DETL_1013 = "intr_aprv_detl_1013.jsp"	;			// 기안 작성 상세 (법인카드 정산서)
+	public static final String INTR_APRV_LIST_1010 = "intr_aprv_list_1010.jsp"; 					// 기안 작성 목록
+	public static final String INTR_APRV_DETL_1010 = "intr_aprv_detl_1010.jsp"	;				// 기안 작성 상세 (휴가 신청서)
+	public static final String INTR_APRV_DETL_1011 = "intr_aprv_detl_1011.jsp"	;				// 기안 작성 상세 (지출결의서)
+	public static final String INTR_APRV_DETL_1012 = "intr_aprv_detl_1012.jsp"	;				// 기안 작성 상세 (물품반입 신청서)
+	public static final String INTR_APRV_DETL_1013 = "intr_aprv_detl_1013.jsp"	;				// 기안 작성 상세 (법인카드 정산서)
 	
-	public static final String INTR_APRV_LIST_2010 = "intr_aprv_list_2010.jsp"; 				// 결재 조회
-	public static final String INTR_APRV_DETL_2010 = "intr_aprv_detl_2010.jsp"	;		// 결재 상세 (휴가 신청서)
-	public static final String INTR_APRV_DETL_2011 = "intr_aprv_detl_2011.jsp"	;			// 결재 상세 (지출결의서)
-	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;		// 결재 상세 (물품반입 신청서)
-	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;		// 결재 상세 (법인카드 정산서)
+	public static final String INTR_APRV_LIST_2010 = "intr_aprv_list_2010.jsp"; 					// 결재 조회
+	public static final String INTR_APRV_DETL_2010 = "intr_aprv_detl_2010.jsp"	;			// 결재 상세 (휴가 신청서)
+	public static final String INTR_APRV_DETL_2011 = "intr_aprv_detl_2011.jsp"	;				// 결재 상세 (지출결의서)
+	public static final String INTR_APRV_DETL_2012 = "intr_aprv_detl_2012.jsp"	;			// 결재 상세 (물품반입 신청서)
+	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;			// 결재 상세 (법인카드 정산서)
 
-	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";				// 결재선 관리
-	public static final String INTR_APRV_LIST_3011 = "intr_aprv_list_3011.jsp";				// 결재선 관리 (AJAX)
-	public static final String INTR_APRV_LIST_3012 = "intr_aprv_list_3012.jsp";				// 결재선 등록
-	public static final String INTR_APRV_LIST_3013 = "intr_aprv_list_3013.jsp";				// 결재선 상세
+	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";					// 결재선 관리
+	public static final String INTR_APRV_LIST_3011 = "intr_aprv_list_3011.jsp";					// 결재선 관리 (AJAX)
+	public static final String INTR_APRV_LIST_3012 = "intr_aprv_list_3012.jsp";					// 결재선 등록
+	public static final String INTR_APRV_LIST_3013 = "intr_aprv_list_3013.jsp";					// 결재선 상세
 
 	//--------------------------------------------------------------------------------------------
 	// 캘린더
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_CAL_LIST_1010 = "intr_cal_list_1010.jsp";						// 일정 관리
+	public static final String INTR_CAL_LIST_1010 = "intr_cal_list_1010.jsp";							// 일정 관리
 	
 	//--------------------------------------------------------------------------------------------
 	// 쿼리
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_QUERY_DETL_1010 = "intr_query_detl_1010.jsp";		// 쿼리 입력
-	public static final String INTR_QUERY_DETL_1011 = "intr_query_detl_1011.jsp";		// 쿼리 결과
+	public static final String INTR_QUERY_DETL_1010 = "intr_query_detl_1010.jsp";			// 쿼리 입력
+	public static final String INTR_QUERY_DETL_1011 = "intr_query_detl_1011.jsp";			// 쿼리 결과
 	
 	//--------------------------------------------------------------------------------------------
 	// 프로젝트
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_PROJ_LIST_1010 = "intr_proj_list_1010.jsp"; 				// 프로젝트 목록
-	public static final String INTR_PROJ_DETL_1010 = "intr_proj_detl_1010.jsp"	;			// 프로젝트 상세
-	public static final String INTR_PROJ_DETL_1020 = "intr_proj_detl_1020.jsp"	;			// 프로젝트 등록
-	public static final String INTR_PROJ_DETL_1030 = "intr_proj_detl_1030.jsp";			// 프로젝트 수정
+	public static final String INTR_PROJ_LIST_1010 = "intr_proj_list_1010.jsp"; 					// 프로젝트 목록
+	public static final String INTR_PROJ_DETL_1010 = "intr_proj_detl_1010.jsp"	;				// 프로젝트 상세
+	public static final String INTR_PROJ_DETL_1020 = "intr_proj_detl_1020.jsp"	;				// 프로젝트 등록
+	public static final String INTR_PROJ_DETL_1030 = "intr_proj_detl_1030.jsp";				// 프로젝트 수정
 
-	public static final String INTR_PROJ_LIST_2010 = "intr_proj_list_2010.jsp"; 				// 프로젝트 목록
-	public static final String INTR_PROJ_DETL_2010 = "intr_proj_detl_2010.jsp";			// 프로젝트 상세
+	public static final String INTR_PROJ_LIST_2010 = "intr_proj_list_2010.jsp"; 					// 프로젝트 목록
+	public static final String INTR_PROJ_DETL_2010 = "intr_proj_detl_2010.jsp";				// 프로젝트 상세
 	
 	//--------------------------------------------------------------------------------------------
 	// 회의
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_MTG_LIST_1010 = "intr_mtg_list_1010.jsp"; 					// 회의 목록
+	public static final String INTR_MTG_LIST_1010 = "intr_mtg_list_1010.jsp"; 						// 회의 목록
 	
 	//--------------------------------------------------------------------------------------------
 	// 배너
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_BANR_LIST_1010 = "intr_banr_list_1010.jsp";				// 배너 목록
-	public static final String INTR_BANR_DETL_1010 = "intr_banr_detl_1010.jsp";			// 배너 상세
-	public static final String INTR_BANR_DETL_1020 = "intr_banr_detl_1020.jsp";			// 배너 등록
-	public static final String INTR_BANR_DETL_1030 = "intr_banr_detl_1030.jsp";			// 배너 수정
+	public static final String INTR_BANR_LIST_1010 = "intr_banr_list_1010.jsp";					// 배너 목록
+	public static final String INTR_BANR_DETL_1010 = "intr_banr_detl_1010.jsp";				// 배너 상세
+	public static final String INTR_BANR_DETL_1020 = "intr_banr_detl_1020.jsp";				// 배너 등록
+	public static final String INTR_BANR_DETL_1030 = "intr_banr_detl_1030.jsp";				// 배너 수정
 
 	//--------------------------------------------------------------------------------------------
 	// 로그
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_LOG_LIST_1010 = "intr_log_list_1010.jsp"; 					// 로그 목록 조회
+	public static final String INTR_LOG_LIST_1010 = "intr_log_list_1010.jsp"; 						// 로그 목록 조회
 	
 	//--------------------------------------------------------------------------------------------
 	// 통계
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_STATS_LIST_1010 = "intr_stats_list_1010.jsp"; 			// 입·퇴사 현황
+	public static final String INTR_STATS_LIST_1010 = "intr_stats_list_1010.jsp"; 				// 입·퇴사 현황
 }

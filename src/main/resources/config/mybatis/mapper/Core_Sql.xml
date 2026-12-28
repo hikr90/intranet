@@ -277,8 +277,8 @@
 			</when>
 			<when test="menuUrl.contains('Task')">
 				SELECT
-					COUNT(T.TASK_ID) AS LIST_CNT
-				FROM TASK T
+					COUNT(T.TDY_ID) AS LIST_CNT
+				FROM TASK_DAY T
 				INNER JOIN EMP_INFO E
 					ON E.EMP_IDX = T.REG_IDX
 				INNER JOIN ORG O
@@ -290,10 +290,10 @@
 						AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 					</if>
 					<if test="srchSdt != null and srchSdt != ''">
-						AND T.TASK_DT &gt;= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+						AND T.TDY_DT &gt;= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 					</if>
 					<if test="srchEdt != null and srchEdt != ''">
-						AND T.TASK_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
+						AND T.TDY_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 					</if>
 			</when>
 			<when test="menuUrl.contains('Log')">

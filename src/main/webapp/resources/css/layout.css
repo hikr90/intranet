@@ -153,11 +153,10 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-day-sat :is(.fc-col-header-cell-cushion, .fc-daygrid-day-number) { color: #274a8b; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-day.fc-day-today { background-color: #edf4ff; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-day-today .fc-daygrid-day-number { border-radius: 50%; background-color: #274a8b; color: #fff; font-weight: 700; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-event { min-width: 0; box-sizing: border-box; min-height: 22px; margin: 3px 4px 0; padding: 1px 5px; font-size: 12px; line-height: 18px; border: 0; border-radius: 4px; background-color: #dbe7fa !important; color: #274a8b; box-shadow: inset 0 0 0 1px #809bc7; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-event .fc-event-main { color: inherit; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-event:hover { box-shadow: inset 0 0 0 1px currentColor; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-event-title { min-width: 0; font-weight: 700; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-block-event .fc-event-title::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 5px; border-radius: 50%; background-color: currentColor; vertical-align: middle; }
+:is(.leav_wrap, .task_workspace) .fc .fc-dayGridMonth-view .fc-daygrid-event { cursor: pointer; min-width: 0; box-sizing: border-box; min-height: 22px; margin: 3px 4px 0; padding: 1px 5px; font-size: 12px; line-height: 18px; border: 0; border-left: 3px solid #214b97 !important; border-radius: 3px; background-color: #dbe7fa !important; color: #214b97; }
+:is(.leav_wrap, .task_workspace) .fc .fc-dayGridMonth-view .fc-daygrid-event .fc-event-main { color: inherit; }
+:is(.leav_wrap, .task_workspace) .fc .fc-dayGridMonth-view .fc-event-title { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-event-dot { display: none; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-daygrid-more-link { margin-inline: 4px; color: #274a8b; font-size: 12px; line-height: 18px; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-popover-header { background-color: #f2f6fb; }
 .leav_wrap .fc .fc-dayGridMonth-view .fc-popover-body { max-height: 45vh; overflow: auto; }
@@ -273,6 +272,7 @@ html:has(.leav_wrap) { scrollbar-gutter: stable; }
 
 .form_document { --content_height: 310px; }
 .form_content.editor_content { height: auto; padding: 0; }
+.form_document .editor_content .editor_body { min-height: 420px; }
 .editor_body { width: 100%; max-height: 500px; box-sizing: border-box; overflow: auto; background: #fff; border: none; padding: 28px 32px; line-height: 1.8; overflow-wrap: anywhere; }
 .editor_body :is(p, ul, ol, table, blockquote) { margin-bottom: .5em; }
 .editor_body :is(ul, ol) { padding-inline-start: 1.5em; }
@@ -515,16 +515,16 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 #lineCon .approval_type .choice_item:first-child { border-top: 0; }
 .approval_remove { min-width: 62px; min-height: 35px; padding: 0 10px; color: #fff; font: inherit; cursor: pointer; }
 .pop_area .approval_selection_list { border: 0; --list_body_height: 380px; }
-.organization_columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; height: var(--body_height); margin-top: 14px; }
+.organization_columns { display: grid; grid-template-columns: minmax(0, 35fr) minmax(0, 65fr); gap: 10px; height: var(--body_height); margin-top: 14px; }
 .organization_search { display: flex; align-items: center; gap: 4px; }
 .organization_columns > :is(.organization_panel, .organization_details) { display: flex; flex-direction: column; min-height: 0; height: auto; margin: 0; box-sizing: border-box; }
 .organization_columns .role_list_heading { flex-shrink: 0; }
 .organization_columns .organization_panel > .tree_navigation { flex: 1; min-height: 0; width: auto; height: auto; margin-left: 0 !important; }
 .organization_panel .pop_a_btn::before { content: ""; flex: 0 0 13px; height: 13px; background: url("../images/icon/icon_arrow.png") center / contain no-repeat; }
 .organization_fields { min-height: 0; overflow: auto; }
-.organization_fields .form_row { min-height: 44px; }
-.organization_fields .form_label, .organization_fields .form_value { height: auto; padding: 11px 10px; vertical-align: middle; overflow-wrap: anywhere; }
-.organization_fields .form_label { width: 110px; }
+.organization_fields .form_row { min-height: 50px; }
+.organization_fields .form_label, .organization_fields .form_value { padding: 11px 10px; vertical-align: middle; overflow-wrap: anywhere; }
+.organization_fields .form_label { width: 85px; }
 .organization_fields .form_value { width: auto; }
 .popup_transfer { flex: 0 0 66px; align-self: center; margin-inline: 4px; }
 .popup_recovery_tabs { display: flex; margin: 0; padding: 0; border-bottom: 1px solid #d6d6d6; font-size: 1.5rem; }
@@ -580,7 +580,7 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .leave_popup .leave_form { display: grid; grid-template-rows: auto auto minmax(var(--content_height), 1fr); width: 100%; }
 .leave_popup .leave_form > .form_row:last-child { height: 100%; }
 .leave_popup .leave_form .form_content pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-.organization_popup { --body_height: 270px; }
+.organization_popup { --body_height: 250px; }
 .calendar_popup { --body_height: 310px; }
 #tcalCon:has(#tcalId) { height: auto; }
 #tcalCon .radio_label { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px; }
@@ -749,10 +749,39 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_detail_panel > .form_panel { display: grid; flex: 1; min-height: 0; grid-template-rows: repeat(3, minmax(51px, auto)) minmax(98px, 1fr); border: 0; overflow: auto; }
 .role_detail_panel .form_row { display: grid; grid-template-columns: 130px minmax(0, 1fr); min-height: 0; }
 .role_detail_panel .form_label, .role_detail_panel .form_value { display: grid; width: auto; height: auto; }
+:is(.grp_code_workspace, .code_workspace, .task_workspace) .role_detail_panel .form_row:not(:last-child) > .form_label { align-content: center; }
 .role_detail_panel .form_value { align-content: center; }
 .role_detail_panel .form_row:last-child > .form_value { align-content: stretch; min-height: 0; padding-block: 10px; }
 .role_detail_panel .form_textarea { display: block; height: 100%; line-height: 1.5; }
 .role_detail_actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: var(--role_action_gap); }
+
+/* 일일 업무보고 */
+.task_workspace #taskSearch :is(.choice_value, .choice_options) { width: 260px; }
+.task_workspace .tree_workspace { display: grid; width: 100%; grid-template-columns: minmax(0, 63fr) minmax(365px, 37fr); --navigation_width: 100%; --navigation_height: auto; --detail_width: 100%; }
+.task_workspace .tree_detail { box-sizing: border-box; min-width: 0; position: relative; }
+.task_workspace #calendar { padding: 12px; min-height: 590px; z-index: 0; }
+.task_workspace .fc .fc-toolbar { margin-bottom: 12px; }
+.task_workspace .fc .fc-toolbar-title { font-size: 20px; }
+.task_workspace .fc .fc-col-header-cell { background-color: #f2f6fb; padding: 5px 0; }
+.task_workspace .fc .fc-daygrid-day-frame { min-height: 100px; }
+.task_workspace .fc .fc-daygrid-day.fc-day-today { background-color: #fff; }
+.task_workspace .fc .fc-day-sun { color: #9f3846; }
+.task_workspace .fc .fc-day-sat { color: #214b97; }
+.task_workspace .fc .fc-daygrid-day.task_selected { background-color: #edf4ff; }
+.task_workspace .fc .fc-daygrid-more-link { margin-inline: 4px; color: #214b97; font-size: 12px; }
+.task_workspace #taskDetail, .task_workspace #taskEdit { position: absolute; inset: 0 0 0 20px; height: 100%; }
+.task_workspace #taskEdit .role_detail_panel { height: calc(100% - 55px); }
+.task_workspace #taskItems .role_detail_actions { margin: 0; padding: 12px 14px; }
+.task_workspace #taskItems .form_panel { border: 0; border-bottom: 1px solid #d6d6d6; }
+.task_workspace #taskItems section + section { border-top: 1px solid #d6d6d6; }
+.task_workspace #taskItems .task_name { overflow-wrap: anywhere; }
+.task_workspace .role_detail_panel .form_row { grid-template-columns: 115px minmax(0, 1fr); }
+.task_workspace .role_detail_panel .form_label { display: block; white-space: nowrap; }
+.task_workspace #tdyDt { font-size: 1.5rem; }
+.task_workspace #taskItems .task_work { min-height: 180px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.task_workspace #taskEdit .form_value { display: flex; align-items: center; gap: 5px; }
+.task_workspace #taskEdit .form_input { min-width: 0; }
+.task_workspace #taskEdit .form_textarea { width: 100%; height: 100%; resize: none; }
 
 /* ========================================== Code ========================================== */
 .grp_code_workspace .role_detail_panel .grp_code_pair { grid-template-columns: repeat(2, 130px minmax(0, 1fr)); }
@@ -761,7 +790,6 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .code_workspace { --role_panel_height: clamp(435px, calc(100vh - 465px), 540px); }
 .code_workspace .role_detail_panel > .form_panel { display: flex; flex-direction: column; }
 .code_workspace .role_detail_panel .form_row { flex: none; }
-:is(.grp_code_workspace, .code_workspace) .role_detail_panel .form_row:not(:last-child) > .form_label { align-content: center; }
 .code_workspace .role_detail_panel .form_row:last-child { flex: 1 0 98px; }
 .code_workspace #toggleAll { float: right; border: 0; background: transparent; color: #214b97; font-size: 1.2rem; cursor: pointer; }
 .code_workspace .code_group { background: #f3f6f8; font-weight: 700; }
@@ -789,7 +817,7 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 
 /* ========================================== Scroll ========================================== */
 .scroll_wrap { overflow: auto; }
-.scroll_wrap::-webkit-scrollbar { width: 4px; height: 5px; background: transparent; }
+.scroll_wrap::-webkit-scrollbar { width: 2px; height: 5px; background: transparent; }
 .scroll_wrap::-webkit-scrollbar-thumb { background-color: #214b97; border-radius: 10px; }
 
 
