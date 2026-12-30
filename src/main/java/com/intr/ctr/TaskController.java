@@ -249,4 +249,129 @@ public class TaskController {
 		//
 		return defaultStr;
 	}
+
+	// 주간 업무보고 조회
+	@RequestMapping("/intrTaskInqy4010.do")
+	public String intrTaskInqy4010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 목록 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService4010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_4010;
+	}
+
+	// 주간 업무보고 상세 화면 조회
+	@RequestMapping("/intrTaskInqy4020.do")
+	public String intrTaskInqy4020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 상세 화면 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService4020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 상세 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_DETL_4010;
+	}
+
+	// 주간 업무보고 등록 화면 조회
+	@RequestMapping("/intrTaskInqy4030.do")
+	public String intrTaskInqy4030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 일일 업무보고 취합 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService4030(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 등록 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_DETL_4011;
+	}
+
+	// 주간 업무보고 수정 화면 조회
+	@RequestMapping("/intrTaskInqy4040.do")
+	public String intrTaskInqy4040(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 수정 화면 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService4020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 수정 화면 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_DETL_4012;
+	}
+
+	// 주간 업무보고 저장 처리
+	@RequestMapping("/intrTaskProc4010.do")
+	@ResponseBody
+	public String intrTaskProc4010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		String defaultStr = "";
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 저장 처리
+			//--------------------------------------------------------------------------------------------
+			defaultStr = taskService.taskProcService4010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 저장 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return defaultStr;
+	}
+
+	// 주간 업무보고 삭제 처리
+	@RequestMapping("/intrTaskProc4030.do")
+	@ResponseBody
+	public String intrTaskProc4030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		String defaultStr = "";
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 삭제 처리
+			//--------------------------------------------------------------------------------------------
+			defaultStr = taskService.taskProcService4030(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 삭제 처리 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return defaultStr;
+	}
 }

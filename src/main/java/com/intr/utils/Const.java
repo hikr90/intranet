@@ -176,11 +176,17 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_TASK_LIST_1010 = "intr_task_list_1010.jsp";					// 업무 조회
 	public static final String INTR_TASK_LIST_1011 = "intr_task_list_1011.jsp";						// 업무 조회 (AJAX)
-	public static final String INTR_TASK_LIST_3010 = "intr_task_list_3010.jsp";					// 업무 보고
+	public static final String INTR_TASK_DETL_1010 = "intr_task_detl_1010.jsp";					// 업무 상세
+
+	public static final String INTR_TASK_LIST_3010 = "intr_task_list_3010.jsp";					// 업무 보고 (사용자)
 	public static final String INTR_TASK_DETL_3010 = "intr_task_detl_3010.jsp";				// 업무 보고 상세
 	public static final String INTR_TASK_DETL_3011 = "intr_task_detl_3011.jsp";					// 업무 보고 등록
 	public static final String INTR_TASK_DETL_3012 = "intr_task_detl_3012.jsp";				// 업무 보고 수정
-	public static final String INTR_TASK_DETL_1010 = "intr_task_detl_1010.jsp";					// 업무 상세
+	
+	public static final String INTR_TASK_LIST_4010 = "intr_task_list_4010.jsp";					// 주간 업무보고 (사용자)
+	public static final String INTR_TASK_DETL_4010 = "intr_task_detl_4010.jsp";				// 주간 업무보고 상세
+	public static final String INTR_TASK_DETL_4011 = "intr_task_detl_4011.jsp";					// 주간 업무보고 등록
+	public static final String INTR_TASK_DETL_4012 = "intr_task_detl_4012.jsp";				// 주간 업무보고 수정
 	
 	//--------------------------------------------------------------------------------------------
 	// 사원
