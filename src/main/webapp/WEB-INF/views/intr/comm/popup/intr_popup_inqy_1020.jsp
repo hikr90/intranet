@@ -293,7 +293,6 @@
 					</dd>
 				</dl>
 			</div>
-			<p id="authMsg" role="status"></p>
 			
 			<!-- 아이디 찾기 -->
 			<div id="findResult" class="form_panel hide">
@@ -315,10 +314,11 @@
 					</dd>
 				</dl>
 			</div>
-			<p id="checkPwd" role="status"></p>
 		</div>
 		
 		<footer class="popup_footer">
+			<p id="authMsg" role="status"></p>
+			<p id="checkPwd" role="status"></p>
 			<input type="button" id="findBtn" class="btn_blue_thin btn_action action_compact" value="인증하기" onclick="chkNum();" disabled>
 			<input type="button" id="updateBtn" class="btn_blue_thin btn_action action_compact hide" value="변경" onclick="popUpdate();">
 			<input type="button" class="btn_gray_thin btn_action action_compact" value="닫기" onclick="closeFind();">
