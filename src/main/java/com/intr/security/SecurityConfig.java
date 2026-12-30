@@ -111,7 +111,7 @@ public class SecurityConfig {
 			var concurrency = session.maximumSessions(1);
 			concurrency.sessionRegistry(sessionRegistry);
 			concurrency.expiredSessionStrategy(event -> {
-				handleUnauthenticated(event.getRequest(), event.getResponse());
+				handleUnauthenticated(event.getRequest(), event.getResponse(), messageSourceAccessor);
 			});
 		});
 
@@ -120,14 +120,14 @@ public class SecurityConfig {
 		//--------------------------------------------------------------------------------------------
 		http.exceptionHandling(config -> {
 			config.authenticationEntryPoint((request, response, exception) -> {
-				handleUnauthenticated(request, response);
+				handleUnauthenticated(request, response, messageSourceAccessor);
 			});
 
 			// 이전 세션이 만료된 경우에만 로그인 화면으로 이동
 			AccessDeniedHandlerImpl deniedHandler = new AccessDeniedHandlerImpl();
 			config.accessDeniedHandler((request, response, exception) -> {
 				if (exception instanceof CsrfException && request.getRequestedSessionId() != null && !request.isRequestedSessionIdValid()) {
-					handleUnauthenticated(request, response);
+					handleUnauthenticated(request, response, messageSourceAccessor);
 				} else {
 					deniedHandler.handle(request, response, exception);
 				}
@@ -212,7 +212,9 @@ public class SecurityConfig {
 	}
 
 	// AJAX 요청은 401 응답, 일반 요청은 로그인 화면 이동
-	private void handleUnauthenticated(HttpServletRequest request, HttpServletResponse response) throws IOException {
+	private void handleUnauthenticated(HttpServletRequest request, HttpServletResponse response, MessageSourceAccessor messageSourceAccessor) throws IOException {
+		request.getSession().setAttribute("alertMsg", messageSourceAccessor.getMessage("SESSION.EXPIRED"));
+		//
 		if ("XMLHttpRequest".equals(request.getHeader("X-Requested-With"))) {
 			response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
 		} else {
