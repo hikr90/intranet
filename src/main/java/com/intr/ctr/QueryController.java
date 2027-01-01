@@ -2,7 +2,6 @@ package com.intr.ctr;
 
 import java.util.HashMap;
 
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
@@ -76,11 +75,6 @@ public class QueryController {
 			//--------------------------------------------------------------------------------------------
 			// 엑셀 다운로드
 			//--------------------------------------------------------------------------------------------
-	        Cookie excelCookie = new Cookie("excelCookie", "true");
-	        excelCookie.setPath("/");
-	        excelCookie.setMaxAge(60);
-	        response.addCookie(excelCookie);
-			
 			queryService.queryInqyService1030(paramMap, request, response);
 			
 		} catch (Exception e) {

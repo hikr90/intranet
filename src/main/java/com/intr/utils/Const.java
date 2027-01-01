@@ -325,4 +325,5 @@ public class Const {
 	// 통계
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_STATS_LIST_1010 = "intr_stats_list_1010.jsp"; 				// 입·퇴사 현황
+	public static final String INTR_STATS_LIST_2010 = "intr_stats_list_2010.jsp"; 				// 프로젝트 공수 현황
 }

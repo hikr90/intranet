@@ -443,6 +443,19 @@ body#main { --dashboard_content_height: calc(100vh - 101px - 50px - 40px); }
 .employee_statistics .table_header, .employee_statistics .table_cell { padding-inline: 4px; }
 .employee_statistics tbody .table_cell.bold, .employee_statistics tfoot .table_cell { background-color: #f3f6f8; }
 
+/* 프로젝트 공수 현황 */
+.content_wrap.project_content { min-width: 0; }
+.project_search .srch_area .select_wrap { display: inline-block; position: relative; vertical-align: middle; }
+.project_search .srch_area .select_box, .project_search .srch_area .select_ul { width: 340px; box-sizing: border-box; }
+.project_statistics .statistics_department { width: 300px; }
+.project_statistics .data_table { border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+.project_statistics .data_table :is(.table_header, .table_cell) { border-right: 0; border-top: 0; }
+.project_statistics tr > :first-child { position: sticky; left: 0; }
+.project_statistics .data_table tr > :last-child { position: sticky; right: 0; border-right: 1px solid #d6d6d6; }
+.project_statistics tbody .table_cell:first-child { background-color: #fff; }
+.project_empty { position: sticky; left: 0; box-sizing: border-box; height: 39px; display: grid; place-items: center; text-align: center; border: 1px solid #d6d6d6; }
+.project_statistics .project_empty { border-top: 0; }
+
 /* ========================================== File ========================================== */
 .upload_label { display: inline-block; color: #fff; font-size: inherit; line-height: normal; text-align: center; cursor: pointer; background-color: #214b97; }
 .form_upload .upload_label { vertical-align: middle; height: 35px; line-height: 35px; width: 75px; }
@@ -920,7 +933,9 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .query { display: block; width: 100%; height: 280px; min-height: 128px; box-sizing: border-box; padding: 14px; border: 0; color: #333; font: 1.4rem/1.6 Consolas, monospace; resize: vertical; }
 .query_results .post_table_wrap { overflow-x: auto; }
 .query_results:has(.data_table) { border: 0; }
-.query_results .data_table .table_header, .query_results .data_table .table_cell { border: 1px solid #d6d6d6; padding: 9px 10px; text-align: center; }
+.query_results .data_table { border-collapse: separate; border-spacing: 0; border-top-width: 1px; }
+.query_results .data_table :is(.table_header, .table_cell) { border-right: 0; border-top: 0; padding: 9px 10px; text-align: center; }
+.query_results .data_table tr > :last-child { border-right: 1px solid #d6d6d6; }
 
 
 /* ========================================== Tab ========================================== */

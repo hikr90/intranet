@@ -38,8 +38,8 @@
 		            	ORG_CD
 		            , 	MAX(ORG_NM) AS ORG_NM
 		            , 	YEAR_MM
-		            , 	SUM(HIRE_SUM) AS HIRE_TOTAL
-		            , 	SUM(LEAV_SUM) AS LEAV_TOTAL
+		            , 	NVL(SUM(HIRE_SUM), 0) AS HIRE_TOTAL
+		            , 	NVL(SUM(LEAV_SUM), 0) AS LEAV_TOTAL
 		            , 	GROUPING(ORG_CD) AS G_ORG
 		            , 	GROUPING(YEAR_MM) AS G_YM
 		        FROM (
@@ -95,5 +95,45 @@
 			,	NVL(#{srchYearCd, jdbcType=VARCHAR}, TO_CHAR(SYSDATE, 'YYYY')) || '.' || LPAD(LEVEL, 2, '0') AS YEAR_NM 
 		FROM DUAL
 		CONNECT BY LEVEL &lt;= 12
+	</select>
+
+	<select id="statsInqyDao2010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* statsInqyDao2010 : 프로젝트 공수 현황 조회 */
+		SELECT
+				CASE WHEN GROUPING(T.REG_IDX) = 1 THEN '전체' ELSE CAST(T.REG_IDX AS VARCHAR2(100)) END AS EMP_IDX
+			,	MAX(O.ORG_NM) AS ORG_NM
+			,	MAX(E.EMP_NM) AS EMP_NM
+			,	MAX(R.RANK_NM) AS RANK_NM
+			,	NVL(TO_CHAR(T.TDY_DT, 'YYYY.MM'), '합계') AS YEAR_MM
+			,	ROUND(SUM(T.TDY_HH * 60 + T.TDY_MM) / 9600, 2) AS EFFORT
+		FROM TASK_DAY T
+		INNER JOIN PROJECT P
+			ON P.PROJ_ID = T.PROJ_ID
+		LEFT OUTER JOIN EMP_INFO E
+			ON E.EMP_IDX = T.REG_IDX
+		LEFT OUTER JOIN ORG O
+			ON O.ORG_CD = E.ORG_CD
+		LEFT OUTER JOIN RANK R
+			ON R.RANK_CD = E.RANK_CD
+		WHERE T.USE_YN = 'Y'
+			AND T.PROJ_ID = #{srchProjId, jdbcType=VARCHAR}
+			AND T.TDY_DT &gt;= P.PROJ_SDT
+			AND T.TDY_DT &lt; P.PROJ_EDT + 1
+		GROUP BY CUBE(T.REG_IDX, TO_CHAR(T.TDY_DT, 'YYYY.MM'))
+		HAVING COUNT(T.TDY_ID) &gt; 0
+		ORDER BY SUM(T.TDY_HH * 60 + T.TDY_MM) DESC, T.REG_IDX
+	</select>
+
+	<select id="statsInqyDao2020" resultType="java.lang.String" parameterType="java.util.HashMap">
+		/* statsInqyDao2020 : 프로젝트 연월 조회 */
+		SELECT
+				TO_CHAR(ADD_MONTHS(SUB_DATA.START_MM, LEVEL - 1), 'YYYY.MM') AS YEAR_NM
+		FROM (
+			SELECT
+					TRUNC(TO_DATE(#{projSdt, jdbcType=VARCHAR}, 'YYYYMMDD'), 'MM') AS START_MM
+				,	TRUNC(TO_DATE(#{projEdt, jdbcType=VARCHAR}, 'YYYYMMDD'), 'MM') AS END_MM
+			FROM DUAL
+		) SUB_DATA
+		CONNECT BY LEVEL &lt;= MONTHS_BETWEEN(SUB_DATA.END_MM, SUB_DATA.START_MM) + 1
 	</select>
 </mapper>

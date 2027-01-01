@@ -176,6 +176,38 @@ function formSubmit(menuUrl){
 	}
 }
 
+// 엑셀 다운로드
+function excelDownload(menuUrl){
+	try {
+		// 다운로드 쿠키 초기화
+		document.cookie = "excelCookie=; max-age=0; path=/";
+
+		// 로딩 표시 및 엑셀 다운로드 요청
+		$("#loadingBar").show();
+		formSubmit(menuUrl);
+
+		// 다운로드 응답 쿠키 확인
+		var downloadTimer = setInterval(function(){
+			try {
+				//
+				if (document.cookie.split("; ").includes("excelCookie=true")) {
+					$("#loadingBar").hide();
+					document.cookie = "excelCookie=; max-age=0; path=/";
+					clearInterval(downloadTimer);
+				}
+			} catch (error) {
+				clearInterval(downloadTimer);
+				$("#loadingBar").hide();
+				console.error("[Error] 엑셀 다운로드 쿠키 확인 : ", error.message);
+			}
+		}, 500);
+
+	} catch (error) {
+		$("#loadingBar").hide();
+		console.error("[Error] 엑셀 다운로드 : ", error.message);
+	}
+}
+
 // 사용자
 function userCall() {
 	try {

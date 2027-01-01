@@ -105,17 +105,6 @@
 			}
 		}
 		
-		// 쿠키 읽기 함수
-		function getCookie(name) {
-		    var parts = document.cookie.split(name + "=");
-		    if (parts.length == 2) return parts.pop().split(";").shift();
-		}
-
-		// 쿠키 삭제 함수
-		function expireCookie(name) {
-		    document.cookie = name + "=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
-		}
-		
 		// 엑셀 다운로드
 		function excelDown(){
 			try {
@@ -123,19 +112,8 @@
 				var query = $("#query").val().toLowerCase();
 				var param = $("#form").serialize();
 				if(!validate(query)) return;
-				$("#loadingBar").show();
 				//
-				formSubmit("intrQueryInqy1030.do");
-				
-				// 쿠키 체크 타이머
-		        var downloadTimer = setInterval(function() {
-		            var token = getCookie("excelCookie");
-		            if (token == "true") {
-		                $("#loadingBar").hide();
-		                expireCookie("excelCookie");
-		                clearInterval(downloadTimer);
-		            }
-		        }, 500);
+				excelDownload("intrQueryInqy1030.do");
 				
 			} catch (error) {
 		        console.error("[Error] 엑셀 다운로드 : ", error.message);
@@ -198,63 +176,63 @@
 	</script>
 </head>
 <body id="main">
-<div id="loadingBar" class="loading_bar">
-    <div class="loader"></div>
-</div>
-
-<form id="form" method="POST">
-	<!-- API 팝업 -->
-	<div id="qryArea" class="popupArea hide">
-		<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_2050.jsp"></c:import>	
+	<div id="loadingBar" class="loading_bar">
+	    <div class="loader"></div>
 	</div>
 
-	<!-- 메뉴 -->
-	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
+	<form id="form" method="POST">
+		<!-- API 팝업 -->
+		<div id="qryArea" class="popupArea hide">
+			<c:import url="/WEB-INF/views/intr/comm/popup/intr_popup_inqy_2050.jsp"></c:import>	
+		</div>
 	
-	<div class="main_wrap">
-		<!-- 좌측 메뉴 -->
-		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
-
-		<div class="content_wrap">
-			<div class="content_area">
-				<article class="sub_article">
-					<div class="content">
-						<div id="sub_content">
-							<div class="form_area">
-								<div class="post_wrap">
-									<input type="hidden" id="headTit" name="headTit" value="쿼리 조회 목록">
-		                            
-									<h2 class="content_heading">쿼리 조회</h2>
-									<section id="queryInput" class="query_input">
-										<div class="query_panel_heading">
-											<h3><label for="query">SQL 입력</label></h3>
-											<div class="query_actions">
-												<label for="dmlProc" class="form_option query_dml_option bold">
-													<span class="check_box">
-														<input type="checkbox" id="dmlProc" class="dmlProc checkbox_input" name="dmlProc">
-														<span class="checkbox_label"><span class="checkbox_mark"></span></span>
-													</span>
-													DML 처리
-												</label>
-												<input type="button" class="btn_navy_thin btn_action action_compact" value="API 조회" onclick="apiCall();">
-												<input type="button" class="btn_green_thin btn_action action_compact" value="Excel" onclick="excelDown();">
-												<input type="button" class="btn_blue_thin listCall btn_action action_compact" value="조회" onclick="listCall();">
+		<!-- 메뉴 -->
+		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
+		
+		<div class="main_wrap">
+			<!-- 좌측 메뉴 -->
+			<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
+	
+			<div class="content_wrap">
+				<div class="content_area">
+					<article class="sub_article">
+						<div class="content">
+							<div id="sub_content">
+								<div class="form_area">
+									<div class="post_wrap">
+										<input type="hidden" id="headTit" name="headTit" value="쿼리 조회">
+			                            
+										<h2 class="content_heading">쿼리 조회</h2>
+										<section id="queryInput" class="query_input">
+											<div class="query_panel_heading">
+												<h3><label for="query">SQL 입력</label></h3>
+												<div class="query_actions">
+													<label for="dmlProc" class="form_option query_dml_option bold">
+														<span class="check_box">
+															<input type="checkbox" id="dmlProc" class="dmlProc checkbox_input" name="dmlProc">
+															<span class="checkbox_label"><span class="checkbox_mark"></span></span>
+														</span>
+														DML 처리
+													</label>
+													<input type="button" class="btn_navy_thin btn_action action_compact" value="API 조회" onclick="apiCall();">
+													<input type="button" class="btn_green_thin btn_action action_compact" value="Excel" onclick="excelDown();">
+													<input type="button" class="btn_blue_thin listCall btn_action action_compact" value="조회" onclick="listCall();">
+												</div>
 											</div>
+											<textarea id="query" class="query" name="query" rows="10" spellcheck="false"></textarea>
+										</section>
+										<div id="queryResults" class="query_results" hidden>
+											<div id="queryResult" class="post_table_wrap"></div>
 										</div>
-										<textarea id="query" class="query" name="query" rows="10" spellcheck="false"></textarea>
-									</section>
-									<div id="queryResults" class="query_results" hidden>
-										<div id="queryResult" class="post_table_wrap"></div>
-									</div>
-								</div><!-- End post_wrap -->
-							</div><!-- End form_area -->
-						</div><!-- End sub_content -->
-					</div><!-- End content -->
-				</article>
+									</div><!-- End post_wrap -->
+								</div><!-- End form_area -->
+							</div><!-- End sub_content -->
+						</div><!-- End content -->
+					</article>
+				</div>
 			</div>
 		</div>
-	</div>
-</form>
+	</form>
 </body>		
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>

@@ -1,5 +1,6 @@
 package com.intr.svcImpl;
 
+import java.awt.Color;
 import java.io.BufferedInputStream;
 import java.io.BufferedOutputStream;
 import java.io.File;
@@ -10,9 +11,10 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,20 +22,22 @@ import java.util.TreeSet;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 import org.apache.poi.ss.usermodel.Cell;
-import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
-import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.Row;
-import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.IgnoredErrorType;
 import org.apache.poi.ss.util.CellRangeAddress;
+import org.apache.poi.xssf.usermodel.XSSFCellStyle;
+import org.apache.poi.xssf.usermodel.XSSFColor;
 import org.apache.poi.xssf.usermodel.XSSFFont;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -629,98 +633,177 @@ public class FileServiceImpl implements FileService {
 	@SuppressWarnings("resource")
 	public void excelDown(List<Map<String, Object>> defaultList, HashMap<String, Object> paramMap, HttpServletRequest request, HttpServletResponse response) throws Exception {
 		//
-		Set<String> allKeys = new HashSet<String>();
+		Set<String> allKeys = new LinkedHashSet<String>();
+		boolean statistics = Boolean.TRUE.equals(paramMap.get("statistics"));
 		//
-		try {
-			 // 컬럼 목록
-			 for (Map<String, Object> map : defaultList) {
-			     allKeys.addAll(map.keySet());
-			 }
-			 //
-			 List<String> columList = new ArrayList<String>(allKeys);
-			  
-			 //---------------------------------------------------------------------------
-			 // 엑셀 생성
-			 //---------------------------------------------------------------------------
-			 XSSFWorkbook wb = new XSSFWorkbook(); Sheet sheet = wb.createSheet("query");
-
-			 // 서식 생성
-	        CellStyle headerStyle = wb.createCellStyle();
-	        headerStyle.setAlignment(HorizontalAlignment.CENTER);
-	        headerStyle.setVerticalAlignment(VerticalAlignment.CENTER);
-	        
-	        XSSFFont headerFont = wb.createFont();
-	        headerFont.setBold(true);
-	        headerStyle.setFont(headerFont);
-	        headerStyle.setFillForegroundColor(IndexedColors.GREY_25_PERCENT.getIndex());
-	        headerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
-	        headerStyle.setBorderTop(BorderStyle.THIN);
-	        headerStyle.setBorderBottom(BorderStyle.THIN);
-	        headerStyle.setBorderLeft(BorderStyle.THIN);
-	        headerStyle.setBorderRight(BorderStyle.THIN);
-	        
-	        CellStyle bodyStyle = wb.createCellStyle();
-	        XSSFFont bodyFont = wb.createFont();
-	        bodyStyle.setFont(bodyFont);
-	        bodyStyle.setAlignment(HorizontalAlignment.CENTER);
-	        bodyStyle.setVerticalAlignment(VerticalAlignment.CENTER);
-	        bodyStyle.setBorderTop(BorderStyle.THIN);
-	        bodyStyle.setBorderBottom(BorderStyle.THIN);
-	        bodyStyle.setBorderLeft(BorderStyle.THIN);
-	        bodyStyle.setBorderRight(BorderStyle.THIN);
+		try (XSSFWorkbook wb = new XSSFWorkbook()) {
+			// 컬럼 목록
+			for (Map<String, Object> map : defaultList) {
+				allKeys.addAll(map.keySet());
+			}
+			List<String> columList = new ArrayList<String>(allKeys);
 
 			//--------------------------------------------------------------------------------------------
-			// 헤더 생성
+			// 엑셀 생성
 			//--------------------------------------------------------------------------------------------
-			 sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, columList.size() - 1));
-			 Row row = sheet.createRow(0); 
-			 Cell cell = row.createCell(0);
-			 cell.setCellValue((String)paramMap.get("headTit"));
-			 cell.setCellStyle(headerStyle);
-	        
+			String sheetNm = statistics ? (String)paramMap.get("fileNm") : "쿼리 조회";
+			XSSFSheet sheet = wb.createSheet(sheetNm);
+
+			sheet.setDisplayGridlines(false);
+			boolean effort = Boolean.TRUE.equals(paramMap.get("effort"));
+			XSSFColor blue = new XSSFColor(Color.decode("#214B97"), null);
+			XSSFColor text = new XSSFColor(Color.decode("#4C4C4C"), null);
+			XSSFColor border = new XSSFColor(Color.decode("#D6D6D6"), null);
+
+			// 본문 서식
+			XSSFFont bodyFont = wb.createFont();
+			bodyFont.setFontName("맑은 고딕");
+			bodyFont.setFontHeightInPoints((short)11);
+			bodyFont.setColor(text);
+			XSSFCellStyle bodyStyle = wb.createCellStyle();
+			bodyStyle.setFont(bodyFont);
+			bodyStyle.setAlignment(HorizontalAlignment.CENTER);
+			bodyStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+			bodyStyle.setFillForegroundColor(new XSSFColor(Color.WHITE, null));
+			bodyStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+			bodyStyle.setBorderTop(BorderStyle.THIN);
+			bodyStyle.setTopBorderColor(border);
+			bodyStyle.setBorderBottom(BorderStyle.THIN);
+			bodyStyle.setBottomBorderColor(border);
+			bodyStyle.setBorderLeft(BorderStyle.THIN);
+			bodyStyle.setLeftBorderColor(border);
+			bodyStyle.setBorderRight(BorderStyle.THIN);
+			bodyStyle.setRightBorderColor(border);
+
+			// 합계 및 컬럼 서식
+			XSSFCellStyle totalStyle = wb.createCellStyle();
+			totalStyle.cloneStyleFrom(bodyStyle);
+			totalStyle.setFillForegroundColor(new XSSFColor(Color.decode("#F3F6F8"), null));
+
+			XSSFFont headerFont = wb.createFont();
+			headerFont.setFontName("맑은 고딕");
+			headerFont.setFontHeightInPoints((short)11);
+			headerFont.setColor(blue);
+			XSSFCellStyle labelStyle = wb.createCellStyle();
+			labelStyle.cloneStyleFrom(totalStyle);
+			labelStyle.setFont(headerFont);
+			XSSFCellStyle headerStyle = wb.createCellStyle();
+			headerStyle.cloneStyleFrom(labelStyle);
+			headerStyle.setBorderTop(BorderStyle.MEDIUM);
+			headerStyle.setTopBorderColor(blue);
+
+			if (effort) {
+				short format = wb.createDataFormat().getFormat("0.00");
+				bodyStyle.setDataFormat(format);
+				totalStyle.setDataFormat(format);
+			}
+
+			//--------------------------------------------------------------------------------------------
+			// 제목 및 단위 생성
+			//--------------------------------------------------------------------------------------------
+			int titleEnd = columList.size() - (statistics ? 2 : 1);
+			if (titleEnd > 0) {
+				sheet.addMergedRegion(new CellRangeAddress(0, 0, 0, titleEnd));
+			}
+			XSSFFont titleFont = wb.createFont();
+			titleFont.setFontName("맑은 고딕");
+			titleFont.setFontHeightInPoints((short)12);
+			titleFont.setColor(blue);
+			titleFont.setBold(true);
+			XSSFCellStyle titleStyle = wb.createCellStyle();
+			titleStyle.setFont(titleFont);
+			titleStyle.setAlignment(HorizontalAlignment.LEFT);
+			titleStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+			titleStyle.setShrinkToFit(true);
+			Row row = sheet.createRow(0);
+			row.setHeightInPoints(26.25f);
+			Cell cell = row.createCell(0);
+			cell.setCellValue((String)paramMap.get("headTit"));
+			cell.setCellStyle(titleStyle);
+			if (statistics) {
+				XSSFFont unitFont = wb.createFont();
+				unitFont.setFontName("맑은 고딕");
+				unitFont.setFontHeightInPoints((short)10);
+				unitFont.setColor(new XSSFColor(Color.decode("#53647C"), null));
+				XSSFCellStyle unitStyle = wb.createCellStyle();
+				unitStyle.setFont(unitFont);
+				unitStyle.setAlignment(HorizontalAlignment.RIGHT);
+				unitStyle.setVerticalAlignment(VerticalAlignment.CENTER);
+				Cell unit = row.createCell(columList.size() - 1);
+				unit.setCellValue((String)paramMap.get("unit"));
+				unit.setCellStyle(unitStyle);
+			}
+
 			//--------------------------------------------------------------------------------------------
 			// 컬럼 생성
 			//--------------------------------------------------------------------------------------------
-	        Row sr = sheet.createRow(1);
-	        //
-	        for(int i=0;i<columList.size();i++) {
-	        	Cell cc = sr.createCell(i);
-	        	cc.setCellValue(columList.get(i));
-	            cc.setCellStyle(headerStyle);
-	        }
+			Row sr = sheet.createRow(1);
+			sr.setHeightInPoints(15);
+			for (int i = 0; i < columList.size(); i++) {
+				Cell cc = sr.createCell(i);
+				cc.setCellValue(columList.get(i));
+				cc.setCellStyle(headerStyle);
+			}
 
 			//--------------------------------------------------------------------------------------------
 			// 내용 생성
 			//--------------------------------------------------------------------------------------------
-	        for(int i=0;i<defaultList.size();i++) {
-		        Row tr = sheet.createRow(i + 2);
-		        //
-	        	for(int j=0;j<columList.size();j++) {
-	        		String colNm = columList.get(j);	// MENU_CD, MENU_NM...
-	        		String colData = utilService.nvlProc((String)defaultList.get(i).get(colNm)); // defaultList.get(i).get("MENU_CD")...
-	        		//
-		        	Cell rc = tr.createCell(j);
-		        	rc.setCellValue(colData);
-		        	rc.setCellStyle(bodyStyle);
-		        	
-		        	// 컬럼 사이즈 자동 조정
-		        	sheet.autoSizeColumn(j);
-		        	
-		        	// 추가로 넉넉하게 한글 보정
-		            int currentWidth = sheet.getColumnWidth(j);
-		            sheet.setColumnWidth(j, Math.min(currentWidth + 1024, 255 * 256)); // 보정치 추가
-	        	}
-	        }
+			for (int i = 0; i < defaultList.size(); i++) {
+				Row tr = sheet.createRow(i + 2);
+				tr.setHeightInPoints(15);
+				for (int j = 0; j < columList.size(); j++) {
+					Object colData = defaultList.get(i).get(columList.get(j));
+					Cell rc = tr.createCell(j);
+					if (statistics && i == defaultList.size() - 1 && j == 0) {
+						rc.setCellStyle(labelStyle);
+					} else if (statistics && (i == defaultList.size() - 1 || j == columList.size() - 1)) {
+						rc.setCellStyle(totalStyle);
+					} else {
+						rc.setCellStyle(bodyStyle);
+					}
+					if (colData instanceof Number number) {
+						rc.setCellValue(number.doubleValue());
+					} else if (colData instanceof java.sql.Clob clob) {
+						rc.setCellValue(clob.getSubString(1, (int)clob.length()));
+					} else if (colData != null) {
+						rc.setCellValue(colData.toString());
+					}
+				}
+			}
+
+			// 코드값을 유지하고 텍스트로 저장된 숫자 경고만 제외
+			if (!columList.isEmpty()) {
+				sheet.addIgnoredErrors(new CellRangeAddress(1, sheet.getLastRowNum(), 0, columList.size() - 1),
+						IgnoredErrorType.NUMBER_STORED_AS_TEXT);
+			}
+
+			// 컬럼 사이즈 자동 조정 및 한글 보정
+			for (int j = 0; j < columList.size(); j++) {
+				sheet.autoSizeColumn(j);
+				int minWidth = 13;
+				if (j == 0) {
+					minWidth = effort ? 42 : 22;
+				} else if (statistics && j == columList.size() - 1) {
+					minWidth = 20;
+				}
+				int width = Math.max(minWidth * 256, sheet.getColumnWidth(j) + 1024);
+				sheet.setColumnWidth(j, Math.min(width, 255 * 256));
+			}
 
 			//--------------------------------------------------------------------------------------------
 			// 엑셀 다운로드
 			//--------------------------------------------------------------------------------------------
 			response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-		    response.setHeader("Content-Disposition", "attachment; filename=\"data.xlsx\"");
+			String fileNm = sheetNm + "_" + LocalDate.now().format(DateTimeFormatter.BASIC_ISO_DATE) + ".xlsx";
+			String disposition = ContentDisposition.attachment().filename(fileNm, StandardCharsets.UTF_8).build().toString();
+			response.setHeader("Content-Disposition", disposition);
+			Cookie excelCookie = new Cookie("excelCookie", "true");
+			excelCookie.setPath("/");
+			excelCookie.setMaxAge(60);
+			response.addCookie(excelCookie);
+			wb.write(response.getOutputStream());
+			response.getOutputStream().flush();
 
-		     wb.write(response.getOutputStream());
-		     response.getOutputStream().flush();
-			
 		} catch (Exception e) {
 			//
 			throw e;
