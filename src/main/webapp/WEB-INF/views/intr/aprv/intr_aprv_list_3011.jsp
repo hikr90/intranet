@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -6,9 +7,9 @@
 	<ul class="ul_1">
 		<c:forEach var="list" items="${defaultList}">
 			<li class="role_card_item">
-				<a class="a_btn role_card" id="<c:out value='${list.aprvlineId}' />" href="#" onclick="detCall(this.id); return false;">
+				<a class="a_btn role_card" id="${Encode.forHtmlAttribute(list.aprvlineId)}" href="#" onclick="detCall(this.id); return false;">
 					<strong class="role_card_name">
-						<c:out value="${list.aprvlineNm}" />
+						${Encode.forHtml(list.aprvlineNm)}
 					</strong>
 				</a>
 			</li>

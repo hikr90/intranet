@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -170,7 +171,7 @@
 			// 결재자 확인
 			var aprvtypeCd = $(this).find("[name='aprvtypeCd']").val();
 			
-			if(aprvtypeCd == '${Const.TYPE_0020}'){		// 결재
+			if(aprvtypeCd == '${Encode.forJavaScript(Const.TYPE_0020)}'){		// 결재
 				aprvCnt++;
 			}
 			
@@ -268,7 +269,7 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<input type="hidden" id="aprvlineId" name="aprvlineId" value="">
-								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${loginInfo.empIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx" value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
 							
 								<div class="post_wrap">
                                     <h2 class="content_heading">결재선 관리
@@ -281,7 +282,7 @@
 											<!-- 제목 -->
 											<div class="srch_area">
 												<label class="srch_label">제목</label>		
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 											
                                                 <input type="button" id="srchLine" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                 <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -304,26 +305,26 @@
 												<h3 class="role_list_heading role_selection_heading">사용자 목록</h3>
 													<ul class="role_employee_tree">
 														<c:forEach var="list" items="${empList}" varStatus="status">
-															<li class="role_employee_item" level="<c:out value='${list.lv}' />" style="--employee-level: <c:out value='${list.lv}' />">
+															<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
 																<c:choose>
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">
 																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
 																			<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
-																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="<c:out value='${list.empIdx}' />" empNm="<c:out value='${list.empNm}' />" orgNm="<c:out value='${list.orgNm}' />" rankNm="<c:out value='${list.rankNm}' />">
-																			<c:out value="${list.empNm}" />
+																		<input type="radio" name="radioIdx" id="empIdx${status.index}" class="tree_radio tree_input" value="${Encode.forHtmlAttribute(list.empIdx)}" empNm="${Encode.forHtmlAttribute(list.empNm)}" orgNm="${Encode.forHtmlAttribute(list.orgNm)}" rankNm="${Encode.forHtmlAttribute(list.rankNm)}">
+																			${Encode.forHtml(list.empNm)}
 																		</label>
 																	</c:when>
 																	<c:when test="${empList[status.index + 1].lv gt list.lv}">
 																		<button type="button" class="role_employee_department" aria-expanded="true">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			<c:out value="${list.orgNm}" />
+																			${Encode.forHtml(list.orgNm)}
 																		</button>
 																	</c:when>
 																	<c:otherwise>
 																		<span class="role_employee_department">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			<c:out value="${list.orgNm}" />
+																			${Encode.forHtml(list.orgNm)}
 																		</span>
 																	</c:otherwise>
 																</c:choose>

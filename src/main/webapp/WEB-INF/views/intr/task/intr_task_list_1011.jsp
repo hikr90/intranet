@@ -37,7 +37,7 @@
 				</td>
 				<td class="table_cell">
 					<a class="show_view a_title c_214b97" href="javascript:void(0);" onclick="detCall('${Encode.forJavaScript(list.tdyId)}');">
-						${list.tdyDt}
+						${Encode.forHtml(list.tdyDt)}
 					</a>
 				</td>
 				<td class="table_cell">

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" isErrorPage="true"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 
@@ -18,7 +19,7 @@
 <body>
 	<main class="error_wrap">
 		<div class="error_code">
-			<c:out value="${errorCode}" />
+			${Encode.forHtml(errorCode)}
 		</div>
 		<h1><fmt:message key="ERROR.${errorCode}.TITLE" bundle="${messages}" /></h1>
 		<p><fmt:message key="ERROR.${errorCode}.MESSAGE" bundle="${messages}" /></p>

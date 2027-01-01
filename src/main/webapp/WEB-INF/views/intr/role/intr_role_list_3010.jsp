@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -144,7 +145,7 @@
 												<!-- 제목 -->
 												<div class="srch_area">
 													<label class="srch_label">제목</label>		
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -175,29 +176,29 @@
 													</h3>
 													<ul class="role_employee_tree">
 														<c:forEach var="list" items="${empList}" varStatus="status">
-															<li class="role_employee_item" level="<c:out value='${list.lv}' />" style="--employee-level: <c:out value='${list.lv}' />">
+															<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
 																<c:choose>
 																	<c:when test="${list.isleaf eq 'Y'}">
 																		<label class="role_employee_row">
 																			<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
 																			<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
 																			<span class="check_box">
-																				<input type="checkbox" id="empIdx${status.index}" class="checkbox_input empIdx" name="empIdx" value="<c:out value='${list.empIdx}' />" empNm="<c:out value='${list.empNm}' />" orgNm="<c:out value='${list.orgNm}' />">
+																				<input type="checkbox" id="empIdx${status.index}" class="checkbox_input empIdx" name="empIdx" value="${Encode.forHtmlAttribute(list.empIdx)}" empNm="${Encode.forHtmlAttribute(list.empNm)}" orgNm="${Encode.forHtmlAttribute(list.orgNm)}">
 																				<span class="checkbox_label"><span class="checkbox_mark"></span></span>
 																			</span>
-																			<c:out value="${list.empNm}" />
+																			${Encode.forHtml(list.empNm)}
 																		</label>
 																	</c:when>
 																	<c:when test="${empList[status.index + 1].lv gt list.lv}">
 																		<button type="button" class="role_employee_department" aria-expanded="true">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			<c:out value="${list.orgNm}" />
+																			${Encode.forHtml(list.orgNm)}
 																		</button>
 																	</c:when>
 																	<c:otherwise>
 																		<span class="role_employee_department">
 																			<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-																			<c:out value="${list.orgNm}" />
+																			${Encode.forHtml(list.orgNm)}
 																		</span>
 																	</c:otherwise>
 																</c:choose>

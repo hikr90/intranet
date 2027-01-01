@@ -2,7 +2,7 @@
 <%@ page import="org.owasp.encoder.Encode" %>
 
 <div id="taskDetail">
-	<input type="hidden" name="twekId" value="${defaultInfo.twekId}">
+	<input type="hidden" name="twekId" value="${Encode.forHtmlAttribute(defaultInfo.twekId)}">
 	<div class="role_detail_panel">
 		<h3 class="role_list_heading">
 			주간 업무보고 상세
@@ -11,7 +11,7 @@
 			<dl class="form_row">
 				<dt class="form_label">보고 기간</dt>
 				<dd class="form_value">
-					${defaultInfo.twekSdt} ~ ${defaultInfo.twekEdt}
+					${Encode.forHtml(defaultInfo.twekSdt)} ~ ${Encode.forHtml(defaultInfo.twekEdt)}
 				</dd>
 			</dl>
 			<dl class="form_row">

@@ -2,8 +2,8 @@
 <%@ page import="org.owasp.encoder.Encode" %>
 
 <div id="taskEdit">
-	<input type="hidden" id="tdyId" name="tdyId" value="${defaultInfo.tdyId}">
-	<input type="hidden" id="tdySno" name="tdySno" value="${defaultInfo.tdySno}">
+	<input type="hidden" id="tdyId" name="tdyId" value="${Encode.forHtmlAttribute(defaultInfo.tdyId)}">
+	<input type="hidden" id="tdySno" name="tdySno" value="${Encode.forHtmlAttribute(defaultInfo.tdySno)}">
 	<div class="role_detail_panel">
 		<h3 class="role_list_heading">업무 수정</h3>
 		
@@ -11,7 +11,7 @@
 			<dl class="form_row">
 				<dt class="form_label">업무일자</dt>
 				<dd class="form_value">
-					${defaultInfo.tdyDt}
+					${Encode.forHtml(defaultInfo.tdyDt)}
 				</dd>
 			</dl>
 			<dl class="form_row">

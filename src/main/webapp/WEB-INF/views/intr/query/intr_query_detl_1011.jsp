@@ -1,11 +1,14 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
 <c:choose>
 	<c:when test="${not empty resMsg}">
-		<span><c:out value="${resMsg}" /></span>
+		<span>
+			${Encode.forHtml(resMsg)}
+		</span>
 	</c:when>
 	<c:otherwise>
 		<table class="post_table data_table">
@@ -13,7 +16,9 @@
 			<thead>
 				<tr>
 					<c:forEach var="col" items="${colList}">
-                        <th scope="col" class="w15per table_header"><c:out value="${col}" /></th>
+                        <th scope="col" class="w15per table_header">
+                            ${Encode.forHtml(col)}
+                        </th>
 					</c:forEach>
 				</tr>
 			</thead>
@@ -21,7 +26,9 @@
 				<c:forEach var="data" items="${dataList}">
 					<tr>
 						<c:forEach var="col" items="${colList}">
-                            <td class="table_cell"><c:out value="${data[col]}" /></td>
+                            <td class="table_cell">
+                                ${Encode.forHtml(data[col])}
+                            </td>
 						</c:forEach>
 					</tr>
 				</c:forEach>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
@@ -12,7 +13,7 @@
 			<label for="post-title">권한명</label>
 		</dt>
         <dd class="form_value">
-			<c:out value="${defaultInfo.roleNm}" />
+			${Encode.forHtml(defaultInfo.roleNm)}
 		</dd>
 	</dl>
     <dl class="form_row">
@@ -20,7 +21,7 @@
 			권한 설명
 		</dt>
 		<dd class="form_value">
-			<c:out value="${defaultInfo.roleDesc}" />
+			${Encode.forHtml(defaultInfo.roleDesc)}
 		</dd>
 	</dl>
     <dl class="form_row">
@@ -37,7 +38,7 @@
 			<label for="post-title">비고</label>
 		</dt>
         <dd class="form_value">
-			<div class="role_remark_display"><c:out value="${defaultInfo.remark}" /></div>
+			<div class="role_remark_display">${Encode.forHtml(defaultInfo.remark)}</div>
 		</dd>
 	</dl>
 	</div>

@@ -110,8 +110,8 @@
 								<div class="form_area">
 									<div class="post_wrap">
 										<input type="hidden" id="brdId" name="brdId" value="">
-										<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-										<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+										<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+										<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 			
                                         <h2 class="content_heading">공지사항 관리
 											<span class="float_right">
@@ -125,16 +125,16 @@
 												<!-- 작성일자 -->
 												<div class="srch_area">
 													<label class="srch_label">작성일자</label>
-													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}" placeholder="연도-월-일" readonly="readonly" />
 													~
-													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
+													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}" placeholder="연도-월-일" readonly="readonly"/>
 												</div>
 												
 												<!-- 제목 -->
 												<div class="float_right">
 													<div class="srch_area">
 														<label class="srch_label">제목</label>
-														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 													
                                                         <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                         <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -179,11 +179,13 @@
 													<tr>
                                                         <td class="table_cell">
 					                                       <span class="check_box">
-                                                                <input type="checkbox"  name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="<c:out value='${list.brdId}' />">
+                                                                <input type="checkbox"  name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="${Encode.forHtmlAttribute(list.brdId)}">
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
-                                                        <td class="table_cell"><c:out value="${list.pinYn eq 'Y' ? '-' : list.listCnt - list.num + 1}" /></td>
+                                                        <td class="table_cell">
+                                                            ${list.pinYn eq 'Y' ? '-' : list.listCnt - list.num + 1}
+                                                        </td>
                                                         <td class="_title table_cell">
 															<c:if test="${list.pinYn eq 'Y'}">
 																<img alt="상단 고정" src='resources/images/icon/icon_pin.png' width="15" height="15" />
@@ -197,25 +199,35 @@
 																</c:if>
 																<c:choose>
 																	<c:when test="${list.pinYn eq 'Y'}">
-																		<strong><c:out value="${list.brdTitle}" /></strong>
+																		<strong>
+																			${Encode.forHtml(list.brdTitle)}
+																		</strong>
 																	</c:when>
 																	<c:otherwise>
-																		<c:out value="${list.brdTitle}" />
+																		${Encode.forHtml(list.brdTitle)}
 																	</c:otherwise>
 																</c:choose>
 															</a>
 														</td>
-                                                        <td class="table_cell"><c:out value="${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}" /></td>
-                                                        <td class="table_cell"><c:out value="${list.orgNm}" /></td>
-                                                        <td class="table_cell"><c:out value="${list.empNm}" /> <c:out value="${list.rankNm}" /></td>
+                                                        <td class="table_cell">
+                                                            ${list.useYn eq 'Y' ? '사용' : (list.useYn eq 'N' ? '미사용' : '')}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${Encode.forHtml(list.orgNm)}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${Encode.forHtml(list.empNm)} ${Encode.forHtml(list.rankNm)}
+                                                        </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.regDt}" var="parseDt" pattern="yyyyMMdd"/>
 																<fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-																<c:out value="${formatDt}" />
+																${Encode.forHtml(formatDt)}
 															</span>	
 														</td>
-                                                        <td class="table_cell"><c:out value="${list.readHit}" /></td>
+                                                        <td class="table_cell">
+                                                            ${list.readHit}
+                                                        </td>
 			                                        </tr>
 			                                        </c:forEach>
 			                                        
@@ -233,7 +245,9 @@
 											<c:if test="${noticeCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
 													<ul class="paging">
-														<li class=""><c:out value="${pageMenu}" /></li>
+														<li class="">
+															${pageMenu}
+														</li>
 													</ul>
 												</div><!-- End paging_wrap -->
 											</c:if>

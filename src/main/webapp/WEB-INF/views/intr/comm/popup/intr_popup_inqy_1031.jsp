@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="spring" 	uri="http://www.springframework.org/tags" %>
@@ -11,9 +12,11 @@
 				<c:set var="spanIcon"	value="icon_folder"/>
 				
 				<li class="tree_item li_">
-					<input type="radio" id="projPcd${status.index}" class="tree_radio tree_input projPcd" name="projPcd" value="<c:out value='${list.projId}' />" projPnm="<c:out value='${list.projTitle}' />" projPcd="<c:out value='${list.projId}' />">
-					<span class="tree_icon <c:out value='${spanIcon}' />"></span>
-					<label for="projPcd${status.index}"><c:out value="${list.projTitle}" /></label>
+					<input type="radio" id="projPcd${status.index}" class="tree_radio tree_input projPcd" name="projPcd" value="${Encode.forHtmlAttribute(list.projId)}" projPnm="${Encode.forHtmlAttribute(list.projTitle)}" projPcd="${Encode.forHtmlAttribute(list.projId)}">
+					<span class="tree_icon ${Encode.forHtmlAttribute(spanIcon)}"></span>
+					<label for="projPcd${status.index}">
+						${Encode.forHtml(list.projTitle)}
+					</label>
 				</li>
 			</c:forEach>
 			</ul>

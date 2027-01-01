@@ -17,44 +17,44 @@
 </script>
 
 <!-- 회의 상세 -->
-<input type="hidden" id="mtgId" name="mtgId" value="${defaultInfo.mtgId}">
+<input type="hidden" id="mtgId" name="mtgId" value="${Encode.forHtmlAttribute(defaultInfo.mtgId)}">
 <div class="post_view mg0 form_panel">
 	<dl class="form_row">
 		<dt class="form_label">등록부서</dt>
 		<dd class="form_value">
-			${defaultInfo.orgNm}
+			${Encode.forHtml(defaultInfo.orgNm)}
 		</dd>
 		<dt class="form_label">성명</dt>
 		<dd class="form_value">
-			${defaultInfo.empNm}
+			${Encode.forHtml(defaultInfo.empNm)}
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">회의명</dt>
 		<dd class="form_value">
-			${Encode.forHtmlContent(defaultInfo.mtgTitle)}
+			${Encode.forHtml(defaultInfo.mtgTitle)}
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">회의일자</dt>
 		<dd class="form_value">
-			${fn:substring(defaultInfo.mtgSdt,0,10)}
+			${Encode.forHtml(fn:substring(defaultInfo.mtgSdt,0,10))}
 		</dd>
 		<dt class="form_label">회의장소</dt>
 		<dd class="form_value">
-			${defaultInfo.mtgLocNm}
+			${Encode.forHtml(defaultInfo.mtgLocNm)}
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">회의시간</dt>
 		<dd class="form_value">
-			${fn:substring(defaultInfo.mtgSdt,11,16)} ~ ${fn:substring(defaultInfo.mtgEdt,11,16)}
+			${Encode.forHtml(fn:substring(defaultInfo.mtgSdt,11,16))} ~ ${Encode.forHtml(fn:substring(defaultInfo.mtgEdt,11,16))}
 		</dd>
 	</dl>
 	<dl class="form_row">
 		<dt class="form_label">회의 개요</dt>
 		<dd class="form_value form_content">
-			<pre>${Encode.forHtmlContent(defaultInfo.mtgCont)}</pre>
+			<pre>${Encode.forHtml(defaultInfo.mtgCont)}</pre>
 		</dd>
 	</dl>
 </div>

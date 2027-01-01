@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -45,12 +46,12 @@
 					<div class="content">
 						<div id="sub_content">
 							<div class="form_area">
-								<input type="hidden" id="banrId" name="banrId" value="<c:out value='${defaultInfo.banrId}' />">
-								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
+								<input type="hidden" id="banrId" name="banrId" value="${Encode.forHtmlAttribute(defaultInfo.banrId)}">
+								<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
 
 								<div class="post_wrap">
                                     <h2 class="content_heading document_heading">배너 상세
@@ -59,13 +60,19 @@
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label">첨부 파일</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.fileNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.fileNm)}
+                                            </dd>
                                             <dt class="form_label">등록자</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.empNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.empNm)}
+                                            </dd>
 										</dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">배너명</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.banrNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.banrNm)}
+                                            </dd>
                                             <dt class="form_label">게시일자</dt>
                                             <dd class="form_value">
 												<span class="date">
@@ -73,15 +80,19 @@
 													<fmt:formatDate value="${parseSdt}" var="formatSdt" pattern="yyyy-MM-dd"/>
 													<fmt:parseDate value="${defaultInfo.banrEdt}" var="parseEdt" pattern="yyyyMMdd"/>
 													<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
-													<c:out value="${formatSdt}" /> ~ <c:out value="${formatEdt}" />
+													${Encode.forHtml(formatSdt)} ~ ${Encode.forHtml(formatEdt)}
 												</span>
 											</dd>
 										</dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">링크 URL</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.banrUrl}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.banrUrl)}
+                                            </dd>
                                             <dt class="form_label">사용여부</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}" /></dd>
+                                            <dd class="form_value">
+                                                ${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}
+                                            </dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">미리보기</dt>
@@ -90,7 +101,7 @@
 													<c:url var="banrImageUrl" value="/intrBanrInqy1099.do">
 														<c:param name="fileId" value="${defaultInfo.fileId}"/>
 													</c:url>
-													<img id="banrImg" class="banr_preview_image banr_detail_preview" src="<c:out value='${banrImageUrl}' />" alt="배너 이미지">
+													<img id="banrImg" class="banr_preview_image banr_detail_preview" src="${Encode.forHtmlAttribute(banrImageUrl)}" alt="배너 이미지">
 												</c:if>
 											</dd>
 										</dl>

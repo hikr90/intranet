@@ -43,7 +43,7 @@
 									<input type="hidden" name="srchOrgNm" value="${Encode.forHtmlAttribute(param.srchOrgNm)}">
 									<input type="hidden" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
 									<input type="hidden" name="srchCont" value="${Encode.forHtmlAttribute(param.srchCont)}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 									<h2 class="content_heading document_heading">일일 업무보고 상세
 										<button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
@@ -63,7 +63,7 @@
 										<dl class="form_row">
 											<dt class="form_label">업무일자</dt>
 											<dd class="form_value">
-												${defaultInfo.tdyDt}
+												${Encode.forHtml(defaultInfo.tdyDt)}
 											</dd>
 											<dt class="form_label">총 업무시간</dt>
 											<dd class="form_value">

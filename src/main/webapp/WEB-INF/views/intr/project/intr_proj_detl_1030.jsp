@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -125,18 +127,18 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="projId" name="projId" value="<c:out value='${defaultInfo.projId}' />">
-							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-							<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-							<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-							<input type="hidden" id="srchStatNm" name="srchStatNm" value="<c:out value='${param.srchStatNm}' />">
-							<input type="hidden" id="srchStatCd" name="srchStatCd" value="<c:out value='${param.srchStatCd}' />">
-							<input type="hidden" name="srchPrjtCd" value="<c:out value='${param.srchPrjtCd}' />">
-							<input type="hidden" name="srchPrjtNm" value="<c:out value='${param.srchPrjtNm}' />">
-							<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
-							<input type="hidden" id="empPcd" name="ownerIdx" value="<c:out value='${defaultInfo.ownerIdx}' />">
+							<input type="hidden" id="projId" name="projId" value="${Encode.forHtmlAttribute(defaultInfo.projId)}">
+							<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+							<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+							<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+							<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+							<input type="hidden" id="srchStatNm" name="srchStatNm" value="${Encode.forHtmlAttribute(param.srchStatNm)}">
+							<input type="hidden" id="srchStatCd" name="srchStatCd" value="${Encode.forHtmlAttribute(param.srchStatCd)}">
+							<input type="hidden" name="srchPrjtCd" value="${Encode.forHtmlAttribute(param.srchPrjtCd)}">
+							<input type="hidden" name="srchPrjtNm" value="${Encode.forHtmlAttribute(param.srchPrjtNm)}">
+							<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
+							<input type="hidden" id="empPcd" name="ownerIdx" value="${Encode.forHtmlAttribute(defaultInfo.ownerIdx)}">
 								
 							<div class="post_wrap">
                                 <h2 class="content_heading">프로젝트 수정</h2>
@@ -146,25 +148,29 @@
 											<label for="post-title">프로젝트명 <span class="required_mark">*</span></label>
 										</dt>
                                         <dd class="form_value">
-                                            <input class="form_input" type="text" id="projTitle" title="프로젝트명" name="projTitle" value="<c:out value='${defaultInfo.projTitle}' />" isRequired="Y">
+                                            <input class="form_input" type="text" id="projTitle" title="프로젝트명" name="projTitle" value="${Encode.forHtmlAttribute(defaultInfo.projTitle)}" isRequired="Y">
 										</dd>
                                         <dt class="form_label">담당자 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_picker">
                                             <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="popCall();">
-                                            <input type="text" id="empPnm" class="form_input field_input" title="담당자" value="<c:out value='${defaultInfo.ownerNm}' />" disabled="disabled" isRequired="Y">
+                                            <input type="text" id="empPnm" class="form_input field_input" title="담당자" value="${Encode.forHtmlAttribute(defaultInfo.ownerNm)}" disabled="disabled" isRequired="Y">
 										</dd>
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label">프로젝트 유형 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair form_select">
                                             <div class="select_wrap">
-                                                <div id="prjtList" class="sList select_box choice_value"><c:out value="${empty defaultInfo.projtypeNm ? '' : defaultInfo.projtypeNm}" /></div>
-                                                <input type="hidden" name="projtypeCd" value="<c:out value='${defaultInfo.projtypeCd}' />">
-                                                <input type="hidden" name="projtypeNm" value="<c:out value='${defaultInfo.projtypeNm}' />">
+                                                <div id="prjtList" class="sList select_box choice_value">
+                                                    ${Encode.forHtml(empty defaultInfo.projtypeNm ? '' : defaultInfo.projtypeNm)}
+                                                </div>
+                                                <input type="hidden" name="projtypeCd" value="${Encode.forHtmlAttribute(defaultInfo.projtypeCd)}">
+                                                <input type="hidden" name="projtypeNm" value="${Encode.forHtmlAttribute(defaultInfo.projtypeNm)}">
                                                 <ul class="sUl select_ul scroll_wrap choice_options">
                                                     <c:forEach var="type" items="${prjtList}">
                                                         <c:if test="${not empty type.codeCd}">
-                                                            <li class="choice_item" setNm="<c:out value='${type.codeNm}' />" setCd="<c:out value='${type.codeCd}' />"><c:out value="${type.codeNm}" /></li>
+                                                            <li class="choice_item" setNm="${Encode.forHtmlAttribute(type.codeNm)}" setCd="${Encode.forHtmlAttribute(type.codeCd)}">
+                                                                ${Encode.forHtml(type.codeNm)}
+                                                            </li>
                                                         </c:if>
                                                     </c:forEach>
                                                 </ul>
@@ -172,23 +178,27 @@
                                         </dd>
                                         <dt class="form_label">계약기간 <span class="required_mark">*</span></dt>
                                         <dd class="form_value">
-                                            <input type="text" class="srch_cdt_date srchSdt form_input" id="projSdt" name="projSdt" title="계약기간 (시작)" value="<c:out value='${defaultInfo.projSdt}' />" readonly="readonly" isRequired="Y" />
+                                            <input type="text" class="srch_cdt_date srchSdt form_input" id="projSdt" name="projSdt" title="계약기간 (시작)" value="${Encode.forHtmlAttribute(defaultInfo.projSdt)}" readonly="readonly" isRequired="Y" />
 												~
-                                            <input type="text" class="srch_cdt_date srchEdt form_input" id="projEdt" name="projEdt" title="계약기간 (종료)" value="<c:out value='${defaultInfo.projEdt}' />" readonly="readonly" isRequired="Y" />
+                                            <input type="text" class="srch_cdt_date srchEdt form_input" id="projEdt" name="projEdt" title="계약기간 (종료)" value="${Encode.forHtmlAttribute(defaultInfo.projEdt)}" readonly="readonly" isRequired="Y" />
 										</dd>
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label">진행상태 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair form_select">
                                         	<div class="select_wrap">
-												<div id="statList" class="sList select_box choice_value"><c:out value="${empty defaultInfo.statusNm ? '' : defaultInfo.statusNm}" /></div>
-												<input type="hidden" id="statusCd" name="statusCd" value="<c:out value='${defaultInfo.statusCd}' />">
-												<input type="hidden" id="statusNm" name="statusNm" value="<c:out value='${defaultInfo.statusNm}' />">
+												<div id="statList" class="sList select_box choice_value">
+													${Encode.forHtml(empty defaultInfo.statusNm ? '' : defaultInfo.statusNm)}
+												</div>
+												<input type="hidden" id="statusCd" name="statusCd" value="${Encode.forHtmlAttribute(defaultInfo.statusCd)}">
+												<input type="hidden" id="statusNm" name="statusNm" value="${Encode.forHtmlAttribute(defaultInfo.statusNm)}">
 											
 												<ul class="sUl select_ul scroll_wrap choice_options">
 													<c:forEach var="list" items="${statList}">
 														<c:if test="${list.codeCd != null and list.codeCd != ''}">
-															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.codeNm)}" setCd="${Encode.forHtmlAttribute(list.codeCd)}">
+																${Encode.forHtml(list.codeNm)}
+															</li>
 														</c:if>
 													</c:forEach>
 												</ul>
@@ -196,13 +206,13 @@
                                         </dd>
                                         <dt class="form_label">발주처</dt>
                                         <dd class="form_value form_pair">
-                                            <input type="text" class="form_input" id="clientNm" name="clientNm" title="발주처" maxlength="100" value="<c:out value='${defaultInfo.clientNm}' />">
+                                            <input type="text" class="form_input" id="clientNm" name="clientNm" title="발주처" maxlength="100" value="${Encode.forHtmlAttribute(defaultInfo.clientNm)}">
                                         </dd>
                                     </dl>
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="post_text">개요/설명 <span class="required_mark">*</span></label></dt>
                                         <dd class="post_text form_value form_content">
-                                            <textarea class="form_textarea" id="projCont" title="개요/설명" name="projCont" isRequired="Y"><c:out value="${defaultInfo.projCont}" /></textarea>
+                                            <textarea class="form_textarea" id="projCont" title="개요/설명" name="projCont" isRequired="Y">${Encode.forHtml(XssUtils.sanitize(defaultInfo.projCont))}</textarea>
 										</dd>
 									</dl>
 								</div><!-- End post_write -->

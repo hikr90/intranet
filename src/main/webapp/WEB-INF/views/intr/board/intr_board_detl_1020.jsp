@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -84,13 +85,13 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
-							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-							<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-							<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-							<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
+							<input type="hidden" id="empIdx" name="empIdx"  value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
+							<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+							<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+							<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+							<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+							<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
 							<input type="hidden" id="filetypeCd" name="filetypeCd" value="BOARD">
 								
 							<div class="post_wrap">
@@ -134,9 +135,13 @@
                                     </dl>
                                     <dl class="form_row">
                                         <dt class="form_label">부서</dt>
-                                        <dd class="form_value"><c:out value="${loginInfo.orgNm}" /></dd>
+                                        <dd class="form_value">
+                                            ${Encode.forHtml(loginInfo.orgNm)}
+                                        </dd>
                                         <dt class="form_label">작성자</dt>
-                                        <dd class="form_value"><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></dd>
+                                        <dd class="form_value">
+                                            ${Encode.forHtml(loginInfo.empNm)} ${Encode.forHtml(loginInfo.rankNm)}
+                                        </dd>
 									</dl>
                                     <dl class="form_row">
                                         <dt class="form_label"><label for="brdCont">내용 <span class="required_mark">*</span></label></dt>

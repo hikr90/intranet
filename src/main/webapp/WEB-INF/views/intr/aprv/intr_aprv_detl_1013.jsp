@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
@@ -59,12 +61,12 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="aprvId" name="aprvId" value="<c:out value='${defaultInfo.aprvId}' />">
-								<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${loginInfo.empIdx}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="tempCd" name="tempCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd}' />">
-								<input type="hidden" id="temptypeCd" name="temptypeCd" value="<c:out value='${empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+								<input type="hidden" id="aprvId" name="aprvId" value="${Encode.forHtmlAttribute(defaultInfo.aprvId)}">
+								<input type="hidden" id="empIdx" name="empIdx" value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+								<input type="hidden" id="tempCd" name="tempCd" value="${Encode.forHtmlAttribute(empty defaultInfo.aprvId ? tempInfo.tempCd : defaultInfo.tempCd)}">
+								<input type="hidden" id="temptypeCd" name="temptypeCd" value="${Encode.forHtmlAttribute(empty defaultInfo.aprvId ? tempInfo.temptypeCd : defaultInfo.temptypeCd)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="APRV">
 										
 								<div class="post_wrap aprv">
@@ -75,17 +77,17 @@
 												<label for="aprvTitle">기안명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="aprvTitle" value="<c:out value='${defaultInfo.aprvTitle}' />" title="기안명" name="aprvTitle" isRequired="Y">
+                                                <input class="form_input" type="text" id="aprvTitle" value="${Encode.forHtmlAttribute(defaultInfo.aprvTitle)}" title="기안명" name="aprvTitle" isRequired="Y">
 											</dd>
                                             <dt class="form_label">
 												<label for="projPnm">프로젝트명 <span class="required_mark">*</span></label>
 											</dt>
                                             <dd class="form_value">
                                                 <div class="aprv_picker">
-                                                    <input type="text" id="projPnm" value="<c:out value='${defaultInfo.projTitle}' />" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
+                                                    <input type="text" id="projPnm" value="${Encode.forHtmlAttribute(defaultInfo.projTitle)}" class="form_input" title="프로젝트명" name="projPnm" readonly="readonly" isRequired="Y">
                                                     <input type="button" class="btn_blue vertical_top btn_action" value="선택" onclick="projCall();">
                                                 </div>
-												<input type="hidden" id="projPcd" name="projId" value="<c:out value='${defaultInfo.projId}' />">
+												<input type="hidden" id="projPcd" name="projId" value="${Encode.forHtmlAttribute(defaultInfo.projId)}">
 											</dd>
 										</dl>
                                         <dl class="form_row aprv_pair">
@@ -101,18 +103,18 @@
                                         <dl class="form_row aprv_pair">
                                             <dt class="form_label">카드 회사명 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="cardNm" value="<c:out value='${defaultInfo.cardNm}' />" title="카드명" name="cardNm" placeholder="카드 제외하고 입력 (ex.신한)" isRequired="Y">
+                                                <input class="form_input" type="text" id="cardNm" value="${Encode.forHtmlAttribute(defaultInfo.cardNm)}" title="카드명" name="cardNm" placeholder="카드 제외하고 입력 (ex.신한)" isRequired="Y">
 											</dd>
                                             <dt class="form_label">카드 번호 <span class="required_mark">*</span></dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="cardNo" value="<c:out value='${defaultInfo.cardNo}' />" name="cardNo" title="카드 번호" maxlength="19" placeholder="- 제외하고 입력" oninput="cardProc(this)" isRequired="Y">
+                                                <input class="form_input" type="text" id="cardNo" value="${Encode.forHtmlAttribute(defaultInfo.cardNo)}" name="cardNo" title="카드 번호" maxlength="19" placeholder="- 제외하고 입력" oninput="cardProc(this)" isRequired="Y">
 											</dd>
 								        </dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="editor">기안 내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="<c:out value='${loginInfo.orgNm}' />" empNm="<c:out value='${loginInfo.empNm}' />" rankNm="<c:out value='${loginInfo.rankNm}' />" title="기안내용" isRequired="Y">
-                                                    <c:out value="${empty defaultInfo.aprvId ? tempInfo.tempCont : defaultInfo.aprvCont}" />
+                                                <textarea class="form_textarea" id="editor" name="aprvCont" orgNm="${Encode.forHtmlAttribute(loginInfo.orgNm)}" empNm="${Encode.forHtmlAttribute(loginInfo.empNm)}" rankNm="${Encode.forHtmlAttribute(loginInfo.rankNm)}" title="기안내용" isRequired="Y">
+                                                    ${Encode.forHtml(XssUtils.sanitize(empty defaultInfo.aprvId ? tempInfo.tempCont : defaultInfo.aprvCont))}
                                                 </textarea>
                                             </dd>
                                         </dl>

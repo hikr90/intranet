@@ -28,8 +28,8 @@
 				</div>
 				
 				<div class="role_detail_actions">
-					<button type="button" class="btn_navy_thin btn_action action_compact" tdyId="${list.tdyId}" tdySno="${list.tdySno}" onclick="modCall(this);">수정</button>
-					<button type="button" class="btn_gray_thin btn_action action_compact" tdyId="${list.tdyId}" tdySno="${list.tdySno}" onclick="delProc(this);">삭제</button>
+					<button type="button" class="btn_navy_thin btn_action action_compact" tdyId="${Encode.forHtmlAttribute(list.tdyId)}" tdySno="${Encode.forHtmlAttribute(list.tdySno)}" onclick="modCall(this);">수정</button>
+					<button type="button" class="btn_gray_thin btn_action action_compact" tdyId="${Encode.forHtmlAttribute(list.tdyId)}" tdySno="${Encode.forHtmlAttribute(list.tdySno)}" onclick="delProc(this);">삭제</button>
 				</div>
 			</section>
 		</c:forEach>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -169,12 +170,12 @@
 					<tr class="${list.lv eq 1 ? 'role_menu_parent' : 'role_menu_child'}">
                         <td class="table_cell">
 							<span class="check_box"> 
-                            <input type="checkbox" class="checkbox_input check_box" id="roleMenuCd" value="<c:out value='${list.menuCd}' />">
+                            <input type="checkbox" class="checkbox_input check_box" id="roleMenuCd" value="${Encode.forHtmlAttribute(list.menuCd)}">
                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label></span>
-							<input type="hidden" name="roleMenuCd" value="<c:out value='${list.menuCd}' />">
+							<input type="hidden" name="roleMenuCd" value="${Encode.forHtmlAttribute(list.menuCd)}">
 						</td>
                         <td class="table_cell role_menu_name">
-                            <c:out value="${list.menuNm}" />
+                            ${Encode.forHtml(list.menuNm)}
 						</td>
 					</tr>
 				</c:forEach>

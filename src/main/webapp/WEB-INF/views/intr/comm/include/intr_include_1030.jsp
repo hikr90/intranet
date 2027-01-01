@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ page import="com.intr.utils.Const" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
@@ -14,7 +15,7 @@
 		<!-- 마이페이지, 조직도, 로그아웃 -->
 		<div class="header_wrap">
 			<div class="header_state">
-				<a class="header_account" href="intrMainInqy1040.do?menuType=<c:out value='${menuType}' />&empIdx=<c:out value='${loginInfo.empIdx}' />">My Page</a>
+				<a class="header_account" href="intrMainInqy1040.do?menuType=${Encode.forHtmlAttribute(Encode.forUriComponent(menuType))}&empIdx=${Encode.forHtmlAttribute(Encode.forUriComponent(loginInfo.empIdx))}">My Page</a>
 				<button type="button" class="header_action" onclick="orgCall();">조직도</button>
 				<button type="button" class="header_action" onclick="logoutProc();">로그아웃</button>
 			</div>
@@ -28,11 +29,11 @@
 						<c:if test="${list.lv eq 1}">
                             <li class="nav_item li_1">
                                 <a class="nav_link a_1" onclick="goMenu(this);"
-								   menuUrl="<c:out value='${list.menuUrl}' />"
+								   menuUrl="${Encode.forHtmlAttribute(list.menuUrl)}"
 								   menuPos="top"
-								   menuCd="<c:out value='${list.menuCd}' />"
-								   leadMenuCd="<c:out value='${list.leadMenuCd}' />"
-								   empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${list.menuNm}" />
+								   menuCd="${Encode.forHtmlAttribute(list.menuCd)}"
+								   leadMenuCd="${Encode.forHtmlAttribute(list.leadMenuCd)}"
+								   empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(list.menuNm)}
 								</a>
 							</li>
 						</c:if>

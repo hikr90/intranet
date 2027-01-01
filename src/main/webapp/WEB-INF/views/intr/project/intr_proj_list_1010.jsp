@@ -108,8 +108,8 @@
 							<div class="form_area">
 								<div class="post_wrap">
 									<input type="hidden" id="projId" name="projId" value="">
-									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									
                                     <h2 class="content_heading">프로젝트 관리
 										<span class="float_right">
@@ -124,12 +124,16 @@
 												<div class="srch_area">
 													<label class="srch_label">프로젝트 유형</label>
 													<div class="select_wrap">
-														<div id="prjtList" class="sList select_box choice_value"><c:out value="${empty param.srchPrjtNm ? '전체' : param.srchPrjtNm}" /></div>
-														<input type="hidden" name="srchPrjtCd" value="<c:out value='${param.srchPrjtCd}' />">
-														<input type="hidden" name="srchPrjtNm" value="<c:out value='${param.srchPrjtNm}' />">
+														<div id="prjtList" class="sList select_box choice_value">
+															${Encode.forHtml(empty param.srchPrjtNm ? '전체' : param.srchPrjtNm)}
+														</div>
+														<input type="hidden" name="srchPrjtCd" value="${Encode.forHtmlAttribute(param.srchPrjtCd)}">
+														<input type="hidden" name="srchPrjtNm" value="${Encode.forHtmlAttribute(param.srchPrjtNm)}">
 														<ul class="sUl select_ul scroll_wrap choice_options">
 															<c:forEach var="type" items="${prjtList}">
-																<li class="choice_item" setNm="<c:out value='${type.codeNm}' />" setCd="<c:out value='${type.codeCd}' />"><c:out value="${type.codeNm}" /></li>
+																<li class="choice_item" setNm="${Encode.forHtmlAttribute(type.codeNm)}" setCd="${Encode.forHtmlAttribute(type.codeCd)}">
+																	${Encode.forHtml(type.codeNm)}
+																</li>
 															</c:forEach>
 														</ul>
 													</div>
@@ -137,13 +141,17 @@
 												<div class="srch_area">
 													<label class="srch_label">진행상태</label>
 													<div class="select_wrap">
-														<div id="statList" class="sList select_box choice_value"><c:out value="${empty param.srchStatNm ? '전체' : param.srchStatNm}" /></div>
-														<input type="hidden" name="srchStatCd" value="<c:out value='${param.srchStatCd}' />">
-														<input type="hidden" name="srchStatNm" value="<c:out value='${param.srchStatNm}' />">
+														<div id="statList" class="sList select_box choice_value">
+															${Encode.forHtml(empty param.srchStatNm ? '전체' : param.srchStatNm)}
+														</div>
+														<input type="hidden" name="srchStatCd" value="${Encode.forHtmlAttribute(param.srchStatCd)}">
+														<input type="hidden" name="srchStatNm" value="${Encode.forHtmlAttribute(param.srchStatNm)}">
 													
 														<ul class="sUl select_ul scroll_wrap choice_options">
 															<c:forEach var="list" items="${statList}">
-																<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
+																<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.codeNm)}" setCd="${Encode.forHtmlAttribute(list.codeCd)}">
+																	${Encode.forHtml(list.codeNm)}
+																</li>
 															</c:forEach>
 														</ul>
 													</div>
@@ -152,14 +160,14 @@
 												<!-- 수행일자 -->
 												<div class="srch_area">
 													<label class="srch_label">수행일자</label>
-													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="<c:out value='${param.srchDt}' />" placeholder="연도-월-일" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchDt" id="srchSdt" name="srchDt" value="${Encode.forHtmlAttribute(param.srchDt)}" placeholder="연도-월-일" readonly="readonly" />
 												</div>
 												
 												<!-- 프로젝트명 -->
 												<div class="float_right">
 													<div class="srch_area">
 														<label class="srch_label">프로젝트명</label>
-														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 													
                                                         <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                         <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -202,15 +210,23 @@
 													<tr>
                                                         <td class="table_cell">
 					                                       <span class="check_box">
-                                                                <input type="checkbox"  name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="<c:out value='${list.projId}' />">
+                                                                <input type="checkbox"  name="checkBox" class="checkbox_input check_box deleteIdx" id="deleteIdx${status.index}" value="${Encode.forHtmlAttribute(list.projId)}">
                                                                 <label class="checkbox_label" for="check_label"><span class="checkbox_mark"></span></label>
 															</span>
 														</td>
-                                                        <td class="table_cell"><c:out value="${list.listCnt - list.num + 1}" /></td>
-                                                        <td class="table_cell"><c:out value="${list.projtypeNm}" /></td>
-                                                        <td class="table_cell"><c:out value="${list.statusNm}" /></td>
+                                                        <td class="table_cell">
+                                                            ${list.listCnt - list.num + 1}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${Encode.forHtml(list.projtypeNm)}
+                                                        </td>
+                                                        <td class="table_cell">
+                                                            ${Encode.forHtml(list.statusNm)}
+                                                        </td>
                                                         <td class="_title table_cell">
-															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.projId)}');"><c:out value="${list.projTitle}" /></a>
+															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.projId)}');">
+																${Encode.forHtml(list.projTitle)}
+															</a>
 														</td>
                                                         <td class="table_cell">
 															<span class="date">
@@ -221,7 +237,9 @@
 																<fmt:formatDate value="${projectEndDate}" pattern="yyyy-MM-dd"/>
 															</span>
 														</td>
-                                                        <td class="table_cell"><c:out value="${list.orgNm}" /> <c:out value="${list.ownerNm}" /> <c:out value="${list.rankNm}" /></td>
+                                                        <td class="table_cell">
+                                                            ${Encode.forHtml(list.orgNm)} ${Encode.forHtml(list.ownerNm)} ${Encode.forHtml(list.rankNm)}
+                                                        </td>
 			                                        </tr>
 		                                        </c:forEach>
 		                                        
@@ -240,7 +258,9 @@
 									<c:if test="${projectCount gt Const.BLOCKLIST}">
 										<div class="paging_area">
 											<ul class="paging">
-												<li class=""><c:out value="${pageMenu}" /></li>
+												<li class="">
+													${pageMenu}
+												</li>
 											</ul>
 										</div><!-- End paging_wrap -->
 									</c:if>

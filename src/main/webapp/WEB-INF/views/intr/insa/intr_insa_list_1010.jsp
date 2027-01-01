@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 	uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -97,7 +98,7 @@
 											<label class="srch_label" for="srchNm">
 												부서명
 											</label>
-											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${param.srchNm}" onkeydown="enterListCall(this.form);">
+											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 											<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
 											<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall();">
 										</div>

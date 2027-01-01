@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -127,16 +128,16 @@
 				<div class="content">
 					<div class="sub_content">					
                         <div class="form_area">
-							<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-							<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-							<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-							<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-							<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-							<input type="hidden" id="srchStatNm" name="srchStatNm" value="<c:out value='${param.srchStatNm}' />">
-							<input type="hidden" id="srchStatCd" name="srchStatCd" value="<c:out value='${param.srchStatCd}' />">
-							<input type="hidden" name="srchPrjtCd" value="<c:out value='${param.srchPrjtCd}' />">
-							<input type="hidden" name="srchPrjtNm" value="<c:out value='${param.srchPrjtNm}' />">
-							<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
+							<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+							<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+							<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+							<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+							<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+							<input type="hidden" id="srchStatNm" name="srchStatNm" value="${Encode.forHtmlAttribute(param.srchStatNm)}">
+							<input type="hidden" id="srchStatCd" name="srchStatCd" value="${Encode.forHtmlAttribute(param.srchStatCd)}">
+							<input type="hidden" name="srchPrjtCd" value="${Encode.forHtmlAttribute(param.srchPrjtCd)}">
+							<input type="hidden" name="srchPrjtNm" value="${Encode.forHtmlAttribute(param.srchPrjtNm)}">
+							<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
 							<input type="hidden" id="empPcd" name="ownerIdx" value="">
 								
 							<div class="post_wrap">
@@ -159,13 +160,17 @@
                                         <dt class="form_label">프로젝트 유형 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair form_select">
                                             <div class="select_wrap">
-                                                <div id="prjtList" class="sList select_box choice_value"><c:out value="${prjtList[1].codeNm}" /></div>
-                                                <input type="hidden" name="projtypeCd" value="<c:out value='${prjtList[1].codeCd}' />">
-                                                <input type="hidden" name="projtypeNm" value="<c:out value='${prjtList[1].codeNm}' />">
+                                                <div id="prjtList" class="sList select_box choice_value">
+                                                    ${Encode.forHtml(prjtList[1].codeNm)}
+                                                </div>
+                                                <input type="hidden" name="projtypeCd" value="${Encode.forHtmlAttribute(prjtList[1].codeCd)}">
+                                                <input type="hidden" name="projtypeNm" value="${Encode.forHtmlAttribute(prjtList[1].codeNm)}">
                                                 <ul class="sUl select_ul scroll_wrap choice_options">
                                                     <c:forEach var="type" items="${prjtList}">
                                                         <c:if test="${not empty type.codeCd}">
-                                                            <li class="choice_item" setNm="<c:out value='${type.codeNm}' />" setCd="<c:out value='${type.codeCd}' />"><c:out value="${type.codeNm}" /></li>
+                                                            <li class="choice_item" setNm="${Encode.forHtmlAttribute(type.codeNm)}" setCd="${Encode.forHtmlAttribute(type.codeCd)}">
+                                                                ${Encode.forHtml(type.codeNm)}
+                                                            </li>
                                                         </c:if>
                                                     </c:forEach>
                                                 </ul>
@@ -182,14 +187,18 @@
                                         <dt class="form_label">진행상태 <span class="required_mark">*</span></dt>
                                         <dd class="form_value form_pair form_select">
                                         	<div class="select_wrap">
-												<div id="statList" class="sList select_box choice_value"><c:out value="${statList[1].codeNm}" /></div>
-												<input type="hidden" id="statusCd" name="statusCd" value="<c:out value='${statList[1].codeCd}' />">
-												<input type="hidden" id="statusNm" name="statusNm" value="<c:out value='${statList[1].codeNm}' />">
+												<div id="statList" class="sList select_box choice_value">
+													${Encode.forHtml(statList[1].codeNm)}
+												</div>
+												<input type="hidden" id="statusCd" name="statusCd" value="${Encode.forHtmlAttribute(statList[1].codeCd)}">
+												<input type="hidden" id="statusNm" name="statusNm" value="${Encode.forHtmlAttribute(statList[1].codeNm)}">
 											
 												<ul class="sUl select_ul scroll_wrap choice_options">
 													<c:forEach var="list" items="${statList}">
 														<c:if test="${list.codeCd != null and list.codeCd != ''}">
-															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />"><c:out value="${list.codeNm}" /></li>
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.codeNm)}" setCd="${Encode.forHtmlAttribute(list.codeCd)}">
+																${Encode.forHtml(list.codeNm)}
+															</li>
 														</c:if>
 													</c:forEach>
 												</ul>

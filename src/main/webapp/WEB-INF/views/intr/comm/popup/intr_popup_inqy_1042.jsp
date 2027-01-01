@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -23,17 +24,25 @@
 			<c:forEach var="list" items="${lineList}">
 				<li class="approval_history_item">
 					<button type="button" class="approval_history_entry" aria-pressed="false" onclick="viewNote(this);">
-						<span><c:out value="${list.num}" /></span>
 						<span>
-							<span class="approval_history_name"><c:out value="${list.empNm}" /> <c:out value="${list.rankNm}" /></span>
-							<span class="approval_history_meta"><c:out value="${list.orgNm}" /> · <c:out value="${list.aprvtypeNm}" /></span>
+							${list.num}
+						</span>
+						<span>
+							<span class="approval_history_name">
+								${Encode.forHtml(list.empNm)} ${Encode.forHtml(list.rankNm)}
+							</span>
+							<span class="approval_history_meta">
+								${Encode.forHtml(list.orgNm)} · ${Encode.forHtml(list.aprvtypeNm)}
+							</span>
 						</span>
 						<span class="approval_history_result">
-							<c:out value="${list.rslttypeNm}" />
-							<span class="approval_history_meta"><c:out value="${list.rsltDt}" /></span>
+							${Encode.forHtml(list.rslttypeNm)}
+							<span class="approval_history_meta">
+								${Encode.forHtml(list.rsltDt)}
+							</span>
 						</span>
 					</button>
-					<span class="approval_note_text" hidden><c:out value="${list.rsltNote}" /></span>
+					<span class="approval_note_text" hidden>${Encode.forHtml(list.rsltNote)}</span>
 				</li>
 			</c:forEach>
 			<c:if test="${empty lineList}">

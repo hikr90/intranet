@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 
 <footer class="footer_wrap">
 	<div class="footer_area">
@@ -11,5 +12,5 @@
 
 <!-- 로그아웃 -->
 <form id="logoutForm" method="post" action="${pageContext.request.contextPath}/intrMainProc1020.do" hidden>
-	<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+	<input type="hidden" name="${Encode.forHtmlAttribute(_csrf.parameterName)}" value="${Encode.forHtmlAttribute(_csrf.token)}">
 </form>

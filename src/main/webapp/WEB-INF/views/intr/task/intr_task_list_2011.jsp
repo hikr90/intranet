@@ -41,7 +41,7 @@
 					</a>
 				</td>
 				<td class="table_cell">
-					${list.twekSdt} ~ ${list.twekEdt}
+					${Encode.forHtml(list.twekSdt)} ~ ${Encode.forHtml(list.twekEdt)}
 				</td>
 				<td class="table_cell">
 					${Encode.forHtml(list.orgNm)}
@@ -53,7 +53,7 @@
 					${Encode.forHtml(list.empNm)}
 				</td>
 				<td class="table_cell">
-					${list.regDt}
+					${Encode.forHtml(list.regDt)}
 				</td>
 			</tr>
 		</c:forEach>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 
 <c:if test="${not empty defaultList}">
@@ -7,15 +8,15 @@
 			<c:if test="${status.first or defaultList[status.index-1].grpKey ne list.grpKey}">
 				<li class="role_card_item code_group_item">
 					<button type="button" class="role_employee_department code_group" aria-expanded="true">
-						${list.grpNm}
+						${Encode.forHtml(list.grpNm)}
 					</button>
 				</li>
 			</c:if>
 			<li class="role_card_item">
-				<a class="a_btn role_card" href="#" codeCd="${list.codeCd}" onclick="detCall($(this).attr('codeCd')); return false;">
+				<a class="a_btn role_card" href="#" codeCd="${Encode.forHtmlAttribute(list.codeCd)}" onclick="detCall($(this).attr('codeCd')); return false;">
 					<span class="role_card_summary">
 						<span class="role_card_name">
-							${list.codeNm}
+							${Encode.forHtml(list.codeNm)}
 						</span>
 					</span>
 					<span class="role_card_status ${list.useYn eq 'Y' ? 'status_enabled' : ''}">

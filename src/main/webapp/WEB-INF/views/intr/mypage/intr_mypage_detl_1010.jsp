@@ -111,28 +111,32 @@
                                             <input type="button" class="btn_blue_thin btn_action action_compact" value="비밀번호 변경" onclick="popCall();">
 										</span>
 		                            </h2>
-		                            <input type="hidden" name="empIdx" value="<c:out value='${defaultInfo.empIdx}' />">
-		                            <input type="hidden" name="empId" value="<c:out value='${defaultInfo.empId}' />">
-		                            <input type="hidden" name="setOrgCd" value="<c:out value='${defaultInfo.orgCd}' />">
-		                            <input type="hidden" name="setRankCd" value="<c:out value='${defaultInfo.rankCd}' />">
-		                            <input type="hidden" name="isMale" value="<c:out value='${defaultInfo.isMale}' />">
+		                            <input type="hidden" name="empIdx" value="${Encode.forHtmlAttribute(defaultInfo.empIdx)}">
+		                            <input type="hidden" name="empId" value="${Encode.forHtmlAttribute(defaultInfo.empId)}">
+		                            <input type="hidden" name="setOrgCd" value="${Encode.forHtmlAttribute(defaultInfo.orgCd)}">
+		                            <input type="hidden" name="setRankCd" value="${Encode.forHtmlAttribute(defaultInfo.rankCd)}">
+		                            <input type="hidden" name="isMale" value="${Encode.forHtmlAttribute(defaultInfo.isMale)}">
 		                            
                                     <div class="mypage_profile">
                                         <c:choose>
                                             <c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                                <img id="empImg" src="intrEmpInqy1099.do?fileId=<c:out value='${defaultInfo.fileId}' />" alt="프로필 사진">
+                                                <img id="empImg" src="intrEmpInqy1099.do?fileId=${Encode.forHtmlAttribute(Encode.forUriComponent(defaultInfo.fileId))}" alt="프로필 사진">
                                             </c:when>
                                             <c:otherwise>
                                                 <img id="empImg" src="resources/images/icon/icon_profile.png" alt="기본 프로필 사진">
                                             </c:otherwise>
                                         </c:choose>
                                         <div>
-                                            <h3><c:out value="${defaultInfo.empNm}" /></h3>
-                                            <p><c:out value="${defaultInfo.orgNm}" /> · <c:out value="${defaultInfo.rankNm}" /></p>
+                                            <h3>
+                                                ${Encode.forHtml(defaultInfo.empNm)}
+                                            </h3>
+                                            <p>${Encode.forHtml(defaultInfo.orgNm)} · ${Encode.forHtml(defaultInfo.rankNm)}</p>
                                             <dl class="mypage_profile_meta">
                                                 <div>
 													<dt>아이디</dt>
-													<dd><c:out value="${defaultInfo.empId}" /></dd>
+													<dd>
+														${Encode.forHtml(defaultInfo.empId)}
+													</dd>
 												</div>
                                                 <div>
 													<dt>성별</dt>
@@ -151,22 +155,22 @@
                                         <div class="mypage_contact_fields">
                                             <label class="mypage_field" for="mobNo">
                                                 <span>연락처</span>
-                                                <input class="form_input" type="text" id="mobNo" name="mobNo" maxlength="13" value="<c:out value='${defaultInfo.mobNo}' />" onkeyup="mobProc(this);">
+                                                <input class="form_input" type="text" id="mobNo" name="mobNo" maxlength="13" value="${Encode.forHtmlAttribute(defaultInfo.mobNo)}" onkeyup="mobProc(this);">
                                             </label>
                                             <label class="mypage_field" for="email">
                                                 <span>메일 주소</span>
-                                                <input class="form_input" type="text" id="email" name="email" value="<c:out value='${defaultInfo.email}' />">
+                                                <input class="form_input" type="text" id="email" name="email" value="${Encode.forHtmlAttribute(defaultInfo.email)}">
                                             </label>
                                             <div class="mypage_field mypage_field_wide">
                                                 <label for="addr">주소</label>
                                                 <div class="mypage_address">
-                                                    <input class="form_input" type="text" id="addr" name="addr" value="<c:out value='${defaultInfo.addr}' />" readonly>
+                                                    <input class="form_input" type="text" id="addr" name="addr" value="${Encode.forHtmlAttribute(defaultInfo.addr)}" readonly>
                                                     <button type="button" class="btn_blue btn_action action_compact" onclick="addrProc();">주소 검색</button>
                                                 </div>
                                             </div>
                                             <label class="mypage_field mypage_field_wide" for="addrInfo">
                                                 <span>상세 주소</span>
-                                                <input class="form_input" type="text" id="addrInfo" name="addrInfo" value="<c:out value='${defaultInfo.addrInfo}' />">
+                                                <input class="form_input" type="text" id="addrInfo" name="addrInfo" value="${Encode.forHtmlAttribute(defaultInfo.addrInfo)}">
                                             </label>
                                         </div>
                                     </section>

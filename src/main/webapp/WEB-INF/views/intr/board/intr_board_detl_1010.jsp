@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -45,15 +47,15 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
-								<input type="hidden" id="brdId" name="brdId" value="<c:out value='${defaultInfo.brdId}' />">
-								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-								<input type="hidden" id="useYn" name="useYn" value="<c:out value='${param.useYn}' />">
-								<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx"  value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
+								<input type="hidden" id="brdId" name="brdId" value="${Encode.forHtmlAttribute(defaultInfo.brdId)}">
+								<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+								<input type="hidden" id="useYn" name="useYn" value="${Encode.forHtmlAttribute(param.useYn)}">
+								<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading document_heading">공지사항 상세
@@ -62,13 +64,15 @@
                                     <div class="post_view form_panel">
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.brdTitle}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.brdTitle)}
+                                            </dd>
                                             <dt class="form_label">작성일자</dt>
                                             <dd class="form_value">
 												<span class="date">
 													<fmt:parseDate value="${defaultInfo.regDt}" var="parseDt" pattern="yyyyMMdd"/>
 													<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-													<c:out value="${fomatDt}" />
+													${Encode.forHtml(fomatDt)}
 												</span>
 											</dd>
 										</dl>
@@ -78,19 +82,25 @@
                                                 ${defaultInfo.pinYn eq 'Y' ? '예' : '아니오'}
                                             </dd>
                                             <dt class="form_label">사용여부</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}" /></dd>
+                                            <dd class="form_value">
+                                                ${defaultInfo.useYn eq 'Y' ? '사용' : (defaultInfo.useYn eq 'N' ? '미사용' : '')}
+                                            </dd>
                                         </dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">부서</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.orgNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.orgNm)}
+                                            </dd>
                                             <dt class="form_label">작성자</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.empNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.empNm)}
+                                            </dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">내용</dt>
                                             <dd class="post_text form_value form_content editor_content">
                                                 <div class="editor_body scroll_wrap">
-                                                    ${defaultInfo.brdCont}
+                                                    ${XssUtils.sanitize(defaultInfo.brdCont)}
                                                 </div>
                                             </dd>
 										</dl>
@@ -98,7 +108,7 @@
                                             <dt class="form_label">첨부파일</dt>
                                             <dd class="post_file form_value form_attachments">
 												<div class="file_wrap">
-													<input type="hidden" id="fileId" name="fileId" value="<c:out value='${defaultInfo.fileId}' />">
+													<input type="hidden" id="fileId" name="fileId" value="${Encode.forHtmlAttribute(defaultInfo.fileId)}">
 													<c:import url="/WEB-INF/views/intr/comm/include/intr_include_1040.jsp">
 														<c:param name="attachmentDownload" value="true" />
 													</c:import>

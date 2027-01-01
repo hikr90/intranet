@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -25,7 +27,7 @@
 				<label for="tempNm">양식명 <span class="required_mark">*</span></label>
 			</dt>
 			<dd class="form_value">
-				<input class="form_input" type="text" id="tempNm" title="양식명" name="tempNm" value="<c:out value='${defaultInfo.tempNm}' />" isRequired="Y">
+				<input class="form_input" type="text" id="tempNm" title="양식명" name="tempNm" value="${Encode.forHtmlAttribute(defaultInfo.tempNm)}" isRequired="Y">
 			</dd>
 		</dl>
 		<dl class="form_row">
@@ -42,5 +44,5 @@
 	</div>
 
 	<!-- 양식 내용 -->
-    <textarea class="form_textarea" id="editor" name="tempCont" title="양식 내용" isRequired="Y"><c:out value="${defaultInfo.tempCont}" /></textarea>
+    <textarea class="form_textarea" id="editor" name="tempCont" title="양식 내용" isRequired="Y">${Encode.forHtml(XssUtils.sanitize(defaultInfo.tempCont))}</textarea>
 </div>

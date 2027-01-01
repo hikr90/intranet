@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!-- 좌측 메뉴 -->
@@ -6,7 +7,9 @@
     <c:if test="${not empty sidebarRoot}">
         <nav id="sideArea" aria-labelledby="sidebarHeading">
             <!-- 선택한 상단 메뉴명 -->
-            <h2 id="sidebarHeading" class="sidebar_heading"><c:out value="${sidebarRoot.menuNm}" /></h2>
+            <h2 id="sidebarHeading" class="sidebar_heading">
+                ${Encode.forHtml(sidebarRoot.menuNm)}
+            </h2>
             
             <!-- 좌측 1차 메뉴 -->
             <c:if test="${not empty sidebarChildren[sidebarRoot.menuCd]}">
@@ -16,14 +19,16 @@
                             <c:choose>
                                 <c:when test="${not empty sidebarChildren[menu1.menuCd]}">
                                     <details ${sidebarOpen.contains(menu1.menuCd) ? 'open' : ''}>
-                                        <summary class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}"><c:out value="${menu1.menuNm}" /></summary>
+                                        <summary class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}">
+                                            ${Encode.forHtml(menu1.menuNm)}
+                                        </summary>
                                         <!-- 상위 메뉴에 연결된 화면 열기 -->
                                         <c:if test="${not empty menu1.menuUrl}">
                                             <button type="button" class="sidebar_entry sidebar_parent_link"
                                                     aria-current="${setMenu eq menu1.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                    menuUrl="<c:out value='${menu1.menuUrl}' />" menuCd="<c:out value='${menu1.menuCd}' />"
-                                                    leadMenuCd="<c:out value='${menu1.leadMenuCd}' />" menuPos="left"
-                                                    empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${menu1.menuNm}" /> 열기</button>
+                                                    menuUrl="${Encode.forHtmlAttribute(menu1.menuUrl)}" menuCd="${Encode.forHtmlAttribute(menu1.menuCd)}"
+                                                    leadMenuCd="${Encode.forHtmlAttribute(menu1.leadMenuCd)}" menuPos="left"
+                                                    empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(menu1.menuNm)} 열기</button>
                                         </c:if>
                                         
                                         <!-- 좌측 2차 메뉴 -->
@@ -33,13 +38,15 @@
                                                     <c:choose>
                                                         <c:when test="${not empty sidebarChildren[menu2.menuCd]}">
                                                             <details ${sidebarOpen.contains(menu2.menuCd) ? 'open' : ''}>
-                                                                <summary class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}"><c:out value="${menu2.menuNm}" /></summary>
+                                                                <summary class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}">
+                                                                    ${Encode.forHtml(menu2.menuNm)}
+                                                                </summary>
                                                                 <c:if test="${not empty menu2.menuUrl}">
                                                                     <button type="button" class="sidebar_entry sidebar_parent_link"
                                                                             aria-current="${setMenu eq menu2.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                            menuUrl="<c:out value='${menu2.menuUrl}' />" menuCd="<c:out value='${menu2.menuCd}' />"
-                                                                            leadMenuCd="<c:out value='${menu2.leadMenuCd}' />" menuPos="left"
-                                                                            empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${menu2.menuNm}" /> 열기</button>
+                                                                            menuUrl="${Encode.forHtmlAttribute(menu2.menuUrl)}" menuCd="${Encode.forHtmlAttribute(menu2.menuCd)}"
+                                                                            leadMenuCd="${Encode.forHtmlAttribute(menu2.leadMenuCd)}" menuPos="left"
+                                                                            empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(menu2.menuNm)} 열기</button>
                                                                 </c:if>
                                                                 
                                                                 <!-- 좌측 3차 메뉴 -->
@@ -50,12 +57,14 @@
                                                                                 <c:when test="${not empty menu3.menuUrl}">
                                                                                     <button type="button" class="sidebar_entry ${setMenu eq menu3.menuCd ? 'sidebar_current' : ''}"
                                                                                             aria-current="${setMenu eq menu3.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                                            menuUrl="<c:out value='${menu3.menuUrl}' />" menuCd="<c:out value='${menu3.menuCd}' />"
-                                                                                            leadMenuCd="<c:out value='${menu3.leadMenuCd}' />" menuPos="left"
-                                                                                            empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${menu3.menuNm}" /></button>
+                                                                                            menuUrl="${Encode.forHtmlAttribute(menu3.menuUrl)}" menuCd="${Encode.forHtmlAttribute(menu3.menuCd)}"
+                                                                                            leadMenuCd="${Encode.forHtmlAttribute(menu3.leadMenuCd)}" menuPos="left"
+                                                                                            empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(menu3.menuNm)}</button>
                                                                                 </c:when>
                                                                                 <c:otherwise>
-                                                                                    <span class="sidebar_entry"><c:out value="${menu3.menuNm}" /></span>
+                                                                                    <span class="sidebar_entry">
+                                                                                        ${Encode.forHtml(menu3.menuNm)}
+                                                                                    </span>
                                                                                 </c:otherwise>
                                                                             </c:choose>
                                                                         </li>
@@ -67,12 +76,14 @@
                                                             <!-- 하위 메뉴가 없는 2차 메뉴 이동 -->
                                                             <button type="button" class="sidebar_entry ${setMenu eq menu2.menuCd ? 'sidebar_current' : ''}"
                                                                     aria-current="${setMenu eq menu2.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                                                    menuUrl="<c:out value='${menu2.menuUrl}' />" menuCd="<c:out value='${menu2.menuCd}' />"
-                                                                    leadMenuCd="<c:out value='${menu2.leadMenuCd}' />" menuPos="left"
-                                                                    empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${menu2.menuNm}" /></button>
+                                                                    menuUrl="${Encode.forHtmlAttribute(menu2.menuUrl)}" menuCd="${Encode.forHtmlAttribute(menu2.menuCd)}"
+                                                                    leadMenuCd="${Encode.forHtmlAttribute(menu2.leadMenuCd)}" menuPos="left"
+                                                                    empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(menu2.menuNm)}</button>
                                                         </c:when>
                                                         <c:otherwise>
-                                                            <span class="sidebar_entry"><c:out value="${menu2.menuNm}" /></span>
+                                                            <span class="sidebar_entry">
+                                                                ${Encode.forHtml(menu2.menuNm)}
+                                                            </span>
                                                         </c:otherwise>
                                                     </c:choose>
                                                 </li>
@@ -84,12 +95,14 @@
                                     <!-- 하위 메뉴가 없는 1차 메뉴 이동 -->
                                     <button type="button" class="sidebar_entry ${setMenu eq menu1.menuCd ? 'sidebar_current' : ''}"
                                             aria-current="${setMenu eq menu1.menuCd ? 'page' : 'false'}" onclick="goMenu(this);"
-                                            menuUrl="<c:out value='${menu1.menuUrl}' />" menuCd="<c:out value='${menu1.menuCd}' />"
-                                            leadMenuCd="<c:out value='${menu1.leadMenuCd}' />" menuPos="left"
-                                            empIdx="<c:out value='${loginInfo.empIdx}' />"><c:out value="${menu1.menuNm}" /></button>
+                                            menuUrl="${Encode.forHtmlAttribute(menu1.menuUrl)}" menuCd="${Encode.forHtmlAttribute(menu1.menuCd)}"
+                                            leadMenuCd="${Encode.forHtmlAttribute(menu1.leadMenuCd)}" menuPos="left"
+                                            empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">${Encode.forHtml(menu1.menuNm)}</button>
                                 </c:when>
                                 <c:otherwise>
-                                    <span class="sidebar_entry"><c:out value="${menu1.menuNm}" /></span>
+                                    <span class="sidebar_entry">
+                                        ${Encode.forHtml(menu1.menuNm)}
+                                    </span>
                                 </c:otherwise>
                             </c:choose>
                         </li>

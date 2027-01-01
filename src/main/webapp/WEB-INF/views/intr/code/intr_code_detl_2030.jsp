@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 
 <div class="role_detail_panel">
@@ -7,7 +8,7 @@
 		<dl class="form_row">
 			<dt class="form_label">그룹코드명</dt>
 			<dd class="form_value">
-				${defaultInfo.grpNm}
+				${Encode.forHtml(defaultInfo.grpNm)}
 			</dd>
 		</dl>
 		<dl class="form_row">
@@ -15,7 +16,7 @@
 				<label for="codeNm">코드명 <span class="required_mark">*</span></label>
 			</dt>
 			<dd class="form_value">
-				<input type="text" id="codeNm" name="codeNm" class="form_input" title="코드명" maxlength="100" isRequired="Y" value="${defaultInfo.codeNm}">
+				<input type="text" id="codeNm" name="codeNm" class="form_input" title="코드명" maxlength="100" isRequired="Y" value="${Encode.forHtmlAttribute(defaultInfo.codeNm)}">
 			</dd>
 		</dl>
 		<dl class="form_row">
@@ -35,7 +36,7 @@
 		<dl class="form_row">
 			<dt class="form_label">비고</dt>
 			<dd class="form_value">
-				<textarea class="form_textarea" rows="5" cols="30" title="비고" id="remark" name="remark">${defaultInfo.remark}</textarea>
+				<textarea class="form_textarea" rows="5" cols="30" title="비고" id="remark" name="remark">${Encode.forHtml(defaultInfo.remark)}</textarea>
 			</dd>
 		</dl>
 	</div>

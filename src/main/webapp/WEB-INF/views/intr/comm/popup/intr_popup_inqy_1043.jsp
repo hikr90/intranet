@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -26,13 +27,17 @@
 					<tr class="setListTr">
                         <td class="table_cell approval_order">${status.count}</td>
                         <td class="table_cell approval_person">
-							<strong><c:out value="${list.aprvNm}" /> <c:out value="${list.rankNm}" />"</strong>
-							<span><c:out value="${list.orgNm}" /></span>
+							<strong>
+								${Encode.forHtml(list.aprvNm)} ${Encode.forHtml(list.rankNm)}"
+							</strong>
+							<span>
+								${Encode.forHtml(list.orgNm)}
+							</span>
 						</td>
                         <td class="pd0 table_cell">
-							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="<c:out value='${list.aprvtypeCd}' />">
-							<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${list.aprvIdx}' />">
-							<c:out value="${list.aprvtypeNm}" />
+							<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Encode.forHtmlAttribute(list.aprvtypeCd)}">
+							<input type="hidden" id="aprvIdx" name="aprvIdx" value="${Encode.forHtmlAttribute(list.aprvIdx)}">
+							${Encode.forHtml(list.aprvtypeNm)}
 						</td>
 					</tr>
 				</c:forEach>

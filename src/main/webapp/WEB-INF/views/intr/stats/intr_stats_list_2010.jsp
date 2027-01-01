@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
@@ -63,14 +64,14 @@
 													<label class="srch_label">프로젝트명</label>
 													<div class="select_wrap">
 														<div id="projList" class="sList select_box choice_value">
-															${defaultInfo.projTitle}
+															${Encode.forHtml(defaultInfo.projTitle)}
 														</div>
-														<input type="hidden" name="srchProjId" value="${defaultInfo.projId}">
+														<input type="hidden" name="srchProjId" value="${Encode.forHtmlAttribute(defaultInfo.projId)}">
 	
 														<ul class="sUl select_ul scroll_wrap choice_options">
 															<c:forEach var="list" items="${projList}">
-																<li class="choice_item" setNm="${list.projTitle}" setCd="${list.projId}">
-																	${list.projTitle}
+																<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.projTitle)}" setCd="${Encode.forHtmlAttribute(list.projId)}">
+																	${Encode.forHtml(list.projTitle)}
 																</li>
 															</c:forEach>
 														</ul>
@@ -104,7 +105,7 @@
 																<th class="table_header" scope="col">참여자</th>
 																<c:forEach var="ym" items="${ymList}">
 																	<th class="table_header" scope="col">
-																		${ym}
+																		${Encode.forHtml(ym)}
 																	</th>
 																</c:forEach>
 																<th class="table_header" scope="col">합계</th>
@@ -114,7 +115,7 @@
 															<c:forEach var="emp" items="${empList}">
 																<tr>
 																	<td class="table_cell">
-																		${emp.orgNm} ${emp.empNm} ${emp.rankNm}
+																		${Encode.forHtml(emp.orgNm)} ${Encode.forHtml(emp.empNm)} ${Encode.forHtml(emp.rankNm)}
 																	</td>
 																	<c:forEach var="ym" items="${ymList}">
 																		<c:set var="key" value="${emp.empIdx}_${ym}" />

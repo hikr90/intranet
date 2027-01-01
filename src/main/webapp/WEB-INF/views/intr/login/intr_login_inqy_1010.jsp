@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -62,7 +63,7 @@
 
 	<!-- 로그인 화면 -->
 	<form id="form" method="post" action="${pageContext.request.contextPath}/intrMainProc1010.do" onsubmit="return loginProc(event.submitter);">
-		<input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+		<input type="hidden" name="${Encode.forHtmlAttribute(_csrf.parameterName)}" value="${Encode.forHtmlAttribute(_csrf.token)}">
 		<div class="body">
 			<div class="login_wrap">
 				<div class="login_area">
@@ -83,11 +84,15 @@
 									<c:forEach var="role" items="${defaultList}" varStatus="status">
 										<c:if test="${status.last or role.roleCd ne defaultList[status.index + 1].roleCd}">
 											<li class="login_demo_role">
-												<h4><c:out value="${role.roleNm}" /></h4>
+												<h4>
+													${Encode.forHtml(role.roleNm)}
+												</h4>
 												<div class="login_demo_owners">
 													<c:forEach var="owner" items="${defaultList}">
 														<c:if test="${role.roleCd eq owner.roleCd}">
-															<button type="submit" class="login_demo_owner" name="selectedEmpId" value="<c:out value='${owner.empId}' />"><c:out value="${owner.empNm}" /></button>
+															<button type="submit" class="login_demo_owner" name="selectedEmpId" value="${Encode.forHtmlAttribute(owner.empId)}">
+																${Encode.forHtml(owner.empNm)}
+															</button>
 														</c:if>
 													</c:forEach>
 												</div>

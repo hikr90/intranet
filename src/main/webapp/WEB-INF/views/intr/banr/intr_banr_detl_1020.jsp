@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -129,11 +130,11 @@
 					<div class="content">
 						<div id="sub_content">
 							<div class="form_area">
-								<input type="hidden" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-								<input type="hidden" name="srchNm" value="<c:out value='${param.srchNm}' />">
+								<input type="hidden" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+								<input type="hidden" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+								<input type="hidden" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+								<input type="hidden" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
 								<input type="hidden" name="filetypeCd" value="BANR">
 								<input type="hidden" id="isUploadImg" name="isUploadImg" value="">
 								
@@ -150,7 +151,9 @@
 												</div>
 											</dd>
 											<dt class="form_label">등록자</dt>
-											<dd class="form_value"><c:out value="${loginInfo.empNm}" /></dd>
+											<dd class="form_value">
+												${Encode.forHtml(loginInfo.empNm)}
+											</dd>
 										</dl>
 										<dl class="post_info form_row">
 											<dt class="form_label"><label for="banrNm">배너명</label> <span class="required_mark">*</span></dt>

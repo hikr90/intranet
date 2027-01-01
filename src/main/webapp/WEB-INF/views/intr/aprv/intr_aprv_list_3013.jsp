@@ -69,7 +69,7 @@
 <div class="approval_document role_list_panel">
 	<div class="role_list_heading approval_editor">
 		<label for="aprvlineNm">결재선 제목</label>
-		<input type="text" id="aprvlineNm" class="approval_title form_input" placeholder="결재선 제목을 입력하세요" value="<c:out value='${aprvlineList[0].aprvlineNm}' />">
+		<input type="text" id="aprvlineNm" class="approval_title form_input" placeholder="결재선 제목을 입력하세요" value="${Encode.forHtmlAttribute(aprvlineList[0].aprvlineNm)}">
 	</div>
 
 	<!-- 결재선 목록 -->
@@ -99,20 +99,24 @@
 						<c:forEach var="list" items="${aprvlineList}" varStatus="status">
 							<tr class="setListTr">
 								<td class="table_cell approval_step"></td>
-	                            <td class="table_cell"><c:out value="${list.orgNm}" /></td>
-	                            <td class="table_cell"><c:out value="${list.aprvNm}" /> <c:out value="${list.rankNm}" /></td>
+	                            <td class="table_cell">
+	                                ${Encode.forHtml(list.orgNm)}
+	                            </td>
+	                            <td class="table_cell">
+	                                ${Encode.forHtml(list.aprvNm)} ${Encode.forHtml(list.rankNm)}
+	                            </td>
 	                            <td class="table_cell table_select_cell">
-									<input type="hidden" name="aprvIdx" value="<c:out value='${list.aprvIdx}' />">
+									<input type="hidden" name="aprvIdx" value="${Encode.forHtmlAttribute(list.aprvIdx)}">
 									<c:choose>
 										<c:when test="${status.first}">
-											<input type="hidden" name="aprvtypeCd" value="<c:out value='${list.aprvtypeCd}' />">
-											<c:out value="${list.aprvtypeNm}" />
+											<input type="hidden" name="aprvtypeCd" value="${Encode.forHtmlAttribute(list.aprvtypeCd)}">
+											${Encode.forHtml(list.aprvtypeNm)}
 										</c:when>
 										<c:otherwise>
 											<select class="approval_type" name="aprvtypeCd" aria-label="결재유형">
 												<c:forEach var="type" items="${aprvtypeList}">
-													<option value="<c:out value='${type.aprvtypeCd}' />" ${type.aprvtypeCd eq list.aprvtypeCd ? 'selected' : ''}>
-														<c:out value="${type.aprvtypeNm}" />
+													<option value="${Encode.forHtmlAttribute(type.aprvtypeCd)}" ${type.aprvtypeCd eq list.aprvtypeCd ? 'selected' : ''}>
+														${Encode.forHtml(type.aprvtypeNm)}
 													</option>
 												</c:forEach>
 											</select>

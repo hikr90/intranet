@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
@@ -45,17 +47,17 @@
 					<div class="content">
 						<div id="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="projId" name="projId" value="<c:out value='${defaultInfo.projId}' />">
-								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-								<input type="hidden" id="srchStatNm" name="srchStatNm" value="<c:out value='${param.srchStatNm}' />">
-								<input type="hidden" id="srchStatCd" name="srchStatCd" value="<c:out value='${param.srchStatCd}' />">
-								<input type="hidden" name="srchPrjtCd" value="<c:out value='${param.srchPrjtCd}' />">
-								<input type="hidden" name="srchPrjtNm" value="<c:out value='${param.srchPrjtNm}' />">
-								<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
+								<input type="hidden" id="projId" name="projId" value="${Encode.forHtmlAttribute(defaultInfo.projId)}">
+								<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+								<input type="hidden" id="srchStatNm" name="srchStatNm" value="${Encode.forHtmlAttribute(param.srchStatNm)}">
+								<input type="hidden" id="srchStatCd" name="srchStatCd" value="${Encode.forHtmlAttribute(param.srchStatCd)}">
+								<input type="hidden" name="srchPrjtCd" value="${Encode.forHtmlAttribute(param.srchPrjtCd)}">
+								<input type="hidden" name="srchPrjtNm" value="${Encode.forHtmlAttribute(param.srchPrjtNm)}">
+								<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
 								
 								<div class="post_wrap">
                                     <h2 class="content_heading document_heading">프로젝트 상세
@@ -64,35 +66,41 @@
                                     <div class="post_view form_panel form_document">
                                         <dl class="form_row">
                                             <dt class="form_label">제목</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.projTitle}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.projTitle)}
+                                            </dd>
                                             <dt class="form_label">담당자</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.orgNm}" /> <c:out value="${defaultInfo.ownerNm}" /> <c:out value="${defaultInfo.rankNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.orgNm)} ${Encode.forHtml(defaultInfo.ownerNm)} ${Encode.forHtml(defaultInfo.rankNm)}
+                                            </dd>
 										</dl>
                                         <dl class="post_info form_row">
                                             <dt class="form_label">프로젝트 유형</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.projtypeNm}" />
+                                                ${Encode.forHtml(defaultInfo.projtypeNm)}
                                             </dd>
 											<dt class="form_label">계약기간</dt>
 												<dd class="form_value">
 													<span class="date">
-														<c:out value="${defaultInfo.projSdt}" /> ~ <c:out value="${defaultInfo.projEdt}" />
+														${Encode.forHtml(defaultInfo.projSdt)} ~ ${Encode.forHtml(defaultInfo.projEdt)}
 													</span>
 											</dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label">진행상태</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.statusNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.statusNm)}
+                                            </dd>
                                             <dt class="form_label">발주처</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.clientNm}" />
+                                                ${Encode.forHtml(defaultInfo.clientNm)}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">설명/개요</dt>
                                             <dd class="post_text form_value form_content editor_content">
                                                 <div class="editor_body scroll_wrap">
-                                                    ${defaultInfo.projCont}
+                                                    ${XssUtils.sanitize(defaultInfo.projCont)}
                                                 </div>
                                             </dd>
 										</dl>

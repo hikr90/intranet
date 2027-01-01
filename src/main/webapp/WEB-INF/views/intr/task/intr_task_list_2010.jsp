@@ -67,15 +67,15 @@
 						<div id="sub_content">
 							<div class="form_area">
 								<div class="post_wrap report_admin">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" id="twekId" name="twekId">
 									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 									<h2 class="content_heading">업무보고 조회</h2>
 									<div class="tab_container">
 										<div class="tab_wrapper">
 											<ul class="tab_list">
-												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy1010.do?menuUrl=${param.menuUrl}">일일 업무보고</a></li>
-												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy2010.do?menuUrl=${param.menuUrl}" aria-current="page">주간 업무보고</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy1010.do?menuUrl=${Encode.forHtmlAttribute(Encode.forUriComponent(param.menuUrl))}">일일 업무보고</a></li>
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy2010.do?menuUrl=${Encode.forHtmlAttribute(Encode.forUriComponent(param.menuUrl))}" aria-current="page">주간 업무보고</a></li>
 											</ul>
 										</div>
 									</div>
@@ -125,7 +125,7 @@
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<li class="choice_item" setNm="전체" setCd="">전체</li>
 														<c:forEach var="list" items="${orgList}">
-															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.orgNm)}" setCd="${list.orgCd}">
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.orgNm)}" setCd="${Encode.forHtmlAttribute(list.orgCd)}">
 																${Encode.forHtml(list.orgNm)}
 															</li>
 														</c:forEach>

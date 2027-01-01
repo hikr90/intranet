@@ -5,6 +5,7 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 
+import org.owasp.encoder.Encode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -121,7 +122,7 @@ public class UtilServiceImpl implements UtilService{
 		//--------------------------------------------------------------------------------------------
 		// 변수
 		//--------------------------------------------------------------------------------------------
-		String pageUrl = this.setPageUrl(paramMap);
+		String pageUrl = Encode.forHtmlAttribute(this.setPageUrl(paramMap));
 		//
 		Integer nowPage = Integer.valueOf(String.valueOf(paramMap.get("nowPage")));
 		Integer listCnt = Integer.valueOf(String.valueOf(paramMap.get("listCnt"))); 
@@ -154,7 +155,7 @@ public class UtilServiceImpl implements UtilService{
 		// < (이전) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
 		if(nowPage > 1){
-			sb.append("<a class=\"pageBtn _prev\" href='"+pageUrl+"&page=");
+			sb.append("<a class=\"pageBtn _prev\" href='"+pageUrl+"&amp;page=");
 			sb.append(nowPage - 1);
 			sb.append("'>이전 페이지로 이동</a>");
 		} else {
@@ -174,7 +175,7 @@ public class UtilServiceImpl implements UtilService{
 				sb.append("</a></li>");
 			} else {
 				// 선택되지 않은 페이지
-				sb.append("<li class=\"\"><a href='"+pageUrl+"&page=");
+				sb.append("<li class=\"\"><a href='"+pageUrl+"&amp;page=");
 				sb.append(i);
 				sb.append("'>");
 				sb.append(i);
@@ -188,7 +189,7 @@ public class UtilServiceImpl implements UtilService{
 		// > (다음) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
 		if(nowPage < totalPage){
-			sb.append("<a class=\"pageBtn _next\" href='"+pageUrl+"&page=");
+			sb.append("<a class=\"pageBtn _next\" href='"+pageUrl+"&amp;page=");
 			sb.append(nowPage + 1);
 			sb.append("'>다음 페이지로 이동</a>"); // 클릭이 되는 화살표
 		} else {
@@ -202,7 +203,7 @@ public class UtilServiceImpl implements UtilService{
 	public String setPageUrl(HashMap<String, Object> paramMap) throws Exception {
 		//
 	    StringBuilder sb = new StringBuilder();
-	    sb.append(paramMap.get("menuUrl")).append("?");
+	    sb.append(Encode.forUriComponent((String) paramMap.get("menuUrl"))).append("?");
 	    //
 	    for(String key : paramMap.keySet()) {
 	        // 페이징 계산값 제외
@@ -212,7 +213,7 @@ public class UtilServiceImpl implements UtilService{
 	        }
 	        //
 	        Object value = paramMap.get(key);
-	        sb.append(key).append("=").append(value == null ? "" : value).append("&");
+	        sb.append(Encode.forUriComponent(key)).append("=").append(Encode.forUriComponent(value == null ? "" : value.toString())).append("&");
 	    }
 
 	    // 마지막 & 제거

@@ -474,7 +474,7 @@
 													<c:if test="${not empty room.codeCd}">
 														<div class="mtg_row">
 															<strong>
-																${room.codeNm}
+																${Encode.forHtml(room.codeNm)}
 															</strong>
 															<div class="mtg_track">
 																<c:forEach begin="1" end="18">
@@ -491,14 +491,14 @@
 																		</c:if>
 																		<button type="button" class="mtg_booking"
 																				style="left: calc(100% * ${list.mtgSpos} / 18); width: calc(100% * ${slotCnt} / 18);"
-																				title="${Encode.forHtmlAttribute(list.mtgTitle)}&#10;${Encode.forHtmlAttribute(regNm)}&#10;${list.mtgStm} ~ ${list.mtgEtm}"
+																				title="${Encode.forHtmlAttribute(list.mtgTitle)}&#10;${Encode.forHtmlAttribute(regNm)}&#10;${Encode.forHtmlAttribute(list.mtgStm)} ~ ${Encode.forHtmlAttribute(list.mtgEtm)}"
 																				onclick="detCall('${Encode.forJavaScript(list.mtgId)}');">
 																			<b>
-																				${slotCnt ge 3 ? regNm : list.empNm}
+																				${Encode.forHtml(slotCnt ge 3 ? regNm : list.empNm)}
 																			</b>
 																			<c:if test="${slotCnt gt 1}">
 																				<small>
-																					${list.mtgStm} ~ ${list.mtgEtm}
+																					${Encode.forHtml(list.mtgStm)} ~ ${Encode.forHtml(list.mtgEtm)}
 																				</small>
 																			</c:if>
 																		</button>

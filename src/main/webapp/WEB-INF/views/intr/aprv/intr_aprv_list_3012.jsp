@@ -73,13 +73,17 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="<c:out value='${loginInfo.empIdx}' />">
+						<tr class="setListTr" empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
 							<td class="table_cell approval_step"></td>
-	                        <td class="table_cell"><c:out value="${loginInfo.orgNm}" /></td>
-	                        <td class="table_cell"><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></td>
+	                        <td class="table_cell">
+	                            ${Encode.forHtml(loginInfo.orgNm)}
+	                        </td>
+	                        <td class="table_cell">
+	                            ${Encode.forHtml(loginInfo.empNm)} ${Encode.forHtml(loginInfo.rankNm)}
+	                        </td>
 	                        <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${loginInfo.empIdx}' />">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
 							</td>
 	                        <td class="table_cell"></td>
 						</tr>

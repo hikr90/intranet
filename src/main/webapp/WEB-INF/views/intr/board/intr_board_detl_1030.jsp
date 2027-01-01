@@ -1,4 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="com.intr.utils.XssUtils" %>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core"%>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -87,14 +89,14 @@
 					<div class="content">
 						<div id="sub_content">
 							<div class="content_area form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
-								<input type="hidden" id="brdId" name="brdId" value="<c:out value='${defaultInfo.brdId}' />">
-								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-								<input type="hidden" id="srchIdx" name="srchIdx" value="<c:out value='${param.srchIdx}' />">
+								<input type="hidden" id="empIdx" name="empIdx"  value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
+								<input type="hidden" id="brdId" name="brdId" value="${Encode.forHtmlAttribute(defaultInfo.brdId)}">
+								<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+								<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+								<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+								<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+								<input type="hidden" id="srchIdx" name="srchIdx" value="${Encode.forHtmlAttribute(param.srchIdx)}">
 								<input type="hidden" id="filetypeCd" name="filetypeCd" value="BOARD">
 								
 								<div class="post_wrap">
@@ -103,7 +105,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="post-title">제목 <span class="required_mark">*</span></label></dt>
                                             <dd class="form_value">
-                                                <input class="form_input" type="text" id="brdTitle" name="brdTitle" title="제목" value="<c:out value='${defaultInfo.brdTitle}' />" isRequired="Y">
+                                                <input class="form_input" type="text" id="brdTitle" name="brdTitle" title="제목" value="${Encode.forHtmlAttribute(defaultInfo.brdTitle)}" isRequired="Y">
 											</dd>
 										</dl>
                                         <dl class="form_row">
@@ -136,14 +138,18 @@
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">부서</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.orgNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.orgNm)}
+                                            </dd>
                                             <dt class="form_label">작성자</dt>
-                                            <dd class="form_value"><c:out value="${defaultInfo.empNm}" /></dd>
+                                            <dd class="form_value">
+                                                ${Encode.forHtml(defaultInfo.empNm)}
+                                            </dd>
 										</dl>
                                         <dl class="form_row">
                                             <dt class="form_label"><label for="brdCont">내용 <span class="required_mark">*</span></label></dt>
                                             <dd class="post_text form_value form_content">
-                                                <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y"><c:out value="${defaultInfo.brdCont}" /></textarea>
+                                                <textarea class="form_textarea" id="brdCont" name="brdCont" title="내용" isRequired="Y">${Encode.forHtml(XssUtils.sanitize(defaultInfo.brdCont))}</textarea>
 											</dd>
 										</dl>
                                         <dl class="post_info form_row">

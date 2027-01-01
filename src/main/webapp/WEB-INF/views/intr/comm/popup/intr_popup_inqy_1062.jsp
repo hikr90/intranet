@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -27,16 +28,16 @@
 				<c:forEach var="list" items="${itemList}">
 					<tr>
 						<td class="table_cell">
-							<c:out value="${list.mgtNo}" />
+							${Encode.forHtml(list.mgtNo)}
 						</td>
 						<td class="table_cell">
-							<c:out value="${list.itemNm}" />
+							${Encode.forHtml(list.itemNm)}
 						</td>
 						<td class="table_cell">
-							<c:out value="${list.itemCnt}" />
+							${Encode.forHtml(list.itemCnt)}
 						</td>
 						<td class="table_cell align_left">
-							<c:out value="${list.reqRsn}" />
+							${Encode.forHtml(list.reqRsn)}
 						</td>
 					</tr>
 				</c:forEach>

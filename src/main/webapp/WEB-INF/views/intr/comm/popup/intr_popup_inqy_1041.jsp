@@ -158,26 +158,26 @@
 			<h4 class="role_list_heading">사용자 목록</h4>
 			<ul class="role_employee_tree popup_employee_tree">
 				<c:forEach var="list" items="${empList}" varStatus="status">
-					<li class="role_employee_item" level="<c:out value='${list.lv}' />" style="--employee-level: <c:out value='${list.lv}' />">
+					<li class="role_employee_item" level="${list.lv}" style="--employee-level: ${list.lv}">
 						<c:choose>
 							<c:when test="${list.isleaf eq 'Y'}">
 								<label class="role_employee_row">
 									<img src="resources/images/icon/icon_arrow.png" width="13" height="13" alt="">
 									<img src="resources/images/icon/icon_file.png" width="16" height="16" alt="">
-									<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="<c:out value='${list.empIdx}' />" orgNm="<c:out value='${list.orgNm}' />" empNm="<c:out value='${list.empNm}' />" rankNm="<c:out value='${list.rankNm}' />">
-									<c:out value="${list.empNm}" />
+									<input class="tree_radio tree_input" type="radio" id="radio${status.index}" name="radioIdx" value="${Encode.forHtmlAttribute(list.empIdx)}" orgNm="${Encode.forHtmlAttribute(list.orgNm)}" empNm="${Encode.forHtmlAttribute(list.empNm)}" rankNm="${Encode.forHtmlAttribute(list.rankNm)}">
+									${Encode.forHtml(list.empNm)}
 								</label>
 							</c:when>
 							<c:when test="${empList[status.index + 1].lv gt list.lv}">
 								<button type="button" class="role_employee_department" aria-expanded="true">
 									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-									<c:out value="${list.orgNm}" />
+									${Encode.forHtml(list.orgNm)}
 								</button>
 							</c:when>
 							<c:otherwise>
 								<span class="role_employee_department">
 									<img src="resources/images/icon/icon_folder.png" width="18" height="18" alt="">
-									<c:out value="${list.orgNm}" />
+									${Encode.forHtml(list.orgNm)}
 								</span>
 							</c:otherwise>
 						</c:choose>
@@ -213,17 +213,21 @@
 					</thead>
 					<tbody>
 						<!-- 결재선 추가 -->
-						<tr class="setListTr" empIdx="<c:out value='${loginInfo.empIdx}' />">
+						<tr class="setListTr" empIdx="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
                             <td class="table_cell approval_order">1</td>
                             <td class="table_cell approval_person">
-								<strong><c:out value="${loginInfo.empNm}" /> <c:out value="${loginInfo.rankNm}" /></strong>
-								<span><c:out value="${loginInfo.orgNm}" /></span>
+								<strong>
+									${Encode.forHtml(loginInfo.empNm)} ${Encode.forHtml(loginInfo.rankNm)}
+								</strong>
+								<span>
+									${Encode.forHtml(loginInfo.orgNm)}
+								</span>
 							</td>
                             <td class="table_cell">기안
 								<input type="hidden" id="aprvtypeCd" name="aprvtypeCd" value="${Const.TYPE_0010}">
 								<input type="hidden" id="aprvNm" name="aprvNm" value="기안">
-								<input type="hidden" id="aprvIdx" name="aprvIdx" value="<c:out value='${loginInfo.empIdx}' />">
-								<input type="hidden" id="empNm" name="empNm" value="<c:out value='${loginInfo.empNm}' />">
+								<input type="hidden" id="aprvIdx" name="aprvIdx" value="${Encode.forHtmlAttribute(loginInfo.empIdx)}">
+								<input type="hidden" id="empNm" name="empNm" value="${Encode.forHtmlAttribute(loginInfo.empNm)}">
 							</td>
                             <td class="table_cell"></td>
 						</tr>
@@ -242,8 +246,10 @@
 				<ul class="ul_1">
 					<c:forEach var="list" items="${defaultList}">
 						<li class="role_card_item">
-							<a class="a_btn role_card approval_saved_link" id="<c:out value='${list.aprvlineId}' />" href="javascript:void(0);" onclick="detCall(this.id);">
-								<strong class="role_card_name"><c:out value="${list.aprvlineNm}" /></strong>
+							<a class="a_btn role_card approval_saved_link" id="${Encode.forHtmlAttribute(list.aprvlineId)}" href="javascript:void(0);" onclick="detCall(this.id);">
+								<strong class="role_card_name">
+									${Encode.forHtml(list.aprvlineNm)}
+								</strong>
 							</a>
 						</li>
 					</c:forEach>

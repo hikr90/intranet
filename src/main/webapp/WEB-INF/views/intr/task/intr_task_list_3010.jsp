@@ -386,7 +386,7 @@
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<li class="choice_item" setNm="전체" setCd="">전체</li>
 														<c:forEach var="list" items="${projList}">
-															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.projTitle)}" setCd="${list.projId}">
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.projTitle)}" setCd="${Encode.forHtmlAttribute(list.projId)}">
 																${Encode.forHtml(list.projTitle)}
 															</li>
 														</c:forEach>

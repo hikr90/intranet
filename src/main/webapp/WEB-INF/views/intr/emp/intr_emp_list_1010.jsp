@@ -58,8 +58,8 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" id="empIdx" name="empIdx" value="">
 
 									<h2 class="content_heading">사원 관리
@@ -75,15 +75,15 @@
 												<label class="srch_label">재직여부</label>
 												<div class="select_wrap">
 													<div id="hireList" class="sList select_box choice_value">
-														<c:out value="${empty param.srchHireNm ? '전체' : param.srchHireNm}" />
+														${Encode.forHtml(empty param.srchHireNm ? '전체' : param.srchHireNm)}
 													</div>
-													<input type="hidden" name="srchHireCd" value="<c:out value='${param.srchHireCd}' />">
-													<input type="hidden" name="srchHireNm" value="<c:out value='${param.srchHireNm}' />">
+													<input type="hidden" name="srchHireCd" value="${Encode.forHtmlAttribute(param.srchHireCd)}">
+													<input type="hidden" name="srchHireNm" value="${Encode.forHtmlAttribute(param.srchHireNm)}">
 												
 													<ul class="sUl select_ul scroll_wrap choice_options">
 														<c:forEach var="list" items="${hireList}">
-															<li class="choice_item" setNm="<c:out value='${list.codeNm}' />" setCd="<c:out value='${list.codeCd}' />">
-																<c:out value="${list.codeNm}" />
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.codeNm)}" setCd="${Encode.forHtmlAttribute(list.codeCd)}">
+																${Encode.forHtml(list.codeNm)}
 															</li>
 														</c:forEach>
 													</ul>
@@ -93,16 +93,16 @@
 											<!-- 입사일자 -->
 											<div class="srch_area">
 												<label class="srch_label">입사일자</label>
-												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly" />
+												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}" placeholder="연도-월-일" readonly="readonly" />
 												~
-												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
+												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}" placeholder="연도-월-일" readonly="readonly"/>
 											</div>
 											
 											<!-- 사원명 -->
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 												
 													<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
 													<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -141,34 +141,34 @@
 											<c:forEach var="list" items="${defaultList}" varStatus="status">
 													<tr>
                                                         <td class="table_cell">
-                                                            <c:out value="${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}" />
+                                                            ${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}
                                                         </td>
                                                         <td class="table_cell">
 															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.empIdx)}');">
-																<c:out value="${list.empNm}" />
+																${Encode.forHtml(list.empNm)}
 															</a>
 														</td>
                                                         <td class="table_cell">
-                                                            <c:out value="${list.orgNm}" />
+                                                            ${Encode.forHtml(list.orgNm)}
                                                         </td>
                                                         <td class="table_cell">
-                                                            <c:out value="${list.rankNm}" />
+                                                            ${Encode.forHtml(list.rankNm)}
                                                         </td>
                                                         <td class="table_cell">
-                                                            <c:out value="${list.leavYn eq 'Y' ? '재직' : (list.leavYn eq 'N' ? '퇴사' : '')}" />
+                                                            ${list.leavYn eq 'Y' ? '재직' : (list.leavYn eq 'N' ? '퇴사' : '')}
                                                         </td>
                                                         <td class="table_cell">
 															<span class="date">
 																<fmt:parseDate value="${list.hireDt}" var="parseDt" pattern="yyyyMMdd"/>
 																<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-																<c:out value="${fomatDt}" />
+																${Encode.forHtml(fomatDt)}
 															</span>
 														</td>
                                                         <td class="table_cell">
-                                                            <c:out value="${list.mobNo}" />
+                                                            ${Encode.forHtml(list.mobNo)}
                                                         </td>
                                                         <td class="table_cell" style="overflow-wrap: anywhere;">
-                                                            <c:out value="${list.email}" />
+                                                            ${Encode.forHtml(list.email)}
                                                         </td>
 			                                        </tr>
 		                                        </c:forEach>
@@ -188,7 +188,7 @@
 											<div class="paging_area">
 												<ul class="paging">
 													<li class="">
-														<c:out value="${pageMenu}" />
+														${pageMenu}
 													</li>
 												</ul>
 											</div><!-- End paging_wrap -->

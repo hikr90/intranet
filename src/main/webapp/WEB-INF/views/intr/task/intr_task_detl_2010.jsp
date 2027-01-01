@@ -41,7 +41,7 @@
 									<input type="hidden" name="srchOrgNm" value="${Encode.forHtmlAttribute(param.srchOrgNm)}">
 									<input type="hidden" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
 									<input type="hidden" name="srchCont" value="${Encode.forHtmlAttribute(param.srchCont)}">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 									<h2 class="content_heading document_heading">주간 업무보고 상세
 										<button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
@@ -60,11 +60,11 @@
 										<dl class="form_row">
 											<dt class="form_label">보고 기간</dt>
 											<dd class="form_value">
-												${defaultInfo.twekSdt} ~ ${defaultInfo.twekEdt}
+												${Encode.forHtml(defaultInfo.twekSdt)} ~ ${Encode.forHtml(defaultInfo.twekEdt)}
 											</dd>
 											<dt class="form_label">등록일자</dt>
 											<dd class="form_value">
-												${defaultInfo.regDt}
+												${Encode.forHtml(defaultInfo.regDt)}
 											</dd>
 										</dl>
 										<div class="report_week">

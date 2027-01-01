@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <script>
@@ -32,7 +33,7 @@
 	<dl class="form_row">
 		<dt class="form_label"><label for="mtgDt">회의일자 <span class="required_mark">*</span></label></dt>
 		<dd class="form_value">
-			<input type="text" class="srch_cdt_date form_input" name="mtgDt" id="mtgDt" title="회의일자" readonly="readonly" isRequired="Y" value="${param.mtgDt}">
+			<input type="text" class="srch_cdt_date form_input" name="mtgDt" id="mtgDt" title="회의일자" readonly="readonly" isRequired="Y" value="${Encode.forHtmlAttribute(param.mtgDt)}">
 		</dd>
 		<dt class="form_label"><label for="locList">회의장소 <span class="required_mark">*</span></label></dt>
 		<dd class="form_value form_select">
@@ -42,8 +43,8 @@
 				<ul class="sUl select_ul scroll_wrap choice_options">
 					<c:forEach var="list" items="${locList}">
 						<c:if test="${not empty list.codeCd}">
-							<li class="choice_item" setNm="${list.codeNm}" setCd="${list.codeCd}">
-								${list.codeNm}
+							<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.codeNm)}" setCd="${Encode.forHtmlAttribute(list.codeCd)}">
+								${Encode.forHtml(list.codeNm)}
 							</li>
 						</c:if>
 					</c:forEach>

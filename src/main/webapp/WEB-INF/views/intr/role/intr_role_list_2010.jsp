@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
@@ -154,7 +155,7 @@
 											<!-- 제목 -->
 											<div class="srch_area">
 												<label class="srch_label">제목</label>		
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 											
                                                 <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                 <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -195,12 +196,12 @@
 																<tr class="${list.lv eq 1 ? 'role_menu_parent' : 'role_menu_child'}">
                                                                     <td class="table_cell">
 								                                       <span class="check_box">
-                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="<c:out value='${list.menuCd}' />" menuNm="<c:out value='${list.menuNm}' />" menutypeCd="<c:out value='${list.menutypeCd}' />" parentMenu="<c:out value='${list.upprMenuCd}' />" menuLv="<c:out value='${list.lv}' />">
+                                                                            <input type="checkbox" class="checkbox_input check_box" id="menuCd" name="menuCd" value="${Encode.forHtmlAttribute(list.menuCd)}" menuNm="${Encode.forHtmlAttribute(list.menuNm)}" menutypeCd="${Encode.forHtmlAttribute(list.menutypeCd)}" parentMenu="${Encode.forHtmlAttribute(list.upprMenuCd)}" menuLv="${list.lv}">
                                                                             <label class="checkbox_label_lead checkbox_label" for="chk-yes"><span class="checkbox_mark"></span></label>
 																		</span>
 																	</td>
                                                                     <td class="table_cell role_menu_name">
-                                                                        <c:out value="${list.menuNm}" />
+                                                                        ${Encode.forHtml(list.menuNm)}
 																	</td>
 																</tr>
 								                                </c:forEach>

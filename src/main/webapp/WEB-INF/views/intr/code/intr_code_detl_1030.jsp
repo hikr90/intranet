@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core"%>
 
 <div class="role_detail_panel">
@@ -7,19 +8,19 @@
 		<dl class="form_row grp_code_pair">
 			<dt class="form_label">그룹키</dt>
 			<dd class="form_value">
-				${defaultInfo.grpKey}
+				${Encode.forHtml(defaultInfo.grpKey)}
 			</dd>
 			<dt class="form_label">
 				<label for="grpNm">그룹코드명 <span class="required_mark">*</span></label>				
 			</dt>
 			<dd class="form_value">
-				<input type="text" id="grpNm" name="grpNm" class="form_input" title="그룹코드명" maxlength="20" isRequired="Y" value="${defaultInfo.grpNm}">
+				<input type="text" id="grpNm" name="grpNm" class="form_input" title="그룹코드명" maxlength="20" isRequired="Y" value="${Encode.forHtmlAttribute(defaultInfo.grpNm)}">
 			</dd>
 		</dl>
 		<dl class="form_row">
 			<dt class="form_label"><label for="grpDesc">설명 <span class="required_mark">*</span></label></dt>
 			<dd class="form_value">
-				<input type="text" id="grpDesc" name="grpDesc" class="form_input" title="설명" isRequired="Y" maxlength="100" value="${defaultInfo.grpDesc}">
+				<input type="text" id="grpDesc" name="grpDesc" class="form_input" title="설명" isRequired="Y" maxlength="100" value="${Encode.forHtmlAttribute(defaultInfo.grpDesc)}">
 			</dd>
 		</dl>
 		<dl class="form_row">
@@ -39,7 +40,7 @@
 		<dl class="form_row">
 			<dt class="form_label">비고</dt>
 			<dd class="form_value">
-				<textarea class="form_textarea" rows="5" cols="30" title="비고" id="remark" name="remark">${defaultInfo.remark}</textarea>
+				<textarea class="form_textarea" rows="5" cols="30" title="비고" id="remark" name="remark">${Encode.forHtml(defaultInfo.remark)}</textarea>
 			</dd>
 		</dl>
 	</div>

@@ -1,4 +1,5 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" 		uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn"      uri="jakarta.tags.functions" %>
 <%@ taglib prefix="fmt" 	uri="jakarta.tags.fmt" %>
@@ -8,9 +9,13 @@
 <div class="post_view mg0 form_panel leave_form">
     <dl class="form_row">
         <dt class="form_label">휴가자</dt>
-        <dd class="form_value"><c:out value="${defaultInfo.orgNm}" /> <c:out value="${defaultInfo.empNm}" /> <c:out value="${defaultInfo.rankNm}" /></dd>
+        <dd class="form_value">
+            ${Encode.forHtml(defaultInfo.orgNm)} ${Encode.forHtml(defaultInfo.empNm)} ${Encode.forHtml(defaultInfo.rankNm)}
+        </dd>
         <dt class="form_label">휴가 유형</dt>
-        <dd class="form_value"><c:out value="${defaultInfo.leavtypeNm}" /></dd>
+        <dd class="form_value">
+            ${Encode.forHtml(defaultInfo.leavtypeNm)}
+        </dd>
 	</dl>
     <dl class="post_info form_row">
         <dt class="form_label">휴가 기간</dt>
@@ -21,14 +26,14 @@
 				
 				<fmt:parseDate value="${defaultInfo.leavEdt}" var="parseEdt" pattern="yyyyMMdd"/>
 				<fmt:formatDate value="${parseEdt}" var="formatEdt" pattern="yyyy-MM-dd"/>
-				<c:out value="${formatSdt}" /> ~ <c:out value="${formatEdt}" />
+				${Encode.forHtml(formatSdt)} ~ ${Encode.forHtml(formatEdt)}
 			</span>
 		</dd>
 	</dl>
     <dl class="form_row">
         <dt class="form_label">적요</dt>
         <dd class="post_text form_value form_content">
-			<pre><c:out value="${defaultInfo.leavRsn}" /></pre>
+			<pre>${Encode.forHtml(defaultInfo.leavRsn)}</pre>
 		</dd>
 	</dl>
 </div><!-- End post_view -->

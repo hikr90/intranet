@@ -11,8 +11,8 @@
 				<label for="roleNm">권한명 <span class="required_mark">*</span></label>
 			</dt>
 	        <dd class="form_value">
-	            <input class="form_input" type="text" id="roleNm" title="권한명" name="roleNm" value="<c:out value='${defaultInfo.roleNm}' />" isRequired="Y">
-				<input type="hidden" class="roleCd" id="roleCd" name="roleCd" value="<c:out value='${defaultInfo.roleCd}' />">
+	            <input class="form_input" type="text" id="roleNm" title="권한명" name="roleNm" value="${Encode.forHtmlAttribute(defaultInfo.roleNm)}" isRequired="Y">
+				<input type="hidden" class="roleCd" id="roleCd" name="roleCd" value="${Encode.forHtmlAttribute(defaultInfo.roleCd)}">
 			</dd>
 		</dl>
 	    <dl class="form_row">
@@ -20,7 +20,7 @@
 				<label for="roleDesc">권한 설명 <span class="required_mark">*</span></label>
 			</dt>
 			<dd class="form_value">
-				<input class="form_input" type="text" id="roleDesc" name="roleDesc" title="권한 설명" isRequired="Y" maxlength="50" value="<c:out value='${defaultInfo.roleDesc}' />">
+				<input class="form_input" type="text" id="roleDesc" name="roleDesc" title="권한 설명" isRequired="Y" maxlength="50" value="${Encode.forHtmlAttribute(defaultInfo.roleDesc)}">
 			</dd>
 		</dl>
 	    <dl class="form_row">
@@ -44,7 +44,7 @@
 				<label for="post-title">비고</label>
 			</dt>
 	        <dd class="form_value">
-	            <textarea class="form_textarea" rows="5" cols="30" id="remark" title="비고" name="remark"><c:out value="${defaultInfo.remark}" /></textarea>
+	            <textarea class="form_textarea" rows="5" cols="30" id="remark" title="비고" name="remark">${Encode.forHtml(defaultInfo.remark)}</textarea>
 			</dd>
 		</dl>
 	</div>

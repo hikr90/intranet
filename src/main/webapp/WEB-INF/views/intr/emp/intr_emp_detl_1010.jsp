@@ -117,14 +117,14 @@
 						<div id="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-									<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-									<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-									<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-									<input type="hidden" id="empIdx" name="empIdx" value="<c:out value='${param.empIdx}' />">
-									<input type="hidden" id="srchHireCd" name="srchHireCd" value="<c:out value='${param.srchHireCd}' />">
-									<input type="hidden" id="srchHireNm" name="srchHireNm" value="<c:out value='${param.srchHireNm}' />">
+									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
+									<input type="hidden" id="srchNm" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+									<input type="hidden" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+									<input type="hidden" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+									<input type="hidden" id="empIdx" name="empIdx" value="${Encode.forHtmlAttribute(param.empIdx)}">
+									<input type="hidden" id="srchHireCd" name="srchHireCd" value="${Encode.forHtmlAttribute(param.srchHireCd)}">
+									<input type="hidden" id="srchHireNm" name="srchHireNm" value="${Encode.forHtmlAttribute(param.srchHireNm)}">
 		
                                     <h2 class="content_heading document_heading">사원 상세
                                         <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
@@ -133,7 +133,7 @@
                                         <dl class="form_row">
                                             <dt class="form_label">사원명</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.empNm}" />
+                                                ${Encode.forHtml(defaultInfo.empNm)}
                                             </dd>
                                             <dt class="form_label">성별</dt>
                                             <dd class="form_value form_pair">
@@ -146,41 +146,41 @@
                                         <dl class="form_row">
                                             <dt class="form_label">부서</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.orgNm}" />
+                                                ${Encode.forHtml(defaultInfo.orgNm)}
                                             </dd>
                                             <dt class="form_label">직급</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.rankNm}" />
+                                                ${Encode.forHtml(defaultInfo.rankNm)}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">연락처</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.mobNo}" />
+                                                ${Encode.forHtml(defaultInfo.mobNo)}
                                             </dd>
                                             <dt class="form_label">이메일</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.email}" />
+                                                ${Encode.forHtml(defaultInfo.email)}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">주소</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.addr}" />
+                                                ${Encode.forHtml(defaultInfo.addr)}
                                             </dd>
                                             <dt class="form_label">상세 주소</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.addrInfo}" />
+                                                ${Encode.forHtml(defaultInfo.addrInfo)}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
                                             <dt class="form_label">아이디</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.empId}" />
+                                                ${Encode.forHtml(defaultInfo.empId)}
                                             </dd>
                                             <dt class="form_label">재직 여부</dt>
                                             <dd class="form_value form_pair">
-                                                <c:out value="${defaultInfo.leavYn eq 'Y' ? '재직' : (defaultInfo.leavYn eq 'N' ? '퇴사' : '')}" />
+                                                ${defaultInfo.leavYn eq 'Y' ? '재직' : (defaultInfo.leavYn eq 'N' ? '퇴사' : '')}
                                             </dd>
                                         </dl>
                                         <dl class="form_row">
@@ -189,7 +189,7 @@
                                                 <div class="employee_photo">
                                                     <c:choose>
                                                         <c:when test="${defaultInfo.profileYn eq 'Y'}">
-                                                            <img id="empImg" class="emp_img" width="56" height="56" src="intrEmpInqy1099.do?fileId=<c:out value='${defaultInfo.fileId}' />" alt="프로필 사진">
+                                                            <img id="empImg" class="emp_img" width="56" height="56" src="intrEmpInqy1099.do?fileId=${Encode.forHtmlAttribute(Encode.forUriComponent(defaultInfo.fileId))}" alt="프로필 사진">
                                                         </c:when>
                                                         <c:otherwise>
                                                             <img id="empImg" class="emp_img" width="56" height="56" src="resources/images/icon/icon_profile.png" alt="">

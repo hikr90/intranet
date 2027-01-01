@@ -58,8 +58,8 @@
 							<div id="sub_content">					
 								<div class="form_area">
 									<div class="post_wrap">
-										<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-										<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
+										<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+										<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 			
                                         <h2 class="content_heading">로그 관리</h2>
 										<div class="srch_wrap">
@@ -67,16 +67,16 @@
 												<!-- 요청일자 -->
 												<div class="srch_area">
 													<label class="srch_label">요청일자</label>
-													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly" />
+													<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}" placeholder="연도-월-일" readonly="readonly" />
 													~
-													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
+													<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}" placeholder="연도-월-일" readonly="readonly"/>
 												</div>
 												
 												<!-- 요청자 -->
 												<div class="float_right">
 													<div class="srch_area">
 														<label class="srch_label">요청자</label>
-														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
+														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
 													
                                                         <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                         <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -112,17 +112,27 @@
 												<tbody>
 			                                       <c:forEach var="list" items="${defaultList}" varStatus="status"> 
 													<tr>
-														<td class="table_cell"><c:out value="${list.listCnt - list.num + 1}" /></td>
+														<td class="table_cell">
+															${list.listCnt - list.num + 1}
+														</td>
 														<td class="_title table_cell cell_ellipsis">
 															<a class="show_view a_title" onclick="popCall('${Encode.forJavaScript(list.logId)}');">
-																<c:out value="${list.logMsg}" />
+																${Encode.forHtml(list.logMsg)}
 															</a>
 														</td>
-														<td class="table_cell"><c:out value="${list.requestUri}" /></td>
-														<td class="table_cell"><c:out value="${list.ipAddress}" /></td>
-														<td class="table_cell"><c:out value="${list.orgNm}" /></td>
-														<td class="table_cell"><c:out value="${list.empNm}" /></td>
-														<td class="table_cell"><span class="date"><c:out value="${list.regDt}" /></span></td>
+														<td class="table_cell">
+															${Encode.forHtml(list.requestUri)}
+														</td>
+														<td class="table_cell">
+															${Encode.forHtml(list.ipAddress)}
+														</td>
+														<td class="table_cell">
+															${Encode.forHtml(list.orgNm)}
+														</td>
+														<td class="table_cell">
+															${Encode.forHtml(list.empNm)}
+														</td>
+														<td class="table_cell"><span class="date">${Encode.forHtml(list.regDt)}</span></td>
 													</tr>
 			                                        </c:forEach>
 			                                        
@@ -140,7 +150,9 @@
 											<c:if test="${logCount gt Const.BLOCKLIST}">
 												<div class="paging_area">
 													<ul class="paging">
-														<li class=""><c:out value="${pageMenu}" /></li>
+														<li class="">
+															${pageMenu}
+														</li>
 													</ul>
 												</div><!-- End paging_wrap -->
 											</c:if>
