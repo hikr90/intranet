@@ -20,7 +20,7 @@
 	});
 
 	// 목록으로
-	function listCall() {
+	function backCall() {
 		try {
 			//
 			formSubmit('intrAprvInqy1010.do');
@@ -161,7 +161,7 @@
                                             <button type="button" class="btn_gray_thin btn_action action_compact float_left ml5" onclick="aprvDelProc();">삭제</button>
                                         </c:if>
                                         <button type="button" class="btn_blue_thin btn_action action_compact" onclick="lineRegCall();">기안하기</button>
-                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="backCall();">취소</button>
                                     </div>
 									
 								</div><!-- End post_wrap -->

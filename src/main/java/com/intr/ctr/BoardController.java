@@ -50,6 +50,30 @@ public class BoardController {
 		//
 		return Const.VIEW_PATH_BOARD + Const.INTR_BOARD_LIST_1010;
 	}
+
+	// 공지사항 목록 재조회
+	@RequestMapping("/intrBoardInqy1011.do")
+	public String intrBoardInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 공지사항 목록 조회
+			//--------------------------------------------------------------------------------------------
+			boardService.boardInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 공지사항 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BOARD + Const.INTR_BOARD_LIST_1011;
+	}
 	
 	// 공지사항 등록 화면
 	@RequestMapping("/intrBoardInqy1020.do")
@@ -140,6 +164,30 @@ public class BoardController {
 		}
 		//
 		return Const.VIEW_PATH_BOARD + Const.INTR_BOARD_LIST_2010;
+	}
+
+	// 공지사항 목록 재조회
+	@RequestMapping("/intrBoardInqy2011.do")
+	public String intrBoardInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 공지사항 목록 조회
+			//--------------------------------------------------------------------------------------------
+			boardService.boardInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 공지사항 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BOARD + Const.INTR_BOARD_LIST_2011;
 	}
 	
 	// 공지사항 상세 조회

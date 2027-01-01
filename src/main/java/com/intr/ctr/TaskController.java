@@ -231,6 +231,25 @@ public class TaskController {
 		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_3010;
 	}
 
+	// 일일 업무보고 달력 재조회
+	@RequestMapping("/intrTaskInqy3011.do")
+	@ResponseBody
+	public String intrTaskInqy3011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 일일 업무보고 달력 재조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService3010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 일일 업무보고 달력 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		return (String) model.asMap().get("defaultList");
+	}
+
 	// 일일 업무보고 상세 화면 조회
 	@RequestMapping("/intrTaskInqy3020.do")
 	public String intrTaskInqy3020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
@@ -373,6 +392,30 @@ public class TaskController {
 		}
 		//
 		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_4010;
+	}
+
+	// 주간 업무보고 목록 재조회
+	@RequestMapping("/intrTaskInqy4011.do")
+	public String intrTaskInqy4011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 목록 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService4010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_4011;
 	}
 
 	// 주간 업무보고 상세 화면 조회

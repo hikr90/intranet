@@ -16,7 +16,7 @@
 	});
 
 	// 목록으로
-	function listCall() {
+	function backCall() {
 		try {
 			//
 			formSubmit('intrAprvInqy2010.do');
@@ -83,7 +83,7 @@
                                         <span class="aprv_step ${Encode.forHtmlAttribute(defaultInfo.aprvstepCd)}">
                                             ${Encode.forHtml(defaultInfo.aprvstepNm)}
                                         </span>
-                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="backCall();">목록으로</button>
                                         <button type="button" class="btn_outline btn_action action_compact mr5" onclick="lineCall('${Encode.forJavaScript(defaultInfo.aprvId)}');">결재선 조회</button>
                                     </h2>
                                     <div class="post_view form_panel">

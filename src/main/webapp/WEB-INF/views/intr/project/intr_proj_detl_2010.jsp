@@ -10,7 +10,7 @@
 <head>
 	<script type="text/javascript">
 		// 목록으로
-		function listCall() {
+		function backCall() {
 			try {
 				//
 				formSubmit('intrProjInqy2010.do');
@@ -49,7 +49,7 @@
 
 								<div class="post_wrap">
                                     <h2 class="content_heading document_heading">프로젝트 상세
-                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="backCall();">목록으로</button>
                                     </h2>
                                     <div class="post_view form_panel form_document">
                                         <dl class="form_row">

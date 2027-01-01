@@ -27,7 +27,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrCodeInqy2011.do',
-				data : $(".srch_wrap :input").serialize(),
+				data : $(f).find(".srch_wrap :input").serialize(),
 				dataType : 'html',
 				success : function(data){
 					$("#codeTree").html(data);
@@ -130,7 +130,7 @@
 						var json = JSON.parse(data.replace(/'/g, '"'));
 						if (json[0].res == "YES") {
 							alert("<spring:message code="PROC.SUCCESS"/>");
-							listCall();
+							listCall($("#form"));
 							
 						} else {
 							alert("<spring:message code="PROC.FAIL"/>");
@@ -166,7 +166,7 @@
 						var json = JSON.parse(data.replace(/'/g, '"'));
 						if (json[0].res == "YES") {
 							alert("<spring:message code="PROC.SUCCESS"/>");
-							listCall();
+							listCall($("#form"));
 							
 						} else {
 							alert("<spring:message code="PROC.FAIL"/>");
@@ -198,7 +198,7 @@
 						var json = JSON.parse(data.replace(/'/g, '"'));
 						if (json[0].res == "YES") {
 							alert("<spring:message code="PROC.SUCCESS"/>");
-							listCall();
+							listCall($("#form"));
 							
 						} else {
 							alert("<spring:message code="PROC.FAIL"/>");
@@ -270,9 +270,9 @@
 										<div class="right_srch_area">
 											<div class="srch_area">
 												<label class="srch_label" for="srchNm">코드명</label>
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" onkeydown="enterCall(this.form);">
 												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
-												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall();">
+												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall(this.form);">
 											</div>
 										</div>
 										</div>

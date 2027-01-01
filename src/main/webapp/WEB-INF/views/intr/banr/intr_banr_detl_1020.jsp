@@ -86,7 +86,8 @@
 							var json = eval(data);
 							if (json[0].res == 'YES') {
 								alert("<spring:message code="PROC.SUCCESS"/>");
-								listCall();
+								backCall();
+								
 							} else {
 								alert("<spring:message code="PROC.FAIL"/>");
 							}
@@ -103,7 +104,7 @@
 		}
 
 		// 목록으로
-		function listCall() {
+		function backCall() {
 			try {
 				//
 				formSubmit('intrBanrInqy1010.do');
@@ -195,7 +196,7 @@
 									</div>
 									<div class="btn_right btn_wrap">
 										<button type="button" class="btn_blue_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
-										<button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
+										<button type="button" class="btn_outline btn_action action_compact" onclick="backCall();">취소</button>
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

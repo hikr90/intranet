@@ -60,6 +60,30 @@ public class EmpController {
 		//
 		return Const.VIEW_PATH_EMP + Const.INTR_EMP_LIST_1010;
 	}
+
+	// 사원 목록 재조회
+	@RequestMapping("/intrEmpInqy1011.do")
+	public String intrEmpInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 사원 목록 조회
+			//--------------------------------------------------------------------------------------------
+			empService.empInqyService1010(model, paramMap, false);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 사원 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_EMP + Const.INTR_EMP_LIST_1011;
+	}
 	
 	// 사원 등록 화면
 	@RequestMapping("/intrEmpInqy1020.do")
@@ -190,6 +214,30 @@ public class EmpController {
 		}
 		//
 		return Const.VIEW_PATH_EMP + Const.INTR_EMP_LIST_2010;
+	}
+
+	// 사원 목록 재조회
+	@RequestMapping("/intrEmpInqy2011.do")
+	public String intrEmpInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 사원 목록 조회
+			//--------------------------------------------------------------------------------------------
+			empService.empInqyService1010(model, paramMap, true);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 사원 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_EMP + Const.INTR_EMP_LIST_2011;
 	}
 	
 	// 사원 아이디 중복 조회

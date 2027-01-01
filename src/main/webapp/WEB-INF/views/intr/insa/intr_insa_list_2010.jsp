@@ -11,13 +11,13 @@
 	});
 
 	// 목록 조회
-	function listCall() {
+	function listCall(f) {
 		try {
 			//
 			$.ajax({
 				type : 'post',
 				url : 'intrInsaInqy2011.do',
-				data : $("#form").serialize(),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#insaTree").html(data);
@@ -100,9 +100,9 @@
 											<label class="srch_label" for="srchNm">
 												직급명
 											</label>
-											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
-											<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
-											<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall();">
+											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
+											<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
+											<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall(this.form);">
 										</div>
 									</div>
 

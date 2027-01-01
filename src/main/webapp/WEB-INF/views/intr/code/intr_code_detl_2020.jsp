@@ -46,5 +46,5 @@
 </div>
 <div class="role_detail_actions">
 	<button type="button" class="btn_blue_thin btn_action action_compact" onclick="regProc(this.form);">등록</button>
-	<button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">취소</button>
+	<button type="button" class="btn_outline btn_action action_compact" onclick="listCall(this.form);">취소</button>
 </div>

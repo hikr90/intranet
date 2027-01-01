@@ -93,7 +93,7 @@
 	}
 	
 	// 새로고침
-	function setListCall() {
+	function refreshCall() {
 		try {
 			//
 			$('#roleTree .list_bg').trigger("click");
@@ -143,7 +143,8 @@
 	
 	                if (json[0].res === "YES") {
 	                    alert("<spring:message code="PROC.SUCCESS"/>");
-	                    setListCall();
+	                    refreshCall();
+	                    
 	                } else {
 	                    alert("<spring:message code="PROC.FAIL"/>");
 	                }
@@ -203,6 +204,6 @@
 </div>
 <div class="role_members_actions">
 	<button type="button" class="btn_gray_thin btn_action action_compact" onclick="delCall();">선택 제거</button>
-	<button type="button" class="btn_blue_thin btn_action action_compact" onclick="setListCall();">새로고침</button>
+	<button type="button" class="btn_blue_thin btn_action action_compact" onclick="refreshCall();">새로고침</button>
 	<button type="button" class="btn_navy_thin btn_action action_compact" onclick="regProc();">저장</button>
 </div>

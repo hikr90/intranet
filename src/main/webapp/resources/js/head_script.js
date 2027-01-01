@@ -90,15 +90,43 @@ $(function(){
 	});
 	
 	// 전체 선택
-	$(".everyChk").on("click", function(e){
-		if($(this).is(":checked")) {
+	$("body").on("click", ".everyChk", function(e) {
+		if ($(this).is(":checked")) {
 			$("input[name=checkBox]").prop("checked", true);
+			
 		} else {
-			$("input[name=checkBox ]").prop("checked", false)
+			$("input[name=checkBox]").prop("checked", false)
 		}
 	});
 });
 
+
+// 목록 페이지 이동 시 직전 조회 조건과 선택한 페이지를 사용
+$(document).on("click", ".post_table_wrap .paging a[href]", function(event) {
+	event.preventDefault();
+	//
+	var form = $(this).closest("form");
+	form.data("pageQuery", $(this).prop("search").substring(1));
+	//
+	try {
+		//
+		listCall(form);
+		
+	} finally {
+		form.removeData("pageQuery");
+	}
+});
+
+// 검색 및 페이징 조회 조건 설정
+function listParam(f) {
+	var form = $(f);
+	//
+	if (form.data("pageQuery")) {
+		return form.data("pageQuery");
+	}
+	//
+	return form.find(":input").not("[name=page]").serialize();
+}
 
 // 메뉴 이동
 function goMenu(element) {
@@ -240,9 +268,10 @@ function logoutProc() {
 }
 
 // 목록 조회 (엔터)
-function enterListCall(f) {
+function enterCall(f) {
 	try {
-		if(event.keyCode==13){
+		//
+		if (event.keyCode == 13) {
 			listCall(f);
 		}
 	} catch (error) {

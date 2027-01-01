@@ -8,8 +8,25 @@
 
 <script type="text/javascript">
 	// 검색 조회
-	function listCall(f){
-		formSubmit("intrAprvInqy1010.do");
+	function listCall(f) {
+		try {
+			//
+			$.ajax({
+				type : 'post',
+				url : 'intrAprvInqy1011.do',
+				data : $(f).serialize(),
+				dataType : 'html',
+				success : function(data) {
+					$("#aprvList").html(data);
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
+
+		} catch (error) {
+			console.error("[Error] 기안 양식 목록 재조회 : ", error.message);
+		}
 	}
 
 	// 양식 선택
@@ -50,53 +67,15 @@
 										<!-- 양식명 -->
 										<div class="srch_area">
 											<label class="srch_label">양식명</label>
-											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+											<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 										
                                             <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                             <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 										</div>
 									</div>
 									
-									<div class="post_table_wrap scroll_wrap">
-										<table class="post_table data_table aprv_table">
-											<caption>기안 양식 목록 조회</caption>
-											<colgroup>
-												<col class="w8per">
-												<col class="auto">
-												<col class="w12per">
-											</colgroup>
-											<thead>
-												<tr>
-													<th class="table_header" scope="col">순번</th>
-													<th class="table_header" scope="col">양식명</th>
-													<th class="table_header" scope="col">기안 작성</th>
-												</tr>
-											</thead>
-											<tbody>
-												<c:forEach var="list" items="${defaultList}">
-													<tr>
-														<td class="table_cell">
-															${list.num}
-														</td>
-														<td class="_title table_cell">
-															${Encode.forHtml(list.tempNm)}
-														</td>
-														<td class="table_cell">
-															<input type="button" class="btn_outline btn_action" value="작성" onclick="detCall('${Encode.forJavaScript(list.tempCd)}');">
-														</td>
-													</tr>
-												</c:forEach>
-
-												<!-- 양식이 없는 경우 -->
-												<c:if test="${empty defaultList}">
-													<tr>
-														<td class="table_cell" colspan="3">
-															등록된 양식이 없습니다.
-														</td>
-													</tr>
-												</c:if>
-											</tbody>
-										</table>
+									<div id="aprvList" class="post_table_wrap scroll_wrap">
+										<jsp:include page="intr_aprv_list_1011.jsp" />
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->

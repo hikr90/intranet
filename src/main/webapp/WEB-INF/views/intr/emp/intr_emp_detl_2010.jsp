@@ -7,7 +7,7 @@
 
 <script type="text/javascript">
 	// 목록으로
-	function listCall() {
+	function backCall() {
 		try {
 			//
 			formSubmit('intrEmpInqy2010.do');
@@ -42,7 +42,7 @@
 									<input type="hidden" id="empIdx" name="empIdx" value="${Encode.forHtmlAttribute(param.empIdx)}">
 		
                                     <h2 class="content_heading document_heading">사원 상세
-                                        <button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+                                        <button type="button" class="btn_outline btn_action action_compact" onclick="backCall();">목록으로</button>
                                     </h2>
                                     <div class="form_panel">
                                         <dl class="form_row">

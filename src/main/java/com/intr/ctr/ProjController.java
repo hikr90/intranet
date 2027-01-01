@@ -49,6 +49,30 @@ public class ProjController {
 		//
 		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_LIST_1010;
 	}
+
+	// 프로젝트 목록 재조회
+	@RequestMapping("/intrProjInqy1011.do")
+	public String intrProjInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 프로젝트 목록 조회
+			//--------------------------------------------------------------------------------------------
+			projService.projInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 프로젝트 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_LIST_1011;
+	}
 	
 	// 프로젝트 등록 화면
 	@RequestMapping("/intrProjInqy1020.do")
@@ -144,6 +168,30 @@ public class ProjController {
 		}
 		//
 		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_LIST_2010;
+	}
+
+	// 프로젝트 목록 재조회
+	@RequestMapping("/intrProjInqy2011.do")
+	public String intrProjInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 프로젝트 목록 조회
+			//--------------------------------------------------------------------------------------------
+			projService.projInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 프로젝트 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_PROJ + Const.INTR_PROJ_LIST_2011;
 	}
 
 	// 프로젝트 상세 조회

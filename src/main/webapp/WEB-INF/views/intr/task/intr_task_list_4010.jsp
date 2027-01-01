@@ -32,20 +32,38 @@
 			$("#weekList .list_bg").trigger("click");
 		});
 
-		// 작성한 주차, 현재 주차 또는 첫 번째 주차 선택
+		selectWeek();
+	});
+
+	// 작성한 주차, 현재 주차 또는 첫 번째 주차 선택
+	function selectWeek() {
 		var selected = $("#weekList .list_bg");
 		if (!selected.length) {
 			selected = $("#weekList .role_card").first();
 		}
 		//
 		selected.trigger("click");
-	});
+	}
 
 	// 검색 조회
-	function listCall() {
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrTaskInqy4010.do");
+			$.ajax({
+				type : 'post',
+				url : 'intrTaskInqy4011.do',
+				data : $(f).find("#srchYear, #srchMonth, #selectedDt").serialize(),
+				dataType : 'html',
+				success : function(data) {
+					$("#weekList").html(data);
+					$("#selectedDt").val("");
+					$("#tree_info").removeData("panelParam").empty();
+					selectWeek();
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
 			
 		} catch (error) {
 			console.error("[Error] 검색 조회 : ", error.message);
@@ -227,7 +245,7 @@
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						$("#selectedDt").val($("#weekList .list_bg").attr("twekSdt"));
-						listCall();
+						listCall($("#form"));
 
 					} else {
 						alert("<spring:message code='PROC.ERROR'/>");
@@ -260,7 +278,7 @@
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						$("#selectedDt").val($("#weekList .list_bg").attr("twekSdt"));
-						listCall();
+						listCall($("#form"));
 
 					} else {
 						alert("<spring:message code='PROC.ERROR'/>");
@@ -329,7 +347,7 @@
 														</c:forEach>
 													</ul>
 												</div>
-												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
+												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
 												<input type="button" class="btn_outline btn_action" id="weekReset" value="초기화">
 											</div>
 										</div>
@@ -340,23 +358,7 @@
 										<div class="tree_navigation role_list_panel">
 											<h3 class="role_list_heading">주간보고 목록</h3>
 											<ul id="weekList" class="admin_role_list">
-												<c:forEach var="list" items="${defaultList}" varStatus="status">
-													<li class="role_card_item">
-														<button type="button" class="role_card ${list.twekSdt eq (empty param.selectedDt ? thisWeek : param.selectedDt) ? 'list_bg' : ''}" twekSdt="${Encode.forHtmlAttribute(list.twekSdt)}" twekEdt="${Encode.forHtmlAttribute(list.twekEdt)}" twekId="${Encode.forHtmlAttribute(list.twekId)}">
-															<span>
-																<span class="role_card_name">
-																	${srchMonth}월 ${status.count}주차
-																</span>
-																<span class="role_card_description">
-																	${Encode.forHtml(list.twekSdt)} ~ ${Encode.forHtml(list.twekEdt)}
-																</span>
-															</span>
-															<span class="role_card_status ${empty list.twekId ? '' : 'written'}">
-																${empty list.twekId ? '미작성' : '작성완료'}
-															</span>
-														</button>
-													</li>
-												</c:forEach>
+												<jsp:include page="intr_task_list_4011.jsp" />
 											</ul>
 										</div>
 										<div id="tree_info" class="tree_info tree_detail pl20"></div>

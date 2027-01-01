@@ -55,6 +55,30 @@ public class AprvController {
 		//
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_1010;
 	}
+
+	// 기안 양식 목록 재조회
+	@RequestMapping("/intrAprvInqy1011.do")
+	public String intrAprvInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 기안 양식 목록 조회
+			//--------------------------------------------------------------------------------------------
+			tempService.tempInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 기안 양식 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_1011;
+	}
 	
 	// 기안 작성 조회
 	@RequestMapping("/intrAprvInqy1020.do")
@@ -125,6 +149,30 @@ public class AprvController {
 		}
 		//
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_2010;
+	}
+
+	// 결재 목록 재조회
+	@RequestMapping("/intrAprvInqy2011.do")
+	public String intrAprvInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 결재 목록 조회
+			//--------------------------------------------------------------------------------------------
+			aprvService.aprvInqyService2010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 결재 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_2011;
 	}
 	
 	// 기안 상세 조회

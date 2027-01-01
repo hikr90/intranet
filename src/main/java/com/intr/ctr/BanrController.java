@@ -60,6 +60,30 @@ public class BanrController {
 		return Const.VIEW_PATH_BANR + Const.INTR_BANR_LIST_1010;
 	}
 
+	// 배너 목록 재조회
+	@RequestMapping("/intrBanrInqy1011.do")
+	public String intrBanrInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 배너 목록 조회
+			//--------------------------------------------------------------------------------------------
+			banrService.banrInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 배너 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_BANR + Const.INTR_BANR_LIST_1011;
+	}
+
 	// 배너 등록 화면 조회
 	@RequestMapping("/intrBanrInqy1020.do")
 	public String intrBanrInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {

@@ -42,10 +42,10 @@
 	}
 
 	// 기안문 양식 조회
-	function listCall(){
+	function listCall(f) {
 		try {
 			//
-			var param = $("#form").serialize();
+			var param = $(f).serialize();
 			
 			$.ajax({
 	    		type : 'post',
@@ -132,7 +132,7 @@
 		    				alert("<spring:message code="PROC.SUCCESS"/>");
 		    				
 		    				// 재 조회
-							listCall();
+							listCall($("#form"));
 		            },
 		            error : function(data){
 						alert("<spring:message code="PROC.ERROR"/>");

@@ -52,4 +52,28 @@ public class LogController {
 		//
 		return Const.VIEW_PATH_LOG + Const.INTR_LOG_LIST_1010;
 	}
+
+	// 로그 목록 재조회
+	@RequestMapping("/intrLogInqy1011.do")
+	public String intrLogInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 로그 목록 조회
+			//--------------------------------------------------------------------------------------------
+			logService.logInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 로그 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_LOG + Const.INTR_LOG_LIST_1011;
+	}
 }

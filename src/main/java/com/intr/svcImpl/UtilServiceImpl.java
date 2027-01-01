@@ -206,8 +206,8 @@ public class UtilServiceImpl implements UtilService{
 	    sb.append(Encode.forUriComponent((String) paramMap.get("menuUrl"))).append("?");
 	    //
 	    for(String key : paramMap.keySet()) {
-	        // 페이징 계산값 제외
-	        if("page".equals(key) || "nowPage".equals(key) || "sIdx".equals(key) ||
+	        // 페이징 계산값과 POST 전용 값 제외
+	        if ("_csrf".equals(key) || "checkBox".equals(key) || "page".equals(key) || "nowPage".equals(key) || "sIdx".equals(key) ||
 	        		"eIdx".equals(key) || "listCnt".equals(key) || "blockList".equals(key) || "blockPage".equals(key)) {
 	            continue;
 	        }

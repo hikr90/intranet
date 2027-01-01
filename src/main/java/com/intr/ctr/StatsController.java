@@ -49,6 +49,29 @@ public class StatsController {
 		//
 		return Const.VIEW_PATH_STATS + Const.INTR_STATS_LIST_1010;
 	}
+
+	// 입·퇴사 현황 목록 재조회
+	@RequestMapping("/intrStatsInqy1011.do")
+	public String intrStatsInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 입·퇴사 현황 조회
+			//--------------------------------------------------------------------------------------------
+			statsService.statsInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 입·퇴사 현황 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_STATS + Const.INTR_STATS_LIST_1011;
+	}
 	
 	// 입·퇴사 현황 엑셀 다운로드
 	@RequestMapping("/intrStatsInqy1020.do")
@@ -87,6 +110,29 @@ public class StatsController {
 		}
 		//
 		return Const.VIEW_PATH_STATS + Const.INTR_STATS_LIST_2010;
+	}
+
+	// 프로젝트 공수 현황 목록 재조회
+	@RequestMapping("/intrStatsInqy2011.do")
+	public String intrStatsInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 프로젝트 공수 현황 조회
+			//--------------------------------------------------------------------------------------------
+			statsService.statsInqyService2010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 프로젝트 공수 현황 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_STATS + Const.INTR_STATS_LIST_2011;
 	}
 
 	// 프로젝트 공수 현황 엑셀 다운로드

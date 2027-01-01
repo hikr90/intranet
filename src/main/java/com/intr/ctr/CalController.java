@@ -64,6 +64,25 @@ public class CalController {
 		return Const.VIEW_PATH_CAL + Const.INTR_CAL_LIST_1010;
 	}
 
+	// 일정 달력 재조회
+	@RequestMapping("/intrCalInqy1011.do")
+	@ResponseBody
+	public String intrCalInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 일정 관리 조회
+			//--------------------------------------------------------------------------------------------
+			calService.calInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 일정 달력 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		return (String) model.asMap().get("defaultList");
+	}
+
 	// 개인 일정 등록 처리
 	@RequestMapping("/intrCalProc1010.do")
 	@ResponseBody

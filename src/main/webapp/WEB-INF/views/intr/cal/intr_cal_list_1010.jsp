@@ -11,11 +11,13 @@
 </script>
 
 <script>
+	var calendarView;
+
 	var defaultList = JSON.parse($("#calendarData").text());
 	document.addEventListener('DOMContentLoaded', function() {
 		//
 		var calendar = $("#calendar").get(0);
-		initCalendar(calendar, defaultList, {
+		calendarView = initCalendar(calendar, defaultList, {
 			// 날짜 선택 시
 			dateClick: function(info) {
 				regCall(info.dateStr);
@@ -102,7 +104,7 @@
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("tcal");
-						listCall();
+						listCall($("#form"));
 						
 					} else {
 						alert("<spring:message code='PROC.FAIL'/>");
@@ -148,7 +150,7 @@
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("tcal");
-						listCall();
+						listCall($("#form"));
 						
 					} else {
 						alert("<spring:message code='PROC.FAIL'/>");
@@ -183,7 +185,7 @@
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("tcal");
-						listCall();
+						listCall($("#form"));
 						
 					} else {
 						alert("<spring:message code='PROC.FAIL'/>");
@@ -200,10 +202,26 @@
 
 
 	// 검색 조회
-	function listCall(f){
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrCalInqy1010.do");
+			$.ajax({
+				type : 'post',
+				url : 'intrCalInqy1011.do',
+				data : $(f).find(".srch_wrap :input").serialize(),
+				dataType : 'json',
+				success : function(data) {
+					calendarView.batchRendering(function() {
+						calendarView.getEventSources().forEach(function(source) {
+							source.remove();
+						});
+						calendarView.addEventSource(data);
+					});
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
 			
 		} catch (error) {
 	        console.error("[Error] 검색 조회 : ", error.message);
@@ -288,7 +306,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 													
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">

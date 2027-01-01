@@ -8,13 +8,24 @@
 
 <script type="text/javascript">
 	// 사원 목록 조회
-	function listCall(f){
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrEmpInqy2010.do");
-			
+			$.ajax({
+				type : 'post',
+				url : 'intrEmpInqy2011.do',
+				data : listParam(f),
+				dataType : 'html',
+				success : function(data) {
+					$("#empList").html(data);
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
+
 		} catch (error) {
-	        console.error("[Error] 사원 목록 조회 : ", error.message);
+			console.error("[Error] 사원 목록 재조회 : ", error.message);
 		}
 	}
 	
@@ -47,7 +58,6 @@
 						<div class="sub_content">					
 							<div class="form_area">
 								<div class="post_wrap">
-									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" id="empIdx" name="empIdx" value="">
 								
@@ -66,7 +76,7 @@
 											<div class="float_right">
 												<div class="srch_area">
 													<label class="srch_label">사원명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
@@ -74,79 +84,9 @@
 		                                	</div>
 		                                </div>
 									</div>
-									<div class="post_table_wrap">
-										<c:set var="empCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-										<table class="post_table data_table">
-											<caption>사원 목록페이지 입니다.</caption>
-											<colgroup>
-												<col class="w5per">
-												<col class="auto">
-												<col class="w20per">
-												<col class="w10per">
-												<col class="w12per">
-												<col class="w14per">
-											</colgroup>
-											<thead>
-												<tr>
-                                                    <th class="table_header" scope="col">번호</th>
-                                                    <th class="table_header" scope="col">사원명</th>
-                                                    <th class="table_header" scope="col">부서</th>
-                                                    <th class="table_header" scope="col">직급</th>
-                                                    <th class="table_header" scope="col">입사일</th>
-                                                    <th class="table_header" scope="col">연락처</th>
-												</tr>
-											</thead>
-											<tbody>
-											<c:forEach var="list" items="${defaultList}" varStatus="status">
-													<tr>
-                                                        <td class="table_cell">
-                                                            ${empCount - ((empty param.page or param.page lt 1 ? 1 : param.page) - 1) * Const.BLOCKLIST - status.index}
-                                                        </td>
-                                                        <td class="table_cell">
-															<a class="show_view a_title" onclick="detCall('${Encode.forJavaScript(list.empIdx)}');">
-																${Encode.forHtml(list.empNm)}
-															</a>
-														</td>
-                                                        <td class="table_cell">
-                                                            ${Encode.forHtml(list.orgNm)}
-                                                        </td>
-                                                        <td class="table_cell">
-                                                            ${Encode.forHtml(list.rankNm)}
-                                                        </td>
-                                                        <td class="table_cell">
-															<span class="date">
-																<fmt:parseDate value="${list.hireDt}" var="parseDt" pattern="yyyyMMdd"/>
-																<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-																${Encode.forHtml(fomatDt)}
-															</span>
-														</td>
-                                                        <td class="table_cell">
-                                                            ${Encode.forHtml(list.mobNo)}
-                                                        </td>
-			                                        </tr>
-		                                        </c:forEach>
-		                                        
-		                                        <!-- 글이 없는 경우 -->
-		                                        <c:if test="${empty defaultList}">
-		                                            <tr>
-                                                        <td class="table_cell" align="center" colspan="6">
-		                                              	      등록된 사원이 없습니다.
-		                                                </td>
-		                                            </tr>
-		                                        </c:if>
-											</tbody>
-										</table>
+									<div id="empList" class="post_table_wrap">
+										<jsp:include page="intr_emp_list_2011.jsp" />
 									</div>
-								
-									<c:if test="${empCount gt Const.BLOCKLIST}">
-										<div class="paging_area">
-											<ul class="paging">
-												<li class="">
-													${pageMenu}
-												</li>
-											</ul>
-										</div><!-- End paging_wrap -->
-									</c:if>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
 						</div><!-- End sub_content -->

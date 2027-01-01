@@ -7,13 +7,13 @@
 
 <script type="text/javascript">
 	// 일일 업무보고 목록 재조회
-	function listCall() {
+	function listCall(f) {
 		try {
 			//
 			$.ajax({
 				type : 'post',
 				url : 'intrTaskInqy1011.do',
-				data : $("#form").serialize(),
+				data : listParam(f),
 				dataType : 'html',
 				success : function(data) {
 					$("#reportList").html(data);
@@ -59,7 +59,6 @@
 								<div class="post_wrap report_admin">
 									<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
 									<input type="hidden" id="tdyId" name="tdyId">
-									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 									<h2 class="content_heading">업무보고 조회</h2>
 									<div class="tab_container">
 										<div class="tab_wrapper">
@@ -116,12 +115,12 @@
 											</div>
 											<div class="srch_area">
 												<label class="srch_label" for="srchNm">작성자</label>
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 											</div>
 											<div class="srch_area">
 												<label class="srch_label" for="srchCont">업무내용</label>
-												<input type="text" id="srchCont" name="srchCont" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchCont)}" onkeydown="enterListCall(this.form);">
-												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
+												<input type="text" id="srchCont" name="srchCont" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchCont)}" onkeydown="enterCall(this.form);">
+												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
 												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 											</div>
 										</div>

@@ -58,10 +58,10 @@
 	});
 		
 	// 권한 조회
-	function listCall(f){
+	function listCall(f) {
 		try {
 			//
-			var param = $("#form").serialize();
+			var param = $(f).serialize();
 			
 			$.ajax({
 	    		type : 'post',
@@ -145,7 +145,7 @@
 												<!-- 제목 -->
 												<div class="srch_area">
 													<label class="srch_label">제목</label>		
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 												
                                                     <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
                                                     <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">

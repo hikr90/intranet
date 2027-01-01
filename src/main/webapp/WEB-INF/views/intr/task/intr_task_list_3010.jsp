@@ -10,6 +10,8 @@
 </script>
 
 <script type="text/javascript">
+	var calendarView;
+
 	// 일일 업무보고 초기화
 	$(document).ready(function() {
 		// 조회한 프로젝트 검색 조건
@@ -39,7 +41,7 @@
 		var defaultList = JSON.parse($("#calendarData").text());
 		var calendar = $("#calendar").get(0);
 		//
-		initCalendar(calendar, defaultList, {
+		calendarView = initCalendar(calendar, defaultList, {
 			initialDate: $("#calendarDt").val() || new Date(),
 			headerToolbar: {start: "prev", center: "title", end: "next"},
 			dayMaxEvents: 2,
@@ -72,10 +74,33 @@
 	});
 
 	// 검색 조회
-	function listCall() {
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrTaskInqy3010.do");
+			var projId = $(f).find("#srchProjId").val();
+			var content = $(f).find("#srchCont").val();
+			$.ajax({
+				type : 'post',
+				url : 'intrTaskInqy3011.do',
+				data : $(f).find("#taskSearch :input").serialize(),
+				dataType : 'json',
+				success : function(data) {
+					calendarView.batchRendering(function() {
+						calendarView.getEventSources().forEach(function(source) {
+							source.remove();
+						});
+						calendarView.addEventSource(data);
+					});
+					$("#srchProjId").data("projId", projId);
+					$("#srchCont").prop("defaultValue", content);
+					$("#calendarDt").val(calendarView.formatIso(calendarView.getDate(), true)).removeData("projId selected");
+					$("#calendar .task_selected").removeClass("task_selected");
+					$("#tree_info").removeData("panelParam").empty();
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
 
 		} catch (error) {
 			console.error("[Error] 검색 조회 : ", error.message);
@@ -257,7 +282,7 @@
 					var json = JSON.parse(data.replace(/'/g, '"'));
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
-						listCall();
+						listCall($("#form"));
 						
 					} else if (json[0].res === "EXISTS") {
 						alert("<spring:message code='TASK.PROJ.EXSIT'/>");
@@ -296,7 +321,7 @@
 					var json = JSON.parse(data.replace(/'/g, '"'));
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
-						listCall();
+						listCall($("#form"));
 						
 					} else {
 						alert("<spring:message code='PROC.ERROR'/>");
@@ -328,7 +353,7 @@
 					var json = JSON.parse(data.replace(/'/g, '"'));
 					if (json[0].res === "YES") {
 						alert("<spring:message code='PROC.SUCCESS'/>");
-						listCall();
+						listCall($("#form"));
 						
 					} else {
 						alert("<spring:message code='PROC.ERROR'/>");
@@ -395,9 +420,9 @@
 											</div>
 											<div class="srch_area">
 												<label class="srch_label" for="srchCont">업무내용</label>
-												<input type="text" id="srchCont" name="srchCont" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchCont)}" onkeydown="enterListCall();">
-												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
-												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall();">
+												<input type="text" id="srchCont" name="srchCont" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchCont)}" onkeydown="enterCall(this.form);">
+												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
+												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 											</div>
 										</div>
 									</div>

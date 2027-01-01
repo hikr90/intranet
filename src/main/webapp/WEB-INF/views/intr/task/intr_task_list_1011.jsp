@@ -6,6 +6,7 @@
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ page import="com.intr.utils.Const" %>
 
+<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 <c:set var="taskCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
 <table class="post_table data_table">
 	<caption>일일 업무보고 목록</caption>

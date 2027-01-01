@@ -51,13 +51,25 @@
 
 
 	// 담당업무 조회
-	function listCall(f){
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrDutyInqy1010.do");
-			
+			$.ajax({
+				type : 'post',
+				url : 'intrDutyInqy1011.do',
+				data : listParam(f),
+				dataType : 'html',
+				success : function(data) {
+					$("#dutyList").html(data);
+					initDutyDetails();
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
+
 		} catch (error) {
-	        console.error("[Error] 담당업무 조회 : ", error.message);
+			console.error("[Error] 담당업무 목록 재조회 : ", error.message);
 		}
 	}
 	
@@ -78,7 +90,6 @@
 					<div class="content">
 						<div class="sub_content">					
 							<div class="form_area">
-								<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
 								<input type="hidden" id="menuUrl" name="menuUrl" value="${Encode.forHtmlAttribute(param.menuUrl)}">
     
 								<div class="post_wrap">
@@ -105,19 +116,19 @@
 												<!-- 부서 -->
 												<div class="srch_area">
 													<label class="srch_label" for="orgNm">부서</label>
-													<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.orgNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="orgNm" name="orgNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.orgNm)}" onkeydown="enterCall(this.form);">
 												</div>
 	
 												<!-- 직급 -->
 												<div class="srch_area">
 													<label class="srch_label" for="rankNm">직급</label>
-													<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.rankNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="rankNm" name="rankNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.rankNm)}" onkeydown="enterCall(this.form);">
 												</div>
 												
 												<!-- 업무명 -->
 												<div class="srch_area duty_search_name">
 													<label class="srch_label" for="srchNm">업무명</label>
-													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+													<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
 												</div>
 												<div class="duty_search_actions">
 													<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
@@ -126,71 +137,8 @@
 			                                </div>
 										</div>
 										
-										<div class="post_table_wrap">
-											<c:set var="dutyCount" value="${empty defaultList ? 0 : defaultList[0].listCnt}" />
-											<table class="post_table data_table duty_table">
-												<caption>담당업무 목록페이지 입니다.</caption>
-												<colgroup>
-													<col class="w5per">
-													<col class="w20per">
-													<col class="w10per">
-													<col class="w15per">
-													<col class="w35per">
-													<col class="w15per">
-												</colgroup>
-												<thead>
-													<tr>
-                                                        <th class="table_header" scope="col">보기</th>
-                                                        <th class="table_header" scope="col">담당자</th>
-                                                        <th class="table_header" scope="col">연락처</th>
-                                                        <th class="table_header" scope="col">담당업무</th>
-                                                        <th class="table_header" scope="col">업무 상세</th>
-                                                        <th class="table_header" scope="col">대직자</th>
-													</tr>
-												</thead>
-												<tbody>
-			                                    	<c:forEach var="list" items="${defaultList}" varStatus="status"> 
-														<tr>
-                                                            <td class="table_cell duty_toggle_cell">
-                                                                <button type="button" class="duty_toggle" aria-expanded="false" aria-controls="dutyDetail${status.index}" aria-label="업무 상세 펼치기" onclick="toggleCall(this);" hidden></button>
-                                                                <span class="duty_toggle_empty">-</span>
-                                                            </td>
-                                                            <td class="table_cell">
-                                                                ${Encode.forHtml(list.empInfo)}
-                                                            </td>
-                                                            <td class="table_cell">
-                                                                ${Encode.forHtml(list.mobNo)}
-                                                            </td>
-                                                            <td class="table_cell duty_title">
-                                                                ${Encode.forHtml(list.dutyTitle)}
-                                                            </td>
-                                                            <td class="table_cell duty_detail"><div id="dutyDetail${status.index}" class="duty_detail_text">${Encode.forHtml(list.dutyCont)}</div></td>
-                                                            <td class="table_cell">
-                                                                ${Encode.forHtml(list.tpicInfo)}
-                                                            </td>
-				                                        </tr>
-			                                        </c:forEach>
-			                                        
-			                                        <!-- 글이 없는 경우 -->
-			                                        <c:if test="${empty defaultList}">
-			                                            <tr>
-                                                            <td class="table_cell" align="center" colspan="6">
-			                                              	      등록된 사원이 없습니다.
-			                                                </td>
-			                                            </tr>
-			                                        </c:if>
-												</tbody>
-											</table>
-
-											<c:if test="${dutyCount gt Const.BLOCKLIST}">
-												<div class="paging_area">
-													<ul class="paging">
-														<li class="">
-															${pageMenu}
-														</li>
-													</ul>
-												</div><!-- End paging_wrap -->
-											</c:if>
+										<div id="dutyList" class="post_table_wrap">
+											<jsp:include page="intr_duty_list_1011.jsp" />
 										</div>
 										<!-- 담당업무 조회 -->
 									</div>

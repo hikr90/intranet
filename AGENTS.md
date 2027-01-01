@@ -40,6 +40,9 @@
 - 경고창(`alert()`) 문구는 `message.properties`에서 관리하고, JSP에서는 `<spring:message>`로 불러온다.
 - 필수값 검증 실패 시 입력란으로 포커스를 옮기는 처리는 공통 `head_script.js`의 `requiredProc()`에만 둔다. 개별 JSP 검증에는 `.focus()`를 추가하지 않는다.
 - 메뉴, 검색 폼, 표, 페이징, 버튼 위치, 함수 이름, 들여쓰기와 주석은 해당 화면의 기존 패턴을 따른다. 등록·수정 화면은 공지사항처럼 각각의 JSP에 구현하고, 등록 화면의 목록 복귀는 하단 취소 버튼으로 처리한다.
+- 목록은 관리자 업무보고처럼 최초 화면(1010·2010)에 목록 JSP(1011·2011)를 jsp:include로 포함하고, 조회 버튼은 listCall(this.form), 검색 입력란은 enterCall(this.form)을 사용한다. listCall(f)에서 각 화면의 재조회 URL을 직접 지정해 AJAX로 갱신한다. listUrl은 사용하지 않는다.
+- 페이징 목록은 listParam(f)을 사용한다. 새 검색은 page를 제외하고, 페이지 이동은 공통 링크의 조회 조건과 페이지를 사용한다. 상세 복귀용 page는 목록 JSP 안에 둔다. 초기화는 조건만 변경한다.
+- FullCalendar는 기존 달력을 유지하며 이벤트만 갱신한다. 회의 시간표와 주간보고 주차 목록은 부분 JSP로 갱신한다.
 - JSP에서 문자열은 출력 위치에 맞춰 EL로 한 번 인코딩한다. 일반 본문은 `Encode.forHtml()`, 따옴표로 감싼 HTML 속성은 `Encode.forHtmlAttribute()`, JavaScript 문자열은 `Encode.forJavaScript()`를 사용한다. URL의 동적 쿼리 값은 `Encode.forUriComponent()`로 처리한 뒤 HTML 속성에 맞게 인코딩한다.
 - `param.page` 등 요청 파라미터는 문자열로 취급한다. 서버에서 숫자 타입이 보장된 값과 산술 결과는 일반 EL로 출력한다. 일반 출력에 `<c:out>`, `fn:escapeXml`을 추가하지 않는다. 값이나 이미지가 없으면 해당 영역을 비워 둔다.
 - 에디터 HTML은 상세에서 `XssUtils.sanitize()`로 정제해 표시하고 편집용 textarea에는 정제한 결과를 `Encode.forHtml()`로 감싸 넣는다. 공통 페이징 HTML은 링크를 생성할 때 인코딩하고 JSP에서는 `${pageMenu}`로 출력한다.

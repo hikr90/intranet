@@ -15,18 +15,12 @@
 		}
 
 		// 조회 일자 표시
-		var srchDt = $("#srchDt").val();
-		var date = new Date(srchDt + "T00:00");
-		var picker = $("#mtgDate").data("daterangepicker");
-		//
-		picker.setStartDate(srchDt);
-		picker.setEndDate(srchDt);
-		$("#mtgDate").text(date.getFullYear() + "년 " + (date.getMonth() + 1) + "월 " + date.getDate() + "일 (" + "일월화수목금토"[date.getDay()] + ")");
+		setMtgDate($("#srchDt").val());
 
 		// 회의일자 선택
 		$("#mtgDate").on("apply.daterangepicker", function() {
 			$("#srchDt").val($(this).val());
-			listCall();
+			listCall($("#form"));
 		});
 
 		// 회의장소 변경
@@ -45,11 +39,36 @@
 		});
 	});
 
+	// 조회 일자 표시
+	function setMtgDate(srchDt) {
+		var date = new Date(srchDt + "T00:00");
+		var picker = $("#mtgDate").data("daterangepicker");
+		//
+		picker.setStartDate(srchDt);
+		picker.setEndDate(srchDt);
+		$("#mtgDate").text(date.getFullYear() + "년 " + (date.getMonth() + 1) + "월 " + date.getDate() + "일 (" + "일월화수목금토"[date.getDay()] + ")");
+	}
+
 	// 검색 조회
-	function listCall() {
+	function listCall(f) {
 		try {
 			//
-			formSubmit("intrMtgInqy1010.do");
+			var srchDt = $(f).find("#srchDt").val();
+			var srchNm = $(f).find("#srchNm").val();
+			$.ajax({
+				type : 'post',
+				url : 'intrMtgInqy1011.do',
+				data : {srchDt: srchDt, srchNm: srchNm},
+				dataType : 'html',
+				success : function(data) {
+					$("#mtgDay").html(data);
+					$("#srchNm").prop("defaultValue", srchNm);
+					setMtgDate(srchDt);
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
 
 		} catch (error) {
 			console.error("[Error] 검색 조회 : ", error.message);
@@ -109,7 +128,7 @@
 			$("#srchDt").val(getDateStamp(date));
 
 			// 회의 목록 조회
-			listCall();
+			listCall($("#form"));
 
 		} catch (error) {
 			console.error("[Error] 회의일자 이동 : ", error.message);
@@ -301,7 +320,7 @@
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("mtg");
 						$("#srchNm").val($("#srchNm").prop("defaultValue"));
-						listCall();
+						listCall($("#form"));
 					} else if (json[0].res === "EXISTS") {
 						resetTime();
 						timeCall();
@@ -352,7 +371,7 @@
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("mtg");
 						$("#srchNm").val($("#srchNm").prop("defaultValue"));
-						listCall();
+						listCall($("#form"));
 					} else if (json[0].res === "EXISTS") {
 						resetTime();
 						timeCall();
@@ -389,7 +408,7 @@
 						alert("<spring:message code='PROC.SUCCESS'/>");
 						popClose("mtg");
 						$("#srchNm").val($("#srchNm").prop("defaultValue"));
-						listCall();
+						listCall($("#form"));
 					} else {
 						alert("<spring:message code='PROC.ERROR'/>");
 					}
@@ -437,9 +456,9 @@
 										<div class="right_srch_area">
 											<div class="srch_area">
 												<label class="srch_label" for="srchNm">사용자</label>
-												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${empty param.srchNm ? '' : Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall();">
-												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
-												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall(); listCall();">
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${empty param.srchNm ? '' : Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterCall(this.form);">
+												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall(this.form);">
+												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
 											</div>
 										</div>
 									</div>
@@ -454,61 +473,7 @@
 											<h3><button type="button" id="mtgDate" class="srch_cdt_date" aria-label="회의일자 선택"></button></h3>
 										</div>
 										<div id="mtgDay">
-											<div class="mtg_grid">
-												<div class="mtg_row mtg_head">
-													<strong>회의실</strong>
-													<div class="mtg_track">
-														<span>09:00</span>
-														<span>10:00</span>
-														<span>11:00</span>
-														<span>12:00</span>
-														<span>13:00</span>
-														<span>14:00</span>
-														<span>15:00</span>
-														<span>16:00</span>
-														<span>17:00</span>
-														<span>18:00</span>
-													</div>
-												</div>
-												<c:forEach var="room" items="${locList}">
-													<c:if test="${not empty room.codeCd}">
-														<div class="mtg_row">
-															<strong>
-																${Encode.forHtml(room.codeNm)}
-															</strong>
-															<div class="mtg_track">
-																<c:forEach begin="1" end="18">
-																	<span class="mtg_slot"></span>
-																</c:forEach>
-
-																<!-- 회의실별 예약 현황 -->
-																<c:forEach var="list" items="${defaultList}">
-																	<c:if test="${room.codeCd eq list.mtgLoc}">
-																		<c:set var="slotCnt" value="${list.mtgEpos - list.mtgSpos}"/>
-																		<c:set var="regNm" value="${list.empNm}"/>
-																		<c:if test="${not empty list.orgNm}">
-																			<c:set var="regNm" value="${list.empNm}${empty list.empNm ? '' : ' · '}${list.orgNm}"/>
-																		</c:if>
-																		<button type="button" class="mtg_booking"
-																				style="left: calc(100% * ${list.mtgSpos} / 18); width: calc(100% * ${slotCnt} / 18);"
-																				title="${Encode.forHtmlAttribute(list.mtgTitle)}&#10;${Encode.forHtmlAttribute(regNm)}&#10;${Encode.forHtmlAttribute(list.mtgStm)} ~ ${Encode.forHtmlAttribute(list.mtgEtm)}"
-																				onclick="detCall('${Encode.forJavaScript(list.mtgId)}');">
-																			<b>
-																				${Encode.forHtml(slotCnt ge 3 ? regNm : list.empNm)}
-																			</b>
-																			<c:if test="${slotCnt gt 1}">
-																				<small>
-																					${Encode.forHtml(list.mtgStm)} ~ ${Encode.forHtml(list.mtgEtm)}
-																				</small>
-																			</c:if>
-																		</button>
-																	</c:if>
-																</c:forEach>
-															</div>
-														</div>
-													</c:if>
-												</c:forEach>
-											</div>
+											<jsp:include page="intr_mtg_list_1011.jsp" />
 										</div>
 									</div>
 

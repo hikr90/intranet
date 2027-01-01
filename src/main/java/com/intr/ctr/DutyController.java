@@ -51,6 +51,30 @@ public class DutyController {
 		//
 		return Const.VIEW_PATH_DUTY + Const.INTR_DUTY_LIST_1010;
 	}
+
+	// 담당업무 목록 재조회
+	@RequestMapping("/intrDutyInqy1011.do")
+	public String intrDutyInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 담당업무 조회
+			//--------------------------------------------------------------------------------------------
+			dutyService.dutyInqyService1010(model, paramMap);
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 담당업무 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_DUTY + Const.INTR_DUTY_LIST_1011;
+	}
 	
 	// 담당업무 등록 화면
 	@RequestMapping("/intrDutyInqy1020.do")

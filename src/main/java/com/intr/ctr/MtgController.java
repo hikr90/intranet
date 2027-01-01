@@ -60,6 +60,35 @@ public class MtgController {
 		return Const.VIEW_PATH_MTG + Const.INTR_MTG_LIST_1010;
 	}
 
+	// 회의 목록 재조회
+	@RequestMapping("/intrMtgInqy1011.do")
+	public String intrMtgInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 회의 목록 조회
+			//--------------------------------------------------------------------------------------------
+			mtgService.mtgInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 공통코드 (회의실 종류) 조회
+			//--------------------------------------------------------------------------------------------
+			utilService.getCodeList(model, "Loc", "locList");
+			
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 회의 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_MTG + Const.INTR_MTG_LIST_1011;
+	}
+
 	// 회의 상세 조회
 	@RequestMapping("/intrMtgInqy1020.do")
 	public String intrMtgInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
