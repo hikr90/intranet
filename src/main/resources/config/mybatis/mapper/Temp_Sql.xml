@@ -15,7 +15,7 @@
 	        ,   COUNT(T.TEMP_CD) OVER() AS LIST_CNT
 	        ,	ROW_NUMBER() OVER(ORDER BY T.TEMP_CD ASC) AS NUM
 		FROM TEMPLATE T
-		WHERE 1=1
+		WHERE T.USE_YN = 'Y'
 			<if test="srchNm != null and srchNm != ''">
 		    	AND REGEXP_REPLACE(LOWER(T.TEMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 		    </if>

@@ -138,15 +138,15 @@
 										</table>
 									</div>
 								
-								<c:if test="${empCount gt Const.BLOCKLIST}">
-									<div class="paging_area">
-										<ul class="paging">
-											<li class="">
-												<c:out value="${pageMenu}" />
-											</li>
-										</ul>
-									</div><!-- End paging_wrap -->
-								</c:if>
+									<c:if test="${empCount gt Const.BLOCKLIST}">
+										<div class="paging_area">
+											<ul class="paging">
+												<li class="">
+													<c:out value="${pageMenu}" />
+												</li>
+											</ul>
+										</div><!-- End paging_wrap -->
+									</c:if>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
 						</div><!-- End sub_content -->

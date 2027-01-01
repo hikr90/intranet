@@ -62,7 +62,7 @@
 									<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
 									<input type="hidden" id="empIdx" name="empIdx" value="">
 
-									<h2 class="content_heading">사원 조회
+									<h2 class="content_heading">사원 관리
 										<span class="float_right">
 											<input type="button" class="btn_blue_thin btn_action action_compact" value="등록" onclick="regCall();">
 										</span>

@@ -152,6 +152,7 @@
 		                                        </c:if>
 											</tbody>
 										</table>
+										
 										<c:if test="${noticeCount gt Const.BLOCKLIST}">
 											<div class="paging_area">
 												<ul class="paging">

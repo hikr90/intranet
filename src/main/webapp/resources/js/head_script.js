@@ -146,9 +146,9 @@ function goMenu(element) {
 // 검색 초기화
 function initCall() {
     try {
-        const search = $(".srch_wrap");
 
         // 검색 조건 입력값 초기화
+		const search = $(".srch_wrap");
         search.find("input[type='text']").val("");
 
         // 커스텀 셀렉트 초기화

@@ -53,7 +53,7 @@
 			        	ON T.TEMP_CD = A.TEMP_CD
 			        LEFT OUTER JOIN CODE C_STEP
 						ON C_STEP.CODE_CD = A.APRVSTEP_CD
-					WHERE 1=1
+					WHERE A.USE_YN = 'Y'
 						AND (A.REG_IDX = #{empIdx, jdbcType=VARCHAR}
 							OR AH.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
 							OR EXISTS (
@@ -315,6 +315,7 @@
 			,	ALM.DISP_ORDER
 		FROM APRVLINE_MAST ALM
 		WHERE ALM.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+			AND ALM.USE_YN = 'Y'
 			<if test="srchNm != null and srchNm != ''">
 				AND REGEXP_REPLACE(LOWER(ALM.APRVLINE_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
 			</if>
