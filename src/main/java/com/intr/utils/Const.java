@@ -8,9 +8,12 @@ public class Const {
 	public static final String ADMIN 	= "관리자";									// 관리자
 	public static final String MENU_USER 	= "0"; 									// 사용자 코드
 	public static final String MENU_ADMIN 	= "1"; 								// 관리자 코드
+
+	public static final String HIRE_0010 			= "HIRE_0010"; 				// 재직
+	public static final String HIRE_0020 		= "HIRE_0020"; 				// 퇴사
 	
-	public static final String STEP_0010 		= "STEP_0010"; 				// 결재진행중
-	public static final String STEP_0020 		= "STEP_0020"; 				// 결재완료
+	public static final String STEP_0010 		= "STEP_0010";				// 결재진행중
+	public static final String STEP_0020 		= "STEP_0020";				// 결재완료
 	public static final String STEP_0030 		= "STEP_0030"; 				// 결재반송
 	public static final String STEP_0040 		= "STEP_0040"; 				// 결재취소
 	public static final String STEP_0050 		= "STEP_0050"; 				// 임시저장

@@ -24,6 +24,8 @@ import com.intr.svc.FileService;
 import com.intr.svc.MainService;
 import com.intr.svc.UtilService;
 
+import com.intr.utils.Const;
+
 @Service
 @Transactional(rollbackFor = Exception.class)
 public class EmpServiceImpl implements EmpService {
@@ -65,7 +67,7 @@ public class EmpServiceImpl implements EmpService {
 			// 페이징 처리
 			// --------------------------------------------------------------------------------------------
 			if (isEmployed) {
-				paramMap.put("srchHireCd", "HIRE_0010");
+				paramMap.put("srchHireCd", Const.HIRE_0010);
 			}
 			utilService.setPaging(model, paramMap);
 
