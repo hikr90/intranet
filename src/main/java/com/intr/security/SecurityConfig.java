@@ -211,7 +211,7 @@ public class SecurityConfig {
 		};
 	}
 
-	// AJAX 요청은 401 응답, 일반 요청은 로그인 화면 이동
+	// 비동기 요청은 401 응답, 일반 요청은 로그인 화면 이동
 	private void handleUnauthenticated(HttpServletRequest request, HttpServletResponse response, MessageSourceAccessor messageSourceAccessor) throws IOException {
 		request.getSession().setAttribute("alertMsg", messageSourceAccessor.getMessage("SESSION.EXPIRED"));
 		//

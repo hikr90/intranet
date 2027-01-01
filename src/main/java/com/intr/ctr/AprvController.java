@@ -199,7 +199,7 @@ public class AprvController {
 		return Const.VIEW_PATH_APRV + Const.INTR_APRV_LIST_3010;
 	}
 	
-	// 결재선 관리 조회 (AJAX)
+	// 결재선 관리 재조회
 	@RequestMapping("/intrAprvInqy3011.do")
 	public String intrAprvInqy3011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
@@ -211,7 +211,7 @@ public class AprvController {
 			
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 결재선 관리 (AJAX) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 결재선 관리 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
