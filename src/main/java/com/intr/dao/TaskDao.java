@@ -29,6 +29,22 @@ public class TaskDao {
 		return defaultList;
 	}
 
+	// [관리자] 주간 업무보고 목록 조회
+	public List<HashMap<String, Object>> taskInqyDao2010(HashMap<String, Object> paramMap) {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		defaultList = sqlsession.selectList("task.taskInqyDao2010", paramMap);
+		return defaultList;
+	}
+
+	// [관리자] 주간 업무보고 상세 조회
+	public HashMap<String, Object> taskInqyDao2020(HashMap<String, Object> paramMap) {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		defaultInfo = sqlsession.selectOne("task.taskInqyDao2020", paramMap);
+		return defaultInfo;
+	}
+
 	// [사용자] 일일 업무보고 목록 조회
 	public List<HashMap<String, Object>> taskInqyDao3010(HashMap<String, Object> paramMap) {
 		//

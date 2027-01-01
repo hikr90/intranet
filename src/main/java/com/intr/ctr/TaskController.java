@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
+import com.intr.dao.InsaDao;
 import com.intr.dao.ProjDao;
 import com.intr.svc.CoreService;
 import com.intr.svc.TaskService;
@@ -28,6 +29,9 @@ public class TaskController {
 
 	@Autowired
 	ProjDao projDao;
+
+	@Autowired
+	InsaDao insaDao;
 	//
 	private final Logger logger = LoggerFactory.getLogger(getClass());
 
@@ -35,11 +39,23 @@ public class TaskController {
 	@RequestMapping("/intrTaskInqy1010.do")
 	public String intrTaskInqy1010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
+		List<HashMap<String, Object>> orgList = null;
+		List<HashMap<String, Object>> projList = null;
+		//
 		try {
 			//--------------------------------------------------------------------------------------------
 			// 메뉴 조회
 			//--------------------------------------------------------------------------------------------
 			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 검색 조건 조회
+			//--------------------------------------------------------------------------------------------
+			orgList = insaDao.insaInqyDao3010(new HashMap<String, Object>());
+			model.addAttribute("orgList", orgList);
+			//
+			projList = projDao.projInqyDao1010(new HashMap<String, Object>());
+			model.addAttribute("projList", projList);
 
 			//--------------------------------------------------------------------------------------------
 			// 일일 업무보고 목록 조회
@@ -55,19 +71,24 @@ public class TaskController {
 		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_1010;
 	}
 
-	// 일일 업무보고 목록 (AJAX) 조회
-	@RequestMapping("/intrTaskInqy1020.do")
-	public String intrTaskInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	// 일일 업무보고 목록 재조회
+	@RequestMapping("/intrTaskInqy1011.do")
+	public String intrTaskInqy1011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
-			// 일일 업무보고 목록 (AJAX) 조회
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 일일 업무보고 목록 조회
 			//--------------------------------------------------------------------------------------------
 			taskService.taskInqyService1010(model, paramMap);
 
 		} catch (Exception e) {
 			//
-			logger.debug("Exception : 업무 일지 목록 (AJAX) 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			logger.debug("Exception : 일일 업무보고 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
 			throw e;
 		}
 		//
@@ -75,8 +96,8 @@ public class TaskController {
 	}
 
 	// 일일 업무보고 상세 조회
-	@RequestMapping("/intrTaskInqy1030.do")
-	public String intrTaskInqy1030(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+	@RequestMapping("/intrTaskInqy1020.do")
+	public String intrTaskInqy1020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
 		//
 		try {
 			//--------------------------------------------------------------------------------------------
@@ -96,6 +117,86 @@ public class TaskController {
 		}
 		//
 		return Const.VIEW_PATH_TASK + Const.INTR_TASK_DETL_1010;
+	}
+
+	// 주간 업무보고 목록 조회
+	@RequestMapping("/intrTaskInqy2010.do")
+	public String intrTaskInqy2010(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> orgList = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 검색 조건 조회
+			//--------------------------------------------------------------------------------------------
+			orgList = insaDao.insaInqyDao3010(new HashMap<String, Object>());
+			model.addAttribute("orgList", orgList);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 목록 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService2010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 목록 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_2010;
+	}
+
+	// 주간 업무보고 목록 재조회
+	@RequestMapping("/intrTaskInqy2011.do")
+	public String intrTaskInqy2011(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 목록 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService2010(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 주간 업무보고 목록 재조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_LIST_2011;
+	}
+
+	// 주간 업무보고 상세 조회
+	@RequestMapping("/intrTaskInqy2020.do")
+	public String intrTaskInqy2020(Model model, @RequestParam HashMap<String, Object> paramMap) throws Exception {
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 메뉴 조회
+			//--------------------------------------------------------------------------------------------
+			coreService.coreInqyService1010(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 상세 조회
+			//--------------------------------------------------------------------------------------------
+			taskService.taskInqyService2020(model, paramMap);
+
+		} catch (Exception e) {
+			//
+			logger.debug("Exception : 업무 상세 조회 중 에러가 발생했습니다. (" + e.getMessage() + ")");
+			throw e;
+		}
+		//
+		return Const.VIEW_PATH_TASK + Const.INTR_TASK_DETL_2010;
 	}
 
 	// 일일 업무보고 조회

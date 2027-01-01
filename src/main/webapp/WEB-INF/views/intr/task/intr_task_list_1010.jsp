@@ -1,64 +1,48 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
 <script type="text/javascript">
-	// 목록 조회
-	function listCall(){
+	// 일일 업무보고 목록 재조회
+	function listCall() {
 		try {
-			// 부서 선택
-		    let orgCd = $("#orgCd").val();
-		    $("a[orgCd='" + orgCd + "']").trigger('click');
-
+			//
+			$.ajax({
+				type : 'post',
+				url : 'intrTaskInqy1011.do',
+				data : $("#form").serialize(),
+				dataType : 'html',
+				success : function(data) {
+					$("#reportList").html(data);
+				},
+				error : function() {
+					alert("<spring:message code="PROC.ERROR"/>");
+				}
+			});
+			
 		} catch (error) {
-	        console.error("[Error] 목록 조회 : ", error.message);
+			console.error("[Error] 일일 업무보고 목록 재조회 : ", error.message);
 		}
 	}
 
-	// +/- 처리
-	function spreadProc(tdyId){
-		try {
-			//
-			var spreadType = $("#"+tdyId).attr("spreadType");
-			//
-			if(spreadType=="Y") {
-				// close
-				$("."+tdyId).removeClass('hide');
-				$("."+tdyId).addClass('show');
-				$("#"+tdyId).find('.spread').text("-");
-				$("#"+tdyId).attr('spreadType','N');
-
-			} else {
-				// open
-				$("."+tdyId).removeClass('show');
-				$("."+tdyId).addClass('hide');
-				$("#"+tdyId).find('.spread').text("+");
-				$("#"+tdyId).attr('spreadType','Y');
-			}
-
-		} catch (error) {
-	        console.error("[Error] +/- 처리 : ", error.message);
-		}
-	}
-
-	// 업무 상세 조회
-	function detCall(tdyId){
+	// 일일 업무보고 상세 조회
+	function detCall(tdyId) {
 		try {
 			//
 			$("#tdyId").val(tdyId);
-			formSubmit("intrTaskInqy1030.do");
-
+			formSubmit("intrTaskInqy1020.do");
+			
 		} catch (error) {
-	        console.error("[Error] 업무 상세 조회 : ", error.message);
+			console.error("[Error] 상세 조회 : ", error.message);
 		}
 	}
 </script>
+
 <body id="main">
-<form id="form" method="POST">
+<form id="form" name="form" method="POST" onsubmit="return false;">
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
 
@@ -69,107 +53,87 @@
 		<div class="content_wrap">
 			<div class="content_area">
 				<article class="sub_article">
-						<div class="content">
-							<div id="sub_content">
-								<div class="form_area">
-									<div class="post_wrap">
-										<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-										<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-										<input type="hidden" id="orgCd" name="orgCd" value="<c:out value='${param.orgCd}' />">
-										<input type="hidden" id="tdyId" name="tdyId" value="">
+					<div class="content">
+						<div id="sub_content">
+							<div class="form_area">
+								<div class="post_wrap report_admin">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" id="tdyId" name="tdyId">
+									<input type="hidden" id="page" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+									<h2 class="content_heading">업무보고 조회</h2>
+									<div class="tab_container">
+										<div class="tab_wrapper">
+											<ul class="tab_list">
+												<li class="tab_item active"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy1010.do?menuUrl=${param.menuUrl}" aria-current="page">일일 업무보고</a></li>
+												<li class="tab_item"><a class="tab_link" href="${pageContext.request.contextPath}/intrTaskInqy2010.do?menuUrl=${param.menuUrl}">주간 업무보고</a></li>
+											</ul>
+										</div>
+									</div>
 
-                                        <h2 class="content_heading">일일 업무보고 조회</h2><br>
-										<div class="srch_wrap mt5">
-											<div class="right_srch_area">
-												<!-- 작성일자 -->
-												<div class="srch_area">
-													<label class="srch_label">작성일자</label>
-													<input type="text" id="srchSdt" class="srch_cdt_date" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />" placeholder="연도-월-일" readonly="readonly"/>
-													~
-													<input type="text" id="srchEdt" class="srch_cdt_date" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />" placeholder="연도-월-일" readonly="readonly"/>
-												</div>
-
-												<!-- 작성자 -->
-												<div class="float_right">
-													<div class="srch_area">
-														<label class="srch_label">작성자</label>
-														<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="<c:out value='${param.srchNm}' />" onkeydown="enterListCall(this.form);">
-
-                                                        <input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
-                                                        <input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
+									<div class="srch_wrap mt5">
+										<div class="right_srch_area">
+											<div class="srch_area">
+												<label class="srch_label">업무일자</label>
+												<input type="text" class="srch_cdt_date srchSdt" id="srchSdt" name="srchSdt" value="${Encode.forHtmlAttribute(srchSdt)}" placeholder="연도-월-일" readonly>
+												~
+												<input type="text" class="srch_cdt_date srchEdt" id="srchEdt" name="srchEdt" value="${Encode.forHtmlAttribute(srchEdt)}" placeholder="연도-월-일" readonly>
+											</div>
+											<div class="srch_area">
+												<label class="srch_label">프로젝트</label>
+												<div class="select_wrap">
+													<div id="projList" class="sList select_box choice_value">
+														${empty param.srchProjNm ? '전체' : Encode.forHtml(param.srchProjNm)}
 													</div>
-												</div>
-			                                </div>
-										</div>
-
-										<!-- 탭 내용 -->
-										<div id="tabArea" class="tab_content_area">
-											<table class="post_table data_table">
-												<caption>일일 업무보고 조회</caption>
-												<colgroup>
-													<col class="w5per">
-													<col class="auto">
-													<col class="w10per">
-													<col class="w10per">
-												</colgroup>
-												<thead>
-													<tr>
-                                                        <th class="table_header" scope="col">+/-</th>
-                                                        <th class="table_header" scope="col">프로젝트명</th>
-                                                        <th class="table_header" scope="col">등록 시간</th>
-                                                        <th class="table_header" scope="col">등록자</th>
-													</tr>
-												</thead>
-												<tbody>
-													<c:forEach var="list" items="${defaultList}" varStatus="status">
-												<c:set var="none" value="none${status.index}" />
-														<tr id="<c:out value='${list.rowNum eq 1 ? list.tdyId : none}' />" class="<c:out value="${list.rowNum eq 1 ? '' : list.tdyId}" /> ${list.rowNum eq 1 ? 'show' : 'hide'}" spreadType="${list.rowNum eq 1 ? 'Y' : 'N'}">
-													        <c:if test="${list.rowNum eq 1}">
-                                                                <td class="table_cell" rowspan="<c:out value='${list.rowCnt}' />">
-													                <a class="spread" onclick="spreadProc('${Encode.forJavaScript(list.tdyId)}');">+</a>
-													            </td>
-													        </c:if>
-
-                                                            <td class="_title table_cell">
-											                    <a href="javascript:void(0);" class="show_view a_title c_214b97" onclick="detCall('${Encode.forJavaScript(list.tdyId)}');">${list.projTitle}</a>
-													    </td>
-
-													        <c:if test="${list.rowNum eq 1}">
-                                                                <td class="table_cell" rowspan="<c:out value='${list.rowCnt}' />">
-													                <span class="date">
-													                    <fmt:parseDate value="${list.tdyDt}" var="parseDt" pattern="yyyyMMdd"/>
-													                    <fmt:formatDate value="${parseDt}" var="formatDt" pattern="yyyy-MM-dd"/>
-
-													                    <c:out value="${formatDt}" />
-													                </span>
-													            </td>
-                                                                <td class="table_cell" rowspan="<c:out value='${list.rowCnt}' />"><c:out value="${list.orgNm}" /> <c:out value="${list.empNm}" /></td>
-													        </c:if>
-													</tr>
-												</c:forEach>
-
-													<!-- 글이 없는 경우 -->
-													<c:if test="${empty defaultList}">
-													<tr>
-                                                            <td class="table_cell" align="center" colspan="4">등록된 글이 없습니다.</td>
-														</tr>
-													</c:if>
-												</tbody>
-											</table>
-
-											<c:if test="${not empty defaultList}">
-												<div class="paging_area">
-													<ul class="paging">
-														<li class=""><c:out value="${pageMenu}" /></li>
+													<input type="hidden" id="srchProjId" name="srchProjId" value="${Encode.forHtmlAttribute(param.srchProjId)}">
+													<input type="hidden" id="srchProjNm" name="srchProjNm" value="${Encode.forHtmlAttribute(param.srchProjNm)}">
+													<ul class="sUl select_ul scroll_wrap choice_options">
+														<li class="choice_item" setNm="전체" setCd="">전체</li>
+														<c:forEach var="list" items="${projList}">
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.projTitle)}" setCd="${list.projId}">
+																${Encode.forHtml(list.projTitle)}
+															</li>
+														</c:forEach>
 													</ul>
-												</div><!-- End paging_wrap -->
-											</c:if>
+												</div>
+											</div>
+											<div class="srch_area">
+												<label class="srch_label">부서</label>
+												<div class="select_wrap">
+													<div id="orgList" class="sList select_box choice_value">
+														${empty param.srchOrgNm ? '전체' : Encode.forHtml(param.srchOrgNm)}
+													</div>
+													<input type="hidden" id="srchOrgCd" name="srchOrgCd" value="${Encode.forHtmlAttribute(param.srchOrgCd)}">
+													<input type="hidden" id="srchOrgNm" name="srchOrgNm" value="${Encode.forHtmlAttribute(param.srchOrgNm)}">
+													<ul class="sUl select_ul scroll_wrap choice_options">
+														<li class="choice_item" setNm="전체" setCd="">전체</li>
+														<c:forEach var="list" items="${orgList}">
+															<li class="choice_item" setNm="${Encode.forHtmlAttribute(list.orgNm)}" setCd="${list.orgCd}">
+																${Encode.forHtml(list.orgNm)}
+															</li>
+														</c:forEach>
+													</ul>
+												</div>
+											</div>
+											<div class="srch_area">
+												<label class="srch_label" for="srchNm">작성자</label>
+												<input type="text" id="srchNm" name="srchNm" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchNm)}" onkeydown="enterListCall(this.form);">
+											</div>
+											<div class="srch_area">
+												<label class="srch_label" for="srchCont">업무내용</label>
+												<input type="text" id="srchCont" name="srchCont" class="srch_cdt_text" value="${Encode.forHtmlAttribute(param.srchCont)}" onkeydown="enterListCall(this.form);">
+												<input type="button" class="btn_blue btn_action" value="조회" onclick="listCall();">
+												<input type="button" class="btn_outline btn_action" value="초기화" onclick="initCall();">
+											</div>
 										</div>
+									</div>
 
-								</div><!-- End post_wrap  -->
+									<div id="reportList" class="post_table_wrap">
+										<jsp:include page="intr_task_list_1011.jsp" />
+									</div>
+								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
-						</div><!-- End content -->
-					</div><!-- End wrap -->
+						</div><!-- End sub_content -->
+					</div><!-- End content -->
 				</article>
 			</div>
 		</div>

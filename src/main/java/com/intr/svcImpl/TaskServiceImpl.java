@@ -40,13 +40,17 @@ public class TaskServiceImpl implements TaskService{
 			//--------------------------------------------------------------------------------------------
 			// 페이징 처리
 			//--------------------------------------------------------------------------------------------
+			model.addAttribute("srchSdt", paramMap.get("srchSdt"));
+			model.addAttribute("srchEdt", paramMap.get("srchEdt"));
+			paramMap.put("taskType", "DAY");
+			//
 			utilService.setPaging(model, paramMap);
 
 			//--------------------------------------------------------------------------------------------
 			// 일일 업무보고 목록 조회
 			//--------------------------------------------------------------------------------------------
 			defaultList = taskDao.taskInqyDao1010(paramMap);
-			model.addAttribute("defaultList",defaultList);
+			model.addAttribute("defaultList", defaultList);
 
 		} catch (Exception e) {
 			//
@@ -64,7 +68,66 @@ public class TaskServiceImpl implements TaskService{
 			// 일일 업무보고 상세 조회
 			//--------------------------------------------------------------------------------------------
 			defaultList = taskDao.taskInqyDao1020(paramMap);
-			model.addAttribute("defaultList",defaultList);
+			model.addAttribute("defaultList", defaultList);
+
+		} catch (Exception e) {
+			//
+			throw e;
+		}
+	}
+
+	// 주간 업무보고 목록 조회
+	public void taskInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception {
+		//
+		List<HashMap<String, Object>> defaultList = null;
+		//
+		try {
+			// 검색 연월의 첫 금요일이 속한 주부터 조회
+			YearMonth month = YearMonth.now();
+			model.addAttribute("thisYear", month.getYear());
+			//
+			if (paramMap.get("srchYear") != null && paramMap.get("srchMonth") != null) {
+				month = YearMonth.of(Integer.parseInt(paramMap.get("srchYear").toString()), Integer.parseInt(paramMap.get("srchMonth").toString()));
+			}
+			//
+			LocalDate first = month.atDay(1).with(TemporalAdjusters.nextOrSame(DayOfWeek.FRIDAY)).with(DayOfWeek.MONDAY);
+			paramMap.put("firstDt", first.toString());
+			paramMap.put("lastDt", month.atEndOfMonth().toString());
+			paramMap.put("srchYear", month.getYear());
+			paramMap.put("srchMonth", month.getMonthValue());
+			paramMap.put("taskType", "WEEK");
+			//
+			model.addAttribute("srchYear", month.getYear());
+			model.addAttribute("srchMonth", month.getMonthValue());
+
+			//--------------------------------------------------------------------------------------------
+			// 페이징 처리
+			//--------------------------------------------------------------------------------------------
+			utilService.setPaging(model, paramMap);
+
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 목록 조회
+			//--------------------------------------------------------------------------------------------
+			defaultList = taskDao.taskInqyDao2010(paramMap);
+			model.addAttribute("defaultList", defaultList);
+
+		} catch (Exception e) {
+			//
+			throw e;
+		}
+	}
+
+	// 주간 업무보고 상세 조회
+	public void taskInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception {
+		//
+		HashMap<String, Object> defaultInfo = null;
+		//
+		try {
+			//--------------------------------------------------------------------------------------------
+			// 주간 업무보고 상세 조회
+			//--------------------------------------------------------------------------------------------
+			defaultInfo = taskDao.taskInqyDao2020(paramMap);
+			model.addAttribute("defaultInfo", defaultInfo);
 
 		} catch (Exception e) {
 			//

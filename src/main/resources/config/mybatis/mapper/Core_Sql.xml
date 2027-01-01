@@ -216,7 +216,7 @@
 		        	ON T.TEMP_CD = A.TEMP_CD
 		        LEFT OUTER JOIN CODE C_STEP
 					ON C_STEP.CODE_CD = A.APRVSTEP_CD
-				WHERE 1=1
+				WHERE A.USE_YN = 'Y'
 					AND (A.REG_IDX = #{empIdx, jdbcType=VARCHAR}
 						OR AH.APRV_IDX = #{empIdx, jdbcType=VARCHAR}
 						OR EXISTS (
@@ -276,25 +276,61 @@
 					</if>
 			</when>
 			<when test="menuUrl.contains('Task')">
-				SELECT
-					COUNT(T.TDY_ID) AS LIST_CNT
-				FROM TASK_DAY T
-				INNER JOIN EMP_INFO E
-					ON E.EMP_IDX = T.REG_IDX
-				INNER JOIN ORG O
-					ON O.ORG_CD = E.ORG_CD
-				INNER JOIN RANK R
-					ON R.RANK_CD = E.RANK_CD
-				WHERE T.USE_YN = 'Y'
-					<if test="srchNm != null and srchNm != ''">
-						AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-					</if>
-					<if test="srchSdt != null and srchSdt != ''">
-						AND T.TDY_DT &gt;= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
-					</if>
-					<if test="srchEdt != null and srchEdt != ''">
-						AND T.TDY_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
-					</if>
+				<choose>
+					<when test="taskType == 'DAY'">
+						SELECT
+							COUNT(DISTINCT T.TDY_ID) AS LIST_CNT
+						FROM TASK_DAY T
+						LEFT OUTER JOIN EMP_INFO E
+							ON E.EMP_IDX = T.REG_IDX
+						WHERE T.USE_YN = 'Y'
+							<if test="srchSdt != null and srchSdt != ''">
+								AND T.TDY_DT >= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+							</if>
+							<if test="srchEdt != null and srchEdt != ''">
+								AND T.TDY_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
+							</if>
+							<if test="(srchProjId != null and srchProjId != '') or (srchCont != null and srchCont != '')">
+								AND EXISTS (
+									SELECT 1
+									FROM TASK_DAY D
+									WHERE D.TDY_ID = T.TDY_ID
+										AND D.USE_YN = 'Y'
+										<if test="srchProjId != null and srchProjId != ''">
+											AND D.PROJ_ID = #{srchProjId, jdbcType=VARCHAR}
+										</if>
+										<if test="srchCont != null and srchCont != ''">
+											AND INSTR(LOWER(D.TDY_WORK), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0
+										</if>
+								)
+							</if>
+							<if test="srchOrgCd != null and srchOrgCd != ''">
+								AND E.ORG_CD = #{srchOrgCd, jdbcType=VARCHAR}
+							</if>
+							<if test="srchNm != null and srchNm != ''">
+								AND INSTR(LOWER(E.EMP_NM), LOWER(#{srchNm, jdbcType=VARCHAR})) > 0
+							</if>
+					</when>
+					<when test="taskType == 'WEEK'">
+						SELECT
+							COUNT(T.TWEK_ID) AS LIST_CNT
+						FROM TASK_WEEK T
+						LEFT OUTER JOIN EMP_INFO E
+							ON E.EMP_IDX = T.REG_IDX
+						WHERE T.USE_YN = 'Y'
+							AND T.TWEK_SDT BETWEEN TO_DATE(#{firstDt, jdbcType=VARCHAR}, 'YYYY-MM-DD') AND TO_DATE(#{lastDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+							<if test="srchCont != null and srchCont != ''">
+								AND (INSTR(LOWER(T.TWEK_WORK), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0
+								OR INSTR(LOWER(T.TWEK_PLAN), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0)
+							</if>
+							<if test="srchOrgCd != null and srchOrgCd != ''">
+								AND E.ORG_CD = #{srchOrgCd, jdbcType=VARCHAR}
+							</if>
+							<if test="srchNm != null and srchNm != ''">
+								AND INSTR(LOWER(E.EMP_NM), LOWER(#{srchNm, jdbcType=VARCHAR})) > 0
+							</if>
+					</when>
+				</choose>
 			</when>
 			<when test="menuUrl.contains('Log')">
 				SELECT 

@@ -107,17 +107,17 @@ public class Const {
 	// 팝업
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_POPUP_INQY_1010 = "intr_popup_inqy_1010.jsp";			// 담당자 팝업
-	public static final String INTR_POPUP_INQY_1011 = "intr_popup_inqy_1011.jsp";			// 담당자 (AJAX)
+	public static final String INTR_POPUP_INQY_1011 = "intr_popup_inqy_1011.jsp";			// 담당자 재조회
 	
 	public static final String INTR_POPUP_INQY_1020 = "intr_popup_inqy_1020.jsp";			// 회원정보 찾기 팝업
 	public static final String INTR_POPUP_INQY_1021 = "intr_popup_inqy_1021.jsp";			// 팝업 (아이디 찾기)
 	public static final String INTR_POPUP_INQY_1022 = "intr_popup_inqy_1022.jsp";			// 팝업 (비밀번호 찾기)
 
 	public static final String INTR_POPUP_INQY_1030 = "intr_popup_inqy_1030.jsp";			// 프로젝트 팝업
-	public static final String INTR_POPUP_INQY_1031 = "intr_popup_inqy_1031.jsp";			// 프로젝트 (AJAX)
+	public static final String INTR_POPUP_INQY_1031 = "intr_popup_inqy_1031.jsp";			// 프로젝트 재조회
 	
 	public static final String INTR_POPUP_INQY_1040 = "intr_popup_inqy_1040.jsp";			// 결재선 팝업
-	public static final String INTR_POPUP_INQY_1041 = "intr_popup_inqy_1041.jsp";			// 결재선 (AJAX)
+	public static final String INTR_POPUP_INQY_1041 = "intr_popup_inqy_1041.jsp";			// 결재선 재조회
 	public static final String INTR_POPUP_INQY_1042 = "intr_popup_inqy_1042.jsp";			// 결재선 목록
 	public static final String INTR_POPUP_INQY_1043 = "intr_popup_inqy_1043.jsp";			// 결재선 상세
 
@@ -152,8 +152,8 @@ public class Const {
 	public static final String INTR_POPUP_INQY_2033 = "intr_popup_inqy_2033.jsp";		// 개인 일정 수정
 
 	public static final String INTR_POPUP_INQY_2040 = "intr_popup_inqy_2040.jsp";		// 조직도 팝업
-	public static final String INTR_POPUP_INQY_2041 = "intr_popup_inqy_2041.jsp";			// 조직도 (AJAX)
-	public static final String INTR_POPUP_INQY_2042 = "intr_popup_inqy_2042.jsp";		// 조직도 (AJAX) 조회
+	public static final String INTR_POPUP_INQY_2041 = "intr_popup_inqy_2041.jsp";			// 조직도 재조회
+	public static final String INTR_POPUP_INQY_2042 = "intr_popup_inqy_2042.jsp";		// 조직도 재조회 조회
 	
 	public static final String INTR_POPUP_INQY_2050 = "intr_popup_inqy_2050.jsp";		// API 팝업
 	public static final String INTR_POPUP_INQY_2051 = "intr_popup_inqy_2051.jsp";			// API 조회
@@ -174,9 +174,13 @@ public class Const {
 	//--------------------------------------------------------------------------------------------
 	// 업무일지
 	//--------------------------------------------------------------------------------------------
-	public static final String INTR_TASK_LIST_1010 = "intr_task_list_1010.jsp";					// 업무 조회
-	public static final String INTR_TASK_LIST_1011 = "intr_task_list_1011.jsp";						// 업무 조회 (AJAX)
+	public static final String INTR_TASK_LIST_1010 = "intr_task_list_1010.jsp";					// 업무 조회 (관리자)
+	public static final String INTR_TASK_LIST_1011 = "intr_task_list_1011.jsp";						// 업무 조회 재조회
 	public static final String INTR_TASK_DETL_1010 = "intr_task_detl_1010.jsp";					// 업무 상세
+
+	public static final String INTR_TASK_LIST_2010 = "intr_task_list_2010.jsp";					// 업무 조회 (관리자)
+	public static final String INTR_TASK_LIST_2011 = "intr_task_list_2011.jsp";					// 업무 조회 재조회
+	public static final String INTR_TASK_DETL_2010 = "intr_task_detl_2010.jsp";				// 업무 상세
 
 	public static final String INTR_TASK_LIST_3010 = "intr_task_list_3010.jsp";					// 업무 보고 (사용자)
 	public static final String INTR_TASK_DETL_3010 = "intr_task_detl_3010.jsp";				// 업무 보고 상세
@@ -202,10 +206,10 @@ public class Const {
 	// 인사 (부서·직급) 
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_INSA_LIST_1010 = "intr_insa_list_1010.jsp";						// 부서 목록
-	public static final String INTR_INSA_LIST_1011 = "intr_insa_list_1011.jsp";						// 부서 목록 (AJAX)
+	public static final String INTR_INSA_LIST_1011 = "intr_insa_list_1011.jsp";						// 부서 목록 재조회
 	public static final String INTR_INSA_DETL_1010 = "intr_insa_detl_1010.jsp";					// 부서 상세
 	public static final String INTR_INSA_LIST_2010 = "intr_insa_list_2010.jsp";					// 직급 목록
-	public static final String INTR_INSA_LIST_2011 = "intr_insa_list_2011.jsp";						// 직급 목록 (AJAX)
+	public static final String INTR_INSA_LIST_2011 = "intr_insa_list_2011.jsp";						// 직급 목록 재조회
 	public static final String INTR_INSA_DETL_2010 = "intr_insa_detl_2010.jsp";				// 직급 상세
 	
 	//--------------------------------------------------------------------------------------------
@@ -218,21 +222,21 @@ public class Const {
 	// 기안문 양식
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_TEMP_LIST_1010 = "intr_temp_list_1010.jsp"; 					// 기안문 양식 목록
-	public static final String INTR_TEMP_LIST_1011 = "intr_temp_list_1011.jsp"; 					// 기안문 양식 목록 (AJAX)
+	public static final String INTR_TEMP_LIST_1011 = "intr_temp_list_1011.jsp"; 					// 기안문 양식 목록 재조회
 	public static final String INTR_TEMP_DETL_1010 = "intr_temp_detl_1010.jsp";				// 기안문 양식 상세
 
 	//--------------------------------------------------------------------------------------------
 	// 코드
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_CODE_LIST_1010 = "intr_code_list_1010.jsp"; 					// 그룹코드 목록
-	public static final String INTR_CODE_LIST_1011 = "intr_code_list_1011.jsp"; 					// 그룹코드 목록 (AJAX)
+	public static final String INTR_CODE_LIST_1011 = "intr_code_list_1011.jsp"; 					// 그룹코드 목록 재조회
 
 	public static final String INTR_CODE_DETL_1010 = "intr_code_detl_1010.jsp";				// 그룹코드 상세
 	public static final String INTR_CODE_DETL_1020 = "intr_code_detl_1020.jsp";				// 그룹코드 등록
 	public static final String INTR_CODE_DETL_1030 = "intr_code_detl_1030.jsp";				// 그룹코드 수정
 
 	public static final String INTR_CODE_LIST_2010 = "intr_code_list_2010.jsp"; 				// 코드 목록
-	public static final String INTR_CODE_LIST_2011 = "intr_code_list_2011.jsp"; 					// 코드 목록 (AJAX)
+	public static final String INTR_CODE_LIST_2011 = "intr_code_list_2011.jsp"; 					// 코드 목록 재조회
 
 	public static final String INTR_CODE_DETL_2010 = "intr_code_detl_2010.jsp";				// 코드 상세
 	public static final String INTR_CODE_DETL_2020 = "intr_code_detl_2020.jsp";			// 코드 등록
@@ -242,7 +246,7 @@ public class Const {
 	// 권한
 	//--------------------------------------------------------------------------------------------
 	public static final String INTR_ROLE_LIST_1010 = "intr_role_list_1010.jsp"; 					// 권한 목록
-	public static final String INTR_ROLE_LIST_1011 = "intr_role_list_1011.jsp"; 						// 권한 목록 (AJAX)
+	public static final String INTR_ROLE_LIST_1011 = "intr_role_list_1011.jsp"; 						// 권한 목록 재조회
 
 	public static final String INTR_ROLE_DETL_1010 = "intr_role_detl_1010.jsp";					// 권한 상세
 	public static final String INTR_ROLE_DETL_1020 = "intr_role_detl_1020.jsp";				// 권한 등록
@@ -270,7 +274,7 @@ public class Const {
 	public static final String INTR_APRV_DETL_2013 = "intr_aprv_detl_2013.jsp"	;			// 결재 상세 (법인카드 정산서)
 
 	public static final String INTR_APRV_LIST_3010 = "intr_aprv_list_3010.jsp";					// 결재선 관리
-	public static final String INTR_APRV_LIST_3011 = "intr_aprv_list_3011.jsp";					// 결재선 관리 (AJAX)
+	public static final String INTR_APRV_LIST_3011 = "intr_aprv_list_3011.jsp";					// 결재선 관리 재조회
 	public static final String INTR_APRV_LIST_3012 = "intr_aprv_list_3012.jsp";					// 결재선 등록
 	public static final String INTR_APRV_LIST_3013 = "intr_aprv_list_3013.jsp";					// 결재선 상세
 

@@ -1,29 +1,29 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="org.owasp.encoder.Encode" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fmt" uri="jakarta.tags.fmt" %>
 <%@ taglib prefix="spring" uri="http://www.springframework.org/tags" %>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1010.jsp" %>
 
-<head>
-	<script type="text/javascript">
-		// 목록 조회
-		function listCall() {
-			try {
-				//
-				formSubmit('intrTaskInqy1010.do');
-				
-			} catch (error) {
-		        console.error("[Error] 목록 조회 : ", error.message);
-			}
+<script type="text/javascript">
+	// 일일 업무보고 목록 조회
+	function listCall() {
+		try {
+			//
+			formSubmit("intrTaskInqy1010.do");
+			
+		} catch (error) {
+			console.error("[Error] 목록 조회 : ", error.message);
 		}
-	</script>
-</head>
+	}
+</script>
+
 <body id="main">
-<form id="form" method="POST">
+<form id="form" name="form" method="POST" onsubmit="return false;">
 	<!-- 메뉴 -->
 	<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1030.jsp" %>
-	
+
 	<div class="main_wrap">
 		<!-- 좌측 메뉴 -->
 		<%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1031.jsp" %>
@@ -32,55 +32,62 @@
 			<div class="content_area">
 				<article class="sub_article">
 					<div class="content">
-						<div id="sub_content">					
+						<div id="sub_content">
 							<div class="form_area">
-								<input type="hidden" id="empIdx" name="empIdx"  value="<c:out value='${loginInfo.empIdx}' />">
-								<input type="hidden" id="page" name="page" value="<c:out value='${param.page}' />">
-								<input type="hidden" id="menuUrl" name="menuUrl" value="<c:out value='${param.menuUrl}' />">
-								<input type="hidden" id="srchNm" name="srchNm" value="<c:out value='${param.srchNm}' />">
-								<input type="hidden" id="srchSdt" name="srchSdt" value="<c:out value='${param.srchSdt}' />">
-								<input type="hidden" id="srchEdt" name="srchEdt" value="<c:out value='${param.srchEdt}' />">
-								<input type="hidden" id="orgCd" name="orgCd" value="<c:out value='${param.orgCd}' />">
-								
-								<div class="post_wrap">
-                                    <h2 class="content_heading">일일 업무보고 상세
-                                        <button type="button" class="btn_outline float_right btn_action action_compact" onclick="listCall();">목록으로</button>
-		                            </h2>
-									<div id="taskWrap">
-										<!-- 업무 작성 -->
-										<c:forEach var="list" items="${defaultList}" varStatus="status"> 
-											<div class="taskArea">
-                                                <div class="post_view form_panel">
-                                                    <dl class="form_row">
-                                                        <dt class="form_label">등록 일자</dt>
-                                                        <dd class="form_value">
-															<fmt:parseDate value="${list.tdyDt}" var="parseDt" pattern="yyyyMMdd"/>
-															<fmt:formatDate value="${parseDt}" var="fomatDt" pattern="yyyy-MM-dd"/>
-															<c:out value="${fomatDt}" />
-														</dd>
-													</dl>
-                                                    <dl class="post_info form_row">
-                                                        <dt class="form_label">업무 시간</dt>
-                                                        <dd class="form_value">
-															<c:out value="${list.tdyHh}" />시간 <c:out value="${list.tdyMm}" />분
-														</dd>
-                                                        <dt class="form_label">등록자</dt>
-                                                        <dd class="form_value"><c:out value="${list.orgNm}" /> <c:out value="${list.empNm}" /></dd>
-													</dl>
-													<dl class="form_row">
-														<dt class="form_label">프로젝트</dt>
-														<dd class="form_value"><c:out value="${list.projTitle}" /></dd>
-													</dl>
-                                                    <dl class="form_row">
-                                                        <dt class="form_label">업무 내용</dt>
-                                                        <dd class="post_text form_value form_content form_content_short">
-															<c:out value="${list.tdyWork}" />
-														</dd>
-													</dl>
-												</div><!-- End post_view -->
-											</div>
+								<div class="post_wrap report_admin">
+									<input type="hidden" name="srchSdt" value="${Encode.forHtmlAttribute(param.srchSdt)}">
+									<input type="hidden" name="srchEdt" value="${Encode.forHtmlAttribute(param.srchEdt)}">
+									<input type="hidden" name="srchProjId" value="${Encode.forHtmlAttribute(param.srchProjId)}">
+									<input type="hidden" name="srchProjNm" value="${Encode.forHtmlAttribute(param.srchProjNm)}">
+									<input type="hidden" name="srchOrgCd" value="${Encode.forHtmlAttribute(param.srchOrgCd)}">
+									<input type="hidden" name="srchOrgNm" value="${Encode.forHtmlAttribute(param.srchOrgNm)}">
+									<input type="hidden" name="srchNm" value="${Encode.forHtmlAttribute(param.srchNm)}">
+									<input type="hidden" name="srchCont" value="${Encode.forHtmlAttribute(param.srchCont)}">
+									<input type="hidden" id="menuUrl" name="menuUrl" value="${param.menuUrl}">
+									<input type="hidden" name="page" value="${Encode.forHtmlAttribute(param.page)}">
+									<h2 class="content_heading document_heading">일일 업무보고 상세
+										<button type="button" class="btn_outline btn_action action_compact" onclick="listCall();">목록으로</button>
+									</h2>
+									<c:set var="defaultInfo" value="${defaultList[0]}" />
+									<div class="post_view form_panel form_document">
+										<dl class="form_row">
+											<dt class="form_label">부서</dt>
+											<dd class="form_value">
+												${Encode.forHtml(defaultInfo.orgNm)}
+											</dd>
+											<dt class="form_label">작성자</dt>
+											<dd class="form_value">
+												${Encode.forHtml(defaultInfo.empNm)} ${Encode.forHtml(defaultInfo.rankNm)}
+											</dd>
+										</dl>
+										<dl class="form_row">
+											<dt class="form_label">업무일자</dt>
+											<dd class="form_value">
+												${defaultInfo.tdyDt}
+											</dd>
+											<dt class="form_label">총 업무시간</dt>
+											<dd class="form_value">
+												<fmt:formatNumber value="${(defaultInfo.totalMm - defaultInfo.totalMm mod 60) div 60}" pattern="0"/>시간 <fmt:formatNumber value="${defaultInfo.totalMm mod 60}" pattern="00"/>분
+											</dd>
+										</dl>
+										<c:forEach var="list" items="${defaultList}">
+											<dl class="form_row">
+												<dt class="form_label">프로젝트명</dt>
+												<dd class="form_value">
+													${Encode.forHtml(list.projTitle)}
+												</dd>
+												<dt class="form_label">업무시간</dt>
+												<dd class="form_value">
+													${list.tdyHh}시간 <fmt:formatNumber value="${list.tdyMm}" pattern="00"/>분
+												</dd>
+											</dl>
+											<dl class="form_row">
+												<dt class="form_label">업무내용</dt>
+												<dd class="form_value form_content">
+													<div class="report_work">${Encode.forHtml(list.tdyWork)}</div>
+												</dd>
+											</dl>
 										</c:forEach>
-										<!-- 업무 작성 -->
 									</div>
 								</div><!-- End post_wrap -->
 							</div><!-- End form_area -->
@@ -91,6 +98,6 @@
 		</div>
 	</div>
 </form>
-</body>		
+</body>
 
 <%@ include file="/WEB-INF/views/intr/comm/include/intr_include_1020.jsp" %>

@@ -299,7 +299,7 @@
 									<div class="srch_wrap">
 										<div class="right_srch_area">
 											<div class="srch_area">
-												<label class="srch_label">검색 연도</label>
+												<label class="srch_label">연도</label>
 												<div class="select_wrap">
 													<div id="weekYearList" class="sList select_box choice_value">
 														${srchYear}년
@@ -315,7 +315,7 @@
 												</div>
 											</div>
 											<div class="srch_area">
-												<label class="srch_label">검색 월</label>
+												<label class="srch_label">월</label>
 												<div class="select_wrap">
 													<div id="weekMonthList" class="sList select_box choice_value">
 														${srchMonth}월

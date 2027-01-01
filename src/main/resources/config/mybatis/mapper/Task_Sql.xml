@@ -4,67 +4,73 @@
 	<select id="taskInqyDao1010" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* taskInqyDao1010 : [관리자] 일일 업무보고 목록 조회 */
 		SELECT
-			RESULT.*
+				RESULT.*
 		FROM (
 			SELECT
-					T.TDY_ID
-				,	T.TDY_SNO
-				,	TO_CHAR(T.TDY_DT, 'YYYYMMDD') AS TDY_DT
-				,	T.TDY_HH
-				,	T.TDY_MM
-				,	T.PROJ_ID
-				,	P.PROJ_TITLE
-				,	T.REG_IDX
-				,	TO_CHAR(T.REG_DT, 'YYYYMMDD') AS REG_DT
+					ROW_NUMBER() OVER(ORDER BY T.TDY_DT DESC, T.TDY_ID DESC) AS NUM
+				,	COUNT(*) OVER() AS LIST_CNT
+				,	T.TDY_ID
+				,	TO_CHAR(T.TDY_DT, 'YYYY-MM-DD') AS TDY_DT
 				,	E.EMP_NM
-				,	E.ORG_CD
 				,	O.ORG_NM
 				,	R.RANK_NM
-				,	E.RANK_CD
-				,	COUNT(*) OVER(PARTITION BY T.TDY_ID) AS ROW_CNT
-				,	ROW_NUMBER() OVER(PARTITION BY T.TDY_ID ORDER BY T.TDY_SNO ASC) AS ROW_NUM
-				,	COUNT(*) OVER() AS LIST_CNT
+				,	MAX(P.PROJ_TITLE) KEEP (DENSE_RANK FIRST ORDER BY T.DISP_ORDER, T.TDY_SNO) AS PROJ_TITLE
+				,	COUNT(T.TDY_ID) AS PROJ_CNT
+				,	SUM(T.TDY_HH * 60 + T.TDY_MM) AS TOTAL_MM
 			FROM TASK_DAY T
-			INNER JOIN EMP_INFO E
+			LEFT OUTER JOIN EMP_INFO E
 				ON E.EMP_IDX = T.REG_IDX
-			INNER JOIN ORG O
+			LEFT OUTER JOIN ORG O
 				ON O.ORG_CD = E.ORG_CD
-			INNER JOIN RANK R
+			LEFT OUTER JOIN RANK R
 				ON R.RANK_CD = E.RANK_CD
 			LEFT OUTER JOIN PROJECT P
 				ON P.PROJ_ID = T.PROJ_ID
 			WHERE T.USE_YN = 'Y'
-				<if test="orgCd != null and orgCd != ''">
-					AND O.ORG_CD = #{orgCd, jdbcType=VARCHAR}
-				</if>
-				<if test="srchNm != null and srchNm != ''">
-					AND REGEXP_REPLACE(LOWER(E.EMP_NM),'[^0-9가-힣A-Za-z]','') LIKE '%'||REGEXP_REPLACE(LOWER(#{srchNm, jdbcType=VARCHAR}),'[^0-9가-힣A-Za-z]','')||'%'
-				</if>
 				<if test="srchSdt != null and srchSdt != ''">
-					AND T.TDY_DT &gt;= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+					AND T.TDY_DT >= TO_DATE(#{srchSdt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
 				</if>
 				<if test="srchEdt != null and srchEdt != ''">
 					AND T.TDY_DT &lt; TO_DATE(#{srchEdt, jdbcType=VARCHAR}, 'YYYY-MM-DD') + 1
 				</if>
+				<if test="(srchProjId != null and srchProjId != '') or (srchCont != null and srchCont != '')">
+					AND EXISTS (
+						SELECT 1 FROM TASK_DAY D
+						WHERE D.TDY_ID = T.TDY_ID
+							AND D.USE_YN = 'Y'
+							<if test="srchProjId != null and srchProjId != ''">
+								AND D.PROJ_ID = #{srchProjId, jdbcType=VARCHAR}
+							</if>
+							<if test="srchCont != null and srchCont != ''">
+								AND INSTR(LOWER(D.TDY_WORK), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0
+							</if>
+					)
+				</if>
+				<if test="srchOrgCd != null and srchOrgCd != ''">
+					AND E.ORG_CD = #{srchOrgCd, jdbcType=VARCHAR}
+				</if>
+				<if test="srchNm != null and srchNm != ''">
+					AND INSTR(LOWER(E.EMP_NM), LOWER(#{srchNm, jdbcType=VARCHAR})) > 0
+				</if>
+			GROUP BY T.TDY_ID, T.TDY_DT, E.EMP_NM, O.ORG_NM, R.RANK_NM
 		) RESULT
-		ORDER BY RESULT.TDY_ID DESC, RESULT.TDY_SNO ASC
+		WHERE NUM BETWEEN #{sIdx, jdbcType=NUMERIC} AND #{eIdx, jdbcType=NUMERIC}
+		ORDER BY NUM
 	</select>
 
 	<select id="taskInqyDao1020" resultType="CamelHashMap" parameterType="java.util.HashMap">
 		/* taskInqyDao1020 : [관리자] 일일 업무보고 상세 조회 */
 		SELECT
 				T.TDY_ID
-			,	T.TDY_SNO
-			,	T.TDY_WORK
-			,	TO_CHAR(T.TDY_DT, 'YYYYMMDD') AS TDY_DT
-			,	T.TDY_HH
-			,	T.TDY_MM
-			,	T.PROJ_ID
-			,	P.PROJ_TITLE
-			,	T.REG_IDX
+			,	TO_CHAR(T.TDY_DT, 'YYYY-MM-DD') AS TDY_DT
 			,	E.EMP_NM
 			,	O.ORG_NM
 			,	R.RANK_NM
+			,	P.PROJ_TITLE
+			,	T.TDY_WORK
+			,	T.TDY_HH
+			,	T.TDY_MM
+			,	SUM(T.TDY_HH * 60 + T.TDY_MM) OVER() AS TOTAL_MM
 		FROM TASK_DAY T
 		LEFT OUTER JOIN EMP_INFO E
 			ON E.EMP_IDX = T.REG_IDX
@@ -76,7 +82,79 @@
 			ON P.PROJ_ID = T.PROJ_ID
 		WHERE T.TDY_ID = #{tdyId, jdbcType=VARCHAR}
 			AND T.USE_YN = 'Y'
-		ORDER BY T.TDY_SNO ASC
+		ORDER BY T.DISP_ORDER, T.TDY_SNO
+	</select>
+
+	<select id="taskInqyDao2010" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* taskInqyDao2010 : [관리자] 주간 업무보고 목록 조회 */
+		SELECT
+				NUM
+			,	LIST_CNT
+			,	TWEK_ID
+			,	TWEK_SDT
+			,	EMP_NM
+			,	ORG_NM
+			,	RANK_NM
+			,	TWEK_EDT
+			,	REG_DT
+			,	WEEK_NO
+		FROM (
+			SELECT
+					ROW_NUMBER() OVER(ORDER BY T.TWEK_SDT DESC, T.TWEK_ID DESC) AS NUM
+				,	COUNT(*) OVER() AS LIST_CNT
+				,	T.TWEK_ID
+				,	TO_CHAR(T.TWEK_SDT, 'YYYY-MM-DD') AS TWEK_SDT
+				,	E.EMP_NM
+				,	O.ORG_NM
+				,	R.RANK_NM
+				,	TO_CHAR(T.TWEK_SDT + 4, 'YYYY-MM-DD') AS TWEK_EDT
+				,	TO_CHAR(T.REG_DT, 'YYYY-MM-DD') AS REG_DT
+				,	(T.TWEK_SDT - TO_DATE(#{firstDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')) / 7 + 1 AS WEEK_NO
+			FROM TASK_WEEK T
+			LEFT OUTER JOIN EMP_INFO E
+				ON E.EMP_IDX = T.REG_IDX
+			LEFT OUTER JOIN ORG O
+				ON O.ORG_CD = E.ORG_CD
+			LEFT OUTER JOIN RANK R
+				ON R.RANK_CD = E.RANK_CD
+			WHERE T.USE_YN = 'Y'
+				AND T.TWEK_SDT BETWEEN TO_DATE(#{firstDt, jdbcType=VARCHAR}, 'YYYY-MM-DD') AND TO_DATE(#{lastDt, jdbcType=VARCHAR}, 'YYYY-MM-DD')
+				<if test="srchCont != null and srchCont != ''">
+					AND (INSTR(LOWER(T.TWEK_WORK), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0
+						OR INSTR(LOWER(T.TWEK_PLAN), LOWER(#{srchCont, jdbcType=VARCHAR})) > 0)
+				</if>
+				<if test="srchOrgCd != null and srchOrgCd != ''">
+					AND E.ORG_CD = #{srchOrgCd, jdbcType=VARCHAR}
+				</if>
+				<if test="srchNm != null and srchNm != ''">
+					AND INSTR(LOWER(E.EMP_NM), LOWER(#{srchNm, jdbcType=VARCHAR})) > 0
+				</if>
+		) SUB_DATA
+		WHERE NUM BETWEEN #{sIdx, jdbcType=NUMERIC} AND #{eIdx, jdbcType=NUMERIC}
+		ORDER BY NUM
+	</select>
+
+	<select id="taskInqyDao2020" resultType="CamelHashMap" parameterType="java.util.HashMap">
+		/* taskInqyDao2020 : [관리자] 주간 업무보고 상세 조회 */
+		SELECT
+				T.TWEK_ID
+			,	TO_CHAR(T.TWEK_SDT, 'YYYY-MM-DD') AS TWEK_SDT
+			,	E.EMP_NM
+			,	O.ORG_NM
+			,	R.RANK_NM
+			,	TO_CHAR(T.TWEK_SDT + 4, 'YYYY-MM-DD') AS TWEK_EDT
+			,	TO_CHAR(T.REG_DT, 'YYYY-MM-DD') AS REG_DT
+			,	T.TWEK_WORK
+			,	T.TWEK_PLAN
+		FROM TASK_WEEK T
+		LEFT OUTER JOIN EMP_INFO E
+			ON E.EMP_IDX = T.REG_IDX
+		LEFT OUTER JOIN ORG O
+			ON O.ORG_CD = E.ORG_CD
+		LEFT OUTER JOIN RANK R
+			ON R.RANK_CD = E.RANK_CD
+		WHERE T.TWEK_ID = #{twekId, jdbcType=VARCHAR}
+			AND T.USE_YN = 'Y'
 	</select>
 
 	<select id="taskInqyDao3010" resultType="CamelHashMap" parameterType="java.util.HashMap">
@@ -90,6 +168,7 @@
 		LEFT OUTER JOIN PROJECT P
 			ON P.PROJ_ID = T.PROJ_ID
 		WHERE T.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+			AND T.USE_YN = 'Y'
 			<if test="srchProjId != null and srchProjId != ''">
 				AND T.PROJ_ID = #{srchProjId, jdbcType=VARCHAR}
 			</if>
@@ -233,6 +312,7 @@
 		LEFT OUTER JOIN TASK_WEEK T
 			ON T.TWEK_SDT = W.SDT
 			AND T.REG_IDX = #{empIdx, jdbcType=VARCHAR}
+			AND T.USE_YN = 'Y'
 		ORDER BY W.SDT
 	</select>
 

@@ -9,6 +9,10 @@ public interface TaskService {
 	void taskInqyService1010(Model model, HashMap<String, Object> paramMap) throws Exception; 			// 업무 조회
 	void taskInqyService1020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 업무 상세
 	
+	// [관리자] 주간 업무보고
+	void taskInqyService2010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 업무 조회
+	void taskInqyService2020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 업무 상세
+
 	// [사용자] 일일 업무보고
 	void taskInqyService3010(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 일일 업무보고 달력 조회
 	void taskInqyService3020(Model model, HashMap<String, Object> paramMap) throws Exception; 		// 일일 업무보고 상세

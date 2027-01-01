@@ -755,6 +755,18 @@ button.role_employee_department:hover, .role_employee_row:hover { background: #f
 .role_detail_actions { display: flex; justify-content: flex-end; gap: 5px; margin-top: var(--role_action_gap); }
 
 /* 주간 업무보고 */
+/* 관리자 업무보고 조회 */
+.report_admin .srch_area .select_wrap { display: inline-block; position: relative; vertical-align: middle; }
+.report_admin .srch_area .select_box { height: 35px; line-height: 33px; }
+.report_admin #projList, .report_admin #projList ~ .select_ul { width: 260px; box-sizing: border-box; }
+.report_admin #projList { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.report_admin .form_document { --content_height: 180px; }
+.report_admin .report_work { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.report_admin .report_week { display: grid; grid-template-rows: repeat(2, 1fr); }
+.report_admin .report_week .form_row { display: grid; grid-template-columns: 130px minmax(0, 1fr); min-height: 180px; box-sizing: border-box; }
+.report_admin .report_week .form_value { width: auto; height: auto; }
+.report_admin .form_row:has(+ .report_week) { border-bottom: 1px solid #d6d6d6; }
+
 .week_workspace .srch_area .select_wrap { display: inline-block; position: relative; vertical-align: middle; }
 .week_workspace .tree_workspace { display: grid; width: 100%; grid-template-columns: minmax(280px, 29fr) minmax(0, 71fr); --navigation_width: 100%; --navigation_height: auto; --detail_width: 100%; align-items: start; }
 .week_workspace .tree_detail { box-sizing: border-box; min-width: 0; }
