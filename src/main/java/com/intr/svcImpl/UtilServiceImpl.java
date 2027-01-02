@@ -5,7 +5,6 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpServletRequest;
 
-import org.owasp.encoder.Encode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -122,8 +121,6 @@ public class UtilServiceImpl implements UtilService{
 		//--------------------------------------------------------------------------------------------
 		// 변수
 		//--------------------------------------------------------------------------------------------
-		String pageUrl = Encode.forHtmlAttribute(this.setPageUrl(paramMap));
-		//
 		Integer nowPage = Integer.valueOf(String.valueOf(paramMap.get("nowPage")));
 		Integer listCnt = Integer.valueOf(String.valueOf(paramMap.get("listCnt"))); 
 		Integer blockList = Integer.valueOf(String.valueOf(paramMap.get("blockList")));
@@ -155,9 +152,9 @@ public class UtilServiceImpl implements UtilService{
 		// < (이전) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
 		if(nowPage > 1){
-			sb.append("<a class=\"pageBtn _prev\" href='"+pageUrl+"&amp;page=");
+			sb.append("<a class=\"pageBtn _prev\" href=\"#\" onclick=\"pageCall(this, ");
 			sb.append(nowPage - 1);
-			sb.append("'>이전 페이지로 이동</a>");
+			sb.append("); return false;\">이전 페이지로 이동</a>");
 		} else {
 			// < (클릭이 되지 않음)
 			sb.append("<a class=\"pageBtn _first\">이전 페이지로 이동</a>");
@@ -175,9 +172,9 @@ public class UtilServiceImpl implements UtilService{
 				sb.append("</a></li>");
 			} else {
 				// 선택되지 않은 페이지
-				sb.append("<li class=\"\"><a href='"+pageUrl+"&amp;page=");
+				sb.append("<li class=\"\"><a href=\"#\" onclick=\"pageCall(this, ");
 				sb.append(i);
-				sb.append("'>");
+				sb.append("); return false;\">");
 				sb.append(i);
 				sb.append("</a></li>");
 			}
@@ -189,9 +186,9 @@ public class UtilServiceImpl implements UtilService{
 		// > (다음) 표시 페이지 처리
 		//--------------------------------------------------------------------------------------------
 		if(nowPage < totalPage){
-			sb.append("<a class=\"pageBtn _next\" href='"+pageUrl+"&amp;page=");
+			sb.append("<a class=\"pageBtn _next\" href=\"#\" onclick=\"pageCall(this, ");
 			sb.append(nowPage + 1);
-			sb.append("'>다음 페이지로 이동</a>"); // 클릭이 되는 화살표
+			sb.append("); return false;\">다음 페이지로 이동</a>"); // 클릭이 되는 화살표
 		} else {
 			sb.append("<a class=\"pageBtn _last\">다음 페이지로 이동</a>"); // 클릭이 안되는 화살표
 		}
@@ -199,28 +196,6 @@ public class UtilServiceImpl implements UtilService{
 		return sb.toString();
 	}
 
-	// 페이지 URL 생성
-	public String setPageUrl(HashMap<String, Object> paramMap) throws Exception {
-		//
-	    StringBuilder sb = new StringBuilder();
-	    sb.append(Encode.forUriComponent((String) paramMap.get("menuUrl"))).append("?");
-	    //
-	    for(String key : paramMap.keySet()) {
-	        // 페이징 계산값과 POST 전용 값 제외
-	        if ("_csrf".equals(key) || "checkBox".equals(key) || "page".equals(key) || "nowPage".equals(key) || "sIdx".equals(key) ||
-	        		"eIdx".equals(key) || "listCnt".equals(key) || "blockList".equals(key) || "blockPage".equals(key)) {
-	            continue;
-	        }
-	        //
-	        Object value = paramMap.get(key);
-	        sb.append(Encode.forUriComponent(key)).append("=").append(Encode.forUriComponent(value == null ? "" : value.toString())).append("&");
-	    }
-
-	    // 마지막 & 제거
-	    if(sb.charAt(sb.length()-1) == '&') sb.deleteCharAt(sb.length()-1);
-	    return sb.toString();
-	}
-	
 	// Null 체크
 	public boolean isNull(String str) throws Exception {
 		//

@@ -101,31 +101,12 @@ $(function(){
 });
 
 
-// 목록 페이지 이동 시 직전 조회 조건과 선택한 페이지를 사용
-$(document).on("click", ".post_table_wrap .paging a[href]", function(event) {
-	event.preventDefault();
+// 페이지 이동
+function pageCall(obj, page) {
+	var form = $(obj).closest("form");
+	form.find("[name=page]").val(page);
 	//
-	var form = $(this).closest("form");
-	form.data("pageQuery", $(this).prop("search").substring(1));
-	//
-	try {
-		//
-		listCall(form);
-		
-	} finally {
-		form.removeData("pageQuery");
-	}
-});
-
-// 검색 및 페이징 조회 조건 설정
-function listParam(f) {
-	var form = $(f);
-	//
-	if (form.data("pageQuery")) {
-		return form.data("pageQuery");
-	}
-	//
-	return form.find(":input").not("[name=page]").serialize();
+	listCall(form);
 }
 
 // 메뉴 이동

@@ -13,7 +13,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrTaskInqy1011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#reportList").html(data);

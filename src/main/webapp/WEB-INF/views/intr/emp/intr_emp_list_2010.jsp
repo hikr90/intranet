@@ -14,7 +14,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrEmpInqy2011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#empList").html(data);

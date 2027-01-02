@@ -37,7 +37,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrBanrInqy1011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#banrList").html(data);

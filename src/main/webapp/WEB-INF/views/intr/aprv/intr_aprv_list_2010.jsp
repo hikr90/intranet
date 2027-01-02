@@ -26,7 +26,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrAprvInqy2011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#aprvList").html(data);

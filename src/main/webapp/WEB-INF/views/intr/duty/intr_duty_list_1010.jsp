@@ -57,7 +57,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrDutyInqy1011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#dutyList").html(data);

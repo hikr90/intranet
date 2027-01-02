@@ -15,7 +15,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrProjInqy1011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#projList").html(data);

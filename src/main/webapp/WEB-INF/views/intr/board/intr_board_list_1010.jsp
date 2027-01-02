@@ -38,7 +38,7 @@
 			$.ajax({
 				type : 'post',
 				url : 'intrBoardInqy1011.do',
-				data : listParam(f),
+				data : $(f).serialize(),
 				dataType : 'html',
 				success : function(data) {
 					$("#boardList").html(data);
